@@ -9,8 +9,9 @@ Zero `Node` dependencies. Game rules live here so GUT can unit-test them headles
 | `Treasure.gd` | 1-5 dot treasure, locked point ranges, per-dive weightless / oxygen-free flags |
 | `TrenchTile.gd` | One tile: mystery, empty sand, current, brittle coral, vent, Abyssal Ruin Stack |
 | `TrenchGraph.gd` | The trench: plain tiles plus optional two-lane mini-forks (teaching levels only), the walking route, lane choice, display rows, collapse with fork unwrapping, bottom-tile Ruin Stack deposit |
-| `TrenchGenerator.gd` | Seeded, deterministic 14-tile trench |
-| `ConveyorState.gd` | 5-slot conveyor, play and flush shifts, battery tokens (max 3) |
+| `ChunkTemplate.gd`, `ChunkLibrary.gd`, `ChunkAssembler.gd` | Hand-authored chunk data, the ten-chunk starter pool, and the seeded four-zone stitch (A 4 + B 6 + C 6 + D 2 tiles) |
+| `TrenchGenerator.gd` | Thin facade: `generate(seed)` calls the chunk assembler |
+| `ConveyorState.gd` | 5-slot conveyor, play shifts, soft-cycle flush of Slots 3-5 (only Slot 5 earns a battery), battery tokens (max 3) |
 | `TurnResolver.gd` | One dive: drain at turn start, blackout, backpack, walking, tile triggers, gadget use |
 | `WalkPlan.gd` | Pure walk planning (coral smash cost, vents entered, surfacing) shared by previews and real walks |
 | `cards/*Card.gd` | One class per card (`check` / `play`): Propellers, TowCable, Salvage, Rebreather, Sonar |

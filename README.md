@@ -2,7 +2,7 @@
 
 Single-player turn-based push-your-luck roguelike (Godot **4.7.2**). Working title; project codename **No Oxigen Included**.
 
-Rules are locked in [`docs/core-rules-mvp-constraints.md`](docs/core-rules-mvp-constraints.md): no AI opponents, no shop currency (Research Points only). Core loop = a level of X dives (2-4) against a quota, 25 O2 and a 3-slot backpack per dive, oxygen drained at the start of every turn, a 5-slot action conveyor with flush, batteries (max 3), Ocean Currents, Brittle Coral, Thermal Vents, the Abyssal Ruin Stack, and a Reward Draft after each safe return.
+Rules are locked in [`docs/core-rules-mvp-constraints.md`](docs/core-rules-mvp-constraints.md): no AI opponents, no shop currency (Research Points only). Core loop = a level of X dives (2-4) against a quota, 25 O2 and a 3-slot backpack per dive, oxygen drained at the start of every turn, a 5-slot action conveyor with a soft-cycle flush (Slot 5 earns a battery), batteries (max 3), Ocean Currents, Brittle Coral, Thermal Vents, the Abyssal Ruin Stack, and a Reward Draft after each safe return.
 
 ## Do I need to download Godot?
 
@@ -54,7 +54,7 @@ godot --path . res://src/ui/Main.tscn -- --demo --seed=7 # a scripted player pla
 godot --path . res://src/ui/Main.tscn -- --tutorial     # the first-level tutorial (shown automatically on first launch)
 ```
 
-Controls (mouse or touch, portrait 9:16): tap a card to select it. For Propellers / Tow Cable the highlighted tiles are your reach: tap one to **preview** it (the strip under the trench shows what it would cost), tap it again or press CONFIRM to go. Other cards preview their own effect; tap the card again or CONFIRM. The red X cancels. `FLUSH` over Slot 5 swaps that card to Slot 1 for a battery, `+1` / `+2` / `+3` spend batteries as extra power, a gadget arms a free single-use tool, the Salvage mode button switches pick-up and drop (then tap a backpack slot to choose what to drop). After a safe return pick one of three Reward Draft cards; the level ends when the quota is met or the dives run out.
+Controls (mouse or touch, portrait 9:16): tap a card to select it. For Propellers / Tow Cable the highlighted tiles are your reach: tap one to **preview** it (the strip under the trench shows what it would cost), tap it again or press CONFIRM to go. Other cards preview their own effect; tap the card again or CONFIRM. The red X cancels. the tabs over Slots 3-5 flush that card to Slot 1 without playing it (`CYCLE` on 3 and 4, `+1 BAT` on 5, the only one that earns a battery), `+1` / `+2` / `+3` spend batteries as extra power, a gadget arms a free single-use tool, the Salvage mode button switches pick-up and drop (then tap a backpack slot to choose what to drop). After a safe return pick one of three Reward Draft cards; the level ends when the quota is met or the dives run out.
 
 ### Web build
 

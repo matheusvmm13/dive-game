@@ -15,11 +15,11 @@ Single-player, turn-based tactical roguelite for mobile portrait (9:16, 270x480 
 
 1. **Oxygen drain** at the start of the turn: `1 + treasures carried`. 0 Oxygen is an immediate blackout.
 2. **Boost / gadgets (optional):** spend Battery Tokens (+1 Strength each) and/or play a Gadget Card (one-time use, does not shift the conveyor).
-3. **Action or Flush:** play one conveyor card at Strength `X = slot + batteries spent`, **or** flush the Slot 5 card to Slot 1 unused for +1 Battery.
+3. **Action or Flush:** play one conveyor card at Strength `X = slot + batteries spent`, **or** flush the card in **Slot 3, 4 or 5** to Slot 1 unused (soft cycle). Only the Slot 5 flush gains +1 Battery; Slots 3 and 4 only cycle the belt, Slots 1 and 2 cannot flush. Flush never spends batteries.
 4. **Belt shift:** the used or flushed card slides to Slot 1; the cards to its left move one slot right.
 5. **Tile triggers:** end-of-turn terrain (Ocean Current push). Then the next turn begins at step 1.
 
-Batteries: **max 3 held** (a Battery Slot boost raises it). Earned by flushing Slot 5, special treasure, Gadget Cards, and Level II Sonar. The conveyor starts each dive as Tow Cable, Rebreather, Salvage, Sonar, Propellers (slots 1-5).
+Batteries: **max 3 held** (a Battery Slot boost raises it). Earned by flushing Slot 5 (not 3 or 4), special treasure, Gadget Cards, and Level II Sonar. The conveyor starts each dive as Tow Cable, Rebreather, Salvage, Sonar, Propellers (slots 1-5).
 
 ## 2. The five cards
 
@@ -55,8 +55,8 @@ Batteries: **max 3 held** (a Battery Slot boost raises it). Earned by flushing S
 
 Portrait 9:16 at 270x480, integer-scaled. One loop, readable at a glance: **pick a slot, preview, confirm, the belt slides, oxygen drains, you move or smash, loot, surface or black out, the trench collapses, the Reward Draft.**
 
-- **Preview, then commit.** Selecting a card highlights the reachable tiles from the same `TurnMachine.simulate()` the real turn uses (cyan: 6+ O2 left, amber: 1-5, red: blackout). For Propellers and Tow Cable, the first tap on a tile **previews** it (ringed, with a chip strip such as `DEPTH 0>3`, `O2 24>23`, `RELIC +1`, `BATTERY +1`); a second tap on the same tile, or **CONFIRM**, commits. **CONFIRM** and the red **X** (cancel) sit on the conveyor rail, in the thumb zone, so they never cover the trench's bottom rows. Tapping empty water or another card also drops a preview.
-- **Conveyor.** Each card shows its name, a drawn icon and its power (its slot) as the big number. The selected card lifts, and the cards that will slide right show the strength they grow into (`3>4`). A **FLUSH** tab hangs over Slot 5. Used cards slide to Slot 1 with an eased animation; a card that unlocks clicks in from the right.
+- **Preview, then commit.** Selecting a card highlights the reachable tiles from the same `TurnMachine.simulate()` the real turn uses (cyan: 6+ O2 left, amber: 1-5, red: blackout). For Propellers and Tow Cable, the first tap on a tile **previews** it (ringed, with a chip strip such as `DEPTH 0>3`, `O2 24>23`, `RELIC +1`, `BATTERY +1`); a second tap on the same tile, or **CONFIRM**, commits. **CONFIRM** and the red **X** (cancel) sit on the conveyor rail over Slots 1-2, in the thumb zone, so they never cover the trench's bottom rows. Tapping empty water or another card also drops a preview.
+- **Conveyor.** Each card shows its name, a drawn icon and its power (its slot) as the big number. The selected card lifts, and the cards that will slide right show the strength they grow into (`3>4`). Tabs hang over Slots 3-5: `CYCLE` on 3 and 4 and `+1 BAT` on 5 (the only flush that earns a battery). Used cards slide to Slot 1 with an eased animation; a card that unlocks clicks in from the right.
 - **Tiles name themselves.** Sand dunes, hidden relics as gems (one gem per dot) with `HIDDEN RELIC` or the revealed points, coral branches `CORAL +1 MOVE`, a venting rock `VENT +2 O2`, animated chevrons `CURRENT` (x2 for the teaching level's strong current), a gold Ruin Stack chest `RUIN STACK x3 37 PTS`. Fork lanes use the short captions.
 - **HUD.** Depth, dive and Research Points on the first row; the oxygen gauge as one cell per breath (the previewed drain flashes); then the 3-slot backpack (a Ruin Stack is one gold slot with `xN`), the next turn's drain (`-2 O2/TURN`) and the battery tokens.
 - **O2 warning.** With a relic in the pack and half the oxygen gone the gauge frame pulses amber, the banner says `LOW O2 - HEAD HOME` and the submarine pulses (the same half-way mark the tutorial teaches). When the next drain would take every last breath: red `BLACKOUT NEXT TURN`.
@@ -68,7 +68,7 @@ Portrait 9:16 at 270x480, integer-scaled. One loop, readable at a glance: **pick
 
 The first launch plays a scripted level (`TutorialLevel`, 3 dives, quota 8). Nothing in it is a new mechanic: the trench is only sand and mystery tiles, every number is inside the locked ranges, and the coach only explains rules already in this document.
 
-- **Starting belt:** dive 1 starts with **three cards**: Rebreather (Slot 1), Salvage (Slot 2), Propellers (Slot 3, Strength 3). With no Slot 5 there is nothing to flush. This is data (`RunState.starting_belt`); the run loop clears it when dive 1 ends, so **dive 2 onward uses the normal five-card belt** (Tow Cable, Rebreather, Salvage, Sonar, Propellers). Normal levels never set it.
+- **Starting belt:** dive 1 starts with **three cards**: Rebreather (Slot 1), Salvage (Slot 2), Propellers (Slot 3, Strength 3). With no Slot 5 there is no battery flush; Slot 3 (Propellers) can still cycle once unlocked. This is data (`RunState.starting_belt`); the run loop clears it when dive 1 ends, so **dive 2 onward uses the normal five-card belt** (Tow Cable, Rebreather, Salvage, Sonar, Propellers). Normal levels never set it.
 - **Trench:** depth 1-8 is sand, sand, **1-dot**, sand, 2-dot, sand, 2-dot, 3-dot. Propellers from Slot 3 land exactly on the 1-dot tile, Propellers slide to Slot 1 and Salvage lands in Slot 3.
 
 | Step | Trigger | Spotlight | Prompt |
@@ -94,7 +94,7 @@ After lesson 1 (section 5b) the first launch continues through three more script
 
 ### Mini-forks (teaching extension)
 
-The locked rules have no forks; the user asked for them back for teaching. They live in `TrenchGraph` and only the scripted lessons place them (the generator never does).
+The locked rules have no forks; the user asked for them back for teaching. They live in `TrenchGraph` and only the scripted lessons place them (free levels used to never place them; since the chunk generator, every generated trench has exactly one fork in the mid-trench, see section 6b).
 
 - A fork is two parallel lanes for a few rows. The diver walks one **route**: plain tiles plus the lane in use. Depth counts along the route.
 - Pick a lane by moving into it from the tile before the fork or earlier; **locked once inside**. The planner offers both lanes as separate destinations and the turn carries the lane choice, so a refused turn changes nothing.
@@ -133,10 +133,26 @@ The locked rules are silent on these. They are implemented as stated here and ar
 | Coral cost | Each smash costs 1 movement point from the card in play (Propellers, Tow Cable, Current pushes are blocked by coral instead) |
 | Vent timing | Triggers when the diver enters the tile (moving through counts); standing still does not re-trigger. Vents never go dormant |
 | Ruin Stack | Counts every treasure inside for drain and weight, but one Backpack Slot. Dropping a stacked treasure drops only that one. A hazard on the bottom tile is kept and the stack sits one tile below it |
-| Flush | Spends no batteries, works at Depth 0, and still shifts the belt at the 3-battery cap |
+| Flush | Soft cycle on Slots 3-5 (amended rule): Slot 5 earns +1 Battery, 3 and 4 do not. Spends no batteries, works at Depth 0, still shifts the belt when the battery is wasted at the 3-battery cap. A shorter tutorial belt flushes only the slots it has |
 | Submarine lock | The old "must dive first" rule is removed; any legal play works at Depth 0 |
-| Generator | 14-tile trench: 7 mysteries (richer with depth, bottom tile 4-5 dots), 1 down and 1 up current, 1 vent, 2 coral, rest sand; the first tile is always safe |
+| Generator | Seeded four-zone chunk stitch (section 6b): 18 tiles, ten starter chunks, no mutators. Equal fork lanes so depth = row on a fresh trench |
 | Trench per dive | Persistent between dives (sand vanishes, everything else stays); a new level gets a new trench |
+
+## 6b. Seeded chunk generation (free levels)
+
+Free levels stitch hand-authored 3-4 tile chunks, Spelunky / Downwell style. A level seed fixes the chunk picks and every loot roll, so the same seed always builds the same trench; the same trench is used for every dive of the level (Empty Sand collapses between dives as before). Tutorial lessons stay scripted. **Trench mutators (High Tide, Crystal Clear, Dense Pressure, Coral Bloom) are out of the MVP.**
+
+| Zone | Depths | Picks |
+| :--- | :--- | :--- |
+| A Shallows | 1-4 | 1 entry chunk: 1-2 dot loot, no hazards |
+| B Mid-Trench | 5-10 | 1 fork chunk and 1 obstacle chunk (coral or a current, plus 2-3 dots), in random order |
+| C Deep | 11-16 | 2 different high-risk chunks: a vent and 3-4 dot loot each |
+| D Abyss Floor | 17-18 | 1 jackpot chunk: a 4-5 dot hoard with an up-current right above it |
+
+- Chunk text: a row list of tile symbols (`.` sand, `1`-`5` mystery, `c` coral, `v` vent, `<` `>` current of strength 1); a fork part is a pair of equal lanes, so a chunk is as tall on either route and the zones always add up (4 + 6 + 6 + 2).
+- Pipeline: seeded RNG; pick A to D (no chunk twice, so none sits next to itself); stitch into `TrenchGraph` (fork parts use the existing fork API); then roll each mystery's points inside its tier, so Sonar stays worth casting.
+- Starter pool (10): `A_ENTRY_01` Sandy Steps, `A_ENTRY_02` Kelp Drift, `B_FORK_01` The Greedy Fork, `B_FORK_02` Coral Split, `B_OBS_01` Coral Gate, `B_OBS_02` Rip Current, `C_RISK_01` Vent Stack, `C_RISK_02` Boiler Shelf, `D_JACKPOT_01` Guarded Hoard, `D_JACKPOT_02` Undertow Cache. The pool target is 12-15.
+- Code: `ChunkTemplate` (data and parsing), `ChunkLibrary` (the pool), `ChunkAssembler` (seed to graph); `TrenchGenerator.generate(seed)` is the thin facade the session calls.
 
 ## 7. Removed from the earlier build
 

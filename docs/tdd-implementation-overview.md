@@ -99,6 +99,19 @@ Presentation work on the finished rules: no new mechanics, levels or economy. Pr
 | Collapse | Every dive after the first opens with the collapse animation (it was tutorial-only) | scene smoke |
 | Copy vs locked rules | Level II cards named `X II` with the locked effect text; Sonar lesson no longer claims gadgets; "O2" wording throughout | `test_display_names`, `test_teaching_campaign` |
 
+## Soft-cycle flush and seeded chunk generation (branch `feat/flush-chunk-gen`)
+
+Design and plan: `docs/2026-11-30-flush-battery-chunk-gen-design.md` and `-plan.md` (store). Written test-first (red seen as ignored scripts); mutation-checked on the flush bounds, the battery slot, the pool and adjacency rule, fork order, lane equality, point rolls and the `CYCLE` label (two redundant-rule mutants were simplified away, one untested mutant got a test).
+
+| Task | What | Tests |
+| :---: | :--- | :--- |
+| 1 | `ConveyorState.can_flush / flush(slot) / earns_battery`: Slots 3-5 flush to Slot 1, only Slot 5 gains a battery (lost at the cap), Slots 1-2 refused, short belts flush the slots they have; `TurnMachine` uses it so previews match commits | `test_conveyor_state`, `test_turn_machine` |
+| 2 | UI: flush tabs over Slots 3-5 (`CYCLE` / `+1 BAT`, struck through when the battery would be wasted), `FlushLabels`, `TurnPlanner.tap_flush(slot)`, `TapRouter`, CONFIRM / cancel moved over Slots 1-2 of the rail, `CYCLE` / `BATTERIES FULL` preview chips, battery cue only for Slot 5, tray hint | `test_flush_labels`, `test_ui_metrics`, `test_turn_planner`, `test_tap_router`, `test_preview_summary`, `test_feedback_cues`, scene smoke |
+| 3 | `ChunkTemplate`, `ChunkLibrary` (10 chunks), `ChunkAssembler` (four zones, 18 tiles, one fork + one obstacle in B, two different risks in C, a guarded jackpot in D), `TrenchGenerator` facade; depth palette retuned for 18 tiles | `test_chunk_template`, `test_chunk_library`, `test_chunk_assembler`, `test_trench_generator`, `test_depth_palette` |
+| 4 | Locked rules (flush line and Battery Tokens), GDD sections 1, 6, 6b, README | n/a |
+
+Chunk pool authored: A `Sandy Steps` `.1.2`, `Kelp Drift` `1.2.`; B forks `The Greedy Fork` (`...` / `232`), `Coral Split` (`.1.` / `2c3`); B obstacles `Coral Gate` `2c2`, `Rip Current` `2>3`; C `Vent Stack` `3v4`, `Boiler Shelf` `v34`; D `Guarded Hoard` `<5`, `Undertow Cache` `<4`.
+
 ## Where things live
 
 | Rule | Code |
@@ -110,6 +123,7 @@ Presentation work on the finished rules: no new mechanics, levels or economy. Pr
 | Reward Draft | `RewardDraft` (bands), `RunLoop.choose_reward` |
 | Level win / loss | `RunLoop._phase_after_dive` |
 | Preview focus, cancel, chips, floaters, air warning | `TurnPlanner`, `PreviewSummary`, `TurnFloaters`, `TurnaroundWarning` |
+| Flush slots, chunk generation | `ConveyorState`, `ChunkTemplate` / `ChunkLibrary` / `ChunkAssembler` |
 | Mini-forks, lane choice, display rows | `TrenchGraph` (+ `TurnResolver.choose_lane`, `TurnMachine`) |
 | Tutorial belt, level and flag | `TutorialLevel`, `RunState.starting_belt`, `TutorialCoach`, `TutorialProgress` |
 | Calls the rules left open | `docs/trench-conveyor-gdd.md` section 6 |
@@ -118,7 +132,7 @@ Presentation work on the finished rules: no new mechanics, levels or economy. Pr
 
 - Special treasures that award a Battery (named in the rules, none defined).
 - Multi-level campaign sequencing (a finished level starts a new level on the next seed).
-- Quota, dive count, generator size and counts are placeholders.
+- Quota and dive count are placeholders. The chunk pool is ten of the 12-15 planned; trench mutators are deferred.
 - Gadget catalogue, rarity split, hand limit of 3, one gadget per turn, and the three Suit Module effects are carried over, not specified by the locked rules.
 - Web export and demo screenshots were not regenerated as part of the realignment.
 - Tutorial: four scripted lessons; the numbers (trench, quota, 3 dives) are placeholders, and input locking on steps 1 and 3 is a choice beyond the brief.

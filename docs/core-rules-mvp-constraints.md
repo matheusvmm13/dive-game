@@ -10,7 +10,7 @@ Locked 2026-11-30. Sole foundation for design, balancing, UI, and code. Do not a
 - **Turn Sequence:**
   1. **Oxygen Drain:** Lose `1 + [Number of Treasures Carried]` Oxygen at the start of the turn. Hitting 0 triggers an immediate blackout.
   2. **Boost / Gadgets (Optional):** Spend Battery Tokens (+1 Strength each) or play Gadget Cards (one-time-use; do not shift the conveyor).
-  3. **Action OR Flush:** Play 1 card from the 5-Slot Action Conveyor at Strength X (X = current slot 1–5), OR flush a Slot 5 card to Slot 1 without using its effect to gain +1 Battery Token.
+  3. **Action OR Flush:** Play 1 card from the 5-Slot Action Conveyor at Strength X (X = current slot 1–5), OR flush a card from **Slot 3, 4 or 5** to Slot 1 without using its effect (soft cycle). Only the **Slot 5** flush gains +1 Battery Token; flushing Slot 3 or 4 just cycles the belt. Slots 1–2 cannot flush. Flush never spends Battery. *(Amended 2026-11-30: was Slot 5 only.)*
   4. **Belt Shift:** Used/flushed card slides to Slot 1; cards to its left shift one space right.
   5. **Tile Trigger:** Resolve end-of-turn tile effects (Ocean Current, Thermal Vent, etc.).
 - **Surfacing vs. Blackout:**
@@ -35,7 +35,7 @@ Locked 2026-11-30. Sole foundation for design, balancing, UI, and code. Do not a
    - Lvl I: Pull X tiles upward (ignores weight; costs 1 Oxygen per tile pulled).
    - Lvl II: Pull X+2 tiles upward (ignores weight; costs 1 Oxygen per 2 tiles pulled).
 
-**Battery Tokens:** Max 3 held. Earned by flushing a Slot 5 card to Slot 1, from special treasures, or via Gadget Cards.
+**Battery Tokens:** Max 3 held. Earned by flushing the Slot 5 card to Slot 1 (the Slot 3–4 flushes earn none), from special treasures, or via Gadget Cards.
 
 ## 3. Trench Tiles & Terrain
 
