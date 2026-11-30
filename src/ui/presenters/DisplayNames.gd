@@ -69,6 +69,19 @@ const QUOTA_TITLES := {
 }
 
 
+const REASONS := {
+	TurnReport.REASON_DIVE_OVER: "This dive is over",
+	TurnReport.REASON_SUBMARINE_LOCK: "At the sub: dive with Propellers",
+	TurnReport.REASON_GADGET: "That gadget can't be used now",
+	TurnReport.REASON_CARD: "Can't play that card now",
+	TurnReport.REASON_TARGET: "Pick a valid target",
+}
+
+
+static func reason(code: String) -> String:
+	return REASONS.get(code, "Can't do that now")
+
+
 static func card(id: String) -> String:
 	return CARD_TITLES.get(id, "")
 

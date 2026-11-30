@@ -8,6 +8,62 @@ extends RefCounted
 const MAX_DROP_BUTTON := 3
 
 
+## One tap anywhere on the diving screen. The banner wins over the trench it
+## floats on; otherwise the region under the finger decides.
+static func screen_tap(session: GameSession, pos: Vector2, first_row: int) -> TurnReport:
+	if UiMetrics.confirm_hit(pos) and session.planner.is_confirmable():
+		return confirm_tap(session)
+	if UiMetrics.CONVEYOR.has_point(pos):
+		var tab := UiMetrics.recycle_tab_at(pos)
+		if tab > 0:
+			return conveyor_tap(session, tab, true)
+		var slot := UiMetrics.slot_at(pos)
+		return conveyor_tap(session, slot, false) if slot > 0 else null
+	if UiMetrics.TRAY.has_point(pos):
+		var button := UiMetrics.tray_hit(pos)
+		if button.x >= 0:
+			tray_tap(session, button.x, button.y)
+		return null
+	if UiMetrics.HUD.has_point(pos):
+		var loot := UiMetrics.loot_at(pos)
+		if loot >= 0:
+			loot_tap(session, loot)
+		return null
+	var cell := UiMetrics.tile_at(pos, first_row)
+	return trench_tap(session, cell.x, cell.y) if cell.x >= 0 else null
+
+
+## Returns true when the tap bought something or started the next dive.
+static func shop_tap(session: GameSession, pos: Vector2) -> bool:
+	var hit := UiMetrics.shop_hit(pos)
+	match hit.x:
+		UiMetrics.SHOP_UPGRADE:
+			return session.buy_upgrade(ConveyorState.DEFAULT_ORDER[hit.y])
+		UiMetrics.SHOP_GEAR:
+			return hit.y < session.shop_offers.size() and session.buy_gear(session.shop_offers[hit.y])
+		UiMetrics.SHOP_NEXT:
+			return session.continue_from_shop()
+	return false
+
+
+static func result_tap(session: GameSession, pos: Vector2) -> void:
+	if UiMetrics.result_button_hit(pos):
+		session.new_run()
+
+
+## Returns true once the offer has been resolved.
+static func offer_tap(model: OfferModel, pos: Vector2) -> bool:
+	var option := UiMetrics.offer_option_at(pos)
+	if option >= 0:
+		model.toggle_keep(option)
+		return false
+	var slot := UiMetrics.offer_hand_at(pos)
+	if slot >= 0:
+		model.toggle_discard(slot)
+		return false
+	return UiMetrics.offer_done_hit(pos) and model.finish()
+
+
 static func conveyor_tap(session: GameSession, slot: int, recycle: bool) -> TurnReport:
 	return session.tap_recycle(slot) if recycle else session.tap_card(slot)
 

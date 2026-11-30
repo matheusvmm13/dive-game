@@ -144,3 +144,112 @@ func test_the_confirm_banner_commits_a_non_targeted_play():
 	var report := TapRouter.confirm_tap(s)
 	assert_true(report.legal)
 	assert_false(s.planner.has_selection())
+
+
+# --- whole-screen dispatch -----------------------------------------------------------
+
+func _pos_of_slot(slot: int) -> Vector2:
+	var rect := UiMetrics.slot_rect(slot)
+	return rect.position + rect.size / 2.0
+
+
+func test_a_tap_on_a_conveyor_card_selects_it():
+	var s := _session()
+	TapRouter.screen_tap(s, _pos_of_slot(5), 0)
+	assert_eq(s.planner.slot, 5)
+
+
+func test_a_tap_on_a_recycle_tab_selects_recycling():
+	var s := _session()
+	_first_descent(s, 4)
+	var tab := UiMetrics.recycle_tab_rect(3)
+	TapRouter.screen_tap(s, tab.position + tab.size / 2.0, 0)
+	assert_true(s.planner.recycling)
+	assert_eq(s.planner.slot, 3)
+
+
+func test_a_tap_on_a_highlighted_tile_moves_and_a_tap_on_the_tray_arms_a_gadget():
+	var s := _session()
+	s.planner.tap_card(5)
+	var tile := UiMetrics.tile_rect(1, TrenchLayout.CENTRE, 0)
+	assert_true(TapRouter.screen_tap(s, tile.position + tile.size / 2.0, 0).legal)
+	s.run.state.hand.add(Gadgets.REVERSE_GEAR)
+	var button := UiMetrics.gadget_rect(0)
+	assert_null(TapRouter.screen_tap(s, button.position + button.size / 2.0, 0))
+	assert_eq(s.planner.gadget_id, Gadgets.REVERSE_GEAR)
+
+
+func test_a_tap_on_the_confirm_banner_commits_only_when_confirmable():
+	var s := _session()
+	_first_descent(s, 4)
+	var banner := UiMetrics.confirm_rect()
+	var centre := banner.position + banner.size / 2.0
+	assert_null(TapRouter.screen_tap(s, centre, 0), "nothing selected, so the banner is not there")
+	s.planner.tap_card(s.resolver().conveyor.slots.find(ConveyorState.ID_REBREATHER) + 1)
+	assert_true(TapRouter.screen_tap(s, centre, 0).legal)
+
+
+func test_a_tap_on_a_loot_bubble_names_a_treasure():
+	var s := _session()
+	_first_descent(s, 2)
+	s.resolver().set_carried([Treasure.of_tier(4, 22)] as Array[Treasure])
+	s.run.state.hand.add(Gadgets.BALLAST_BALLOON)
+	s.planner.toggle_gadget(Gadgets.BALLAST_BALLOON)
+	var bubble := UiMetrics.loot_rect(0)
+	TapRouter.screen_tap(s, bubble.position + bubble.size / 2.0, 0)
+	assert_true(s.planner.gadget_ready())
+
+
+# --- shop, result and offers ---------------------------------------------------------------
+
+func _in_shop(points: Array[Treasure]) -> GameSession:
+	var s := _session()
+	s.resolver().set_carried(points)
+	s.resolver().resolve_arrival_at_sub()
+	s.finish_dive_if_over()
+	return s
+
+
+func _centre_of(rect: Rect2) -> Vector2:
+	return rect.position + rect.size / 2.0
+
+
+func test_tapping_an_upgrade_row_buys_it():
+	var s := _in_shop([Treasure.of_tier(4, 26)] as Array[Treasure])
+	assert_true(TapRouter.shop_tap(s, _centre_of(UiMetrics.shop_upgrade_rect(4)))) # Propellers is slot 5's card
+	assert_eq(s.run.state.level_of(ConveyorState.DEFAULT_ORDER[4]), 2)
+
+
+func test_tapping_a_gear_row_buys_it_and_a_poor_tap_does_nothing():
+	var s := _in_shop([Treasure.of_tier(4, 26), Treasure.of_tier(4, 26)] as Array[Treasure])
+	var id := s.shop_offers[1]
+	assert_true(TapRouter.shop_tap(s, _centre_of(UiMetrics.shop_gear_rect(1))))
+	assert_true(s.run.state.has_gear(id))
+	var poor := _in_shop([] as Array[Treasure])
+	assert_false(TapRouter.shop_tap(poor, _centre_of(UiMetrics.shop_upgrade_rect(0))))
+
+
+func test_the_next_dive_button_returns_to_diving():
+	var s := _in_shop([] as Array[Treasure])
+	assert_true(TapRouter.shop_tap(s, _centre_of(UiMetrics.shop_next_rect())))
+	assert_eq(s.screen, GameSession.SCREEN_DIVING)
+
+
+func test_the_result_button_starts_a_new_run_with_a_new_trench():
+	var s := _session()
+	var first := Factory.describe(s.resolver().trench)
+	s.run.state.dive_number = 3
+	TapRouter.result_tap(s, _centre_of(UiMetrics.result_button_rect()))
+	assert_eq(s.screen, GameSession.SCREEN_DIVING)
+	assert_eq(s.run.state.dive_number, 1)
+	assert_ne(Factory.describe(s.resolver().trench), first)
+
+
+func test_offer_taps_keep_discard_and_finish():
+	var s := _session()
+	s.run.state.hand.offer([Gadgets.REVERSE_GEAR, Gadgets.SPARE_O2_CANISTER] as Array[String], 1)
+	var model := OfferModel.new(s)
+	assert_false(TapRouter.offer_tap(model, _centre_of(UiMetrics.offer_option_rect(1))))
+	assert_eq(model.kept, [1] as Array[int])
+	assert_true(TapRouter.offer_tap(model, _centre_of(UiMetrics.offer_done_rect())))
+	assert_eq(s.run.state.hand.gadgets, [Gadgets.SPARE_O2_CANISTER] as Array[String])

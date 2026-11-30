@@ -20,6 +20,7 @@ class DiveSummary:
 	var points_lost: int
 
 
+var seed_value: int = 0
 var run: RunLoop
 var planner: TurnPlanner
 var screen: int = SCREEN_DIVING
@@ -29,11 +30,12 @@ var shop_offers: Array[String] = []
 var _gear_rng := RandomNumberGenerator.new()
 
 
-func _init(seed_value: int = 0) -> void:
-	restart(seed_value)
+func _init(initial_seed: int = 0) -> void:
+	restart(initial_seed)
 
 
-func restart(seed_value: int) -> void:
+func restart(new_seed: int) -> void:
+	seed_value = new_seed
 	run = RunLoop.new(TrenchGenerator.generate(seed_value), seed_value)
 	planner = TurnPlanner.new(run.resolver)
 	_gear_rng.seed = seed_value + 1
@@ -41,6 +43,11 @@ func restart(seed_value: int) -> void:
 	shop_offers = []
 	run.begin_dive()
 	_show(SCREEN_DIVING)
+
+
+## A fresh run on the next seed (the result screen's "new run").
+func new_run() -> void:
+	restart(seed_value + 1)
 
 
 func resolver() -> TurnResolver:

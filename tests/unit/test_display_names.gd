@@ -32,3 +32,10 @@ func test_level_two_titles():
 func test_quota_and_outcome_titles():
 	assert_eq(DisplayNames.quota(Quota.GOLD), "GOLD")
 	assert_eq(DisplayNames.quota(Quota.DEFEAT), "QUOTA MISSED")
+
+
+func test_every_refusal_reason_reads_as_a_hint():
+	for reason in [TurnReport.REASON_DIVE_OVER, TurnReport.REASON_SUBMARINE_LOCK, TurnReport.REASON_GADGET, TurnReport.REASON_CARD, TurnReport.REASON_TARGET]:
+		assert_ne(DisplayNames.reason(reason), "", reason)
+	assert_eq(DisplayNames.reason(TurnReport.REASON_SUBMARINE_LOCK), "At the sub: dive with Propellers")
+	assert_eq(DisplayNames.reason("something unexpected"), "Can't do that now")

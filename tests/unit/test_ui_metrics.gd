@@ -98,3 +98,46 @@ func test_the_confirm_banner_floats_above_the_tray_inside_the_trench():
 	assert_true(UiMetrics.TRENCH.encloses(UiMetrics.confirm_rect()))
 	assert_eq(UiMetrics.confirm_hit(_centre(UiMetrics.confirm_rect())), true)
 	assert_false(UiMetrics.confirm_hit(Vector2(10, 100)))
+
+
+func test_carried_loot_bubbles_sit_in_the_hud_and_map_back_to_their_index():
+	for i in 6:
+		var rect := UiMetrics.loot_rect(i)
+		assert_true(UiMetrics.HUD.encloses(rect))
+		assert_eq(UiMetrics.loot_at(_centre(rect)), i)
+	assert_eq(UiMetrics.loot_at(Vector2(200, 10)), -1)
+	assert_false(UiMetrics.loot_rect(0).intersects(UiMetrics.loot_rect(1)))
+
+
+func test_shop_rows_stack_without_overlap_and_map_back():
+	var rects: Array[Rect2] = []
+	for i in 5:
+		rects.append(UiMetrics.shop_upgrade_rect(i))
+		assert_eq(UiMetrics.shop_hit(_centre(rects[-1])), Vector2i(UiMetrics.SHOP_UPGRADE, i))
+	for i in 3:
+		rects.append(UiMetrics.shop_gear_rect(i))
+		assert_eq(UiMetrics.shop_hit(_centre(rects[-1])), Vector2i(UiMetrics.SHOP_GEAR, i))
+	rects.append(UiMetrics.shop_next_rect())
+	assert_eq(UiMetrics.shop_hit(_centre(UiMetrics.shop_next_rect())), Vector2i(UiMetrics.SHOP_NEXT, 0))
+	for i in rects.size():
+		assert_true(Rect2(0, 0, 270, 480).encloses(rects[i]))
+		for j in range(i + 1, rects.size()):
+			assert_false(rects[i].intersects(rects[j]), "rows %d and %d" % [i, j])
+	assert_eq(UiMetrics.shop_hit(Vector2(2, 2)), Vector2i(-1, -1))
+
+
+func test_offer_dialog_regions_map_back_and_stay_on_screen():
+	for i in 3:
+		assert_eq(UiMetrics.offer_option_at(_centre(UiMetrics.offer_option_rect(i))), i)
+		assert_true(Rect2(0, 0, 270, 480).encloses(UiMetrics.offer_option_rect(i)))
+	for j in 3:
+		assert_eq(UiMetrics.offer_hand_at(_centre(UiMetrics.offer_hand_rect(j))), j)
+	assert_true(UiMetrics.offer_done_hit(_centre(UiMetrics.offer_done_rect())))
+	assert_false(UiMetrics.offer_done_hit(Vector2(5, 5)))
+	assert_false(UiMetrics.offer_option_rect(2).intersects(UiMetrics.offer_hand_rect(0)))
+	assert_false(UiMetrics.offer_hand_rect(0).intersects(UiMetrics.offer_done_rect()))
+
+
+func test_the_result_button_is_on_screen():
+	assert_true(Rect2(0, 0, 270, 480).encloses(UiMetrics.result_button_rect()))
+	assert_true(UiMetrics.result_button_hit(_centre(UiMetrics.result_button_rect())))

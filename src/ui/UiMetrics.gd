@@ -22,6 +22,10 @@ const BTN_GADGET := 0
 const BTN_BATTERY := 1
 const BTN_MODE := 2
 
+const SHOP_UPGRADE := 0
+const SHOP_GEAR := 1
+const SHOP_NEXT := 2
+
 
 static func slot_rect(slot: int) -> Rect2:
 	return Rect2((slot - 1) * SLOT_WIDTH + 3, CONVEYOR.position.y + 28, 48, 88)
@@ -97,3 +101,80 @@ static func confirm_rect() -> Rect2:
 
 static func confirm_hit(pos: Vector2) -> bool:
 	return confirm_rect().has_point(pos)
+
+
+## Carried-loot bubbles along the bottom of the HUD (tap one to name it for a gadget).
+static func loot_rect(index: int) -> Rect2:
+	return Rect2(8 + index * 14, 37, 14, 10)
+
+
+static func loot_at(pos: Vector2) -> int:
+	for i in 12:
+		if loot_rect(i).has_point(pos):
+			return i
+	return -1
+
+
+# --- shop, result and gadget-offer screens ------------------------------------------------
+
+static func shop_upgrade_rect(index: int) -> Rect2:
+	return Rect2(10, 84 + index * 27, 250, 24)
+
+
+static func shop_gear_rect(index: int) -> Rect2:
+	return Rect2(10, 246 + index * 34, 250, 30)
+
+
+static func shop_next_rect() -> Rect2:
+	return Rect2(45, 432, 180, 32)
+
+
+## (kind, index) of the shop control under a tap, or (-1, -1).
+static func shop_hit(pos: Vector2) -> Vector2i:
+	for i in 5:
+		if shop_upgrade_rect(i).has_point(pos):
+			return Vector2i(SHOP_UPGRADE, i)
+	for i in 3:
+		if shop_gear_rect(i).has_point(pos):
+			return Vector2i(SHOP_GEAR, i)
+	if shop_next_rect().has_point(pos):
+		return Vector2i(SHOP_NEXT, 0)
+	return Vector2i(-1, -1)
+
+
+static func result_button_rect() -> Rect2:
+	return Rect2(55, 380, 160, 34)
+
+
+static func result_button_hit(pos: Vector2) -> bool:
+	return result_button_rect().has_point(pos)
+
+
+static func offer_option_rect(index: int) -> Rect2:
+	return Rect2(25, 150 + index * 40, 220, 34)
+
+
+static func offer_hand_rect(index: int) -> Rect2:
+	return Rect2(25 + index * 74, 292, 70, 28)
+
+
+static func offer_done_rect() -> Rect2:
+	return Rect2(85, 336, 100, 30)
+
+
+static func offer_option_at(pos: Vector2) -> int:
+	for i in 3:
+		if offer_option_rect(i).has_point(pos):
+			return i
+	return -1
+
+
+static func offer_hand_at(pos: Vector2) -> int:
+	for i in 3:
+		if offer_hand_rect(i).has_point(pos):
+			return i
+	return -1
+
+
+static func offer_done_hit(pos: Vector2) -> bool:
+	return offer_done_rect().has_point(pos)

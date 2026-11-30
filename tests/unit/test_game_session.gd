@@ -171,3 +171,12 @@ func test_a_whole_run_can_be_played_through_the_session_alone():
 			assert_true(session.continue_from_shop())
 	assert_eq(session.screen, GameSession.SCREEN_RESULT)
 	assert_eq(session.final_tier(), Quota.DEFEAT)
+
+
+func test_new_run_moves_on_to_the_next_seed():
+	var session := _session(20)
+	var first := Factory.describe(session.resolver().trench)
+	session.new_run()
+	assert_eq(session.seed_value, 21)
+	assert_ne(Factory.describe(session.resolver().trench), first)
+	assert_eq(session.screen, GameSession.SCREEN_DIVING)
