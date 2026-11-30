@@ -21,7 +21,7 @@ static func paint_strip(ci: CanvasItem, session: GameSession) -> void:
 	ci.draw_rect(strip, Color(0.02, 0.04, 0.09, 0.82))
 	var report := planner.preview()
 	if report != null:
-		_chips(ci, strip, PreviewSummary.chips(session.resolver(), report))
+		_chips(ci, strip, PreviewSummary.chips(session.resolver(), report, planner.previewed_action()))
 	else:
 		UiKit.text_in(ci, strip, HintText.for_session(session).to_upper(), 8, UiKit.INK)
 

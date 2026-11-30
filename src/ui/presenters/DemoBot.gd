@@ -90,9 +90,10 @@ func _plan_recovery(dive: TurnResolver) -> String:
 		var breathe := _plan_card(ConveyorState.ID_REBREATHER, "breathe")
 		if breathe != "":
 			return breathe
-	session.planner.tap_flush()
-	if session.planner.is_confirmable():
-		return _arm(session.confirm, "flush")
+	for slot in [ConveyorState.BATTERY_FLUSH_SLOT, 4, 3]:
+		session.planner.tap_flush(slot)
+		if session.planner.is_confirmable():
+			return _arm(session.confirm, "flush" if ConveyorState.earns_battery(slot) else "cycle")
 	for card_id in [ConveyorState.ID_REBREATHER, ConveyorState.ID_SONAR]:
 		var filler := _plan_card(card_id, "pass")
 		if filler != "":

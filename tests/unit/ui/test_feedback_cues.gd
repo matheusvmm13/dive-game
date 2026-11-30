@@ -66,3 +66,11 @@ func test_haptic_strength_scales_with_the_moment():
 	assert_true(FeedbackCues.haptic_ms(FeedbackCues.SHIFT) > 0)
 	assert_true(FeedbackCues.haptic_ms(FeedbackCues.GRAB) > FeedbackCues.haptic_ms(FeedbackCues.SHIFT))
 	assert_true(FeedbackCues.haptic_ms(FeedbackCues.BLACKOUT) > FeedbackCues.haptic_ms(FeedbackCues.GRAB))
+
+
+func test_only_the_slot_five_flush_earns_the_battery_cue():
+	assert_true(FeedbackCues.for_turn(TurnAction.flush(5), _report(), 5).has(FeedbackCues.BATTERY))
+	for slot in [3, 4]:
+		var cues := FeedbackCues.for_turn(TurnAction.flush(slot), _report(), 5)
+		assert_false(cues.has(FeedbackCues.BATTERY), "slot %d" % slot)
+		assert_true(cues.has(FeedbackCues.SHIFT))

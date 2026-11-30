@@ -23,7 +23,7 @@ class Chip:
 		tone = kind
 
 
-static func chips(before: TurnResolver, report: TurnReport) -> Array[Chip]:
+static func chips(before: TurnResolver, report: TurnReport, action: TurnAction = null) -> Array[Chip]:
 	var found: Array[Chip] = []
 	if not report.legal:
 		found.append(Chip.new(DisplayNames.reason(report.reason).to_upper(), BAD))
@@ -33,6 +33,11 @@ static func chips(before: TurnResolver, report: TurnReport) -> Array[Chip]:
 			found.append(Chip.new("SURFACE", GOOD))
 		TurnResolver.OUTCOME_BLACKOUT:
 			found.append(Chip.new("BLACKOUT", BAD))
+	if action != null and action.kind == TurnAction.Kind.FLUSH:
+		if not ConveyorState.earns_battery(action.slot):
+			found.append(Chip.new("CYCLE", INFO))
+		elif FlushLabels.battery_wasted(action.slot, before.conveyor):
+			found.append(Chip.new("BATTERIES FULL", WARN))
 	if report.depth != before.depth and report.outcome != TurnResolver.OUTCOME_EXTRACTED:
 		found.append(Chip.new("DEPTH %d>%d" % [before.depth, report.depth], INFO))
 	if report.outcome != TurnResolver.OUTCOME_EXTRACTED:

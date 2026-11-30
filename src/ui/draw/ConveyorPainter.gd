@@ -29,8 +29,9 @@ static func paint(ci: CanvasItem, session: GameSession, slots: Array[String], of
 		if selected:
 			rect.position.y -= RAISE
 		_card(ci, session, slots[index], rect, selected, slot, growth.get(slot, 0), time)
-	if slots.size() >= ConveyorState.BATTERY_FLUSH_SLOT:
-		_flush_tab(ci, planner, session.resolver().conveyor)
+	if session.tutorial.permits_flush():
+		for slot in FlushLabels.tab_slots(session.resolver().conveyor):
+			_flush_tab(ci, planner, session.resolver().conveyor, slot)
 
 
 ## The moving belt: slow ticks drift right along a rail.
@@ -72,9 +73,16 @@ static func _card(ci: CanvasItem, session: GameSession, card_id: String, rect: R
 		UiKit.text_in(ci, Rect2(rect.position + Vector2(0, 78), Vector2(rect.size.x, 10)), "%d>%d" % [slot, grows_to], 8, UiKit.GOLD)
 
 
-static func _flush_tab(ci: CanvasItem, planner: TurnPlanner, conveyor: ConveyorState) -> void:
-	var full := conveyor.batteries >= conveyor.max_batteries
-	UiKit.bolt_button(ci, UiMetrics.flush_tab_rect(), "FLUSH", true, planner.flushing, 8)
-	if full:
-		var rect := UiMetrics.flush_tab_rect()
+## One flush tab: gold for the Slot 5 battery flush, blue for the 3 and 4 cycles.
+static func _flush_tab(ci: CanvasItem, planner: TurnPlanner, conveyor: ConveyorState, slot: int) -> void:
+	var rect := UiMetrics.flush_tab_rect(slot)
+	var active := planner.flushing and planner.slot == slot
+	var battery := ConveyorState.earns_battery(slot)
+	var fill := Color("#5B4300") if battery else Color("#1E3A5F")
+	if active:
+		fill = Color("#B45309") if battery else Color("#2563EB")
+	UiKit.bevel(ci, rect, fill)
+	ci.draw_rect(rect, UiKit.GOLD if battery else UiKit.GOOD, false, 1.0)
+	UiKit.text_in(ci, rect, FlushLabels.for_slot(slot), 8, UiKit.GOLD if battery else UiKit.INK)
+	if FlushLabels.battery_wasted(slot, conveyor):
 		ci.draw_line(rect.position + Vector2(2, rect.size.y - 2), rect.end - Vector2(2, 2), Color(UiKit.WARN, 0.8), 1.0)

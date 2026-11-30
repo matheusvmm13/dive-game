@@ -70,7 +70,7 @@ const REASONS := {
 	TurnReport.REASON_CARD: "Can't play that card now",
 	TurnReport.REASON_TARGET: "Pick a valid target",
 	TurnReport.REASON_BATTERIES: "Not enough batteries",
-	TurnReport.REASON_FLUSH: "Only Slot 5 can be flushed",
+	TurnReport.REASON_FLUSH: "Only slots 3-5 can be flushed",
 }
 
 

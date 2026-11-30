@@ -16,10 +16,12 @@ static func paint(ci: CanvasItem, session: GameSession, hud: HudModel, time: flo
 		UiKit.button(ci, UiMetrics.mode_button_rect(), label, true, false, 8)
 	else:
 		var hint := _hint(session, hud)
-		UiKit.paragraph(ci, Vector2(114, UiMetrics.TRAY.position.y + 37), hint, 8, UiKit.INK if session.planner.gadget_id != "" else Color(1, 1, 1, 0.4), 150.0)
+		UiKit.paragraph(ci, Vector2(114, UiMetrics.TRAY.position.y + 37), hint, 8, UiKit.INK if (session.planner.gadget_id != "" or session.planner.flushing) else Color(1, 1, 1, 0.4), 150.0)
 
 
 static func _hint(session: GameSession, hud: HudModel) -> String:
+	if session.planner.flushing:
+		return FlushLabels.hint(session.planner.slot)
 	if session.planner.gadget_id != "":
 		return DisplayNames.gadget_hint(session.planner.gadget_id).to_upper()
 	if not session.run.state.hand.gadgets.is_empty():

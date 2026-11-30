@@ -119,3 +119,27 @@ func test_when_everything_happens_at_once_the_most_important_chips_win():
 	report.gadget_draws.append(Vector2i(1, 1))
 	var chips := PreviewSummary.chips(before, report)
 	assert_eq(_texts(chips), ["DEPTH 0>3", "O2 24>20", "RELIC +1", "BATTERY +1"])
+
+
+func test_a_cycle_flush_says_it_only_cycles_and_earns_no_battery():
+	var dive := Factory.dive("....", 2)
+	var action := TurnAction.flush(4)
+	var chips := PreviewSummary.chips(dive, TurnMachine.simulate(dive, action), action)
+	assert_true(_texts(chips).has("CYCLE"))
+	assert_false(_texts(chips).has("BATTERY +1"))
+
+
+func test_the_slot_five_flush_shows_the_battery_and_no_cycle_chip():
+	var dive := Factory.dive("....", 2)
+	var action := TurnAction.flush(5)
+	var chips := PreviewSummary.chips(dive, TurnMachine.simulate(dive, action), action)
+	assert_true(_texts(chips).has("BATTERY +1"))
+	assert_false(_texts(chips).has("CYCLE"))
+
+
+func test_a_battery_flush_at_the_cap_says_the_battery_is_wasted():
+	var dive := Factory.dive("....", 2)
+	dive.conveyor.batteries = 3
+	var action := TurnAction.flush(5)
+	var chips := PreviewSummary.chips(dive, TurnMachine.simulate(dive, action), action)
+	assert_true(_texts(chips).has("BATTERIES FULL"))

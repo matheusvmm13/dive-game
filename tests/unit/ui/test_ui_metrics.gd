@@ -25,14 +25,23 @@ func test_five_slots_fit_across_the_conveyor_without_overlap():
 	assert_eq(UiMetrics.slot_at(Vector2(135, 50)), 0)
 
 
-func test_only_slot_five_has_a_flush_tab_and_it_sits_above_that_card():
-	var tab := UiMetrics.flush_tab_rect()
-	assert_true(UiMetrics.CONVEYOR.encloses(tab))
-	assert_true(tab.end.y <= UiMetrics.slot_rect(5).position.y)
-	assert_true(tab.position.x >= UiMetrics.slot_rect(5).position.x - 4.0)
-	assert_true(UiMetrics.flush_tab_hit(tab.get_center()))
-	assert_false(UiMetrics.flush_tab_hit(UiMetrics.slot_rect(4).get_center()))
-	assert_false(tab.intersects(UiMetrics.slot_rect(5)))
+func test_slots_three_to_five_each_have_a_flush_tab_above_their_own_card():
+	for slot in [3, 4, 5]:
+		var tab := UiMetrics.flush_tab_rect(slot)
+		assert_true(UiMetrics.CONVEYOR.encloses(tab), "slot %d" % slot)
+		assert_true(tab.end.y <= UiMetrics.slot_rect(slot).position.y)
+		assert_true(tab.position.x >= UiMetrics.slot_rect(slot).position.x - 4.0)
+		assert_false(tab.intersects(UiMetrics.slot_rect(slot)))
+		assert_eq(UiMetrics.flush_tab_at(tab.get_center()), slot)
+		assert_true(UiMetrics.flush_tab_hit(tab.get_center()))
+
+
+func test_the_flush_tabs_do_not_overlap_each_other_and_slots_one_and_two_have_none():
+	for slot in [3, 4]:
+		assert_false(UiMetrics.flush_tab_rect(slot).intersects(UiMetrics.flush_tab_rect(slot + 1)))
+	assert_eq(UiMetrics.flush_tab_at(Vector2(30, UiMetrics.flush_tab_rect(3).get_center().y)), 0)
+	assert_eq(UiMetrics.flush_tab_at(UiMetrics.slot_rect(4).get_center()), 0, "the card itself is not the tab")
+	assert_false(UiMetrics.flush_tab_hit(UiMetrics.slot_rect(1).get_center()))
 
 
 func test_rows_map_to_one_column_of_tiles():
@@ -67,7 +76,8 @@ func test_confirm_sits_on_the_conveyor_rail_clear_of_the_trench_the_flush_tab_an
 	var confirm := UiMetrics.confirm_rect()
 	assert_true(UiMetrics.CONVEYOR.encloses(confirm))
 	assert_false(confirm.intersects(UiMetrics.TRENCH))
-	assert_false(confirm.merge(UiMetrics.cancel_rect()).intersects(UiMetrics.flush_tab_rect()))
+	for slot in [3, 4, 5]:
+		assert_false(confirm.merge(UiMetrics.cancel_rect()).intersects(UiMetrics.flush_tab_rect(slot)), "slot %d" % slot)
 	var lifted := UiMetrics.slot_rect(3)
 	lifted.position.y -= 8
 	assert_false(confirm.intersects(lifted))

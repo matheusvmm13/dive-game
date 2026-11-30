@@ -500,3 +500,54 @@ func test_the_cards_that_slide_right_show_their_new_strength():
 	planner.clear()
 	planner.tap_flush()
 	assert_eq(planner.shift_preview(), [Vector2i(1, 2), Vector2i(2, 3), Vector2i(3, 4), Vector2i(4, 5)] as Array[Vector2i], "a flush shifts the belt too")
+
+
+# --- soft-cycle flush on slots 3-5 ----------------------------------------------------------
+
+func test_flush_can_be_chosen_from_slots_three_four_and_five():
+	for slot in [3, 4, 5]:
+		var planner := _planner()
+		assert_null(planner.tap_flush(slot))
+		assert_true(planner.flushing)
+		assert_eq(planner.slot, slot)
+		assert_true(planner.is_confirmable())
+
+
+func test_slots_one_and_two_cannot_be_flush_selected():
+	var planner := _planner()
+	assert_null(planner.tap_flush(1))
+	assert_null(planner.tap_flush(2))
+	assert_false(planner.has_selection())
+	assert_false(planner.flushing)
+
+
+func test_a_cycle_flush_confirms_on_the_second_tap_without_a_battery():
+	var planner := _planner("..............", 3)
+	planner.tap_flush(4)
+	var report := planner.tap_flush(4)
+	assert_true(report.legal)
+	assert_eq(planner.dive.conveyor.batteries, 0)
+	assert_eq(planner.dive.conveyor.slots[0], SONAR)
+
+
+func test_choosing_another_flush_slot_moves_the_selection_instead_of_confirming():
+	var planner := _planner()
+	planner.tap_flush(4)
+	assert_null(planner.tap_flush(3))
+	assert_eq(planner.slot, 3)
+	assert_eq(planner.dive.turn_number, 0)
+
+
+func test_the_cards_left_of_a_cycled_slot_show_their_growth():
+	var planner := _planner()
+	planner.tap_flush(3)
+	assert_eq(planner.shift_preview(), [Vector2i(1, 2), Vector2i(2, 3)] as Array[Vector2i])
+
+
+func test_a_short_belt_flushes_only_its_own_slots():
+	var planner := _planner()
+	planner.dive.conveyor.reset_to_dive_default(ConveyorState.TUTORIAL_ORDER_SONAR)
+	assert_null(planner.tap_flush(5))
+	assert_false(planner.has_selection())
+	planner.tap_flush(4)
+	assert_eq(planner.slot, 4)

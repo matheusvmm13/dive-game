@@ -34,9 +34,18 @@ static func slot_rect(slot: int) -> Rect2:
 	return Rect2((slot - 1) * SLOT_WIDTH + 3, CONVEYOR.position.y + 28, 48, 88)
 
 
-## Only the Slot 5 card can be flushed, so only slot 5 has a tab.
-static func flush_tab_rect() -> Rect2:
-	return Rect2(4 * SLOT_WIDTH + 5, CONVEYOR.position.y + 3, 44, 14)
+## Slots 3-5 can flush, so each has a tab over its card. Slots 1-2 have none; that
+## stretch of the rail holds CONFIRM and cancel.
+static func flush_tab_rect(slot: int = ConveyorState.BATTERY_FLUSH_SLOT) -> Rect2:
+	return Rect2((slot - 1) * SLOT_WIDTH + 5, CONVEYOR.position.y + 3, 44, 16)
+
+
+## The flush slot (3-5) whose tab is under `pos`, or 0.
+static func flush_tab_at(pos: Vector2) -> int:
+	for slot in range(ConveyorState.FIRST_FLUSH_SLOT, ConveyorState.BATTERY_FLUSH_SLOT + 1):
+		if flush_tab_rect(slot).has_point(pos):
+			return slot
+	return 0
 
 
 static func slot_at(pos: Vector2) -> int:
@@ -47,7 +56,7 @@ static func slot_at(pos: Vector2) -> int:
 
 
 static func flush_tab_hit(pos: Vector2) -> bool:
-	return flush_tab_rect().has_point(pos)
+	return flush_tab_at(pos) > 0
 
 
 static func tile_rect(row: float, first_row: int, column: int = TrenchLayout.CENTRE) -> Rect2:
@@ -105,15 +114,15 @@ static func tray_hit(pos: Vector2) -> Vector2i:
 	return Vector2i(-1, -1)
 
 
-## CONFIRM and cancel sit on the conveyor's rail, in the thumb zone, so they never
-## cover the bottom rows of the trench (the richest relics live there).
+## CONFIRM and cancel sit on the conveyor's rail over Slots 1-2, in the thumb zone, so
+## they never cover the bottom rows of the trench (the richest relics live there).
 static func confirm_rect() -> Rect2:
-	return Rect2(6, CONVEYOR.position.y + 3, 172, 16)
+	return Rect2(6, CONVEYOR.position.y + 3, 66, 16)
 
 
 ## Drops the selection and any previewed tile.
 static func cancel_rect() -> Rect2:
-	return Rect2(confirm_rect().end.x + 4, confirm_rect().position.y, 34, 16)
+	return Rect2(confirm_rect().end.x + 4, confirm_rect().position.y, 30, 16)
 
 
 static func cancel_hit(pos: Vector2) -> bool:

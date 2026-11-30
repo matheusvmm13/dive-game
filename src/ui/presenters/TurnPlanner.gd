@@ -120,13 +120,14 @@ func tap_card(slot_index: int) -> TurnReport:
 	return null
 
 
-## Only the Slot 5 card can be flushed; a second tap confirms.
-func tap_flush() -> TurnReport:
-	if dive.conveyor.slots.size() < ConveyorState.BATTERY_FLUSH_SLOT:
+## Flush Slot 3, 4 or 5 (5 earns a battery, 3 and 4 only cycle); a second tap on the
+## same slot confirms. Slots 1-2, or slots the belt lacks, are ignored.
+func tap_flush(slot_index: int = ConveyorState.BATTERY_FLUSH_SLOT) -> TurnReport:
+	if not dive.conveyor.can_flush(slot_index):
 		return null
-	if slot == ConveyorState.BATTERY_FLUSH_SLOT and flushing:
+	if slot == slot_index and flushing:
 		return confirm()
-	_select(ConveyorState.BATTERY_FLUSH_SLOT, true)
+	_select(slot_index, true)
 	return null
 
 
@@ -261,6 +262,15 @@ func preview() -> TurnReport:
 		return focus.report if focus != null else null
 	var action := _build_action(Direction.DOWN, 0)
 	return TurnMachine.simulate(dive, action) if action != null else null
+
+
+## The action behind the current preview (for labels such as CYCLE), or null.
+func previewed_action() -> TurnAction:
+	if not has_selection():
+		return null
+	if is_targeted():
+		return focus.action if focus != null else null
+	return _build_action(Direction.DOWN, 0)
 
 
 func is_confirmable() -> bool:

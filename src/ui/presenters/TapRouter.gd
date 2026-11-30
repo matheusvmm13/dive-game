@@ -21,8 +21,9 @@ static func screen_tap(session: GameSession, pos: Vector2, first_row: int) -> Tu
 			session.planner.clear()
 		return null
 	if UiMetrics.CONVEYOR.has_point(pos):
-		if UiMetrics.flush_tab_hit(pos):
-			return session.tap_flush() if coach.permits_flush() else null
+		var tab := UiMetrics.flush_tab_at(pos)
+		if tab > 0:
+			return session.tap_flush(tab) if coach.permits_flush() else null
 		var slot := UiMetrics.slot_at(pos)
 		return session.tap_card(slot) if slot > 0 and coach.permits_slot(slot) else null
 	if UiMetrics.TRAY.has_point(pos):

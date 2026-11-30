@@ -104,8 +104,8 @@ func tap_card(slot: int) -> TurnReport:
 	return _committed(planner.tap_card(slot))
 
 
-func tap_flush() -> TurnReport:
-	return _committed(planner.tap_flush())
+func tap_flush(slot: int = ConveyorState.BATTERY_FLUSH_SLOT) -> TurnReport:
+	return _committed(planner.tap_flush(slot))
 
 
 func tap_destination(destination: TurnPlanner.Destination) -> TurnReport:

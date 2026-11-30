@@ -454,3 +454,38 @@ func test_the_reward_cards_answer_to_the_rectangles_they_are_drawn_in():
 	_click(main.intermission, _centre(UiMetrics.reward_rect(2)))
 	await wait_process_frames(3)
 	assert_eq(s.screen, GameSession.SCREEN_DIVING)
+
+
+# --- soft-cycle flush ------------------------------------------------------------------------
+
+func test_real_clicks_on_the_slot_four_tab_cycle_the_belt_without_a_battery():
+	var main := await _main()
+	var s: GameSession = main.session
+	_click(main.game, _centre(UiMetrics.flush_tab_rect(4)))
+	await wait_process_frames(2)
+	assert_true(s.planner.flushing)
+	assert_eq(s.planner.slot, 4)
+	_click(main.game, _centre(UiMetrics.confirm_rect()))
+	await wait_process_frames(3)
+	assert_eq(s.resolver().conveyor.batteries, 0)
+	assert_eq(s.resolver().conveyor.slots[0], ConveyorState.ID_SONAR)
+
+
+func test_the_slot_five_tab_still_earns_the_battery_with_a_real_click():
+	var main := await _main()
+	var s: GameSession = main.session
+	_click(main.game, _centre(UiMetrics.flush_tab_rect(5)))
+	_click(main.game, _centre(UiMetrics.flush_tab_rect(5)))
+	await wait_process_frames(3)
+	assert_eq(s.resolver().conveyor.batteries, 1)
+
+
+func test_every_flush_state_draws_without_errors():
+	var main := await _main()
+	var s: GameSession = main.session
+	for slot in [3, 4, 5]:
+		s.planner.tap_flush(slot)
+		await wait_process_frames(2)
+	s.resolver().conveyor.batteries = 3
+	await wait_process_frames(2)
+	assert_eq(s.screen, GameSession.SCREEN_DIVING)

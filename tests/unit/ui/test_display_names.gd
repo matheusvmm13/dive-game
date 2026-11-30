@@ -30,7 +30,7 @@ func test_every_refusal_reason_reads_as_a_hint():
 	for reason in [TurnReport.REASON_DIVE_OVER, TurnReport.REASON_GADGET, TurnReport.REASON_CARD,
 			TurnReport.REASON_TARGET, TurnReport.REASON_BATTERIES, TurnReport.REASON_FLUSH]:
 		assert_ne(DisplayNames.reason(reason), "", reason)
-	assert_eq(DisplayNames.reason(TurnReport.REASON_FLUSH), "Only Slot 5 can be flushed")
+	assert_eq(DisplayNames.reason(TurnReport.REASON_FLUSH), "Only slots 3-5 can be flushed")
 	assert_eq(DisplayNames.reason("something unexpected"), "Can't do that now")
 
 

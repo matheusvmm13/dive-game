@@ -36,6 +36,29 @@ func test_tapping_the_flush_tab_selects_the_flush_then_confirms_it():
 	assert_eq(s.resolver().conveyor.batteries, 1)
 
 
+func test_tapping_the_slot_four_tab_cycles_the_belt_without_a_battery():
+	var s := _session()
+	assert_null(TapRouter.screen_tap(s, _centre(UiMetrics.flush_tab_rect(4)), 0))
+	assert_true(s.planner.flushing)
+	assert_eq(s.planner.slot, 4)
+	var report := TapRouter.screen_tap(s, _centre(UiMetrics.flush_tab_rect(4)), 0)
+	assert_true(report.legal)
+	assert_eq(s.resolver().conveyor.batteries, 0)
+	assert_eq(s.resolver().conveyor.slots[0], ConveyorState.ID_SONAR)
+
+
+func test_tapping_the_slot_three_tab_selects_a_cycle():
+	var s := _session()
+	TapRouter.screen_tap(s, _centre(UiMetrics.flush_tab_rect(3)), 0)
+	assert_eq([s.planner.flushing, s.planner.slot], [true, 3])
+
+
+func test_a_tab_tap_while_the_tutorial_locks_input_does_nothing():
+	var s := _tutorial()
+	TapRouter.screen_tap(s, _centre(UiMetrics.flush_tab_rect(3)), 0)
+	assert_false(s.planner.has_selection())
+
+
 func test_tapping_a_highlighted_row_previews_it_and_a_second_tap_moves_there():
 	var s := _session()
 	s.planner.tap_card(5)
