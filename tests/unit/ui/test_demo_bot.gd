@@ -82,3 +82,9 @@ func test_the_bot_stops_at_the_result_screen():
 	session.finish_dive_if_over()
 	assert_eq(session.screen, GameSession.SCREEN_RESULT)
 	assert_eq(DemoBot.new(session).step(), DemoBot.DONE)
+
+
+func test_the_bot_defaults_are_the_careful_player_the_quotas_were_calibrated_against():
+	var bot := DemoBot.new(GameSession.new(1))
+	assert_eq([bot.depth_cap_base, bot.depth_cap_step], [6, 0])
+	assert_eq(bot.return_margin, DemoBot.RETURN_MARGIN)

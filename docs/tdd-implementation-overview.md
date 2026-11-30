@@ -112,6 +112,20 @@ Design and plan: `docs/2026-11-30-flush-battery-chunk-gen-design.md` and `-plan.
 
 Chunk pool authored: A `Sandy Steps` `.1.2`, `Kelp Drift` `1.2.`; B forks `The Greedy Fork` (`...` / `232`), `Coral Split` (`.1.` / `2c3`); B obstacles `Coral Gate` `2c2`, `Rip Current` `2>3`; C `Vent Stack` `3v4`, `Boiler Shelf` `v34`; D `Guarded Hoard` `<5`, `Undertow Cache` `<4`.
 
+## Dive count and quota balance pass (branch `balance/dive-quota`)
+
+Formula: quota = `12 x dives - 4` (20 / 32 / 44); dive count by level index, cycling 3, 4, 2 (`LevelConfig.for_level`); `GameSession.level_index` (reset by `restart(seed)`, +1 by `new_run()`, 0 after the lessons). Numbers validated, not just modeled: `scripts/balance_sweep.gd` (the demo bot over 400 seeds) gave win rates of 55 / 67 / 61% for the careful bot and 30 / 24 / 22% for the reckless one; the best first dive stays below the smallest quota. Full table and reasoning in the GDD section 6c. Prior analysis: `internal/balance-pass-dive-quota-analysis.md`.
+
+| Change | Tests |
+| :--- | :--- |
+| `LevelConfig`: quota formula with clamping, `DIVE_CYCLE`, `for_level`, `for_seed` removed | `test_run_state` |
+| `GameSession.level_index`, new-run stepping, seed picks only the trench | `test_game_session` |
+| Exact quota edges (win at the quota, lose one short, last dive) | `test_run_loop` |
+| Bot sample sweep: no dive-1 win, win rate neither 0 nor 100% per dive count | `test_level_balance` |
+| `DemoBot` knobs (`depth_cap_base/step`, margin, rows): default is now the careful player (it was the reckless one) | `test_demo_bot` |
+
+Mutation-checked: the 12, the -4, the cycle order, the clamp, `>=` vs `>` on the quota, the index increments and resets, and the lesson-to-free handover; the `posmod` mutant is equivalent (GDScript indexes negative positions from the end) and the bot-cap mutant is covered by a defaults test.
+
 ## Where things live
 
 | Rule | Code |
@@ -132,7 +146,7 @@ Chunk pool authored: A `Sandy Steps` `.1.2`, `Kelp Drift` `1.2.`; B forks `The G
 
 - Special treasures that award a Battery (named in the rules, none defined).
 - Multi-level campaign sequencing (a finished level starts a new level on the next seed).
-- Quota and dive count are placeholders. The chunk pool is ten of the 12-15 planned; trench mutators are deferred.
+- Quota and dive count are set by the balance pass (below) but remain tunable constants. The chunk pool is ten of the 12-15 planned; trench mutators are deferred.
 - Gadget catalogue, rarity split, hand limit of 3, one gadget per turn, and the three Suit Module effects are carried over, not specified by the locked rules.
 - Web export and demo screenshots were not regenerated as part of the realignment.
 - Tutorial: four scripted lessons; the numbers (trench, quota, 3 dives) are placeholders, and input locking on steps 1 and 3 is a choice beyond the brief.

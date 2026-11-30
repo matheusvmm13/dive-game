@@ -112,7 +112,7 @@ The locked rules are silent on these. They are implemented as stated here and ar
 
 | Area | Call made |
 | :--- | :--- |
-| Level numbers | Dive count per level is `2 + seed mod 3`; quota is `6 + 8 x dives` (22 / 30 / 38). Placeholders |
+| Level numbers | Set by the balance pass (section 6c): quota `12 x dives - 4` (20 / 32 / 44), dive count by level index in the cycle 3, 4, 2. No longer placeholders, but still tunable constants in `LevelConfig` |
 | Early win | Reaching the quota ends the level immediately after that dive's Reward Draft, even with dives left. Running out of dives below quota loses |
 | Special treasures | "Battery from special treasures" is named in the rules but no such treasure exists yet; batteries come from flushing, gadgets and Level II Sonar |
 | Tutorial belt and level | The 3-card first belt, the 8-tile trench, quota 8 and 3 dives are tutorial-only placeholders; the five prompts are quoted from the tutorial brief |
@@ -120,7 +120,7 @@ The locked rules are silent on these. They are implemented as stated here and ar
 | Turbo Fin | Not added. The first-gadget lesson fires for whichever gadget is gained first (a Common one from the Reward Draft, in practice) |
 | Fork scope | Forks exist in the core and UI but only the scripted lessons use them; generated trenches are unchanged |
 | Current strength | Strength 2 exists only in lesson 4; normal play pushes 1 as locked |
-| Lesson numbers | Lessons 2-4: 3 dives each, quotas 12 / 14 / 10, trenches as above; placeholders |
+| Lesson numbers | Lessons 2-4: 3 dives each, quotas 12 / 14 / 10, trenches as above; scripted placeholders, not part of the balance pass |
 | Tutorial gating | Steps 1 and 3 lock input to the spotlighted action (not in the brief); tapping a prompt or SKIP releases it |
 | Multi-level campaign | Not built. A finished level offers a new level on the next seed |
 | Reward Draft at 0 points | Treated as the lowest band (Common Gadget) |
@@ -153,6 +153,28 @@ Free levels stitch hand-authored 3-4 tile chunks, Spelunky / Downwell style. A l
 - Pipeline: seeded RNG; pick A to D (no chunk twice, so none sits next to itself); stitch into `TrenchGraph` (fork parts use the existing fork API); then roll each mystery's points inside its tier, so Sonar stays worth casting.
 - Starter pool (10): `A_ENTRY_01` Sandy Steps, `A_ENTRY_02` Kelp Drift, `B_FORK_01` The Greedy Fork, `B_FORK_02` Coral Split, `B_OBS_01` Coral Gate, `B_OBS_02` Rip Current, `C_RISK_01` Vent Stack, `C_RISK_02` Boiler Shelf, `D_JACKPOT_01` Guarded Hoard, `D_JACKPOT_02` Undertow Cache. The pool target is 12-15.
 - Code: `ChunkTemplate` (data and parsing), `ChunkLibrary` (the pool), `ChunkAssembler` (seed to graph); `TrenchGenerator.generate(seed)` is the thin facade the session calls.
+
+## 6c. Dive count and quota (balance pass)
+
+| Free level | Dives | Quota (`12 x dives - 4`) |
+| :---: | :---: | :---: |
+| 1st (and after every restart) | 3 | 32 |
+| 2nd | 4 | 44 |
+| 3rd | 2 | 20 |
+| then | repeats 3, 4, 2 | 32, 44, 20 |
+
+- **Dive count follows the level index, not the seed**: `GameSession.level_index` is 0 on a new session or `restart(seed)`, and `new_run()` adds one (lessons are not free levels; the first free level after them is index 0). The seed only picks the trench, so a seed is reproducible whatever level it is played at. The cycle opens with the friendly three-dive level.
+- **Quota** is about 80% of what a careful player banks in that many dives, and each extra dive adds 12. At 10-11 RP of quota per dive and 12-13 RP per later dive, a careful player is slightly ahead of quota after dive 2. The best first dive the chunk-pool model finds is 16 RP, below the smallest quota, so **no level is won on dive 1** (a test guards this with the bot and with the constants).
+- **How it was set.** A model of the chunk pool (optimistic: tier means, perfect routing, no Salvage-strength gating) put the cumulative haul at a median of 25 / 39 / 54 RP for 2 / 3 / 4 dives. `scripts/balance_sweep.gd` then had the demo bot play 400 seeds on four-dive levels (the quota is irrelevant to the bot; the haul after k dives answers a k-dive level):
+
+| Bot | Dive 1 | Cumulative median (p10-p90), 2 / 3 / 4 dives | Win rate at 20 / 32 / 44 |
+| :--- | :--- | :--- | :--- |
+| Careful (default: never below depth 6) | 5-11 RP (median 8, max 12) | 20 (15-27) / 34 (18-43) / 52 (18-62) | 55% / 67% / 61% |
+| Reckless novice (cap 5 + 3 per dive) | 0-9 RP (median 7) | 14 (0-27) / 22 (0-36) / 29 (6-53) | 30% / 24% / 22% |
+| Model expert (optimistic bound) | 9-14 RP (max 16) | 25 / 39 / 54 | at least 90% (each quota sits at or below the modeled p10: 22 / 34 / 46) |
+
+  The sweep agrees with the proposal, so the formula was not changed: a level is hard for a novice, a coin flip to comfortable for a careful player, and near-certain only for the optimistic bound, with similar difficulty at every dive count. The 4-dive win rate is held down by the bot, which blacks out on its fourth dive about 38% of the time.
+- Not touched: the ten chunks, push-1 currents, locked rules. Tunable constants: `LevelConfig.QUOTA_PER_DIVE`, `QUOTA_OFFSET`, `DIVE_CYCLE`.
 
 ## 7. Removed from the earlier build
 

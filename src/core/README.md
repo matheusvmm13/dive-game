@@ -19,7 +19,7 @@ Zero `Node` dependencies. Game rules live here so GUT can unit-test them headles
 | `DiveClone.gd` | Independent copy of a dive, used to preview turns |
 | `Gadgets.gd`, `GadgetTarget.gd` | The 8 gadget effects (Common / Rare lists) and what they act on |
 | `GadgetHand.gd`, `GadgetDeck.gd` | 3-gadget hand with keep offers; seeded gadget luck and draft sampling |
-| `LevelConfig.gd` | X dives (2-4) and the Research Point quota |
+| `LevelConfig.gd` | X dives (2-4, cycling 3, 4, 2 by level index) and the quota (`12 x dives - 4`) |
 | `RunState.gd`, `SuitModules.gd` | Research Points, card levels, suit stats, passive modules |
 | `RewardCard.gd`, `RewardDraft.gd` | Between-dive Reward Draft: bands, offers, applying a pick |
 | `RunLoop.gd` | One level: dives, banking, collapse, blackout stack, draft, win / loss |
