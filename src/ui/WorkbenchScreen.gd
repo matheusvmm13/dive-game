@@ -2,8 +2,8 @@ class_name WorkbenchScreen
 extends Control
 
 ## The Salvage Press after a safe surface: a parchment row per backpack relic with
-## BANK and MELT, the focused melted relic's three-option tray, a live Research Point
-## gauge, and CONFIRM once every relic is assigned. All state is in WorkbenchModel.
+## BANK and MELT, the focused melted relic's three-option tray, the Brass Ledger Gauge
+## (gold banked, ghost for the Banks chosen so far), and CONFIRM once every relic is assigned. All state is in WorkbenchModel.
 
 var session: GameSession
 
@@ -42,7 +42,9 @@ func _draw() -> void:
 	AtmospherePainter.paint(self, Rect2(0, 0, 270, 480), DepthPalette.background(8), 4.0, _time)
 	var slam := clampf(_age / 0.25, 0.0, 1.0)
 	UiKit.text(self, Vector2(0, 32 - (1.0 - slam) * 12.0), "SALVAGE PRESS", UiKit.LARGE, Color(UiKit.GOLD, slam), 270.0, HORIZONTAL_ALIGNMENT_CENTER)
-	QuotaBar.paint(self, Rect2(10, 44, 250, 16), model.current, model.banked, model.quota)
+	var ledger := LedgerModel.for_press(session)
+	LedgerPainter.paint_tube(self, Rect2(10, 44, 250, 16), ledger, _time)
+	LedgerPainter.paint_bells(self, ledger, 260.0, 86.0, _time)
 	_quota_line(model)
 	UiKit.text(self, Vector2(0, 74), "BANK = SCORE    MELT = NEW TOOL", 8, UiKit.INK, 270.0, HORIZONTAL_ALIGNMENT_CENTER)
 	_bank_all(model)

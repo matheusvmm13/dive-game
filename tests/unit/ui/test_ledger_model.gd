@@ -222,3 +222,43 @@ func test_the_gauge_fill_shares_clamp_to_the_tube():
 	assert_almost_eq(model.gold_share(), 0.4, 0.001)
 	assert_almost_eq(model.ghost_share(), 1.0, 0.001, "gold plus ghost stops at the end of the tube")
 	assert_almost_eq(model.min_share(), 1.0, 0.001)
+
+
+# --- drawing through a slam --------------------------------------------------------------------
+
+func test_without_a_slam_the_gold_is_what_is_banked():
+	var s := _session(3, 20)
+	s.run.state.research_points = 7
+	var model := LedgerModel.for_level(s)
+	assert_eq(model.gold_points(), 7.0)
+	assert_eq(model.snap_flash, 0.0)
+
+
+func test_a_slam_frame_replaces_the_gold_and_carries_its_flash():
+	var s := _session(3, 20)
+	s.run.state.research_points = 12
+	var snap := LedgerSnap.new()
+	snap.begin(4, 12, false)
+	var model := LedgerModel.for_level(s).with_snap(snap.frame(0.0))
+	assert_eq(model.gold_points(), 4.0)
+	assert_gt(model.snap_flash, 0.0)
+	assert_almost_eq(model.gold_share(), 0.2, 0.001)
+	model = LedgerModel.for_level(s).with_snap(snap.frame(1.0))
+	assert_eq(model.gold_points(), 12.0)
+
+
+func test_the_stamp_alpha_follows_the_slam_and_needs_the_crossing():
+	var s := _session(1, 5)
+	var loot: Array[Treasure] = [Treasure.of_dots(3, 8)]
+	s.resolver().set_carried(loot)
+	s.resolver().extracted = true
+	s.finish_dive_if_over()
+	s.bank_relic(0)
+	s.confirm_workbench()
+	assert_eq(LedgerModel.for_level(s).stamp_alpha(), 1.0, "no slam on screen: the stamp simply sits there")
+	var early := LedgerModel.for_level(s).with_snap(s.ledger_snap.frame(0.0))
+	assert_eq(early.stamp_alpha(), 0.0, "it lands after the slam")
+	var late := LedgerModel.for_level(s).with_snap(s.ledger_snap.frame(2.0))
+	assert_eq(late.stamp_alpha(), 1.0)
+	var plain := _session(3, 20)
+	assert_eq(LedgerModel.for_dive(plain).with_snap(plain.ledger_snap.frame(2.0)).stamp_alpha(), 0.0)

@@ -51,8 +51,9 @@ func _draw() -> void:
 	UiKit.text(self, Vector2(0, 54), caption, 8, UiKit.INK, 270.0, HORIZONTAL_ALIGNMENT_CENTER)
 	if not surfaced:
 		UiKit.text(self, Vector2(0, 66), "IT WAITS ON THE BOTTOM TILE", 8, UiKit.DIM, 270.0, HORIZONTAL_ALIGNMENT_CENTER)
-	QuotaBar.paint(self, Rect2(10, 76, 250, 16), state.research_points, 0, state.level.quota)
-	_dives(state)
+	var ledger := LedgerModel.for_level(session)
+	LedgerPainter.paint_tube(self, Rect2(10, 76, 250, 16), ledger, _time)
+	_dives(state, ledger)
 	if not surfaced:
 		_ruin_note()
 	UiKit.button(self, UiMetrics.continue_rect(), "CONTINUE >>", true, false, 12)
@@ -63,13 +64,11 @@ static func _lost_line(summary: GameSession.DiveSummary) -> String:
 	return "%s, %d PTS DROPPED IN THE RUIN STACK" % [relics, summary.points_lost]
 
 
-func _dives(state: RunState) -> void:
+func _dives(_state: RunState, ledger: LedgerModel) -> void:
 	var left := session.run.dives_left()
 	UiKit.number(self, Vector2(10, 105), "%d" % left, 11, UiKit.INK)
 	UiKit.text(self, Vector2(10 + UiKit.number_width("%d" % left, 11) + 4, 104), "DIVE%s LEFT" % ("" if left == 1 else "S"), 8, UiKit.DIM)
-	for i in state.level.dives:
-		draw_circle(Vector2(256 - i * 10, 101), 3.5, UiKit.BRASS_SHADOW)
-		draw_circle(Vector2(256 - i * 10, 101), 2.5, UiKit.GOOD if i < left else UiKit.BRASS_DARK)
+	LedgerPainter.paint_bells(self, ledger, 260.0, 102.0, _time)
 
 
 func _ruin_note() -> void:
