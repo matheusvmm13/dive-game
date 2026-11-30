@@ -75,6 +75,16 @@ Built test-first on top of the realigned rules: a core step (data and rules, no 
 
 The coach never touches the rules: it reads the dive, is told about committed turns and screen changes, and exposes `prompt()` plus `permits_*` checks the tap router consults.
 
+## Teaching campaign: lessons 2-4 (current)
+
+Same order as the first lesson: core data and rules first, then scene-free presenters, then thin scenes. Mutation-checked on the lane lock, current strength, display-row gaps, fork unwrapping, the once-only gadget lesson, lesson saving, lane tap columns and the coral-tooltip card check; one surviving mutant (the once-only guard) got its own test.
+
+| Step | What | Tests |
+| :---: | :--- | :--- |
+| 1 | **Core:** `TrenchGraph` gains mini-forks (route plus lanes, `choose_lane`, `placements`, display `row_of`, per-lane collapse with unwrapping); `TrenchTile.current_strength` and a multi-tile push in `TurnResolver.resolve_tiles`; `TurnResolver.choose_lane`, `TurnAction.choosing_lane` and the machine step for it; `ConveyorState.TUTORIAL_ORDER_SONAR`; `TutorialCampaign` (levels 1-4: trench, config, first belt) | `test_trench_fork`, `test_dive_forks`, `test_tutorial_campaign`, additions to `test_movement` |
+| 2 | **Presenters:** `TutorialCoach` learns SONAR, FORK and GADGET lessons per level and remembers taught lessons across the campaign; `TutorialProgress` saves lessons won; `GameSession` runs the campaign (`start_tutorial(level)`, next / retry / normal, `choose_offer` hook for the first gadget); `HazardTooltips`; lane-aware `TrenchLayout`, `UiMetrics` columns, `TurnPlanner` destinations (lane switching, smashed coral, rows), `TapRouter` columns | `test_teaching_campaign`, `test_hazard_tooltips`, `test_tutorial_progress`, additions to `test_trench_layout`, `test_ui_metrics`, `test_turn_planner`, `test_tap_router`, `test_tutorial_coach` |
+| 3 | **Scenes:** `TrenchPainter` draws lanes and dims the lane not taken, `TutorialPainter` (tile, tray and fork spotlights), `TooltipPainter`, Sonar click-in slide, diver row follows display rows, result screen lesson caption and button; `src/dev/ShotDriver` base with `TutorialDriver` and `LessonsDriver`; `Main` picks the lesson from saved progress | scene smoke tests with real clicks on every new lesson |
+
 ## Where things live
 
 | Rule | Code |
@@ -85,6 +95,7 @@ The coach never touches the rules: it reads the dive, is told about committed tu
 | Backpack | `TurnResolver.backpack_slots_used / backpack_has_room` |
 | Reward Draft | `RewardDraft` (bands), `RunLoop.choose_reward` |
 | Level win / loss | `RunLoop._phase_after_dive` |
+| Mini-forks, lane choice, display rows | `TrenchGraph` (+ `TurnResolver.choose_lane`, `TurnMachine`) |
 | Tutorial belt, level and flag | `TutorialLevel`, `RunState.starting_belt`, `TutorialCoach`, `TutorialProgress` |
 | Calls the rules left open | `docs/trench-conveyor-gdd.md` section 6 |
 
@@ -95,4 +106,4 @@ The coach never touches the rules: it reads the dive, is told about committed tu
 - Quota, dive count, generator size and counts are placeholders.
 - Gadget catalogue, rarity split, hand limit of 3, one gadget per turn, and the three Suit Module effects are carried over, not specified by the locked rules.
 - Web export and demo screenshots were not regenerated as part of the realignment.
-- Tutorial: one scripted level only; the numbers (trench, quota, 3 dives) are placeholders, and input locking on steps 1 and 3 is a choice beyond the brief.
+- Tutorial: four scripted lessons; the numbers (trench, quota, 3 dives) are placeholders, and input locking on steps 1 and 3 is a choice beyond the brief.

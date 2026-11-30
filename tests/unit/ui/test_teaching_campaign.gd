@@ -167,6 +167,15 @@ func test_only_the_first_gadget_triggers_the_lesson():
 	assert_eq(_step(s), TutorialCoach.Step.NONE)
 
 
+func test_gaining_a_gadget_again_after_using_the_first_does_not_repeat_the_lesson():
+	var s := _lesson(4)
+	_gain_gadget(s)
+	s.tutorial.dismiss()
+	s.run.state.hand.remove(Gadgets.SPARE_O2_CANISTER)
+	_gain_gadget(s)
+	assert_eq(_step(s), TutorialCoach.Step.NONE)
+
+
 func test_a_gadget_already_in_the_hand_does_not_count_as_the_first():
 	var s := _lesson(4)
 	s.run.state.hand.add(Gadgets.REVERSE_GEAR)

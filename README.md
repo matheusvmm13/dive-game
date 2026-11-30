@@ -67,7 +67,15 @@ The preset is single-threaded (no special server headers) and uses the Compatibi
 
 ### Tutorial
 
-The first launch plays the scripted tutorial level (a three-card first belt, then five spotlight prompts; see GDD section 5b). Tap a prompt to dismiss it, SKIP to end it. The "completed" flag lives in `user://tutorial.cfg`: delete that file (or pass `--tutorial`) to see it again, and `--no-tutorial`, `--seed=N` or `--demo` start a normal level. `--tutorial-shots=DIR` plays the five beats and saves a screenshot of each.
+The first launch plays four scripted lessons (GDD sections 5b and 5c): the belt, Sonar on a four-card belt, the first fork with a safe and a relic lane, and hazard tooltips (Brittle Coral, a strength-2 Ocean Current), with the first-gadget prompt wherever it happens. Tap a prompt to dismiss it, SKIP to end the tutorial. Winning a lesson saves it in `user://tutorial.cfg`, so a later launch resumes at the next lesson; delete that file to start over.
+
+```bash
+godot --path . res://src/ui/Main.tscn -- --tutorial               # lessons from lesson 1
+godot --path . res://src/ui/Main.tscn -- --tutorial-level=3       # jump to one lesson (1-4)
+godot --path . res://src/ui/Main.tscn -- --no-tutorial            # a normal level (so do --seed=N and --demo)
+godot --path . res://src/ui/Main.tscn -- --tutorial-shots=DIR     # lesson 1's five beats, one screenshot each
+godot --path . res://src/ui/Main.tscn -- --lessons-shots=DIR      # lessons 2-4, one screenshot per beat
+```
 
 ## Layout
 

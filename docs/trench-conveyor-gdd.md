@@ -72,6 +72,31 @@ The first launch plays a scripted level (`TutorialLevel`, 3 dives, quota 8). Not
 
 Steps 1 and 3 wait for the spotlighted action (only that card, and for step 1 only the tile three down, accept taps). Steps 2, 4 and 5 only teach. Steps 2 and 3 can both apply right after the first turn; step 2 shows first and tapping it reveals step 3. Each prompt shows at most once. Tapping a prompt dismisses it (and lifts any lock); **SKIP** ends the tutorial. Finishing (step 5 dismissed, result screen) or skipping writes a "completed" flag to `user://tutorial.cfg`; later launches go straight to a normal level.
 
+## 5c. Teaching campaign (lessons 2-4)
+
+After lesson 1 (section 5b) the first launch continues through three more scripted levels, in order. Winning a lesson saves it; losing offers **RETRY LESSON**; the result button says **NEXT LESSON** until the last lesson is won, then **NEW LEVEL** starts normal play. **SKIP** ends the whole tutorial. Each prompt below appears at most once for the whole campaign.
+
+| Lesson | Setup | Trigger | Spotlight | Prompt |
+| :---: | :--- | :--- | :--- | :--- |
+| 2 Sonar | Four-card belt: Rebreather, Salvage, Propellers, **Sonar in Slot 4** (it clicks onto the belt). Dive 2 onward: full five-card belt | Level start | Sonar Slot 4 and the nearest 2-dot tile ahead (screen dimmed; only Sonar accepts taps) | "Sonar reveals hidden relic values ahead and draws single-use Gadget Cards." |
+| 3 Fork | Full belt. Right below the submarine the trench splits: a short **safe fast lane** (two Empty Sand) and a longer **risky relic lane** (2-, 2-, 3-dot relics) | Standing on the tile right before the split (the submarine, at dive start) | Both lanes pulse (no dimming, no lock) | "The trench splits! Choose the safe fast lane or the risky relic lane." |
+| any | - | The first gadget gained (a Reward Draft pick or a Salvage draw) | Gadget tray (dimmed) | "Gadgets are free single-use tools. Play them anytime without shifting your belt." |
+| 4 Hazards | Full belt; Brittle Coral at depth 3, a **strength-2** Ocean Current at depth 6 | Tooltips, no prompts | Tile outline plus a panel under the trench | Coral: "Brittle Coral: Costs +1 Movement to smash through, clearing the path permanently." (Propellers selected with coral in reach). Current: "Ocean Current: Pushes you 1-2 tiles in the arrow's direction at turn end." (a move onto a current is previewed or hovered) |
+
+### Mini-forks (teaching extension)
+
+The locked rules have no forks; the user asked for them back for teaching. They live in `TrenchGraph` and only the scripted lessons place them (the generator never does).
+
+- A fork is two parallel lanes for a few rows. The diver walks one **route**: plain tiles plus the lane in use. Depth counts along the route.
+- Pick a lane by moving into it from the tile before the fork or earlier; **locked once inside**. The planner offers both lanes as separate destinations and the turn carries the lane choice, so a refused turn changes nothing.
+- Lanes can be different lengths (the safe lane is shorter, so the route past the fork is shorter). The rest of the trench is **drawn below the longer lane**; a tile's display row can differ from its depth.
+- Between dives each lane's Empty Sand vanishes on its own. A fork whose lane is left empty **unwraps** into the other lane's tiles (both empty: it disappears).
+- Sonar and walking see the route only; a Ruin Stack goes below a fork that ends the trench.
+
+### Ocean Current strength
+
+Locked rules: a current pushes 1 tile. The tooltip teaches "1-2", so currents now have a strength (1 by default) and push that many tiles, one at a time, stopping before coral or the trench end, never chaining, entering vents as they pass. **Generated trenches and normal play stay at strength 1**; only lesson 4 places a strength-2 current. Flipping a current (Hydro-Anchor) keeps its strength.
+
 ## 6. Assumptions and intentional gaps
 
 The locked rules are silent on these. They are implemented as stated here and are the first things to confirm or change.
@@ -82,6 +107,11 @@ The locked rules are silent on these. They are implemented as stated here and ar
 | Early win | Reaching the quota ends the level immediately after that dive's Reward Draft, even with dives left. Running out of dives below quota loses |
 | Special treasures | "Battery from special treasures" is named in the rules but no such treasure exists yet; batteries come from flushing, gadgets and Level II Sonar |
 | Tutorial belt and level | The 3-card first belt, the 8-tile trench, quota 8 and 3 dives are tutorial-only placeholders; the five prompts are quoted from the tutorial brief |
+| Sonar prompt wording | The lesson-2 prompt says Sonar "draws single-use Gadget Cards" as requested, but under the locked rules Sonar does not draw gadgets (Level II Salvage and the Reward Draft do, Level II Sonar gives a Battery). Rules unchanged; the wording is the only mismatch |
+| Turbo Fin | Not added. The first-gadget lesson fires for whichever gadget is gained first (a Common one from the Reward Draft, in practice) |
+| Fork scope | Forks exist in the core and UI but only the scripted lessons use them; generated trenches are unchanged |
+| Current strength | Strength 2 exists only in lesson 4; normal play pushes 1 as locked |
+| Lesson numbers | Lessons 2-4: 3 dives each, quotas 12 / 14 / 10, trenches as above; placeholders |
 | Tutorial gating | Steps 1 and 3 lock input to the spotlighted action (not in the brief); tapping a prompt or SKIP releases it |
 | Multi-level campaign | Not built. A finished level offers a new level on the next seed |
 | Reward Draft at 0 points | Treated as the lowest band (Common Gadget) |

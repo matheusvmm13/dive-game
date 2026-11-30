@@ -8,7 +8,7 @@ Zero `Node` dependencies. Game rules live here so GUT can unit-test them headles
 | :--- | :--- |
 | `Treasure.gd` | 1-5 dot treasure, locked point ranges, per-dive weightless / oxygen-free flags |
 | `TrenchTile.gd` | One tile: mystery, empty sand, current, brittle coral, vent, Abyssal Ruin Stack |
-| `TrenchGraph.gd` | The trench as a flat column; collapse between dives; bottom-tile Ruin Stack deposit |
+| `TrenchGraph.gd` | The trench: plain tiles plus optional two-lane mini-forks (teaching levels only), the walking route, lane choice, display rows, collapse with fork unwrapping, bottom-tile Ruin Stack deposit |
 | `TrenchGenerator.gd` | Seeded, deterministic 14-tile trench |
 | `ConveyorState.gd` | 5-slot conveyor, play and flush shifts, battery tokens (max 3) |
 | `TurnResolver.gd` | One dive: drain at turn start, blackout, backpack, walking, tile triggers, gadget use |
@@ -22,6 +22,7 @@ Zero `Node` dependencies. Game rules live here so GUT can unit-test them headles
 | `RunState.gd`, `SuitModules.gd` | Research Points, card levels, suit stats, passive modules |
 | `RewardCard.gd`, `RewardDraft.gd` | Between-dive Reward Draft: bands, offers, applying a pick |
 | `RunLoop.gd` | One level: dives, banking, collapse, blackout stack, draft, win / loss |
+| `TutorialCampaign.gd` | The four scripted teaching levels: trench, config, first belt |
 | `TutorialLevel.gd` | The scripted first level: trench, 3 dives, quota, three-card first belt |
 | `CollapsePlan.gd` | Where each tile went when the trench collapsed (for animation) |
 | `Direction.gd` | `DOWN = 1`, `UP = -1` |
