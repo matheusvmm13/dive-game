@@ -53,3 +53,44 @@ func test_the_hazard_tooltips_fit_their_panel():
 	var room := int((UiMetrics.TOOLTIP.size.y - 6.0) / UiKit.line_height(8))
 	for text in [HazardTooltips.CORAL_TEXT, HazardTooltips.CURRENT_TEXT]:
 		assert_lte(UiKit.wrap_lines(text, 8, UiMetrics.TOOLTIP.size.x - 12.0).size(), room)
+
+
+# --- sans-serif numbers ---------------------------------------------------------------------
+
+func test_the_number_font_is_a_sans_serif_that_loads():
+	var font := UiKit.number_font()
+	assert_not_null(font)
+	assert_true(font.get_font_name().to_lower().contains("atkinson"))
+
+
+func test_numbers_have_a_width_that_grows_with_length_and_size():
+	assert_gt(UiKit.number_width("24", 12), 0.0)
+	assert_gt(UiKit.number_width("24/25", 12), UiKit.number_width("24", 12))
+	assert_gt(UiKit.number_width("24", 16), UiKit.number_width("24", 12))
+
+
+func test_every_digit_is_the_same_width_so_a_counting_gauge_does_not_jitter():
+	var widths := {}
+	for digit in "0123456789":
+		widths[snappedf(UiKit.number_width(digit, 12), 0.01)] = true
+	assert_lte(widths.size(), 2, "digits share (almost) one advance")
+
+
+# --- contrast -----------------------------------------------------------------------------------
+
+func test_contrast_follows_the_wcag_formula():
+	assert_almost_eq(UiKit.contrast(Color.BLACK, Color.WHITE), 21.0, 0.01)
+	assert_almost_eq(UiKit.contrast(Color.WHITE, Color.BLACK), 21.0, 0.01)
+	assert_almost_eq(UiKit.contrast(Color.WHITE, Color.WHITE), 1.0, 0.01)
+
+
+func test_every_text_and_number_colour_pair_the_brass_ui_uses_reads_at_wcag_aa():
+	assert_gt(UiKit.TEXT_PAIRS.size(), 8)
+	for pair in UiKit.TEXT_PAIRS:
+		assert_gte(UiKit.contrast(pair[0], pair[1]), 4.5, pair[2])
+
+
+func test_the_brass_and_parchment_palette_is_warm_not_the_old_blue_grey():
+	for colour in [UiKit.BRASS, UiKit.BRASS_LIGHT, UiKit.PARCHMENT, UiKit.PARCHMENT_DARK]:
+		assert_gt(colour.r, colour.b, "warm: more red than blue")
+	assert_gt(UiKit.PARCHMENT.get_luminance(), UiKit.PARCHMENT_INK.get_luminance() * 5.0)

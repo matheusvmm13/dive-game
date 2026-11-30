@@ -4,14 +4,45 @@ extends RefCounted
 ## Small drawing helpers shared by every painter. Placeholder art: flat shapes
 ## and text, no asset files.
 
-const INK := Color("#E2F3FF")
-const DIM := Color("#7C93AD")
-const PANEL := Color("#0B1220")
-const PANEL_EDGE := Color("#24344D")
-const GOOD := Color("#2DD4BF")
-const WARN := Color("#FBBF24")
-const BAD := Color("#F05252")
-const GOLD := Color("#FACC15")
+## The weathered brass and parchment palette. Text on dark brass and glass is cream
+## (INK); text on parchment and light brass is PARCHMENT_INK. TEXT_PAIRS lists every
+## pairing the UI draws so a test can hold them all to WCAG AA (4.5:1).
+const INK := Color("#FFF4D0")
+const DIM := Color("#CDB98A")
+const PANEL := Color("#2B1D0C")
+const PANEL_EDGE := Color("#6E4E1C")
+const GOOD := Color("#4FE0C0")
+const WARN := Color("#FFC53D")
+const BAD := Color("#FF6B5E")
+const GOLD := Color("#FFD34D")
+
+const BRASS_LIGHT := Color("#E2C36B")
+const BRASS := Color("#B58B3A")
+const BRASS_DARK := Color("#6E4E1C")
+const BRASS_SHADOW := Color("#3A2810")
+const VERDIGRIS := Color("#3F8F7B")
+const PARCHMENT := Color("#E8D8AC")
+const PARCHMENT_DARK := Color("#C8B07A")
+const PARCHMENT_STAIN := Color("#B89A5E")
+const PARCHMENT_INK := Color("#2A1A0B")
+const GLASS := Color("#08121C")
+
+## [text colour, background colour, what it is] for every pairing the UI draws.
+const TEXT_PAIRS := [
+	[INK, BRASS_SHADOW, "cream on the brass plate"],
+	[INK, GLASS, "cream on the gauge glass"],
+	[INK, BRASS_DARK, "cream on dark brass"],
+	[DIM, BRASS_SHADOW, "muted label on the brass plate"],
+	[GOLD, GLASS, "gold numbers on the gauge glass"],
+	[GOOD, GLASS, "good (teal) on glass"],
+	[WARN, GLASS, "warning (amber) on glass"],
+	[BAD, GLASS, "danger (red) on glass"],
+	[WARN, BRASS_SHADOW, "warning on the brass plate"],
+	[PARCHMENT_INK, PARCHMENT, "ink on parchment"],
+	[PARCHMENT_INK, PARCHMENT_DARK, "ink on shaded parchment"],
+	[PARCHMENT_INK, BRASS_LIGHT, "ink on polished brass"],
+	[PARCHMENT_INK, BRASS, "ink on brass"],
+]
 
 const DOT_COLOURS := {
 	1: Color("#A7F3D0"),
@@ -30,6 +61,13 @@ const CARD_COLOURS := {
 }
 
 
+## WCAG contrast ratio of two colours (1 to 21).
+static func contrast(a: Color, b: Color) -> float:
+	var la := a.srgb_to_linear().r * 0.2126 + a.srgb_to_linear().g * 0.7152 + a.srgb_to_linear().b * 0.0722
+	var lb := b.srgb_to_linear().r * 0.2126 + b.srgb_to_linear().g * 0.7152 + b.srgb_to_linear().b * 0.0722
+	return (maxf(la, lb) + 0.05) / (minf(la, lb) + 0.05)
+
+
 ## Type tiers. The fonts are pixel fonts designed on an 8 px grid, so text is drawn
 ## at exactly 8 or 16 px with no smoothing: crisp at the 4x integer scale.
 const SMALL := 8
@@ -41,7 +79,39 @@ const FONT_BODY := "res://assets/fonts/Silkscreen-Regular.ttf"
 const FONT_BOLD := "res://assets/fonts/Silkscreen-Bold.ttf"
 const FONT_TITLE := "res://assets/fonts/PressStart2P-Regular.ttf"
 
+const FONT_NUMBERS := "res://assets/fonts/AtkinsonHyperlegible-Bold.ttf"
+
 static var _fonts: Dictionary = {}
+static var _numbers: Font = null
+
+
+## The sans-serif face for numbers (Atkinson Hyperlegible Bold, built for legibility).
+static func number_font() -> Font:
+	if _numbers == null:
+		var loaded: FontFile = load(FONT_NUMBERS)
+		loaded.antialiasing = TextServer.FONT_ANTIALIASING_GRAY
+		loaded.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
+		loaded.hinting = TextServer.HINTING_NORMAL
+		var tabular := FontVariation.new()
+		tabular.base_font = loaded
+		tabular.opentype_features = {"tnum": 1}
+		_numbers = tabular
+	return _numbers
+
+
+static func number_width(label: String, size: int) -> float:
+	return number_font().get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+
+
+## A number or short figure in the sans-serif face; `pos.y` is the baseline.
+static func number(ci: CanvasItem, pos: Vector2, label: String, size: int, colour: Color, width: float = -1.0, align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_LEFT) -> void:
+	ci.draw_string(number_font(), pos.round(), label, align, width, size, colour)
+
+
+## A number centred inside a rectangle.
+static func number_in(ci: CanvasItem, rect: Rect2, label: String, size: int, colour: Color) -> void:
+	var baseline := rect.position.y + rect.size.y / 2.0 + size * 0.36
+	ci.draw_string(number_font(), Vector2(rect.position.x, baseline).round(), label, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, size, colour)
 
 
 ## Legacy sizes (7-12 px scattered through the painters) snap to the 8 or 16 px grid.
