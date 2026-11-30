@@ -76,6 +76,7 @@ godot --path . res://src/ui/Main.tscn -- --no-tutorial            # a normal lev
 godot --path . res://src/ui/Main.tscn -- --tutorial-shots=DIR     # lesson 1's five beats, one screenshot each
 godot --path . res://src/ui/Main.tscn -- --lessons-shots=DIR      # lessons 2-4, one screenshot per beat
 godot --path . res://src/ui/Main.tscn -- --salvage-shots=DIR       # the Salvage Press and the blackout / quota end screens
+godot --path . res://src/ui/Main.tscn -- --ledger-shots=DIR       # the Brass Ledger Gauge in every state, the level brief and the Confirm slam
 godot --path . res://src/ui/Main.tscn -- --polish-shots=DIR       # a normal level: every tile kind, preview/confirm, warnings, Salvage Press, result
 ```
 

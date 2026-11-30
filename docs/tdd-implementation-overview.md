@@ -174,6 +174,21 @@ Balance smoke (careful bot, 120 seeds, bank-all so the haul bands are unchanged)
 
 Mutation-checked (27 mutants: tray band and size, the lasting-pick guarantee, owned / picked exclusion, the O2 boost, the Level II filter, what Bank counts, the melt-pick completeness, confirm gating, banked vs total points, the duplicate-pick refusal, tray reroll, clearing a pick, empty-backpack skip, blackout vs surface branch, focus clearing, level melt totals, retry-button rule, blackout kind, quota-reached edge, row cap, the bot's pace and ordering, tap routing and the lesson once-only). Two survivors got tests (the quota-reached edge, an invisible tray taking picks); the others died on the first run.
 
+## Brass Ledger Gauge (branch `feat/brass-ledger-gauge`)
+
+Design and plan: `docs/2026-11-30-brass-ledger-gauge-design.md` and `-plan.md` (store). Presentation only: no rule or quota changed. Snap timing A (ghost becomes gold only when the Salvage Press Confirm banks it).
+
+| Change | Tests |
+| :--- | :--- |
+| `Treasure.known`: set when lifted from a Sonar-revealed or face-up tile or out of a Ruin Stack; survives clones | `test_treasure_known` |
+| `LedgerModel` (scene-free): gold, ghost known / min / max, `?` unknown count, label (`6+21/27`, `6+5/?/27`), pace ticks per dive, dive pips, last-dive warning, QUOTA MET stamp; factories for the dive HUD, the press (exact pending Banks, melts excluded) and the level screens | `test_ledger_model` |
+| `LedgerSnap`: the Confirm slam as a pure function of age (gold rises old to new, flash, shake, stamp only when the quota was crossed, idle frames never override the gold); `GameSession.confirm_workbench` starts it only when points were banked | `test_ledger_snap` |
+| `LevelBrief`: the order slip (DEPTH, DIVES, QUOTA), tap or about 1 s dismiss, slide, off for demos and tours; the session opens it for every free level and lesson, not for later dives | `test_level_brief` |
+| `LedgerPainter` + `UiKit.tube_frame / number_outlined`: tube, gold, hatched ghost, `?`, pace ticks, outlined figures, amber pulse, stamp, dive bells; `QuotaBar` removed. Dive HUD row one now holds the tube (the `N/M RP` text is gone) and the oxygen gauge slimmed to fit | `test_ledger_painter` (geometry, hatch bounds, WCAG), `test_ui_metrics`, scene smoke |
+| `BriefOverlay` (thin) and the screens' snap clocks (dive HUD, result shake); `--ledger-shots` tour | `test_scenes_smoke` |
+
+Mutation-checked: see the list in the report; survivors got tests (an idle snap overriding the gold was found by looking at the stills, then pinned by `test_an_idle_snap_never_overrides_the_banked_gold`).
+
 ## Where things live
 
 | Rule | Code |
@@ -183,6 +198,7 @@ Mutation-checked (27 mutants: tray band and size, the lasting-pick guarantee, ow
 | Movement, coral, vents | `WalkPlan` + `TurnResolver.walk / resolve_tiles` |
 | Backpack | `TurnResolver.backpack_slots_used / backpack_has_room` |
 | Salvage Press (Bank / Melt), melt trays | `Workbench`, `MeltTray`, `RunLoop.confirm_workbench` |
+| Ledger gauge, slam, level brief | `LedgerModel`, `LedgerSnap`, `LevelBrief` (presenters), `LedgerPainter`, `BriefOverlay` |
 | Press and end screens | `WorkbenchModel`, `ResultModel`, `GameSession.bank_relic / melt_relic / pick_melt / confirm_workbench / retry_level` |
 | Level win / loss | `RunLoop._phase_after_dive` |
 | Preview focus, cancel, chips, floaters, air warning | `TurnPlanner`, `PreviewSummary`, `TurnFloaters`, `TurnaroundWarning` |
