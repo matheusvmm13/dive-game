@@ -55,12 +55,19 @@ func collapse() -> void:
 
 
 ## Blackout loot lands in a single Abyssal Ruin Stack on the very bottom tile. An
-## existing stack (or a mystery treasure lying there) is merged into it.
+## existing stack (or a mystery treasure lying there) is merged into it. A hazard
+## tile at the bottom is kept and the stack goes one tile below it.
 func deposit_ruin_stack(loot: Array[Treasure]) -> void:
-	if loot.is_empty() or tiles.is_empty():
+	if loot.is_empty():
 		return
 	var pile: Array[Treasure] = loot.duplicate()
+	if tiles.is_empty():
+		tiles.append(TrenchTile.ruin_stack(pile))
+		return
 	var bottom := tiles[tiles.size() - 1]
+	if bottom.has_coral or bottom.has_vent or bottom.has_current():
+		tiles.append(TrenchTile.ruin_stack(pile))
+		return
 	pile.append_array(bottom.treasures)
 	tiles[tiles.size() - 1] = TrenchTile.ruin_stack(pile)
 

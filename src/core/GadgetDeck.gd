@@ -20,6 +20,15 @@ func draw_one(pool: Array[String]) -> String:
 	return pool[_rng.randi_range(0, pool.size() - 1)]
 
 
+## Up to `count` distinct cards from `candidates`, in random order.
+func pick(candidates: Array[RewardCard], count: int) -> Array[RewardCard]:
+	var pool := candidates.duplicate()
+	var chosen: Array[RewardCard] = []
+	while chosen.size() < count and not pool.is_empty():
+		chosen.append(pool.pop_at(_rng.randi_range(0, pool.size() - 1)))
+	return chosen
+
+
 func _draw(count: int) -> Array[String]:
 	var options: Array[String] = []
 	for _i in count:

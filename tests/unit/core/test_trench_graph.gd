@@ -97,3 +97,21 @@ func test_clone_is_deep():
 	assert_not_same(c.tile_at(3), g.tile_at(3))
 	c.tile_at(3).take(c.tile_at(3).treasures[0])
 	assert_true(g.tile_at(3).is_mystery())
+
+
+func test_blackout_loot_on_an_empty_trench_makes_the_stack_tile():
+	var g := TrenchGraph.new()
+	g.deposit_ruin_stack([Treasure.of_dots(2, 5)] as Array[Treasure])
+	assert_eq(g.length(), 1)
+	assert_true(g.tile_at(1).is_ruin_stack)
+
+
+func test_a_hazard_on_the_bottom_tile_is_kept_and_the_stack_goes_one_tile_deeper():
+	for hazard in [TrenchTile.vent(), TrenchTile.coral(), TrenchTile.current(Direction.UP)]:
+		var g := TrenchGraph.new()
+		g.add(TrenchTile.sand())
+		g.add(hazard)
+		g.deposit_ruin_stack([Treasure.of_dots(2, 5)] as Array[Treasure])
+		assert_eq(g.length(), 3)
+		assert_true(g.tile_at(3).is_ruin_stack)
+		assert_eq(g.tile_at(2), hazard)
