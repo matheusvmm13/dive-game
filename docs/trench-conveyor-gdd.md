@@ -112,7 +112,7 @@ The locked rules are silent on these. They are implemented as stated here and ar
 
 | Area | Call made |
 | :--- | :--- |
-| Level numbers | Set by the balance pass (section 6c): quota `12 x dives - 4` (20 / 32 / 44), dive count by level index in the cycle 3, 4, 2. No longer placeholders, but still tunable constants in `LevelConfig` |
+| Level numbers | Set by the balance pass (section 6c) and the depth ramp (6d): quota `12 x dives - 4` (20 / 32 / 44) except 27 on the ten-tile level, dive count by level index in the cycle 3, 4, 2, trench depth 10 / 14 / 18. No longer placeholders, but still tunable constants in `LevelConfig` |
 | Early win | Reaching the quota ends the level immediately after that dive's Reward Draft, even with dives left. Running out of dives below quota loses |
 | Special treasures | "Battery from special treasures" is named in the rules but no such treasure exists yet; batteries come from flushing, gadgets and Level II Sonar |
 | Tutorial belt and level | The 3-card first belt, the 8-tile trench, quota 8 and 3 dives are tutorial-only placeholders; the five prompts are quoted from the tutorial brief |
@@ -135,12 +135,12 @@ The locked rules are silent on these. They are implemented as stated here and ar
 | Ruin Stack | Counts every treasure inside for drain and weight, but one Backpack Slot. Dropping a stacked treasure drops only that one. A hazard on the bottom tile is kept and the stack sits one tile below it |
 | Flush | Soft cycle on Slots 3-5 (amended rule): Slot 5 earns +1 Battery, 3 and 4 do not. Spends no batteries, works at Depth 0, still shifts the belt when the battery is wasted at the 3-battery cap. A shorter tutorial belt flushes only the slots it has |
 | Submarine lock | The old "must dive first" rule is removed; any legal play works at Depth 0 |
-| Generator | Seeded four-zone chunk stitch (section 6b): 18 tiles, ten starter chunks, no mutators. Equal fork lanes so depth = row on a fresh trench |
+| Generator | Seeded four-zone chunk stitch (section 6b) with an early depth ramp (6d): 10 / 14 / 18 tiles, twelve chunks, no mutators. Equal fork lanes so depth = row on a fresh trench |
 | Trench per dive | Persistent between dives (sand vanishes, everything else stays); a new level gets a new trench |
 
 ## 6b. Seeded chunk generation (free levels)
 
-Free levels stitch hand-authored 3-4 tile chunks, Spelunky / Downwell style. A level seed fixes the chunk picks and every loot roll, so the same seed always builds the same trench; the same trench is used for every dive of the level (Empty Sand collapses between dives as before). Tutorial lessons stay scripted. **Trench mutators (High Tide, Crystal Clear, Dense Pressure, Coral Bloom) are out of the MVP.**
+Free levels stitch hand-authored 3-4 tile chunks, Spelunky / Downwell style. **Early levels are shallower** (the depth ramp, section 6d): the full A-D stitch below is the 18-tile trench of the third free level onward. A level seed fixes the chunk picks and every loot roll, so the same seed always builds the same trench; the same trench is used for every dive of the level (Empty Sand collapses between dives as before). Tutorial lessons stay scripted. **Trench mutators (High Tide, Crystal Clear, Dense Pressure, Coral Bloom) are out of the MVP.**
 
 | Zone | Depths | Picks |
 | :--- | :--- | :--- |
@@ -151,7 +151,7 @@ Free levels stitch hand-authored 3-4 tile chunks, Spelunky / Downwell style. A l
 
 - Chunk text: a row list of tile symbols (`.` sand, `1`-`5` mystery, `c` coral, `v` vent, `<` `>` current of strength 1); a fork part is a pair of equal lanes, so a chunk is as tall on either route and the zones always add up (4 + 6 + 6 + 2).
 - Pipeline: seeded RNG; pick A to D (no chunk twice, so none sits next to itself); stitch into `TrenchGraph` (fork parts use the existing fork API); then roll each mystery's points inside its tier, so Sonar stays worth casting.
-- Starter pool (10): `A_ENTRY_01` Sandy Steps, `A_ENTRY_02` Kelp Drift, `B_FORK_01` The Greedy Fork, `B_FORK_02` Coral Split, `B_OBS_01` Coral Gate, `B_OBS_02` Rip Current, `C_RISK_01` Vent Stack, `C_RISK_02` Boiler Shelf, `D_JACKPOT_01` Guarded Hoard, `D_JACKPOT_02` Undertow Cache. The pool target is 12-15.
+- Pool (12): `A_ENTRY_01` Sandy Steps, `A_ENTRY_02` Kelp Drift, `B_FORK_01` The Greedy Fork, `B_FORK_02` Coral Split, `B_OBS_01` Coral Gate, `B_OBS_02` Rip Current, `C_RISK_01` Vent Stack, `C_RISK_02` Boiler Shelf, `C_LITE_01` Warm Ledge and `C_LITE_02` Cinder Step (four tall, the one deep chunk of the 14-tile level), `D_JACKPOT_01` Guarded Hoard, `D_JACKPOT_02` Undertow Cache. The pool target is 12-15.
 - Code: `ChunkTemplate` (data and parsing), `ChunkLibrary` (the pool), `ChunkAssembler` (seed to graph); `TrenchGenerator.generate(seed)` is the thin facade the session calls.
 
 ## 6c. Dive count and quota (balance pass)
@@ -175,6 +175,29 @@ Free levels stitch hand-authored 3-4 tile chunks, Spelunky / Downwell style. A l
 
   The sweep agrees with the proposal, so the formula was not changed: a level is hard for a novice, a coin flip to comfortable for a careful player, and near-certain only for the optimistic bound, with similar difficulty at every dive count. The 4-dive win rate is held down by the bot, which blacks out on its fourth dive about 38% of the time.
 - Not touched: the ten chunks, push-1 currents, locked rules. Tunable constants: `LevelConfig.QUOTA_PER_DIVE`, `QUOTA_OFFSET`, `DIVE_CYCLE`.
+
+## 6d. Early depth ramp (free levels)
+
+| Free level (`level_index`) | Trench | Dives | Quota | Stitch |
+| :---: | :---: | :---: | :---: | :--- |
+| 0 | **10** tiles | 3 | **27** | Zone A + Zone B (the fork and obstacle chunks). No vents, no 4-5 dot hoard |
+| 1 | **14** tiles | 4 | 44 | A + B + one trimmed deep chunk (four tall: a vent and 3-4 dot loot). No abyss floor |
+| 2 | **18** tiles | 2 | 20 | Full A-B-C-D |
+| 3, 4, ... | **18** tiles | 3, 4, 2, ... | 32, 44, 20, ... | Full A-B-C-D (the dive cycle repeats, the depth does not) |
+
+- Depth follows the same `level_index` as the dive count (`LevelConfig.for_level`, `GameSession.start_free_level`). The seed only picks contents inside the chosen length. **Tutorials and lessons never use the ramp**: they keep their scripted short puzzles and quotas (12 / 14 / 10).
+- Every seed draws the same seven chunk picks (A, B, B, C, C, D, trimmed C) and rolls the loot top-down, so a deeper level only *continues* the shallower one of the same seed: the first 10 tiles are identical at 10, 14 and 18. Nothing is padded with empty sand; the totals are exact because the trimmed deep chunk is authored four tall (4 + 6 + 4 = 14). Depths off the ramp snap down to the nearest step.
+- **Quota check (the sweep forced one change).** The 12 x dives - 4 formula stands, but the ten-tile level holds less loot than 32: total relic value (both lanes, every tile) is mean 37 RP, least 27, so 32 was unwinnable on about 5% of seeds and needed 86% of all loot on average. Quotas are therefore capped at 75% of the mean loot of their depth (`DEPTH_QUOTA_CAP`: 27 / 44 / 74), which only bites at depth 10 (27 = the structural floor, so every seed is winnable). Depth 14 holds a mean of 59 (least 48) and depth 18 a mean of 99 (least 82), so their quotas are untouched.
+- **Sweep** (`scripts/balance_sweep.gd --level=N`, 300 seeds, the level's real depth, dives and quota):
+
+| Level | Careful bot wins | Reckless bot wins | Careful haul (p10 / p50 / p90) | Best first dive |
+| :--- | :---: | :---: | :--- | :---: |
+| 0: 10 tiles, 3 dives, 27 | 100% | 75% | 31 / 36 / 40 | 12 |
+| 1: 14 tiles, 4 dives, 44 | 66% | 43% | 32 / 48 / 60 | 12 |
+| 2: 18 tiles, 2 dives, 20 | 52% | 28% | 15 / 20 / 27 | 12 |
+| 3: 18 tiles, 3 dives, 32 | 68% | 23% | 24 / 34 / 44 | 12 |
+
+  The opener is deliberately gentle, the second level is the first real test, and no level is won on dive 1 (best first dive 12 against a smallest quota of 20). The haul bands of the full-depth levels did not shift.
 
 ## 7. Removed from the earlier build
 

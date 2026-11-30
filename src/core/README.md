@@ -9,8 +9,8 @@ Zero `Node` dependencies. Game rules live here so GUT can unit-test them headles
 | `Treasure.gd` | 1-5 dot treasure, locked point ranges, per-dive weightless / oxygen-free flags |
 | `TrenchTile.gd` | One tile: mystery, empty sand, current, brittle coral, vent, Abyssal Ruin Stack |
 | `TrenchGraph.gd` | The trench: plain tiles plus optional two-lane mini-forks (teaching levels only), the walking route, lane choice, display rows, collapse with fork unwrapping, bottom-tile Ruin Stack deposit |
-| `ChunkTemplate.gd`, `ChunkLibrary.gd`, `ChunkAssembler.gd` | Hand-authored chunk data, the ten-chunk starter pool, and the seeded four-zone stitch (A 4 + B 6 + C 6 + D 2 tiles) |
-| `TrenchGenerator.gd` | Thin facade: `generate(seed)` calls the chunk assembler |
+| `ChunkTemplate.gd`, `ChunkLibrary.gd`, `ChunkAssembler.gd` | Hand-authored chunk data, the twelve-chunk pool, and the seeded stitch: 10 tiles (A+B), 14 (A+B+trimmed C) or the full 18 (A 4 + B 6 + C 6 + D 2) |
+| `TrenchGenerator.gd` | Thin facade: `generate(seed, length)` calls the chunk assembler |
 | `ConveyorState.gd` | 5-slot conveyor, play shifts, soft-cycle flush of Slots 3-5 (only Slot 5 earns a battery), battery tokens (max 3) |
 | `TurnResolver.gd` | One dive: drain at turn start, blackout, backpack, walking, tile triggers, gadget use |
 | `WalkPlan.gd` | Pure walk planning (coral smash cost, vents entered, surfacing) shared by previews and real walks |
@@ -19,7 +19,7 @@ Zero `Node` dependencies. Game rules live here so GUT can unit-test them headles
 | `DiveClone.gd` | Independent copy of a dive, used to preview turns |
 | `Gadgets.gd`, `GadgetTarget.gd` | The 8 gadget effects (Common / Rare lists) and what they act on |
 | `GadgetHand.gd`, `GadgetDeck.gd` | 3-gadget hand with keep offers; seeded gadget luck and draft sampling |
-| `LevelConfig.gd` | X dives (2-4, cycling 3, 4, 2 by level index) and the quota (`12 x dives - 4`) |
+| `LevelConfig.gd` | X dives (2-4, cycling 3, 4, 2 by level index), trench depth (10, 14, then 18) and the quota (`12 x dives - 4`, capped by depth) |
 | `RunState.gd`, `SuitModules.gd` | Research Points, card levels, suit stats, passive modules |
 | `RewardCard.gd`, `RewardDraft.gd` | Between-dive Reward Draft: bands, offers, applying a pick |
 | `RunLoop.gd` | One level: dives, banking, collapse, blackout stack, draft, win / loss |

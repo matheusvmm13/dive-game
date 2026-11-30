@@ -110,6 +110,9 @@ func test_a_depth_off_the_ramp_snaps_to_the_nearest_step_down():
 	assert_eq(ChunkAssembler.assemble(1, 3).length(), 10)
 	assert_eq(ChunkAssembler.assemble(1, 12).length(), 10)
 	assert_eq(ChunkAssembler.assemble(1, 16).length(), 14)
+	assert_eq(ChunkAssembler.assemble(1, 17).length(), 14, "17 is one short of the full depth")
+	assert_eq(ChunkAssembler.assemble(1, 13).length(), 10, "13 is one short of the mid depth")
+	assert_eq(ChunkAssembler.assemble(1, 14).length(), 14)
 	assert_eq(ChunkAssembler.assemble(1, 40).length(), 18)
 
 

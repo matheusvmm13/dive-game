@@ -30,7 +30,16 @@ func _play() -> void:
 	await _warnings()
 	await _flush_and_gadget()
 	await _endings()
+	await _depth_ramp()
 	get_tree().quit()
+
+
+## The first three free levels of one seed: 10, 14, then 18 tiles.
+func _depth_ramp() -> void:
+	for index in 3:
+		_session.start_free_level(7, index)
+		await _settle(6)
+		await _shot("free-level-%d-%d-tiles" % [index, _session.run.trench.length()])
 
 
 func _warnings() -> void:

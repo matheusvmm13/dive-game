@@ -126,6 +126,21 @@ Formula: quota = `12 x dives - 4` (20 / 32 / 44); dive count by level index, cyc
 
 Mutation-checked: the 12, the -4, the cycle order, the clamp, `>=` vs `>` on the quota, the index increments and resets, and the lesson-to-free handover; the `posmod` mutant is equivalent (GDScript indexes negative positions from the end) and the bot-cap mutant is covered by a defaults test.
 
+## Early depth ramp (branch `feat/early-depth-ramp`, tracker NOI-20)
+
+Spec: `docs/2026-11-30-early-depth-ramp.md` (store). Free levels are 10 / 14 / 18 tiles by `level_index` (full A-D from the third level); lessons stay scripted. Details and the sweep table: GDD section 6d.
+
+| Change | Tests |
+| :--- | :--- |
+| `LevelConfig.depth`, `DEPTH_RAMP`, `depth_for_level`; `GameSession.start_free_level(seed, index)` passes the depth to `TrenchGenerator.generate(seed, length)` | `test_run_state`, `test_game_session` |
+| `ChunkAssembler.assemble / plan(seed, length)`: the same seven picks per seed, then A,B,B (10), A,B,B + trimmed C (14), A,B,B,C,C,D (18); no padding; off-ramp lengths snap down | `test_depth_ramp`, `test_trench_generator` |
+| Two four-tall `C_LITE` chunks (`TAG_RISK_LITE`), pool now 12 | `test_chunk_library` |
+| Sweep finding: `DEPTH_QUOTA_CAP` (27 / 44 / 74) so no seed is unwinnable; the only quota change is 32 to 27 on the ten-tile level | `test_run_state`, `test_depth_ramp` (every seed holds more loot than its quota; the 27 structural floor) |
+| Per-level bot sweep: no dive-1 win, opener gentlest, later levels neither 0 nor 100% | `test_level_balance` |
+| Lessons untouched | `test_game_session`, `test_trench_generator` |
+
+Mutation-checked (ramp values, index clamp, cap value and cap use, the 14 and 18 snap boundaries, the trimmed pick, the depth wiring in the session); one boundary mutant (17 vs 18) got its own test, and swapping two tiles inside `C_LITE_01` is not a rule change so it is not pinned.
+
 ## Where things live
 
 | Rule | Code |
@@ -137,6 +152,7 @@ Mutation-checked: the 12, the -4, the cycle order, the clamp, `>=` vs `>` on the
 | Reward Draft | `RewardDraft` (bands), `RunLoop.choose_reward` |
 | Level win / loss | `RunLoop._phase_after_dive` |
 | Preview focus, cancel, chips, floaters, air warning | `TurnPlanner`, `PreviewSummary`, `TurnFloaters`, `TurnaroundWarning` |
+| Depth ramp, quota cap | `LevelConfig`, `ChunkAssembler` |
 | Flush slots, chunk generation | `ConveyorState`, `ChunkTemplate` / `ChunkLibrary` / `ChunkAssembler` |
 | Mini-forks, lane choice, display rows | `TrenchGraph` (+ `TurnResolver.choose_lane`, `TurnMachine`) |
 | Tutorial belt, level and flag | `TutorialLevel`, `RunState.starting_belt`, `TutorialCoach`, `TutorialProgress` |
@@ -146,7 +162,7 @@ Mutation-checked: the 12, the -4, the cycle order, the clamp, `>=` vs `>` on the
 
 - Special treasures that award a Battery (named in the rules, none defined).
 - Multi-level campaign sequencing (a finished level starts a new level on the next seed).
-- Quota and dive count are set by the balance pass (below) but remain tunable constants. The chunk pool is ten of the 12-15 planned; trench mutators are deferred.
+- Quota and dive count are set by the balance pass (below) but remain tunable constants. The chunk pool is twelve of the 12-15 planned; trench mutators are deferred.
 - Gadget catalogue, rarity split, hand limit of 3, one gadget per turn, and the three Suit Module effects are carried over, not specified by the locked rules.
 - Web export and demo screenshots were not regenerated as part of the realignment.
 - Tutorial: four scripted lessons; the numbers (trench, quota, 3 dives) are placeholders, and input locking on steps 1 and 3 is a choice beyond the brief.
