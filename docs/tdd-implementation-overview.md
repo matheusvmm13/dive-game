@@ -85,6 +85,20 @@ Same order as the first lesson: core data and rules first, then scene-free prese
 | 2 | **Presenters:** `TutorialCoach` learns SONAR, FORK and GADGET lessons per level and remembers taught lessons across the campaign; `TutorialProgress` saves lessons won; `GameSession` runs the campaign (`start_tutorial(level)`, next / retry / normal, `choose_offer` hook for the first gadget); `HazardTooltips`; lane-aware `TrenchLayout`, `UiMetrics` columns, `TurnPlanner` destinations (lane switching, smashed coral, rows), `TapRouter` columns | `test_teaching_campaign`, `test_hazard_tooltips`, `test_tutorial_progress`, additions to `test_trench_layout`, `test_ui_metrics`, `test_turn_planner`, `test_tap_router`, `test_tutorial_coach` |
 | 3 | **Scenes:** `TrenchPainter` draws lanes and dims the lane not taken, `TutorialPainter` (tile, tray and fork spotlights), `TooltipPainter`, Sonar click-in slide, diver row follows display rows, result screen lesson caption and button; `src/dev/ShotDriver` base with `TutorialDriver` and `LessonsDriver`; `Main` picks the lesson from saved progress | scene smoke tests with real clicks on every new lesson |
 
+## UI polish and playtest UX pass (branch `polish/playtest-ux`)
+
+Presentation work on the finished rules: no new mechanics, levels or economy. Presenter behavior was written test-first; the painters are thin and checked by scene smoke tests plus screenshots and a real-window recording (`media/polish/`). Mutation-checked: the half-O2 and blackout thresholds, preview-then-commit routing, focus clearing, the four-chip cap, floaters on surfacing, tile captions and the collapse-on-every-dive rule (two surviving mutants, the chip cap and the surfacing floater, each got a test).
+
+| Area | Change | Tests |
+| :--- | :--- | :--- |
+| Preview vs commit | `TurnPlanner.focus`: the first tap on a reachable tile previews it, a second tap or CONFIRM commits; changing the selection, batteries or gadget drops it. Cancel (`X`) beside CONFIRM; both moved onto the conveyor rail so they no longer hide the bottom trench rows. `PreviewSummary` chips (depth, O2, relic, battery, reveal, current, gadget draw) | `test_turn_planner`, `test_tap_router`, `test_preview_summary`, `test_ui_metrics`, `test_hint_text` |
+| Belt feedback | `TurnPlanner.shift_preview` (`3>4` growth on the cards that slide right); card art, name and big power number; a rail that drifts; eased slide-in when a card unlocks | `test_turn_planner`, scene smoke |
+| Air readability | `TurnaroundWarning` (low O2 at half with a relic, blackout next turn), HUD gauge as one cell per breath, drain readout, pulsing submarine; `TurnFloaters` (`O2 -1`, `+1 RELIC`) | `test_turnaround_warning`, `test_turn_floaters`, `test_hud_model` |
+| Tile readability | `TileLabels` captions, gem-per-dot relics, coral, vent, flowing current chevrons, Ruin Stack chest | `test_tile_labels`, `test_trench_layout` |
+| Look | Silkscreen / Press Start 2P (OFL) drawn unsmoothed on the 8 px grid via `UiKit` (snap, wrap, width); `AtmospherePainter` (gradient, shafts, parallax rock and kelp, snow, surface); intermission, result and offer screens restyled with the same backdrop | `test_ui_kit`, `test_ui_text_is_font_safe` |
+| Collapse | Every dive after the first opens with the collapse animation (it was tutorial-only) | scene smoke |
+| Copy vs locked rules | Level II cards named `X II` with the locked effect text; Sonar lesson no longer claims gadgets; "O2" wording throughout | `test_display_names`, `test_teaching_campaign` |
+
 ## Where things live
 
 | Rule | Code |
@@ -95,6 +109,7 @@ Same order as the first lesson: core data and rules first, then scene-free prese
 | Backpack | `TurnResolver.backpack_slots_used / backpack_has_room` |
 | Reward Draft | `RewardDraft` (bands), `RunLoop.choose_reward` |
 | Level win / loss | `RunLoop._phase_after_dive` |
+| Preview focus, cancel, chips, floaters, air warning | `TurnPlanner`, `PreviewSummary`, `TurnFloaters`, `TurnaroundWarning` |
 | Mini-forks, lane choice, display rows | `TrenchGraph` (+ `TurnResolver.choose_lane`, `TurnMachine`) |
 | Tutorial belt, level and flag | `TutorialLevel`, `RunState.starting_belt`, `TutorialCoach`, `TutorialProgress` |
 | Calls the rules left open | `docs/trench-conveyor-gdd.md` section 6 |

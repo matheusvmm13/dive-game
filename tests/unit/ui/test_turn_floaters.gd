@@ -58,3 +58,11 @@ func test_the_planner_remembers_the_air_and_relics_from_before_the_commit():
 	planner.confirm()
 	assert_eq(planner.last_o2_before, 24)
 	assert_eq(planner.last_relics_before, 0)
+
+
+func test_surfacing_by_winch_floats_no_air_cost_because_the_screen_changes():
+	var dive := Factory.dive("..........", 1)
+	var found := _play(dive, TurnAction.tow_cable(1, 0, 1))
+	assert_true(dive.extracted)
+	assert_lt(dive.o2, 24, "the winch cost oxygen")
+	assert_eq(found.size(), 0)

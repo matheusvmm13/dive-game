@@ -54,7 +54,7 @@ godot --path . res://src/ui/Main.tscn -- --demo --seed=7 # a scripted player pla
 godot --path . res://src/ui/Main.tscn -- --tutorial     # the first-level tutorial (shown automatically on first launch)
 ```
 
-Controls (mouse or touch, portrait 9:16): tap a card to preview it, then tap a highlighted tile (Propellers / Tow Cable) or the card again / CONFIRM (other cards). Tap the `FLUSH` tab above Slot 5 to preview flushing it for a battery, `+1` / `+2` / `+3` to spend batteries, a gadget to arm it, the Salvage mode button to switch between pick-up and drop (then tap a backpack bubble to choose what to drop), empty water to cancel. After a safe return pick one of three Reward Draft cards; the level ends when the quota is met or the dives run out.
+Controls (mouse or touch, portrait 9:16): tap a card to select it. For Propellers / Tow Cable the highlighted tiles are your reach: tap one to **preview** it (the strip under the trench shows what it would cost), tap it again or press CONFIRM to go. Other cards preview their own effect; tap the card again or CONFIRM. The red X cancels. `FLUSH` over Slot 5 swaps that card to Slot 1 for a battery, `+1` / `+2` / `+3` spend batteries as extra power, a gadget arms a free single-use tool, the Salvage mode button switches pick-up and drop (then tap a backpack slot to choose what to drop). After a safe return pick one of three Reward Draft cards; the level ends when the quota is met or the dives run out.
 
 ### Web build
 
@@ -75,6 +75,7 @@ godot --path . res://src/ui/Main.tscn -- --tutorial-level=3       # jump to one 
 godot --path . res://src/ui/Main.tscn -- --no-tutorial            # a normal level (so do --seed=N and --demo)
 godot --path . res://src/ui/Main.tscn -- --tutorial-shots=DIR     # lesson 1's five beats, one screenshot each
 godot --path . res://src/ui/Main.tscn -- --lessons-shots=DIR      # lessons 2-4, one screenshot per beat
+godot --path . res://src/ui/Main.tscn -- --polish-shots=DIR       # a normal level: every tile kind, preview/confirm, warnings, draft, result
 ```
 
 ## Layout

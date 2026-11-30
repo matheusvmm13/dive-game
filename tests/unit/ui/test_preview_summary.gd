@@ -103,3 +103,19 @@ func test_chips_are_plain_ascii():
 	for chip in _chips_for(dive, TurnAction.salvage(3, 0, true)):
 		for i in chip.text.length():
 			assert_lt(chip.text.unicode_at(i), 128)
+
+
+func test_when_everything_happens_at_once_the_most_important_chips_win():
+	var before := Factory.dive("..........", 0)
+	var after := Factory.dive("..........", 0)
+	after.set_carried(Factory.loot(1))
+	var report := TurnReport.new()
+	report.after = after
+	report.depth = 3
+	report.o2 = 20
+	report.batteries = before.conveyor.batteries + 1
+	report.revealed_count = 3
+	report.pushed_by_current = 2
+	report.gadget_draws.append(Vector2i(1, 1))
+	var chips := PreviewSummary.chips(before, report)
+	assert_eq(_texts(chips), ["DEPTH 0>3", "O2 24>20", "RELIC +1", "BATTERY +1"])

@@ -51,9 +51,18 @@ Batteries: **max 3 held** (a Battery Slot boost raises it). Earned by flushing S
   - 8-15: Rare Gadget Card **or** Suit Stat Boost (+3 Max O2 / +1 Battery Slot).
   - 16+: permanent Action Card upgrade (I to II) **or** Passive Suit Module.
 
-## 5. Presentation (unchanged by the realignment)
+## 5. Presentation
 
-Portrait 9:16 at 270x480. Tap-to-Preview / Tap-to-Confirm: selecting a card highlights reachable tiles from the same `TurnMachine.simulate()` the real turn uses (cyan 6+ Oxygen left, amber 1-5, red blackout). The conveyor sits in the bottom thumb zone with a **FLUSH** tab on Slot 5. Depth palette shifts from turquoise to abyss. Placeholder drawn pixel art and synthesized SFX; haptic hooks on every cue. UI text is ASCII-only (the Web export ships no system fonts).
+Portrait 9:16 at 270x480, integer-scaled. One loop, readable at a glance: **pick a slot, preview, confirm, the belt slides, oxygen drains, you move or smash, loot, surface or black out, the trench collapses, the Reward Draft.**
+
+- **Preview, then commit.** Selecting a card highlights the reachable tiles from the same `TurnMachine.simulate()` the real turn uses (cyan: 6+ O2 left, amber: 1-5, red: blackout). For Propellers and Tow Cable, the first tap on a tile **previews** it (ringed, with a chip strip such as `DEPTH 0>3`, `O2 24>23`, `RELIC +1`, `BATTERY +1`); a second tap on the same tile, or **CONFIRM**, commits. **CONFIRM** and the red **X** (cancel) sit on the conveyor rail, in the thumb zone, so they never cover the trench's bottom rows. Tapping empty water or another card also drops a preview.
+- **Conveyor.** Each card shows its name, a drawn icon and its power (its slot) as the big number. The selected card lifts, and the cards that will slide right show the strength they grow into (`3>4`). A **FLUSH** tab hangs over Slot 5. Used cards slide to Slot 1 with an eased animation; a card that unlocks clicks in from the right.
+- **Tiles name themselves.** Sand dunes, hidden relics as gems (one gem per dot) with `HIDDEN RELIC` or the revealed points, coral branches `CORAL +1 MOVE`, a venting rock `VENT +2 O2`, animated chevrons `CURRENT` (x2 for the teaching level's strong current), a gold Ruin Stack chest `RUIN STACK x3 37 PTS`. Fork lanes use the short captions.
+- **HUD.** Depth, dive and Research Points on the first row; the oxygen gauge as one cell per breath (the previewed drain flashes); then the 3-slot backpack (a Ruin Stack is one gold slot with `xN`), the next turn's drain (`-2 O2/TURN`) and the battery tokens.
+- **O2 warning.** With a relic in the pack and half the oxygen gone the gauge frame pulses amber, the banner says `LOW O2 - HEAD HOME` and the submarine pulses (the same half-way mark the tutorial teaches). When the next drain would take every last breath: red `BLACKOUT NEXT TURN`.
+- **Feedback.** Floating `O2 -1` / `+1 RELIC` numbers after each turn, the collapse animation opening every dive after the first, a title slam on `SURFACED!` / `BLACKOUT!`, cards rising into the Reward Draft one by one. Three ambient motions only: light shafts and kelp sway, marine snow, the rippling surface.
+- **Look.** Atmospheric water: a depth gradient, light shafts that fade with depth, parallax rock and kelp down both edges. Type is **Silkscreen** (8 px grid, small text) and **Press Start 2P** (big numbers and titles), both SIL Open Font License, drawn unsmoothed at exact pixel sizes so they stay crisp at the integer scale. All icons are drawn shapes (no emoji or star glyphs), so the Web export is safe. Oxygen is "O2" everywhere in the UI.
+- **Copy follows the locked rules.** Level II cards are named `Tow Cable II` etc. with the locked effect text (`Pull X+2 tiles up, 1 O2 per 2 tiles`); the old flavor names that implied removed mechanics are gone. The Sonar lesson no longer claims gadgets.
 
 ## 5b. First-level tutorial
 
@@ -78,7 +87,7 @@ After lesson 1 (section 5b) the first launch continues through three more script
 
 | Lesson | Setup | Trigger | Spotlight | Prompt |
 | :---: | :--- | :--- | :--- | :--- |
-| 2 Sonar | Four-card belt: Rebreather, Salvage, Propellers, **Sonar in Slot 4** (it clicks onto the belt). Dive 2 onward: full five-card belt | Level start | Sonar Slot 4 and the nearest 2-dot tile ahead (screen dimmed; only Sonar accepts taps) | "Sonar reveals hidden relic values ahead and draws single-use Gadget Cards." |
+| 2 Sonar | Four-card belt: Rebreather, Salvage, Propellers, **Sonar in Slot 4** (it clicks onto the belt). Dive 2 onward: full five-card belt | Level start | Sonar Slot 4 and the nearest 2-dot tile ahead (screen dimmed; only Sonar accepts taps) | "Sonar reveals the exact point values of hidden relics ahead." |
 | 3 Fork | Full belt. Right below the submarine the trench splits: a short **safe fast lane** (two Empty Sand) and a longer **risky relic lane** (2-, 2-, 3-dot relics) | Standing on the tile right before the split (the submarine, at dive start) | Both lanes pulse (no dimming, no lock) | "The trench splits! Choose the safe fast lane or the risky relic lane." |
 | any | - | The first gadget gained (a Reward Draft pick or a Salvage draw) | Gadget tray (dimmed) | "Gadgets are free single-use tools. Play them anytime without shifting your belt." |
 | 4 Hazards | Full belt; Brittle Coral at depth 3, a **strength-2** Ocean Current at depth 6 | Tooltips, no prompts | Tile outline plus a panel under the trench | Coral: "Brittle Coral: Costs +1 Movement to smash through, clearing the path permanently." (Propellers selected with coral in reach). Current: "Ocean Current: Pushes you 1-2 tiles in the arrow's direction at turn end." (a move onto a current is previewed or hovered) |
@@ -107,7 +116,7 @@ The locked rules are silent on these. They are implemented as stated here and ar
 | Early win | Reaching the quota ends the level immediately after that dive's Reward Draft, even with dives left. Running out of dives below quota loses |
 | Special treasures | "Battery from special treasures" is named in the rules but no such treasure exists yet; batteries come from flushing, gadgets and Level II Sonar |
 | Tutorial belt and level | The 3-card first belt, the 8-tile trench, quota 8 and 3 dives are tutorial-only placeholders; the five prompts are quoted from the tutorial brief |
-| Sonar prompt wording | The lesson-2 prompt says Sonar "draws single-use Gadget Cards" as requested, but under the locked rules Sonar does not draw gadgets (Level II Salvage and the Reward Draft do, Level II Sonar gives a Battery). Rules unchanged; the wording is the only mismatch |
+| Sonar prompt wording | Fixed in the polish pass: the lesson-2 prompt now says what the locked rules give (`Sonar reveals the exact point values of hidden relics ahead.`) instead of claiming gadget draws. Hazard tooltip "1-2 tiles" stays: lesson 4 is the only place a strength-2 current exists |
 | Turbo Fin | Not added. The first-gadget lesson fires for whichever gadget is gained first (a Common one from the Reward Draft, in practice) |
 | Fork scope | Forks exist in the core and UI but only the scripted lessons use them; generated trenches are unchanged |
 | Current strength | Strength 2 exists only in lesson 4; normal play pushes 1 as locked |
