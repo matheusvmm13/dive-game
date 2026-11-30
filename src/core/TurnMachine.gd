@@ -73,15 +73,15 @@ static func _phases(dive: TurnResolver, action: TurnAction, report: TurnReport) 
 
 static func _play(dive: TurnResolver, action: TurnAction, report: TurnReport) -> bool:
 	var slot_count := dive.conveyor.slots.size()
-	if action.slot < 1 or action.slot > slot_count:
-		_refuse(report, TurnReport.REASON_CARD, "No such conveyor slot")
-		return false
 	if action.kind == TurnAction.Kind.FLUSH:
 		if action.slot != ConveyorState.FLUSH_SLOT or slot_count < ConveyorState.FLUSH_SLOT or action.batteries != 0:
 			_refuse(report, TurnReport.REASON_FLUSH, "Only Slot 5 can be flushed, without batteries")
 			return false
 		dive.conveyor.flush()
 		return true
+	if action.slot < 1 or action.slot > slot_count:
+		_refuse(report, TurnReport.REASON_CARD, "No such conveyor slot")
+		return false
 	if dive.conveyor.slots[action.slot - 1] != action.card_id():
 		_refuse(report, TurnReport.REASON_CARD, "That card is not in slot %d" % action.slot)
 		return false

@@ -59,3 +59,12 @@ func test_no_dim_rectangle_overlaps_another():
 	for i in rects.size():
 		for j in range(i + 1, rects.size()):
 			assert_false(rects[i].intersects(rects[j]), "%s vs %s" % [rects[i], rects[j]])
+
+
+func test_a_hole_inside_another_hole_changes_nothing():
+	var outer := Rect2(50, 100, 120, 60)
+	var inner := Rect2(70, 110, 20, 20)
+	var rects := SpotlightMask.dim_rects(CANVAS, [outer, inner] as Array[Rect2])
+	assert_eq(_area(rects), CANVAS.get_area() - outer.get_area())
+	assert_false(_covered(rects, inner.get_center()))
+	assert_false(_covered(rects, Vector2(130, 130)))

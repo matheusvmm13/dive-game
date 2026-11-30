@@ -55,6 +55,23 @@ Batteries: **max 3 held** (a Battery Slot boost raises it). Earned by flushing S
 
 Portrait 9:16 at 270x480. Tap-to-Preview / Tap-to-Confirm: selecting a card highlights reachable tiles from the same `TurnMachine.simulate()` the real turn uses (cyan 6+ Oxygen left, amber 1-5, red blackout). The conveyor sits in the bottom thumb zone with a **FLUSH** tab on Slot 5. Depth palette shifts from turquoise to abyss. Placeholder drawn pixel art and synthesized SFX; haptic hooks on every cue. UI text is ASCII-only (the Web export ships no system fonts).
 
+## 5b. First-level tutorial
+
+The first launch plays a scripted level (`TutorialLevel`, 3 dives, quota 8). Nothing in it is a new mechanic: the trench is only sand and mystery tiles, every number is inside the locked ranges, and the coach only explains rules already in this document.
+
+- **Starting belt:** dive 1 starts with **three cards**: Rebreather (Slot 1), Salvage (Slot 2), Propellers (Slot 3, Strength 3). With no Slot 5 there is nothing to flush. This is data (`RunState.starting_belt`); the run loop clears it when dive 1 ends, so **dive 2 onward uses the normal five-card belt** (Tow Cable, Rebreather, Salvage, Sonar, Propellers). Normal levels never set it.
+- **Trench:** depth 1-8 is sand, sand, **1-dot**, sand, 2-dot, sand, 2-dot, 3-dot. Propellers from Slot 3 land exactly on the 1-dot tile, Propellers slide to Slot 1 and Salvage lands in Slot 3.
+
+| Step | Trigger | Spotlight | Prompt |
+| :---: | :--- | :--- | :--- |
+| 1 Belt | Dive 1 starts at the submarine | Propellers in Slot 3 (screen dimmed) | "Slot position = Action Power. Tap Propellers (3) to dive 3 tiles down." |
+| 2 Slide | After the first card resolves | Pulse the shifted cards (Slots 2-3) | "Used cards reset to Slot 1. Unused cards slide right and grow stronger." |
+| 3 Pickup | Standing on a 1-dot mystery with Salvage in Slot 3 (oxygen shows 23/25) | Salvage Slot 3 and the oxygen gauge (dimmed) | "Tap Salvage to grab the relic. Warning: Each relic drains -1 Extra Oxygen per turn and slows movement!" |
+| 4 Low air | Oxygen <= 12 while carrying >= 1 relic | Pulse the submarine | "Air is getting low! Head back to the submarine before hitting 0 O2, or you'll drop everything." |
+| 5 Collapse | Dive 2 starts after a surface or a blackout | Empty sand fades, deeper tiles slide up | "Empty tiles vanish between dives, pulling deeper relics closer to the surface." |
+
+Steps 1 and 3 wait for the spotlighted action (only that card, and for step 1 only the tile three down, accept taps). Steps 2, 4 and 5 only teach. Steps 2 and 3 can both apply right after the first turn; step 2 shows first and tapping it reveals step 3. Each prompt shows at most once. Tapping a prompt dismisses it (and lifts any lock); **SKIP** ends the tutorial. Finishing (step 5 dismissed, result screen) or skipping writes a "completed" flag to `user://tutorial.cfg`; later launches go straight to a normal level.
+
 ## 6. Assumptions and intentional gaps
 
 The locked rules are silent on these. They are implemented as stated here and are the first things to confirm or change.
@@ -64,6 +81,8 @@ The locked rules are silent on these. They are implemented as stated here and ar
 | Level numbers | Dive count per level is `2 + seed mod 3`; quota is `6 + 8 x dives` (22 / 30 / 38). Placeholders |
 | Early win | Reaching the quota ends the level immediately after that dive's Reward Draft, even with dives left. Running out of dives below quota loses |
 | Special treasures | "Battery from special treasures" is named in the rules but no such treasure exists yet; batteries come from flushing, gadgets and Level II Sonar |
+| Tutorial belt and level | The 3-card first belt, the 8-tile trench, quota 8 and 3 dives are tutorial-only placeholders; the five prompts are quoted from the tutorial brief |
+| Tutorial gating | Steps 1 and 3 lock input to the spotlighted action (not in the brief); tapping a prompt or SKIP releases it |
 | Multi-level campaign | Not built. A finished level offers a new level on the next seed |
 | Reward Draft at 0 points | Treated as the lowest band (Common Gadget) |
 | Reward Draft pool | Cards in an offer are distinct. 16+ never offers an upgrade or module already owned; a maxed build falls back to Rare Gadgets |

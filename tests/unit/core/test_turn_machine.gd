@@ -307,7 +307,7 @@ func test_a_belt_shorter_than_five_slots_has_no_slot_five_to_flush():
 	var tr := _turn()
 	tr.conveyor.reset_to_dive_default(ConveyorState.TUTORIAL_ORDER)
 	var before := _fingerprint(tr)
-	for slot in [1, 2, 3]:
+	for slot in [1, 2, 3, 5]:
 		var report := TurnMachine.execute(tr, TurnAction.flush(slot))
 		assert_false(report.legal, "slot %d" % slot)
 		assert_eq(report.reason, TurnReport.REASON_FLUSH)

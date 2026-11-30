@@ -63,6 +63,18 @@ The earlier waves A-E were built against a GDD that has since been replaced. The
 
 Rules removed from the old build: forks and lanes, Gadget Cache, Shop and gold, passive gear prices, quota tiers, Quick Hook, Reach Claw / Salvage extras, Submarine Lock, per-turn battery cap, tier-based weight and oxygen penalties, dormant vents.
 
+## First-level tutorial (current)
+
+Built test-first on top of the realigned rules: a core step (data and rules, no UI), then a scene-free presenter step, then thin scenes. Mutation-checked on the low-air threshold, the flush guard, clearing the starting belt, input gating, the collapse fade and the spotlight geometry.
+
+| Step | What | Tests |
+| :---: | :--- | :--- |
+| 1 | **Core:** `ConveyorState.TUTORIAL_ORDER` / `FLUSH_SLOT` and `reset_to_dive_default(order)`; `RunState.starting_belt` (empty for normal play, cleared by `RunLoop` when dive 1 ends); `TrenchGraph.collapse()` returns a `CollapsePlan` that `RunLoop.last_collapse` keeps; `TurnMachine` refuses a flush when there is no Slot 5; `TutorialLevel` (scripted trench, 3 dives, quota 8) | `test_tutorial_level` (including a scripted win), additions to `test_conveyor_state`, `test_turn_machine`, `test_run_state`, `test_trench_graph`, `test_run_loop` |
+| 2 | **Presenters:** `TutorialCoach` (the five-step state machine and input gating), `TutorialProgress` (the saved flag), `SpotlightMask` (dim rectangles around the holes), `CollapseAnimation` (fade, then slide); `GameSession.start_tutorial()` and `TapRouter` gating; `TurnPlanner` ignores slots a short belt lacks | `test_tutorial_coach`, `test_tutorial_progress`, `test_spotlight_mask`, `test_collapse_animation`, additions to `test_tap_router`, `test_game_session`, `test_turn_planner`, `test_ui_metrics`, `test_hud_model` |
+| 3 | **Scenes:** `TutorialPainter` (dim, pulse, prompt panel with SKIP), `TrenchPainter` draws collapse frames, `ConveyorPainter` draws short belts, `GameScreen` runs the animation (paused while a gadget offer is open), `Main` flags, `src/dev/TutorialDriver.gd` | scene smoke tests (real taps through every step, animation, short belt) |
+
+The coach never touches the rules: it reads the dive, is told about committed turns and screen changes, and exposes `prompt()` plus `permits_*` checks the tap router consults.
+
 ## Where things live
 
 | Rule | Code |
@@ -73,6 +85,7 @@ Rules removed from the old build: forks and lanes, Gadget Cache, Shop and gold, 
 | Backpack | `TurnResolver.backpack_slots_used / backpack_has_room` |
 | Reward Draft | `RewardDraft` (bands), `RunLoop.choose_reward` |
 | Level win / loss | `RunLoop._phase_after_dive` |
+| Tutorial belt, level and flag | `TutorialLevel`, `RunState.starting_belt`, `TutorialCoach`, `TutorialProgress` |
 | Calls the rules left open | `docs/trench-conveyor-gdd.md` section 6 |
 
 ## Intentional gaps
@@ -82,3 +95,4 @@ Rules removed from the old build: forks and lanes, Gadget Cache, Shop and gold, 
 - Quota, dive count, generator size and counts are placeholders.
 - Gadget catalogue, rarity split, hand limit of 3, one gadget per turn, and the three Suit Module effects are carried over, not specified by the locked rules.
 - Web export and demo screenshots were not regenerated as part of the realignment.
+- Tutorial: one scripted level only; the numbers (trench, quota, 3 dives) are placeholders, and input locking on steps 1 and 3 is a choice beyond the brief.

@@ -51,6 +51,7 @@ Needs [Godot 4.7.2](https://godotengine.org/download) (Standard build).
 godot --path . res://src/ui/Main.tscn            # play (or open the project and press F5)
 godot --path . res://src/ui/Main.tscn -- --seed=7        # a fixed trench
 godot --path . res://src/ui/Main.tscn -- --demo --seed=7 # a scripted player plays a full level
+godot --path . res://src/ui/Main.tscn -- --tutorial     # the first-level tutorial (shown automatically on first launch)
 ```
 
 Controls (mouse or touch, portrait 9:16): tap a card to preview it, then tap a highlighted tile (Propellers / Tow Cable) or the card again / CONFIRM (other cards). Tap the `FLUSH` tab above Slot 5 to preview flushing it for a battery, `+1` / `+2` / `+3` to spend batteries, a gadget to arm it, the Salvage mode button to switch between pick-up and drop (then tap a backpack bubble to choose what to drop), empty water to cancel. After a safe return pick one of three Reward Draft cards; the level ends when the quota is met or the dives run out.
@@ -63,6 +64,10 @@ python3 -m http.server 8060 --directory build/web         # then open http://127
 ```
 
 The preset is single-threaded (no special server headers) and uses the Compatibility renderer; UI text is ASCII-only because the Web export ships no system fonts.
+
+### Tutorial
+
+The first launch plays the scripted tutorial level (a three-card first belt, then five spotlight prompts; see GDD section 5b). Tap a prompt to dismiss it, SKIP to end it. The "completed" flag lives in `user://tutorial.cfg`: delete that file (or pass `--tutorial`) to see it again, and `--no-tutorial`, `--seed=N` or `--demo` start a normal level. `--tutorial-shots=DIR` plays the five beats and saves a screenshot of each.
 
 ## Layout
 

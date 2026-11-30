@@ -22,6 +22,8 @@ Zero `Node` dependencies. Game rules live here so GUT can unit-test them headles
 | `RunState.gd`, `SuitModules.gd` | Research Points, card levels, suit stats, passive modules |
 | `RewardCard.gd`, `RewardDraft.gd` | Between-dive Reward Draft: bands, offers, applying a pick |
 | `RunLoop.gd` | One level: dives, banking, collapse, blackout stack, draft, win / loss |
+| `TutorialLevel.gd` | The scripted first level: trench, 3 dives, quota, three-card first belt |
+| `CollapsePlan.gd` | Where each tile went when the trench collapsed (for animation) |
 | `Direction.gd` | `DOWN = 1`, `UP = -1` |
 
 ## Used by
