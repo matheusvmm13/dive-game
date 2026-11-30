@@ -4,7 +4,7 @@ extends RefCounted
 ## Background and accent colours by depth (GDD §0 aesthetic direction). Each
 ## zone has an anchor colour at its centre row; depths in between blend.
 
-const ZONE_CENTRES: Array[int] = [2, 6, 10, 14]
+const ZONE_CENTRES: Array[int] = [2, 7, 12, 17]
 const ZONE_COLOURS: Array[Color] = [
 	Color("#0EA5E9"), # Sunlit Turquoise
 	Color("#1E3A8A"), # Twilight Indigo
