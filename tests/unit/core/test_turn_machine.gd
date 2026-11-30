@@ -150,13 +150,66 @@ func test_flushing_slot_five_moves_it_to_slot_one_for_a_battery_without_its_effe
 	assert_eq(tr.depth, 3, "the Propellers effect was not used")
 
 
-func test_only_slot_five_can_be_flushed():
+func test_slots_one_and_two_cannot_flush():
 	var tr := _turn()
-	for slot in [1, 2, 3, 4]:
+	var before := _fingerprint(tr)
+	for slot in [1, 2]:
 		var report := TurnMachine.execute(tr, TurnAction.flush(slot))
 		assert_false(report.legal, "slot %d" % slot)
 		assert_eq(report.reason, TurnReport.REASON_FLUSH)
+	assert_eq(_fingerprint(tr), before)
+
+
+func test_flushing_slot_four_cycles_without_a_battery_or_the_cards_effect():
+	var tr := _turn("..............", 3)
+	var report := TurnMachine.execute(tr, TurnAction.flush(4))
+	assert_true(report.legal, report.reason)
+	assert_eq(tr.conveyor.slot_names(), [SONAR, TOW, REB, SALV, PROPS])
 	assert_eq(tr.conveyor.batteries, 0)
+	assert_eq(tr.depth, 3)
+	assert_eq(report.batteries, 0)
+
+
+func test_flushing_slot_three_cycles_salvage_to_the_front():
+	var tr := _turn()
+	var report := TurnMachine.execute(tr, TurnAction.flush(3))
+	assert_true(report.legal, report.reason)
+	assert_eq(tr.conveyor.slot_names(), [SALV, TOW, REB, SONAR, PROPS])
+	assert_eq(tr.conveyor.batteries, 0)
+
+
+func test_a_cycle_flush_still_pays_the_next_drain_and_triggers_tiles():
+	var plain := _turn("..>...", 2)
+	var report := TurnMachine.execute(plain, TurnAction.flush(3))
+	assert_eq(report.pushed_by_current, 0, "depth 2 is plain sand")
+	assert_eq(plain.o2, 23)
+	var on_current := _turn("..>...", 3)
+	assert_eq(TurnMachine.execute(on_current, TurnAction.flush(3)).pushed_by_current, 1, "ending on a current still pushes")
+
+
+func test_a_cycle_flush_cannot_spend_batteries_either():
+	var tr := _turn()
+	tr.conveyor.batteries = 2
+	var action := TurnAction.flush(4)
+	action.batteries = 1
+	assert_false(TurnMachine.execute(tr, action).legal)
+	assert_eq(tr.conveyor.batteries, 2)
+
+
+func test_a_cycle_at_the_battery_cap_wastes_nothing_and_shifts_the_belt():
+	var tr := _turn()
+	tr.conveyor.batteries = 3
+	assert_true(TurnMachine.execute(tr, TurnAction.flush(4)).legal)
+	assert_eq(tr.conveyor.batteries, 3)
+	assert_eq(tr.conveyor.slots[0], SONAR)
+
+
+func test_the_preview_of_a_cycle_matches_the_real_one():
+	var tr := _turn()
+	var preview := TurnMachine.simulate(tr, TurnAction.flush(4))
+	var real := TurnMachine.execute(tr, TurnAction.flush(4))
+	assert_eq([preview.legal, preview.batteries, preview.o2], [real.legal, real.batteries, real.o2])
+	assert_eq(preview.after.conveyor.slot_names(), tr.conveyor.slot_names())
 
 
 func test_a_flush_at_the_battery_cap_still_shifts_the_belt():
@@ -303,15 +356,19 @@ func test_the_preview_matches_the_real_turn_exactly():
 
 # --- a three-card belt (tutorial) ----------------------------------------------------
 
-func test_a_belt_shorter_than_five_slots_has_no_slot_five_to_flush():
+func test_a_three_card_belt_can_cycle_slot_three_but_has_no_slot_four_or_five_to_flush():
 	var tr := _turn()
 	tr.conveyor.reset_to_dive_default(ConveyorState.TUTORIAL_ORDER)
 	var before := _fingerprint(tr)
-	for slot in [1, 2, 3, 5]:
+	for slot in [1, 2, 4, 5]:
 		var report := TurnMachine.execute(tr, TurnAction.flush(slot))
 		assert_false(report.legal, "slot %d" % slot)
 		assert_eq(report.reason, TurnReport.REASON_FLUSH)
 	assert_eq(_fingerprint(tr), before)
+	var cycle := TurnMachine.execute(tr, TurnAction.flush(3))
+	assert_true(cycle.legal)
+	assert_eq(tr.conveyor.slot_names(), [PROPS, REB, SALV])
+	assert_eq(tr.conveyor.batteries, 0)
 
 
 func test_a_three_card_belt_plays_and_shifts_normally():

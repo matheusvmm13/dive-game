@@ -122,11 +122,11 @@ func tap_card(slot_index: int) -> TurnReport:
 
 ## Only the Slot 5 card can be flushed; a second tap confirms.
 func tap_flush() -> TurnReport:
-	if dive.conveyor.slots.size() < ConveyorState.FLUSH_SLOT:
+	if dive.conveyor.slots.size() < ConveyorState.BATTERY_FLUSH_SLOT:
 		return null
-	if slot == ConveyorState.FLUSH_SLOT and flushing:
+	if slot == ConveyorState.BATTERY_FLUSH_SLOT and flushing:
 		return confirm()
-	_select(ConveyorState.FLUSH_SLOT, true)
+	_select(ConveyorState.BATTERY_FLUSH_SLOT, true)
 	return null
 
 

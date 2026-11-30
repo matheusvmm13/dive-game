@@ -29,7 +29,7 @@ static func paint(ci: CanvasItem, session: GameSession, slots: Array[String], of
 		if selected:
 			rect.position.y -= RAISE
 		_card(ci, session, slots[index], rect, selected, slot, growth.get(slot, 0), time)
-	if slots.size() >= ConveyorState.FLUSH_SLOT:
+	if slots.size() >= ConveyorState.BATTERY_FLUSH_SLOT:
 		_flush_tab(ci, planner, session.resolver().conveyor)
 
 

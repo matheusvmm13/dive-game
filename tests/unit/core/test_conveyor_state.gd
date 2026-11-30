@@ -1,6 +1,6 @@
 extends GutTest
 
-# Locked rules §1-2: five slots, flush from slot 5 only, battery cap.
+# Locked rules §1-2: five slots, soft-cycle flush on slots 3-5 (Slot 5 earns a battery), battery cap.
 
 func _conveyor() -> ConveyorState:
 	var c := ConveyorState.new()
@@ -104,4 +104,77 @@ func test_the_default_belt_is_still_the_five_card_order():
 	var c := ConveyorState.new()
 	c.reset_to_dive_default()
 	assert_eq(c.slot_names(), ConveyorState.DEFAULT_ORDER)
-	assert_eq(ConveyorState.FLUSH_SLOT, 5)
+	assert_eq(ConveyorState.BATTERY_FLUSH_SLOT, 5)
+
+
+# --- soft-cycle flush (slots 3-5) ------------------------------------------------------
+
+func test_only_slots_three_to_five_can_flush():
+	var c := _conveyor()
+	assert_false(c.can_flush(0))
+	assert_false(c.can_flush(1))
+	assert_false(c.can_flush(2))
+	assert_true(c.can_flush(3))
+	assert_true(c.can_flush(4))
+	assert_true(c.can_flush(5))
+	assert_false(c.can_flush(6))
+
+
+func test_a_shorter_belt_only_flushes_the_slots_it_has():
+	var four := ConveyorState.new()
+	four.reset_to_dive_default(ConveyorState.TUTORIAL_ORDER_SONAR)
+	assert_true(four.can_flush(3))
+	assert_true(four.can_flush(4))
+	assert_false(four.can_flush(5))
+	var three := ConveyorState.new()
+	three.reset_to_dive_default(ConveyorState.TUTORIAL_ORDER)
+	assert_true(three.can_flush(3))
+	assert_false(three.can_flush(4))
+
+
+func test_the_battery_slot_is_slot_five():
+	assert_eq(ConveyorState.BATTERY_FLUSH_SLOT, 5)
+	assert_eq(ConveyorState.FIRST_FLUSH_SLOT, 3)
+	assert_true(ConveyorState.earns_battery(5))
+	assert_false(ConveyorState.earns_battery(4))
+	assert_false(ConveyorState.earns_battery(3))
+
+
+func test_flushing_slot_four_only_cycles_it_to_slot_one():
+	var c := _conveyor()
+	assert_true(c.flush(4))
+	assert_eq(c.slot_names(), [ConveyorState.ID_SONAR, ConveyorState.ID_TOW, ConveyorState.ID_REBREATHER, ConveyorState.ID_SALVAGE, ConveyorState.ID_PROPELLERS])
+	assert_eq(c.batteries, 0)
+
+
+func test_flushing_slot_three_only_cycles_it_to_slot_one():
+	var c := _conveyor()
+	assert_true(c.flush(3))
+	assert_eq(c.slot_names(), [ConveyorState.ID_SALVAGE, ConveyorState.ID_TOW, ConveyorState.ID_REBREATHER, ConveyorState.ID_SONAR, ConveyorState.ID_PROPELLERS])
+	assert_eq(c.batteries, 0)
+
+
+func test_flushing_slot_five_gains_a_battery_and_a_cycle_does_not_even_at_the_cap():
+	var c := _conveyor()
+	assert_true(c.flush(5))
+	assert_eq(c.batteries, 1)
+	var capped := _conveyor()
+	capped.batteries = 3
+	capped.flush(4)
+	capped.flush(5)
+	assert_eq(capped.batteries, 3)
+
+
+func test_a_refused_flush_changes_nothing():
+	var c := _conveyor()
+	assert_false(c.flush(2))
+	assert_false(c.flush(1))
+	assert_eq(c.slot_names(), ConveyorState.DEFAULT_ORDER)
+	assert_eq(c.batteries, 0)
+
+
+func test_the_default_flush_is_still_slot_five():
+	var c := _conveyor()
+	c.flush()
+	assert_eq(c.slots[0], ConveyorState.ID_PROPELLERS)
+	assert_eq(c.batteries, 1)

@@ -23,8 +23,11 @@ const TUTORIAL_ORDER: Array[String] = [ID_REBREATHER, ID_SALVAGE, ID_PROPELLERS]
 ## Second teaching level: Sonar clicks onto Slot 4.
 const TUTORIAL_ORDER_SONAR: Array[String] = [ID_REBREATHER, ID_SALVAGE, ID_PROPELLERS, ID_SONAR]
 
-## Only the card in Slot 5 can be flushed; a shorter belt has nothing to flush.
-const FLUSH_SLOT := 5
+## Soft-cycle flush: the cards in Slots 3-5 can be flushed to Slot 1 unplayed, but
+## only the Slot 5 flush earns a Battery Token (3 and 4 just cycle the belt). Slots
+## 1-2 cannot flush; a shorter tutorial belt flushes only the slots it has.
+const FIRST_FLUSH_SLOT := 3
+const BATTERY_FLUSH_SLOT := 5
 
 var slots: Array[String] = []
 var batteries: int = 0
@@ -51,10 +54,24 @@ func play_card(slot_index: int) -> String:
 	return played
 
 
-## Flush: the Slot 5 card goes to slot 1 unplayed, for +1 battery.
-func flush() -> void:
-	play_card(slots.size())
-	gain_battery()
+static func earns_battery(slot_index: int) -> bool:
+	return slot_index == BATTERY_FLUSH_SLOT
+
+
+func can_flush(slot_index: int) -> bool:
+	return slot_index >= FIRST_FLUSH_SLOT and slot_index <= mini(slots.size(), BATTERY_FLUSH_SLOT)
+
+
+## Flush: the card in `slot_index` (3-5) goes to Slot 1 unplayed and the cards to its
+## left shift right. Slot 5 also gains a battery (lost at the cap). Returns false,
+## changing nothing, for a slot that cannot flush.
+func flush(slot_index: int = BATTERY_FLUSH_SLOT) -> bool:
+	if not can_flush(slot_index):
+		return false
+	play_card(slot_index)
+	if earns_battery(slot_index):
+		gain_battery()
+	return true
 
 
 func effective_strength(slot_index: int, batteries_spent: int) -> int:
