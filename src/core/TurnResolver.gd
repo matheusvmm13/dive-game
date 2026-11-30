@@ -35,6 +35,10 @@ var next_turn_temp_weight: int = 0
 ## Current Cut / Power Winch immunity, consumed by the next resolve_environment().
 var _current_immunity: int = IMMUNE_NONE
 
+## Salvage Magnet: the first treasure grabbed each dive weighs nothing.
+var _weightless: Treasure = null
+var _magnet_spent: bool = false
+
 
 func set_trench(graph: TrenchGraph) -> void:
 	trench = graph
@@ -56,7 +60,7 @@ func choose_lane(fork_index: int, lane: int) -> bool:
 
 func start_dive() -> void:
 	depth = 0
-	o2 = MAX_O2
+	o2 = max_o2()
 	carried = []
 	scrubber_reduction = 0
 	extracted = false
@@ -64,7 +68,11 @@ func start_dive() -> void:
 	temp_weight = 0
 	next_turn_temp_weight = 0
 	_current_immunity = IMMUNE_NONE
+	_weightless = null
+	_magnet_spent = false
 	conveyor.reset_to_dive_default()
+	if run.has_gear(PassiveGear.CAPACITOR_HARNESS):
+		conveyor.batteries = maxi(conveyor.batteries, PassiveGear.CAPACITOR_START_BATTERIES)
 	trench.reactivate_vents()
 	_reset_lane_choices()
 
@@ -73,10 +81,14 @@ func set_carried(items: Array[Treasure]) -> void:
 	carried = items.duplicate()
 
 
+func max_o2() -> int:
+	return PassiveGear.AUX_O2_TANK_MAX_O2 if run.has_gear(PassiveGear.AUX_O2_TANK) else MAX_O2
+
+
 func total_weight() -> int:
 	var weight := 0
 	for t in carried:
-		weight += t.weight
+		weight += 0 if t == _weightless else t.weight
 	return weight + temp_weight
 
 
@@ -122,7 +134,7 @@ func resolve_environment() -> void:
 	var tile := trench.tile_at(depth, lane_choices)
 	if tile != null:
 		if tile.has_vent and not tile.vent_dormant:
-			o2 = mini(MAX_O2, o2 + VENT_O2_GAIN)
+			o2 = mini(max_o2(), o2 + VENT_O2_GAIN)
 			next_turn_temp_weight = VENT_TEMP_WEIGHT
 			tile.vent_dormant = true
 		elif tile.has_current() and not _current_is_blocked(tile):
@@ -168,7 +180,7 @@ func play_salvage(slot_index: int, batteries_spent: int, grab: bool, drop: Array
 func turn_o2_drain() -> int:
 	var penalty_sum := 0
 	for t in carried:
-		penalty_sum += t.o2_penalty
+		penalty_sum += _o2_penalty_of(t)
 	return 1 + penalty_sum
 
 
@@ -226,6 +238,15 @@ func _grant_current_immunity(card_id: String, strength: int) -> void:
 func _pick_up(tile: TrenchTile, treasure: Treasure) -> void:
 	tile.take(treasure)
 	carried.append(treasure)
+	if run.has_gear(PassiveGear.SALVAGE_MAGNET) and not _magnet_spent:
+		_weightless = treasure
+		_magnet_spent = true
+
+
+func _o2_penalty_of(treasure: Treasure) -> int:
+	if run.has_gear(PassiveGear.PRESSURE_EXOSUIT) and treasure.tier >= 3:
+		return 1
+	return treasure.o2_penalty
 
 
 func _can_play_card(card_id: String, slot_index: int, batteries_spent: int) -> bool:
@@ -264,7 +285,8 @@ func _max_move_spaces(card_id: String, strength: int) -> int:
 	var level := run.level_of(card_id)
 	if card_id == ConveyorState.ID_TOW:
 		return ActionCards.tow_cable_ascend_spaces(strength, level)
-	return ActionCards.propellers_move_spaces(strength, total_weight(), level)
+	var fins := 1 if run.has_gear(PassiveGear.TITANIUM_FINS) else 0
+	return ActionCards.propellers_move_spaces(strength, maxi(0, total_weight() - fins), level)
 
 
 ## Moves along the route, stopping at the submarine or TrenchEnd. Reaching

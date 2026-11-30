@@ -26,3 +26,27 @@ static func upgrade_card(state: RunState, card_id: String) -> bool:
 	state.banked_points -= cost
 	state.card_levels[card_id] = RunState.LEVEL_II
 	return true
+
+
+static func buy_gear(state: RunState, gear_id: String) -> bool:
+	if not is_open(state) or not PassiveGear.COSTS.has(gear_id) or state.has_gear(gear_id):
+		return false
+	var cost: int = PassiveGear.COSTS[gear_id]
+	if state.banked_points < cost:
+		return false
+	state.banked_points -= cost
+	state.gear.append(gear_id)
+	return true
+
+
+## Up to OFFERS_PER_INTERMISSION distinct unowned items. The caller passes the
+## RNG so runs can be seeded and tests stay deterministic.
+static func gear_offers(state: RunState, rng: RandomNumberGenerator) -> Array[String]:
+	var pool: Array[String] = []
+	for id in PassiveGear.COSTS:
+		if not state.has_gear(id):
+			pool.append(id)
+	var offers: Array[String] = []
+	while offers.size() < PassiveGear.OFFERS_PER_INTERMISSION and not pool.is_empty():
+		offers.append(pool.pop_at(rng.randi_range(0, pool.size() - 1)))
+	return offers
