@@ -109,6 +109,15 @@ static func confirm_rect() -> Rect2:
 	return Rect2(60, TRAY.position.y - 46, 150, 24)
 
 
+## Drops the selection and any previewed tile.
+static func cancel_rect() -> Rect2:
+	return Rect2(confirm_rect().end.x + 6, confirm_rect().position.y, 34, 24)
+
+
+static func cancel_hit(pos: Vector2) -> bool:
+	return cancel_rect().has_point(pos)
+
+
 static func confirm_hit(pos: Vector2) -> bool:
 	return confirm_rect().has_point(pos)
 

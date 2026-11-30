@@ -425,3 +425,78 @@ func test_destinations_carry_the_row_they_are_drawn_on():
 	var suffix := planner.destinations().filter(func(d: TurnPlanner.Destination) -> bool: return d.depth == 3 and d.column == TrenchLayout.CENTRE)
 	assert_eq(suffix[0].row, 4, "the suffix starts below the three-row right lane")
 	assert_eq(_at(planner, 2, TrenchLayout.RIGHT).row, 2)
+
+
+# --- preview first, commit second ---------------------------------------------------------
+
+func test_the_first_tap_on_a_tile_only_previews_it():
+	var planner := _planner("..............", 0)
+	planner.tap_card(5)
+	var target: TurnPlanner.Destination = planner.destinations().filter(func(d): return d.depth == 3)[0]
+	assert_null(planner.focus)
+	planner.focus_destination(target)
+	assert_true(planner.is_focus(target))
+	assert_eq(planner.dive.depth, 0, "nothing moved")
+	assert_true(planner.is_confirmable())
+	assert_eq(planner.preview().depth, 3, "the preview is that tile's report")
+
+
+func test_focus_is_matched_by_tile_not_by_object():
+	var planner := _planner("..............", 0)
+	planner.tap_card(5)
+	planner.focus_destination(planner.destinations().filter(func(d): return d.depth == 3)[0])
+	var again: TurnPlanner.Destination = planner.destinations().filter(func(d): return d.depth == 3)[0]
+	assert_true(planner.is_focus(again))
+	assert_false(planner.is_focus(planner.destinations().filter(func(d): return d.depth == 2)[0]))
+
+
+func test_confirm_commits_the_focused_tile():
+	var planner := _planner("..............", 0)
+	planner.tap_card(5)
+	planner.focus_destination(planner.destinations().filter(func(d): return d.depth == 4)[0])
+	var report := planner.confirm()
+	assert_true(report.legal)
+	assert_eq(planner.dive.depth, 4)
+	assert_false(planner.has_selection())
+	assert_null(planner.focus)
+
+
+func test_without_a_focused_tile_a_moving_card_is_not_confirmable():
+	var planner := _planner("..............", 0)
+	planner.tap_card(5)
+	assert_false(planner.is_confirmable())
+	assert_null(planner.preview())
+
+
+func test_focus_is_dropped_whenever_the_selection_changes():
+	var planner := _planner("..............", 0)
+	planner.dive.conveyor.batteries = 1
+	planner.tap_card(5)
+	planner.focus_destination(planner.destinations()[0])
+	planner.set_batteries(1)
+	assert_null(planner.focus, "its action would have the wrong strength")
+	planner.focus_destination(planner.destinations()[0])
+	planner.tap_card(5)
+	assert_null(planner.focus)
+	planner.tap_card(5)
+	planner.focus_destination(planner.destinations()[0])
+	planner.clear()
+	assert_null(planner.focus)
+
+
+func test_cancel_is_just_clear():
+	var planner := _planner()
+	planner.tap_card(2)
+	planner.clear()
+	assert_false(planner.has_selection())
+
+
+func test_the_cards_that_slide_right_show_their_new_strength():
+	var planner := _planner()
+	assert_eq(planner.shift_preview(), [] as Array[Vector2i])
+	planner.tap_card(4)
+	assert_eq(planner.shift_preview(), [Vector2i(1, 2), Vector2i(2, 3), Vector2i(3, 4)] as Array[Vector2i])
+	planner.tap_card(5)
+	planner.clear()
+	planner.tap_flush()
+	assert_eq(planner.shift_preview(), [Vector2i(1, 2), Vector2i(2, 3), Vector2i(3, 4), Vector2i(4, 5)] as Array[Vector2i], "a flush shifts the belt too")

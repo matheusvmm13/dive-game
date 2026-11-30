@@ -11,7 +11,7 @@ static func for_session(session: GameSession) -> String:
 	if not planner.has_selection():
 		return ""
 	if planner.is_targeted():
-		return "Tap a highlighted tile"
+		return "Tap again or CONFIRM to go" if planner.focus != null else "Tap a highlighted tile"
 	var preview := planner.preview()
 	if preview == null:
 		return ""

@@ -21,14 +21,6 @@ func test_titles_match_the_gdd_wording():
 	assert_eq(DisplayNames.card_short(ConveyorState.ID_REBREATHER), "O2")
 
 
-func test_level_two_titles():
-	assert_eq(DisplayNames.card_upgrade(ConveyorState.ID_PROPELLERS), "Twin Turbines")
-	assert_eq(DisplayNames.card_upgrade(ConveyorState.ID_TOW), "Power Winch")
-	assert_eq(DisplayNames.card_upgrade(ConveyorState.ID_SALVAGE), "Hydraulic Claw")
-	assert_eq(DisplayNames.card_upgrade(ConveyorState.ID_REBREATHER), "Closed-Circuit Scrubber")
-	assert_eq(DisplayNames.card_upgrade(ConveyorState.ID_SONAR), "Deep-Array Ping")
-
-
 func test_level_results_read_plainly():
 	assert_eq(DisplayNames.level_result(true), "QUOTA MET")
 	assert_eq(DisplayNames.level_result(false), "QUOTA MISSED")
@@ -60,3 +52,21 @@ func test_gadget_initials_use_each_word_of_the_name():
 	assert_eq(DisplayNames.gadget_initials(Gadgets.SPARE_O2_CANISTER), "SOC")
 	assert_eq(DisplayNames.gadget_initials(Gadgets.REVERSE_GEAR), "RG")
 	assert_eq(DisplayNames.gadget_initials(Gadgets.EMERGENCY_OVERCLOCK), "EO")
+
+
+func test_every_level_two_card_has_a_plain_title_and_the_locked_effect():
+	for id in ConveyorState.DEFAULT_ORDER:
+		assert_eq(DisplayNames.card_upgrade(id), DisplayNames.card(id) + " II")
+		assert_ne(DisplayNames.card_level_two(id), "")
+	assert_eq(DisplayNames.card_level_two(ConveyorState.ID_TOW), "Pull X+2 tiles up, 1 O2 per 2 tiles")
+	assert_eq(DisplayNames.card_level_two(ConveyorState.ID_SONAR), "Reveal X+2 tiles; +1 battery on a 4 or 5 dot")
+	assert_eq(DisplayNames.card_level_two(ConveyorState.ID_REBREATHER), "+X O2 and skip relic drain next turn")
+	assert_eq(DisplayNames.card_level_two(ConveyorState.ID_SALVAGE), "Lift X+2 dots, or drop for +X+2 O2")
+	assert_eq(DisplayNames.card_level_two(ConveyorState.ID_PROPELLERS), "Ignore weight: move up to X")
+
+
+func test_no_card_copy_promises_what_the_locked_rules_do_not_give():
+	for id in ConveyorState.DEFAULT_ORDER:
+		assert_false(DisplayNames.card_level_two(id).to_lower().contains("winch"))
+	assert_false(DisplayNames.card_level_two(ConveyorState.ID_SONAR).to_lower().contains("gadget"))
+	assert_false(TutorialCoach.TEXT[TutorialCoach.Step.SONAR].to_lower().contains("gadget"))

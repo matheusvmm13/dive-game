@@ -167,3 +167,12 @@ func test_the_gadget_tray_spotlight_covers_all_three_gadget_slots_and_stays_in_t
 		assert_true(tray.encloses(UiMetrics.gadget_rect(i)))
 	assert_true(UiMetrics.TRAY.grow(2).encloses(tray))
 	assert_false(tray.intersects(UiMetrics.battery_button_rect(1)))
+
+
+func test_the_cancel_button_sits_beside_confirm_without_overlapping_it():
+	var cancel := UiMetrics.cancel_rect()
+	assert_true(UiMetrics.TRENCH.encloses(cancel))
+	assert_false(cancel.intersects(UiMetrics.confirm_rect()))
+	assert_true(UiMetrics.cancel_hit(cancel.get_center()))
+	assert_false(UiMetrics.cancel_hit(UiMetrics.confirm_rect().get_center()))
+	assert_true(cancel.size.x >= 24.0 and cancel.size.y >= 20.0, "big enough for a thumb")

@@ -17,12 +17,12 @@ const CARD_SHORT := {
 	ConveyorState.ID_SONAR: "SNR",
 	ConveyorState.ID_PROPELLERS: "PRP",
 }
-const CARD_UPGRADES := {
-	ConveyorState.ID_TOW: "Power Winch",
-	ConveyorState.ID_REBREATHER: "Closed-Circuit Scrubber",
-	ConveyorState.ID_SALVAGE: "Hydraulic Claw",
-	ConveyorState.ID_SONAR: "Deep-Array Ping",
-	ConveyorState.ID_PROPELLERS: "Twin Turbines",
+const CARD_LEVEL_TWO := {
+	ConveyorState.ID_TOW: "Pull X+2 tiles up, 1 O2 per 2 tiles",
+	ConveyorState.ID_REBREATHER: "+X O2 and skip relic drain next turn",
+	ConveyorState.ID_SALVAGE: "Lift X+2 dots, or drop for +X+2 O2",
+	ConveyorState.ID_SONAR: "Reveal X+2 tiles; +1 battery on a 4 or 5 dot",
+	ConveyorState.ID_PROPELLERS: "Ignore weight: move up to X",
 }
 
 const GADGET_TITLES := {
@@ -79,8 +79,14 @@ static func card_short(id: String) -> String:
 	return CARD_SHORT.get(id, "")
 
 
+## "Tow Cable II": the locked rules name the upgrade by its level only.
 static func card_upgrade(id: String) -> String:
-	return CARD_UPGRADES.get(id, "")
+	return card(id) + " II" if CARD_TITLES.has(id) else ""
+
+
+## What the Level II card does, in the locked rules' words.
+static func card_level_two(id: String) -> String:
+	return CARD_LEVEL_TWO.get(id, "")
 
 
 static func gadget(id: String) -> String:
@@ -131,7 +137,7 @@ static func reward_detail(reward: RewardCard) -> String:
 		RewardCard.Kind.SUIT_BATTERY:
 			return "Permanent: hold 1 more battery"
 		RewardCard.Kind.UPGRADE:
-			return "%s becomes Level II" % card(reward.id)
+			return card_level_two(reward.id)
 		RewardCard.Kind.MODULE:
 			return module_effect(reward.id)
 	return ""

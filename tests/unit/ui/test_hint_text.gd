@@ -36,3 +36,10 @@ func test_an_armed_gadget_that_needs_a_target_explains_it():
 	s.run.state.hand.add(Gadgets.CONVEYOR_CLUTCH)
 	s.planner.toggle_gadget(Gadgets.CONVEYOR_CLUTCH)
 	assert_eq(HintText.for_session(s), "Tap a slot: it jumps 2 right")
+
+
+func test_a_previewed_tile_asks_for_a_second_tap_or_confirm():
+	var s := _session()
+	s.planner.tap_card(5)
+	s.planner.focus_destination(s.planner.destinations()[0])
+	assert_eq(HintText.for_session(s), "Tap again or CONFIRM to go")

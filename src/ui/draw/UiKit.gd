@@ -30,23 +30,86 @@ const CARD_COLOURS := {
 }
 
 
-static func font() -> Font:
-	return ThemeDB.fallback_font
+## Type tiers. The fonts are pixel fonts designed on an 8 px grid, so text is drawn
+## at exactly 8 or 16 px with no smoothing: crisp at the 4x integer scale.
+const SMALL := 8
+const MEDIUM := 16
+const LARGE := 17
+const LINE_HEIGHT := 10
+
+const FONT_BODY := "res://assets/fonts/Silkscreen-Regular.ttf"
+const FONT_BOLD := "res://assets/fonts/Silkscreen-Bold.ttf"
+const FONT_TITLE := "res://assets/fonts/PressStart2P-Regular.ttf"
+
+static var _fonts: Dictionary = {}
+
+
+## Legacy sizes (7-12 px scattered through the painters) snap to the 8 or 16 px grid.
+static func snap_size(size: int) -> int:
+	return SMALL if size <= 10 else MEDIUM
+
+
+static func font_for(tier: int) -> Font:
+	if not _fonts.has(tier):
+		var path := FONT_BODY
+		if tier == MEDIUM:
+			path = FONT_BOLD
+		elif tier == LARGE:
+			path = FONT_TITLE
+		var loaded: FontFile = load(path)
+		loaded.antialiasing = TextServer.FONT_ANTIALIASING_NONE
+		loaded.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
+		loaded.hinting = TextServer.HINTING_NONE
+		_fonts[tier] = loaded
+	return _fonts[tier]
+
+
+## The font for a pixel size; LARGE (17) picks the title face drawn at 16.
+static func font(size: int = SMALL) -> Font:
+	return font_for(LARGE if size >= LARGE else (MEDIUM if size > 10 else SMALL))
+
+
+static func _px(size: int) -> int:
+	return MEDIUM if size >= LARGE else snap_size(size)
+
+
+static func line_height(size: int) -> int:
+	return LINE_HEIGHT if _px(size) == SMALL else LINE_HEIGHT * 2
 
 
 static func text(ci: CanvasItem, pos: Vector2, label: String, size: int, colour: Color, width: float = -1.0, align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_LEFT) -> void:
-	ci.draw_string(font(), pos, label, align, width, size, colour)
+	ci.draw_string(font(size), pos.round(), label, align, width, _px(size), colour)
 
 
-## Word-wrapped text whose first line sits on `baseline`.
+## Word-wrapped text whose first line sits on `pos.y`.
 static func paragraph(ci: CanvasItem, pos: Vector2, label: String, size: int, colour: Color, width: float) -> void:
-	ci.draw_multiline_string(font(), pos, label, HORIZONTAL_ALIGNMENT_LEFT, width, size, -1, colour)
+	var y := pos.y
+	for line in wrap_lines(label, size, width):
+		ci.draw_string(font(size), Vector2(pos.x, y).round(), line, HORIZONTAL_ALIGNMENT_LEFT, -1, _px(size), colour)
+		y += line_height(size)
+
+
+## Greedy word wrap by the width the font really gives each line.
+static func wrap_lines(label: String, size: int, width: float) -> PackedStringArray:
+	var lines := PackedStringArray()
+	var current := ""
+	for word in label.split(" ", false):
+		var trial := word if current == "" else current + " " + word
+		if current != "" and text_width(trial, size) > width:
+			lines.append(current)
+			current = word
+		else:
+			current = trial
+	if current != "":
+		lines.append(current)
+	return lines
 
 
 ## Text centred inside a rectangle.
 static func text_in(ci: CanvasItem, rect: Rect2, label: String, size: int, colour: Color) -> void:
-	var baseline := rect.position.y + rect.size.y / 2.0 + size * 0.36
-	ci.draw_string(font(), Vector2(rect.position.x, baseline), label, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, size, colour)
+	var px := _px(size)
+	var baseline := rect.position.y + rect.size.y / 2.0 + px * 0.375
+	ci.draw_string(font(size), Vector2(rect.position.x, baseline).round(), label, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, px, colour)
 
 
 static func box(ci: CanvasItem, rect: Rect2, fill: Color, border: Color = Color(0, 0, 0, 0)) -> void:
@@ -93,7 +156,7 @@ static func bolt(ci: CanvasItem, centre: Vector2, size: float, colour: Color) ->
 
 
 static func text_width(label: String, size: int) -> float:
-	return font().get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+	return font(size).get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, _px(size)).x
 
 
 ## "<star> label", centred on `centre_x`.

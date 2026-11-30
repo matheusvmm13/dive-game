@@ -7,8 +7,8 @@ func test_each_reward_card_becomes_a_titled_row():
 	assert_eq(rows.size(), 3)
 	assert_eq(rows[0].title, "Oxygen Tank +3")
 	assert_eq(rows[1].title, "Reverse Gear")
-	assert_eq(rows[2].title, "Power Winch")
-	assert_eq(rows[2].detail, "Tow Cable becomes Level II")
+	assert_eq(rows[2].title, "Tow Cable II")
+	assert_eq(rows[2].detail, "Pull X+2 tiles up, 1 O2 per 2 tiles")
 
 
 func test_the_band_label_tells_the_player_what_this_draft_can_hold():

@@ -52,6 +52,9 @@ var gadget_tile: int = -1
 var gadget_treasure: int = -1
 
 ## The most recently committed play and where the diver was before it, for feedback.
+## The tile the player tapped once to preview; a second tap (or CONFIRM) commits it.
+var focus: Destination = null
+
 var last_action: TurnAction = null
 var last_depth_before: int = 0
 
@@ -87,6 +90,7 @@ func is_targeted() -> bool:
 
 
 func clear() -> void:
+	focus = null
 	slot = 0
 	flushing = false
 	batteries = 0
@@ -126,6 +130,7 @@ func tap_flush() -> TurnReport:
 
 ## Batteries to spend this turn, up to what is held. A flush spends none.
 func set_batteries(spend: int) -> void:
+	focus = null
 	batteries = 0 if flushing else clampi(spend, 0, dive.conveyor.batteries)
 	changed.emit()
 
@@ -138,9 +143,18 @@ func ghost_slots() -> Array[int]:
 	return shifted
 
 
+## The strength each sliding card grows from and to: (slot, slot + 1).
+func shift_preview() -> Array[Vector2i]:
+	var growth: Array[Vector2i] = []
+	for shifted in ghost_slots():
+		growth.append(Vector2i(shifted, shifted + 1))
+	return growth
+
+
 # --- card options -------------------------------------------------------------------
 
 func toggle_salvage_mode() -> void:
+	focus = null
 	salvage_drop = not salvage_drop
 	drop_index = -1
 	changed.emit()
@@ -162,6 +176,7 @@ func drop_target() -> int:
 ## Arms a gadget from the hand (or disarms it if it is already armed) and says
 ## what it still needs the player to tap.
 func toggle_gadget(id: String) -> int:
+	focus = null
 	if gadget_id == id:
 		_disarm_gadget()
 		changed.emit()
@@ -235,10 +250,13 @@ func display_slots() -> Array[String]:
 
 # --- previews and commits -----------------------------------------------------------------
 
-## Preview of a non-targeted selection (Rebreather, Sonar, Salvage, flush).
+## Preview of the selection: the previewed tile for Propellers / Tow Cable (none
+## until one is tapped), otherwise the card's own effect (Rebreather, Sonar, Salvage, flush).
 func preview() -> TurnReport:
-	if not has_selection() or is_targeted():
+	if not has_selection():
 		return null
+	if is_targeted():
+		return focus.report if focus != null else null
 	var action := _build_action(Direction.DOWN, 0)
 	return TurnMachine.simulate(dive, action) if action != null else null
 
@@ -251,6 +269,8 @@ func is_confirmable() -> bool:
 ## Commits the selected non-targeted play. A refused play returns its report and
 ## leaves both the dive and the selection alone.
 func confirm() -> TurnReport:
+	if is_targeted():
+		return tap_destination(focus) if focus != null else TurnReport.illegal(TurnReport.REASON_TARGET, dive)
 	var action := _build_action(Direction.DOWN, 0)
 	if action == null:
 		return TurnReport.illegal(TurnReport.REASON_GADGET, dive)
@@ -278,6 +298,16 @@ func destinations() -> Array[Destination]:
 	return found
 
 
+## First tap on a reachable tile: show what it would do, without moving.
+func focus_destination(destination: Destination) -> void:
+	focus = destination
+	changed.emit()
+
+
+func is_focus(destination: Destination) -> bool:
+	return focus != null and focus.depth == destination.depth and focus.column == destination.column
+
+
 func tap_destination(destination: Destination) -> TurnReport:
 	last_action = destination.action
 	last_depth_before = dive.depth
@@ -290,6 +320,7 @@ func tap_destination(destination: Destination) -> TurnReport:
 # --- internals ------------------------------------------------------------------------------
 
 func _select(slot_index: int, flush: bool) -> void:
+	focus = null
 	slot = slot_index
 	flushing = flush
 	if flush:
@@ -300,6 +331,7 @@ func _select(slot_index: int, flush: bool) -> void:
 
 
 func _deselect() -> void:
+	focus = null
 	slot = 0
 	flushing = false
 	changed.emit()

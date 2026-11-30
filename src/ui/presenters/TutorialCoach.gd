@@ -26,7 +26,7 @@ const TEXT := {
 	Step.PICKUP: "Tap Salvage to grab the relic. Warning: Each relic drains -1 Extra Oxygen per turn and slows movement!",
 	Step.LOW_AIR: "Air is getting low! Head back to the submarine before hitting 0 O2, or you'll drop everything.",
 	Step.COLLAPSE: "Empty tiles vanish between dives, pulling deeper relics closer to the surface.",
-	Step.SONAR: "Sonar reveals hidden relic values ahead and draws single-use Gadget Cards.",
+	Step.SONAR: "Sonar reveals the exact point values of hidden relics ahead.",
 	Step.FORK: "The trench splits! Choose the safe fast lane or the risky relic lane.",
 	Step.GADGET: "Gadgets are free single-use tools. Play them anytime without shifting your belt.",
 }
@@ -43,7 +43,7 @@ const SONAR_SLOT := 4
 const SONAR_TARGET_DOTS := 2
 
 ## Half of the 25 starting oxygen.
-const LOW_AIR_O2 := 12
+const LOW_AIR_O2 := RunState.BASE_MAX_O2 / 2
 const COLLAPSE_DIVE := 2
 const PICKUP_DOTS := 1
 const SALVAGE_SLOT := 3

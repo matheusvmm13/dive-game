@@ -1,0 +1,105 @@
+extends GutTest
+
+const Factory := preload("res://tests/support/trench_factory.gd")
+
+
+func _texts(chips: Array[PreviewSummary.Chip]) -> Array:
+	return chips.map(func(c: PreviewSummary.Chip) -> String: return c.text)
+
+
+func _tones(chips: Array[PreviewSummary.Chip]) -> Array:
+	return chips.map(func(c: PreviewSummary.Chip) -> int: return c.tone)
+
+
+func _chips_for(dive: TurnResolver, action: TurnAction) -> Array[PreviewSummary.Chip]:
+	return PreviewSummary.chips(dive, TurnMachine.simulate(dive, action))
+
+
+func test_a_move_shows_depth_and_the_air_after_the_next_drain():
+	var dive := Factory.dive("..........", 0)
+	var chips := _chips_for(dive, TurnAction.propellers(5, 0, Direction.DOWN, 3))
+	assert_eq(_texts(chips), ["DEPTH 0>3", "AIR 24>23"])
+
+
+func test_a_refused_play_says_why():
+	var dive := Factory.dive("..........", 0)
+	var chips := _chips_for(dive, TurnAction.salvage(3, 0, true))
+	assert_eq(chips.size(), 1)
+	assert_eq(chips[0].tone, PreviewSummary.BAD)
+	assert_eq(chips[0].text, DisplayNames.reason(TurnReport.REASON_CARD).to_upper())
+
+
+func test_picking_up_a_relic_shows_the_relic_and_the_bigger_drain():
+	var dive := Factory.dive("..2....", 3)
+	var chips := _chips_for(dive, TurnAction.salvage(3, 0, true))
+	assert_true(_texts(chips).has("RELIC +1"))
+	assert_true(_texts(chips).has("AIR 24>22"))
+
+
+func test_dropping_a_relic_shows_it_leaving_and_the_air_it_buys():
+	var dive := Factory.dive("....", 2)
+	dive.o2 = 10
+	dive.set_carried(Factory.loot(1))
+	var chips := _chips_for(dive, TurnAction.salvage(3, 0, false, 0))
+	assert_true(_texts(chips).has("RELIC -1"))
+	assert_true(_texts(chips).has("AIR 10>12"))
+
+
+func test_a_flush_shows_the_battery():
+	var dive := Factory.dive("....", 2)
+	assert_true(_texts(_chips_for(dive, TurnAction.flush(5))).has("BATTERY +1"))
+
+
+func test_spending_batteries_shows_them_leaving():
+	var dive := Factory.dive("..........", 0)
+	dive.conveyor.batteries = 2
+	var chips := _chips_for(dive, TurnAction.propellers(5, 2, Direction.DOWN, 7))
+	assert_true(_texts(chips).has("BATTERY -2"))
+
+
+func test_sonar_shows_how_many_tiles_it_reveals():
+	var dive := Factory.dive("1.2.3....", 0)
+	assert_true(_texts(_chips_for(dive, TurnAction.sonar(4, 0))).has("REVEAL 3"))
+
+
+func test_a_current_push_is_shown_in_tiles():
+	var dive := Factory.dive("..>.....", 0)
+	dive.trench.tile_at(3).current_strength = 2
+	var chips := _chips_for(dive, TurnAction.propellers(5, 0, Direction.DOWN, 3))
+	assert_true(_texts(chips).has("CURRENT +2"))
+
+
+func test_surfacing_and_blackout_lead_the_summary_with_a_clear_outcome():
+	var home := Factory.dive("..........", 2)
+	var surface := _chips_for(home, TurnAction.propellers(5, 0, Direction.UP, 3))
+	assert_eq(surface[0].text, "SURFACE")
+	assert_eq(surface[0].tone, PreviewSummary.GOOD)
+	var doomed := Factory.dive("..........", 2)
+	doomed.o2 = 2
+	doomed.set_carried(Factory.loot(2))
+	var blackout := _chips_for(doomed, TurnAction.propellers(5, 0, Direction.DOWN, 1))
+	assert_eq(blackout[0].text, "BLACKOUT")
+	assert_eq(blackout[0].tone, PreviewSummary.BAD)
+
+
+func test_air_is_toned_by_how_much_is_left():
+	var safe := _chips_for(Factory.dive("..........", 0), TurnAction.propellers(5, 0, Direction.DOWN, 1))
+	assert_eq(safe[1].tone, PreviewSummary.GOOD)
+	var thin := Factory.dive("..........", 0)
+	thin.o2 = 5
+	var low := _chips_for(thin, TurnAction.propellers(5, 0, Direction.DOWN, 1))
+	assert_eq(low[1].tone, PreviewSummary.WARN)
+
+
+func test_a_summary_never_has_more_than_four_chips():
+	var dive := Factory.dive("..>.2....", 0)
+	dive.conveyor.batteries = 2
+	var chips := _chips_for(dive, TurnAction.propellers(5, 2, Direction.DOWN, 3))
+	assert_lte(chips.size(), PreviewSummary.MAX_CHIPS)
+
+
+func test_chips_are_plain_ascii():
+	var dive := Factory.dive("..2....", 3)
+	for chip in _chips_for(dive, TurnAction.salvage(3, 0, true)):
+		for i in chip.text.length():
+			assert_lt(chip.text.unicode_at(i), 128)

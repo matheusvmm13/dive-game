@@ -26,6 +26,8 @@ var gadgets: Array[String]
 ## Dot Level of each carried treasure, in backpack order.
 var bubbles: Array[Bubble] = []
 var backpack_used: int
+var dives_left: int
+var warning: int
 var oxygen_level: int
 var vignette: float
 var background: Color
@@ -60,6 +62,8 @@ static func from(session: GameSession) -> HudModel:
 		if treasure.stacked:
 			stack = bubble
 	hud.backpack_used = dive_state.backpack_slots_used()
+	hud.dives_left = session.run.dives_left()
+	hud.warning = TurnaroundWarning.level(dive_state)
 	hud.oxygen_level = OxygenAlert.level(hud.o2)
 	hud.vignette = OxygenAlert.vignette(hud.o2)
 	hud.background = DepthPalette.background(hud.depth)
@@ -84,3 +88,7 @@ func o2_label() -> String:
 
 func backpack_label() -> String:
 	return "PACK %d/%d" % [backpack_used, TurnResolver.BACKPACK_SLOTS]
+
+
+func drain_label() -> String:
+	return "-%d AIR/TURN" % drain

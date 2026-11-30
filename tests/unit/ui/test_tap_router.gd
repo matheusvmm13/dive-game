@@ -36,12 +36,48 @@ func test_tapping_the_flush_tab_selects_the_flush_then_confirms_it():
 	assert_eq(s.resolver().conveyor.batteries, 1)
 
 
-func test_tapping_a_highlighted_row_moves_there():
+func test_tapping_a_highlighted_row_previews_it_and_a_second_tap_moves_there():
 	var s := _session()
 	s.planner.tap_card(5)
+	assert_null(TapRouter.trench_tap(s, 1))
+	assert_eq(s.resolver().depth, 0, "the first tap is only a preview")
+	assert_true(s.planner.is_confirmable())
 	var report := TapRouter.trench_tap(s, 1)
 	assert_true(report.legal)
 	assert_eq(s.resolver().depth, 1)
+
+
+func test_tapping_another_tile_moves_the_preview_instead_of_committing():
+	var s := _session()
+	s.planner.tap_card(5)
+	TapRouter.trench_tap(s, 1)
+	assert_null(TapRouter.trench_tap(s, 2))
+	assert_eq(s.resolver().depth, 0)
+	assert_eq(s.planner.focus.depth, 2)
+
+
+func test_confirm_commits_a_previewed_tile():
+	var s := _session()
+	s.planner.tap_card(5)
+	TapRouter.screen_tap(s, _centre(UiMetrics.tile_rect(1, 0)), 0)
+	var report := TapRouter.screen_tap(s, _centre(UiMetrics.confirm_rect()), 0)
+	assert_true(report.legal)
+	assert_eq(s.resolver().depth, 1)
+
+
+func test_cancel_drops_the_selection_and_the_preview():
+	var s := _session()
+	s.planner.tap_card(5)
+	TapRouter.trench_tap(s, 1)
+	assert_null(TapRouter.screen_tap(s, _centre(UiMetrics.cancel_rect()), 0))
+	assert_false(s.planner.has_selection())
+	assert_null(s.planner.focus)
+
+
+func test_cancel_does_nothing_without_a_selection():
+	var s := _session()
+	assert_null(TapRouter.screen_tap(s, _centre(UiMetrics.cancel_rect()), 0))
+	assert_false(s.planner.has_selection())
 
 
 func test_tapping_the_submarine_row_heads_home():
@@ -49,6 +85,7 @@ func test_tapping_the_submarine_row_heads_home():
 	_first_descent(s, 1)
 	var slot := s.resolver().conveyor.slots.find(PROPS) + 1
 	s.planner.tap_card(slot)
+	TapRouter.trench_tap(s, 0)
 	TapRouter.trench_tap(s, 0)
 	assert_eq(s.screen, GameSession.SCREEN_INTERMISSION)
 
@@ -215,6 +252,7 @@ func test_the_first_tutorial_step_ignores_every_tap_except_propellers_then_the_t
 	assert_null(TapRouter.screen_tap(s, _centre(UiMetrics.tile_rect(2, 0)), 0))
 	assert_true(s.planner.has_selection(), "a wrong tile neither moves nor cancels")
 	assert_eq(s.resolver().depth, 0)
+	assert_null(TapRouter.screen_tap(s, _centre(UiMetrics.tile_rect(3, 0)), 0))
 	var report := TapRouter.screen_tap(s, _centre(UiMetrics.tile_rect(3, 0)), 0)
 	assert_true(report.legal)
 	assert_eq(s.resolver().depth, 3)
@@ -238,6 +276,7 @@ func test_tapping_skip_ends_the_tutorial():
 func test_the_pickup_step_takes_salvage_taps_and_nothing_else():
 	var s := _tutorial()
 	TapRouter.screen_tap(s, _centre(UiMetrics.slot_rect(3)), 0)
+	TapRouter.screen_tap(s, _centre(UiMetrics.tile_rect(3, 0)), 0)
 	TapRouter.screen_tap(s, _centre(UiMetrics.tile_rect(3, 0)), 0)
 	s.tutorial.dismiss()
 	TapRouter.screen_tap(s, _centre(UiMetrics.slot_rect(2)), 0)
@@ -265,6 +304,8 @@ func test_tapping_the_left_or_right_tile_of_a_fork_row_takes_that_lane():
 	s.tutorial.skip()
 	s.planner.tap_card(5)
 	var right := UiMetrics.tile_rect(2, 0, TrenchLayout.RIGHT).get_center()
+	assert_null(TapRouter.screen_tap(s, right, 0))
+	assert_eq(s.run.trench.forks()[0].chosen, 0, "previewing does not switch lanes")
 	var report := TapRouter.screen_tap(s, right, 0)
 	assert_true(report.legal, report.reason)
 	assert_eq(s.run.trench.forks()[0].chosen, 1)
@@ -274,6 +315,7 @@ func test_tapping_the_left_or_right_tile_of_a_fork_row_takes_that_lane():
 	other.tutorial.skip()
 	other.planner.tap_card(5)
 	TapRouter.screen_tap(other, UiMetrics.tile_rect(2, 0, TrenchLayout.LEFT).get_center(), 0)
+	TapRouter.screen_tap(other, UiMetrics.tile_rect(2, 0, TrenchLayout.LEFT).get_center(), 0)
 	assert_eq(other.run.trench.forks()[0].chosen, 0)
 	assert_eq(other.resolver().depth, 2)
 
@@ -281,8 +323,9 @@ func test_tapping_the_left_or_right_tile_of_a_fork_row_takes_that_lane():
 func test_a_single_lane_row_ignores_which_side_was_tapped():
 	var s := _session()
 	s.planner.tap_card(5)
-	var report := TapRouter.trench_tap(s, 1, TrenchLayout.RIGHT)
-	assert_true(report.legal)
+	TapRouter.trench_tap(s, 1, TrenchLayout.RIGHT)
+	var report := TapRouter.trench_tap(s, 1, TrenchLayout.LEFT)
+	assert_true(report.legal, "either side previews and then commits the same tile")
 
 
 func _tutorial_at(level_number: int) -> GameSession:

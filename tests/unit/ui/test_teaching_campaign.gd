@@ -7,7 +7,7 @@ const SALV := ConveyorState.ID_SALVAGE
 const PROPS := ConveyorState.ID_PROPELLERS
 const SONAR := ConveyorState.ID_SONAR
 
-const SONAR_TEXT := "Sonar reveals hidden relic values ahead and draws single-use Gadget Cards."
+const SONAR_TEXT := "Sonar reveals the exact point values of hidden relics ahead."
 const FORK_TEXT := "The trench splits! Choose the safe fast lane or the risky relic lane."
 const GADGET_TEXT := "Gadgets are free single-use tools. Play them anytime without shifting your belt."
 

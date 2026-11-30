@@ -68,3 +68,12 @@ func test_the_depth_background_comes_from_the_palette():
 	var session := _session()
 	session.resolver().depth = 12
 	assert_eq(HudModel.from(session).background, DepthPalette.background(12))
+
+
+func test_the_hud_lists_the_drain_the_next_turn_will_take_and_the_dive_pips():
+	var session := _session()
+	session.resolver().set_carried(Factory.loot(2))
+	var hud := HudModel.from(session)
+	assert_eq(hud.drain, 3)
+	assert_eq(hud.drain_label(), "-3 AIR/TURN")
+	assert_eq(hud.dives_left, session.run.dives_left())

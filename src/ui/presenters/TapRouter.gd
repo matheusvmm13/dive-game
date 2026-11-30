@@ -16,6 +16,10 @@ static func screen_tap(session: GameSession, pos: Vector2, first_row: int) -> Tu
 		return null
 	if UiMetrics.confirm_hit(pos) and session.planner.is_confirmable():
 		return confirm_tap(session)
+	if UiMetrics.cancel_hit(pos) and session.planner.has_selection():
+		if coach.permits_tray():
+			session.planner.clear()
+		return null
 	if UiMetrics.CONVEYOR.has_point(pos):
 		if UiMetrics.flush_tab_hit(pos):
 			return session.tap_flush() if coach.permits_flush() else null
@@ -73,7 +77,10 @@ static func trench_tap(session: GameSession, row: int, column: int = TrenchLayou
 	if planner.is_targeted():
 		for destination in planner.destinations():
 			if destination.row == row and (destination.column == TrenchLayout.CENTRE or destination.column == column or column == TrenchLayout.CENTRE):
-				return session.tap_destination(destination)
+				if planner.is_focus(destination):
+					return session.tap_destination(destination)
+				planner.focus_destination(destination)
+				return null
 	planner.clear()
 	return null
 
