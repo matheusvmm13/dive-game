@@ -32,7 +32,7 @@ static func slot_rect(slot: int) -> Rect2:
 
 
 static func recycle_tab_rect(slot: int) -> Rect2:
-	return Rect2((slot - 1) * SLOT_WIDTH + 8, CONVEYOR.position.y + 8, 38, 16)
+	return Rect2((slot - 1) * SLOT_WIDTH + 8, CONVEYOR.position.y + 3, 38, 14)
 
 
 static func slot_at(pos: Vector2) -> int:
@@ -96,7 +96,7 @@ static func tray_hit(pos: Vector2) -> Vector2i:
 
 
 static func confirm_rect() -> Rect2:
-	return Rect2(60, TRAY.position.y - 30, 150, 24)
+	return Rect2(60, TRAY.position.y - 46, 150, 24)
 
 
 static func confirm_hit(pos: Vector2) -> bool:

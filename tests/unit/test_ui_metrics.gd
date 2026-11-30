@@ -141,3 +141,12 @@ func test_offer_dialog_regions_map_back_and_stay_on_screen():
 func test_the_result_button_is_on_screen():
 	assert_true(Rect2(0, 0, 270, 480).encloses(UiMetrics.result_button_rect()))
 	assert_true(UiMetrics.result_button_hit(_centre(UiMetrics.result_button_rect())))
+
+
+func test_a_raised_card_clears_its_recycle_tab_and_the_banner_clears_the_hint_strip():
+	for slot in range(2, 6):
+		var raised := UiMetrics.slot_rect(slot)
+		raised.position.y -= ConveyorPainter.RAISE
+		assert_false(UiMetrics.recycle_tab_rect(slot).intersects(raised), "slot %d" % slot)
+	var hint_strip := Rect2(0, UiMetrics.TRENCH.end.y - 14, 270, 14)
+	assert_false(UiMetrics.confirm_rect().intersects(hint_strip))

@@ -4,6 +4,9 @@ extends RefCounted
 ## The five-slot action conveyor in the bottom thumb zone, with recycle tabs,
 ## the elevated selected card and the ghost chevrons showing the shift.
 
+## How far the selected card lifts (GDD: it elevates when previewed).
+const RAISE := 8
+
 
 static func paint(ci: CanvasItem, session: GameSession, slots: Array[String], offsets: Array[float], time: float) -> void:
 	var planner := session.planner
@@ -16,7 +19,7 @@ static func paint(ci: CanvasItem, session: GameSession, slots: Array[String], of
 		rect.position.x += offsets[index]
 		var selected := planner.slot == slot and not planner.recycling
 		if selected:
-			rect.position.y -= 12
+			rect.position.y -= RAISE
 		_card(ci, session, card_id, rect, selected, slot, shifting.has(slot))
 		if slot >= 2:
 			_recycle_tab(ci, planner, slot)

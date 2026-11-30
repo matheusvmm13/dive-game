@@ -39,3 +39,10 @@ func test_every_refusal_reason_reads_as_a_hint():
 		assert_ne(DisplayNames.reason(reason), "", reason)
 	assert_eq(DisplayNames.reason(TurnReport.REASON_SUBMARINE_LOCK), "At the sub: dive with Propellers")
 	assert_eq(DisplayNames.reason("something unexpected"), "Can't do that now")
+
+
+func test_gadget_initials_use_each_word_of_the_name():
+	assert_eq(DisplayNames.gadget_initials(Gadgets.HYDRO_ANCHOR), "HA")
+	assert_eq(DisplayNames.gadget_initials(Gadgets.SPARE_O2_CANISTER), "SOC")
+	assert_eq(DisplayNames.gadget_initials(Gadgets.REVERSE_GEAR), "RG")
+	assert_eq(DisplayNames.gadget_initials(Gadgets.EMERGENCY_OVERCLOCK), "EO")

@@ -98,6 +98,14 @@ static func gadget(id: String) -> String:
 	return GADGET_TITLES.get(id, "")
 
 
+## "Hydro-Anchor" -> "HA": the first letter of each word, for the tray buttons.
+static func gadget_initials(id: String) -> String:
+	var initials := ""
+	for word in gadget(id).replace("-", " ").split(" "):
+		initials += word.substr(0, 1)
+	return initials
+
+
 static func gadget_hint(id: String) -> String:
 	return GADGET_HINTS.get(id, "")
 

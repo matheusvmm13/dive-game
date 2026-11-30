@@ -29,10 +29,7 @@ static func _gadget(ci: CanvasItem, session: GameSession, index: int) -> void:
 	var id := hand[index]
 	var armed := session.planner.gadget_id == id
 	UiKit.box(ci, rect, Color("#1E3A5F") if not armed else Color("#2563EB"), UiKit.GOLD if armed else UiKit.GOOD)
-	var initials := ""
-	for word in DisplayNames.gadget(id).split(" "):
-		initials += word[0]
-	UiKit.text_in(ci, Rect2(rect.position, Vector2(rect.size.x, rect.size.y - 12)), initials.substr(0, 3), 10, UiKit.INK)
+	UiKit.text_in(ci, Rect2(rect.position, Vector2(rect.size.x, rect.size.y - 12)), DisplayNames.gadget_initials(id), 10, UiKit.INK)
 	UiKit.text_in(ci, Rect2(rect.position + Vector2(0, rect.size.y - 14), Vector2(rect.size.x, 12)), "G%d" % (index + 1), 7, UiKit.DIM)
 
 
