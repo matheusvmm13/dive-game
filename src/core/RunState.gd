@@ -1,19 +1,32 @@
 class_name RunState
 extends RefCounted
 
-## Everything that survives between dives within one run.
+## Everything that survives between dives: Research Points (the only progression
+## metric), the level, upgrades, suit stats and the gadget hand.
 
-const DIVES_PER_RUN := 3
+const BASE_MAX_O2 := 25
+const O2_BOOST := 3
 const LEVEL_I := 1
 const LEVEL_II := 2
 
-var banked_points: int = 0
+var research_points: int = 0
+var level := LevelConfig.new()
 var dive_number: int = 0
 var dive_active: bool = false
 ## Only upgraded cards are stored: card id -> level. Everything else is level I.
 var card_levels: Dictionary = {}
-var gear: Array[String] = []
+var modules: Array[String] = []
+var max_o2_bonus: int = 0
+var battery_slot_bonus: int = 0
 var hand := GadgetHand.new()
+
+
+func max_o2() -> int:
+	return BASE_MAX_O2 + max_o2_bonus
+
+
+func max_batteries() -> int:
+	return ConveyorState.BASE_MAX_BATTERIES + battery_slot_bonus
 
 
 func level_of(card_id: String) -> int:
@@ -24,16 +37,19 @@ func upgraded_card_count() -> int:
 	return card_levels.size()
 
 
-func has_gear(gear_id: String) -> bool:
-	return gear.has(gear_id)
+func has_module(module_id: String) -> bool:
+	return modules.has(module_id)
 
 
 func clone() -> RunState:
 	var copy := RunState.new()
-	copy.banked_points = banked_points
+	copy.research_points = research_points
+	copy.level = LevelConfig.new(level.dives, level.quota)
 	copy.dive_number = dive_number
 	copy.dive_active = dive_active
 	copy.card_levels = card_levels.duplicate()
-	copy.gear = gear.duplicate()
+	copy.modules = modules.duplicate()
+	copy.max_o2_bonus = max_o2_bonus
+	copy.battery_slot_bonus = battery_slot_bonus
 	copy.hand = hand.clone()
 	return copy

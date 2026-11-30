@@ -1,63 +1,52 @@
 class_name Treasure
 extends RefCounted
 
-## A treasure instance. Tier fixes weight and oxygen penalty; points are rolled
-## within the tier's range by the trench generator.
+## A treasure instance. Its Dot Level (1-5) sets its point range; carrying any
+## treasure costs 1 move and 1 oxygen per turn, whatever its dots (locked rules §4).
 
-## Per-tier weight and per-turn O2 penalty (GDD §3).
-const TIER_STATS := {
-	1: {"weight": 1, "o2_penalty": 1},
-	2: {"weight": 1, "o2_penalty": 1},
-	3: {"weight": 1, "o2_penalty": 2},
-	4: {"weight": 2, "o2_penalty": 2},
-}
-
-## Inclusive point range per tier (x = min, y = max).
 const POINT_RANGES := {
-	1: Vector2i(2, 5),
-	2: Vector2i(6, 10),
-	3: Vector2i(11, 16),
-	4: Vector2i(18, 26),
+	1: Vector2i(2, 3),
+	2: Vector2i(4, 6),
+	3: Vector2i(7, 10),
+	4: Vector2i(12, 15),
+	5: Vector2i(18, 24),
 }
 
-var tier: int
+var dots: int
 var points: int
-var weight: int
-var o2_penalty: int
 
-## Per-dive effects (Salvage Magnet, Ballast Balloon). Reset when a dive starts.
+## Per-dive effects (Ballast Balloon, Salvage Magnet). Reset when a dive starts.
 var weightless: bool = false
 var o2_free: bool = false
 
-## Salvage at S >= 6 grabs loot whose drain is ignored for the turn it was taken.
-var drain_exempt_this_turn: bool = false
+## True while the treasure is part of the Abyssal Ruin Stack (one backpack slot).
+var stacked: bool = false
 
 
-static func of_tier(tier_value: int, point_value: int) -> Treasure:
-	assert(TIER_STATS.has(tier_value))
+static func of_dots(dot_level: int, point_value: int) -> Treasure:
+	assert(POINT_RANGES.has(dot_level))
 	var treasure := Treasure.new()
-	treasure.tier = tier_value
+	treasure.dots = dot_level
 	treasure.points = point_value
-	treasure.weight = TIER_STATS[tier_value].weight
-	treasure.o2_penalty = TIER_STATS[tier_value].o2_penalty
 	return treasure
 
 
 func effective_weight() -> int:
-	return 0 if weightless else weight
+	return 0 if weightless else 1
+
+
+func effective_drain() -> int:
+	return 0 if o2_free else 1
 
 
 func reset_dive_effects() -> void:
 	weightless = false
 	o2_free = false
-	drain_exempt_this_turn = false
 
 
 func clone() -> Treasure:
-	var copy := Treasure.of_tier(tier, points)
-	copy.weight = weight
-	copy.o2_penalty = o2_penalty
+	var copy := Treasure.of_dots(dots, points)
 	copy.weightless = weightless
 	copy.o2_free = o2_free
-	copy.drain_exempt_this_turn = drain_exempt_this_turn
+	copy.stacked = stacked
 	return copy

@@ -1,10 +1,10 @@
 class_name ConveyorState
 extends RefCounted
 
-## Pure conveyor + battery wallet. Slot indices are 1-based (GDD).
+## The 5-slot action conveyor and the battery tokens. Slot indices are 1-based;
+## the slot a card sits in is its Strength X (plus batteries spent).
 
-const MAX_BATTERIES := 5
-const MAX_SPEND_PER_TURN := 2
+const BASE_MAX_BATTERIES := 3
 
 const ID_TOW := "TowCable"
 const ID_REBREATHER := "Rebreather"
@@ -18,6 +18,7 @@ const DEFAULT_ORDER: Array[String] = [
 
 var slots: Array[String] = []
 var batteries: int = 0
+var max_batteries: int = BASE_MAX_BATTERIES
 
 
 func reset_to_dive_default() -> void:
@@ -28,30 +29,45 @@ func slot_names() -> Array[String]:
 	return slots.duplicate()
 
 
+## Slides the card in `slot_index` to slot 1; the cards to its left shift right.
 func play_card(slot_index: int) -> String:
 	assert(slot_index >= 1 and slot_index <= slots.size())
-	var idx := slot_index - 1
-	var played: String = slots[idx]
+	var index := slot_index - 1
+	var played: String = slots[index]
 	var next := slots.duplicate()
-	next.remove_at(idx)
+	next.remove_at(index)
 	next.insert(0, played)
 	slots = next
 	return played
 
 
-## Swaps the cards in `slot_index` and the slot after it (Conveyor Nudge).
-func swap_adjacent(slot_index: int) -> bool:
-	if slot_index < 1 or slot_index >= slots.size():
+## Flush: the Slot 5 card goes to slot 1 unplayed, for +1 battery.
+func flush() -> void:
+	play_card(slots.size())
+	gain_battery()
+
+
+func effective_strength(slot_index: int, batteries_spent: int) -> int:
+	return slot_index + maxi(batteries_spent, 0)
+
+
+func gain_battery(amount: int = 1) -> void:
+	batteries = mini(batteries + amount, max_batteries)
+
+
+func can_spend_batteries(amount: int) -> bool:
+	return amount >= 0 and amount <= batteries
+
+
+func try_spend_batteries(amount: int) -> bool:
+	if not can_spend_batteries(amount):
 		return false
-	var card := slots[slot_index - 1]
-	slots[slot_index - 1] = slots[slot_index]
-	slots[slot_index] = card
+	batteries -= amount
 	return true
 
 
-## Conveyor Clutch: moves the card in `slot_index` right by `steps` (clamped at
-## the last slot); the cards it passes shift left. A card already in the last
-## slot has nowhere to go, so that is refused.
+## Conveyor Clutch: moves the card in `slot_index` right by `steps`, clamped at
+## the last slot; a card already last has nowhere to go.
 func slide_right(slot_index: int, steps: int) -> bool:
 	if slot_index < 1 or slot_index >= slots.size():
 		return false
@@ -68,35 +84,9 @@ func swap_ends() -> void:
 	slots[slots.size() - 1] = first
 
 
-func recycle(slot_index: int, depth: int) -> bool:
-	if depth == 0 or slot_index < 2 or slot_index > slots.size():
-		return false
-	play_card(slot_index)
-	gain_battery()
-	return true
-
-
-func gain_battery() -> void:
-	batteries = mini(batteries + 1, MAX_BATTERIES)
-
-
-func effective_strength(slot_index: int, batteries_spent: int) -> int:
-	return slot_index + clampi(batteries_spent, 0, MAX_SPEND_PER_TURN)
-
-
-func can_spend_batteries(amount: int) -> bool:
-	return amount >= 0 and amount <= MAX_SPEND_PER_TURN and amount <= batteries
-
-
-func try_spend_batteries(amount: int) -> bool:
-	if not can_spend_batteries(amount):
-		return false
-	batteries -= amount
-	return true
-
-
 func clone() -> ConveyorState:
 	var copy := ConveyorState.new()
 	copy.slots = slots.duplicate()
 	copy.batteries = batteries
+	copy.max_batteries = max_batteries
 	return copy
