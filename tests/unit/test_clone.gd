@@ -128,7 +128,7 @@ func _busy_resolver() -> TurnResolver:
 
 func test_resolver_clone_matches_the_original_exactly():
 	var tr := _busy_resolver()
-	var c := tr.clone()
+	var c := DiveClone.of(tr)
 	assert_eq(Factory.fingerprint(c), Factory.fingerprint(tr))
 	assert_not_same(c.carried[0], tr.carried[0])
 	assert_not_same(c.trench, tr.trench)
@@ -139,7 +139,7 @@ func test_resolver_clone_matches_the_original_exactly():
 func test_playing_on_a_clone_leaves_the_original_untouched():
 	var tr := _busy_resolver()
 	var before := Factory.fingerprint(tr)
-	var c := tr.clone()
+	var c := DiveClone.of(tr)
 	c.depth = 1 # a plain tile, so the drop is legal
 	assert_true(c.play_salvage(3, 0, false, [c.carried[0]] as Array[Treasure]))
 	assert_true(c.use_gadget(Gadgets.SPARE_O2_CANISTER))
@@ -154,6 +154,6 @@ func test_a_clone_does_not_notify_the_originals_listeners():
 	var heard := []
 	tr.gadgets_drawn.connect(func(d, k): heard.append([d, k]))
 	tr.tiles_revealed.connect(func(tiles): heard.append(tiles.size()))
-	var c := tr.clone()
+	var c := DiveClone.of(tr)
 	assert_true(c.play_sonar(4, 0)) # S=4 L2 draws gadgets
 	assert_eq(heard, [])

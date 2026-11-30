@@ -24,9 +24,10 @@ Zero `Node` dependencies. Game rules live here so GUT can unit-test them headles
 | `Quota.gd` | 45 / 65 / 85 tiers |
 | `Gadgets.gd`, `GadgetTarget.gd` | The 8 gadget effects and what they act on |
 | `GadgetHand.gd`, `GadgetDeck.gd` | 3-gadget hand with draw offers; seeded deck fed by Sonar and caches |
-| `TurnAction.gd`, `TurnMachine.gd`, `TurnReport.gd` | One turn as data, the Phase 0-5 machine (Submarine Lock), and its result |
+| `TurnAction.gd`, `TurnMachine.gd`, `TurnReport.gd` | One turn as data, the Phase 0-5 machine (Submarine Lock) with `simulate` / `execute`, and its result |
+| `DiveClone.gd` | Independent copy of a dive, used to preview turns |
 | `Direction.gd` | `DOWN = 1`, `UP = -1` |
 
 ## Planned
 
-Nothing in the core. Next is `src/ui/` (Wave E), which only calls `TurnResolver.simulate_action()` / `execute_turn()` and reads `TurnReport`.
+Nothing in the core. Next is `src/ui/` (Wave E), which only calls `TurnMachine.simulate()` / `execute()` and reads `TurnReport`.

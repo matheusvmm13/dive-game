@@ -28,11 +28,11 @@ func _report_text(r: TurnReport) -> String:
 ## Preview, preview again, execute; everything must line up.
 func _check(tr: TurnResolver, action: TurnAction, label: String) -> TurnReport:
 	var before := Factory.fingerprint(tr)
-	var preview := tr.simulate_action(action)
+	var preview := TurnMachine.simulate(tr, action)
 	assert_eq(Factory.fingerprint(tr), before, "%s: preview must not change the dive" % label)
-	var again := tr.simulate_action(action)
+	var again := TurnMachine.simulate(tr, action)
 	assert_true(_same_report(preview, again), "%s: previews are repeatable" % label)
-	var real := tr.execute_turn(action)
+	var real := TurnMachine.execute(tr, action)
 	assert_true(_same_report(preview, real), "%s: preview %s vs real %s" % [label, _report_text(preview), _report_text(real)])
 	if real.legal:
 		assert_eq(Factory.fingerprint(tr), Factory.fingerprint(preview.after), "%s: real state equals previewed state" % label)
@@ -74,7 +74,7 @@ func test_the_preview_shows_range_current_and_oxygen():
 	var g := _row_trench({6: TrenchTile.with_current(Direction.DOWN, 2)})
 	var tr := _dive(g, 3)
 	tr.set_carried(Factory.weighted(2))
-	var preview := tr.simulate_action(TurnAction.propellers(5, 0, Direction.DOWN, 3))
+	var preview := TurnMachine.simulate(tr, TurnAction.propellers(5, 0, Direction.DOWN, 3))
 	assert_eq(preview.depth_after_action, 6, "range")
 	assert_eq(preview.pushed_by_current, 2, "current ghost arrow")
 	assert_eq(preview.depth, 8)
@@ -187,10 +187,10 @@ func test_previews_do_not_consume_gadget_luck_or_create_offers():
 	b.begin_dive()
 	var action := TurnAction.propellers(5, 0, Direction.DOWN, 3) # lands on the cache
 	for _i in 6:
-		a.resolver.simulate_action(action)
+		TurnMachine.simulate(a.resolver, action)
 	assert_eq(a.state.hand.pending_offer_count(), 0, "a preview draws nothing")
-	a.resolver.execute_turn(action)
-	b.resolver.execute_turn(action)
+	TurnMachine.execute(a.resolver, action)
+	TurnMachine.execute(b.resolver, action)
 	assert_eq(a.state.hand.current_offer(), b.state.hand.current_offer(), "same luck with or without previews")
 
 
@@ -200,7 +200,7 @@ func test_previewing_sonar_does_not_reveal_or_draw():
 	var run := RunLoop.new(g, 5)
 	run.begin_dive()
 	run.resolver.depth = 3
-	var preview := run.resolver.simulate_action(TurnAction.sonar(4, 0))
+	var preview := TurnMachine.simulate(run.resolver, TurnAction.sonar(4, 0))
 	assert_eq(preview.revealed_count, 1)
 	assert_eq(preview.gadget_draws, [Vector2i(1, 1)] as Array[Vector2i])
 	assert_false(g.tile_at(5, []).revealed)

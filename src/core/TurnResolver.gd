@@ -44,34 +44,10 @@ var gadget_used_this_turn: bool = false
 var turn_counter: int = 0
 
 ## Current Cut / Power Winch immunity, consumed by the next resolve_environment().
-var _current_immunity: int = IMMUNE_NONE
+var current_immunity: int = IMMUNE_NONE
 
 ## Salvage Magnet frees the first grab of each dive (see Treasure.weightless).
-var _magnet_spent: bool = false
-
-
-## An independent copy of the whole dive, used to preview a turn. Signals are
-## not copied, so nothing listening to this resolver hears about the copy.
-func clone() -> TurnResolver:
-	var copy := TurnResolver.new()
-	copy.depth = depth
-	copy.o2 = o2
-	copy.scrubber_reduction = scrubber_reduction
-	copy.extracted = extracted
-	copy.blacked_out = blacked_out
-	copy.run = run.clone()
-	copy.conveyor = conveyor.clone()
-	copy.trench = trench.clone()
-	copy.lane_choices = lane_choices.duplicate()
-	copy.temp_weight = temp_weight
-	copy.next_turn_temp_weight = next_turn_temp_weight
-	copy.gadget_used_this_turn = gadget_used_this_turn
-	copy.turn_counter = turn_counter
-	copy._current_immunity = _current_immunity
-	copy._magnet_spent = _magnet_spent
-	for treasure in carried:
-		copy.carried.append(treasure.clone())
-	return copy
+var magnet_spent: bool = false
 
 
 func set_trench(graph: TrenchGraph) -> void:
@@ -104,8 +80,8 @@ func start_dive() -> void:
 	blacked_out = false
 	temp_weight = 0
 	next_turn_temp_weight = 0
-	_current_immunity = IMMUNE_NONE
-	_magnet_spent = false
+	current_immunity = IMMUNE_NONE
+	magnet_spent = false
 	conveyor.reset_to_dive_default()
 	if run.has_gear(PassiveGear.CAPACITOR_HARNESS):
 		conveyor.batteries = maxi(conveyor.batteries, PassiveGear.CAPACITOR_START_BATTERIES)
@@ -151,22 +127,6 @@ func use_gadget(gadget_id: String, target: GadgetTarget = GadgetTarget.new()) ->
 	return true
 
 
-## Runs one whole turn (Phases 0-5). The action is first proven on a clone, so
-## a refused turn leaves this dive exactly as it was, gadget included.
-func execute_turn(action: TurnAction) -> TurnReport:
-	var preview := simulate_action(action)
-	if not preview.legal:
-		preview.after = self
-		return preview
-	return TurnMachine.run(self, action)
-
-
-## Previews a turn without touching this dive: the same machine, run on a clone.
-func simulate_action(action: TurnAction) -> TurnReport:
-	var scratch := clone()
-	return TurnMachine.run(scratch, action)
-
-
 ## Phase 5.
 func end_turn() -> void:
 	gadget_used_this_turn = false
@@ -205,7 +165,7 @@ func resolve_environment() -> void:
 			move(tile.current_dir, tile.current_strength)
 	temp_weight = next_turn_temp_weight
 	next_turn_temp_weight = 0
-	_current_immunity = IMMUNE_NONE
+	current_immunity = IMMUNE_NONE
 
 
 func turn_o2_drain() -> int:
@@ -274,7 +234,7 @@ func propellers_weight() -> int:
 
 
 func grant_current_immunity(mode: int) -> void:
-	_current_immunity = mode
+	current_immunity = mode
 
 
 func carries_all(items: Array[Treasure]) -> bool:
@@ -290,9 +250,9 @@ func carries_all(items: Array[Treasure]) -> bool:
 func pick_up(tile: TrenchTile, treasure: Treasure) -> void:
 	tile.take(treasure)
 	carried.append(treasure)
-	if run.has_gear(PassiveGear.SALVAGE_MAGNET) and not _magnet_spent:
+	if run.has_gear(PassiveGear.SALVAGE_MAGNET) and not magnet_spent:
 		treasure.weightless = true
-		_magnet_spent = true
+		magnet_spent = true
 
 
 ## Moves along the route, stopping at the submarine or TrenchEnd. Reaching
@@ -312,8 +272,8 @@ func _o2_penalty_of(treasure: Treasure) -> int:
 
 
 func _current_is_blocked(tile: TrenchTile) -> bool:
-	return _current_immunity == IMMUNE_ALL \
-		or (_current_immunity == IMMUNE_DOWN and tile.current_dir == Direction.DOWN)
+	return current_immunity == IMMUNE_ALL \
+		or (current_immunity == IMMUNE_DOWN and tile.current_dir == Direction.DOWN)
 
 
 ## Undoes everything that lasts "for the rest of the dive".

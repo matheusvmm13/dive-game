@@ -3,9 +3,25 @@ extends RefCounted
 
 ## The single-turn state machine (GDD §1): Phase 0 start and Submarine Lock,
 ## Phase 1 gadget, Phase 2 card or recycle, Phase 3 environment, Phase 4 oxygen,
-## Phase 5 turn end. `run` mutates the dive it is given and may leave it half
-## changed when a phase refuses; TurnResolver.execute_turn only calls it after
-## the same action succeeded on a clone, so a real dive never ends up that way.
+## Phase 5 turn end.
+##
+## `simulate` previews an action on a clone and never touches the dive.
+## `execute` proves the action on a clone first, so a refused turn (gadget
+## included) leaves the real dive exactly as it was, then runs the same machine
+## on the real dive. `run` mutates the dive it is given and may leave it half
+## changed when a phase refuses, so call it only through these two.
+
+
+static func simulate(dive: TurnResolver, action: TurnAction) -> TurnReport:
+	return run(DiveClone.of(dive), action)
+
+
+static func execute(dive: TurnResolver, action: TurnAction) -> TurnReport:
+	var preview := simulate(dive, action)
+	if not preview.legal:
+		preview.after = dive
+		return preview
+	return run(dive, action)
 
 
 static func run(dive: TurnResolver, action: TurnAction) -> TurnReport:
