@@ -103,6 +103,14 @@ func adjacent_tiles(depth: int, lane_choices: Array[int]) -> Array[TrenchTile]:
 	return found
 
 
+## Depth of a tile along its own lane, or -1 if it is not in this trench.
+func depth_of(tile: TrenchTile, lane_choices: Array[int]) -> int:
+	for entry in all_tiles(lane_choices):
+		if entry.tile == tile:
+			return entry.depth
+	return -1
+
+
 func length(lane_choices: Array[int]) -> int:
 	return route(lane_choices).size()
 

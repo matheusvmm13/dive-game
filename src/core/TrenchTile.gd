@@ -10,6 +10,9 @@ var current_dir: int = 0
 ## Tiles pushed per turn (1 or 2).
 var current_strength: int = 0
 
+## Hydro-Anchor flipped this current; it flips back when the next dive starts.
+var current_flipped: bool = false
+
 ## Risky-lane Gadget Cache. Picking it up is a gadget-wave concern.
 var has_gadget_cache: bool = false
 
@@ -75,6 +78,16 @@ func has_current() -> bool:
 func add_current(direction: int, strength: int) -> void:
 	current_dir = direction
 	current_strength = strength
+
+
+func flip_current() -> void:
+	current_dir = -current_dir
+	current_flipped = not current_flipped
+
+
+func restore_current() -> void:
+	if current_flipped:
+		flip_current()
 
 
 func add_vent() -> void:

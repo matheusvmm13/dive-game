@@ -49,6 +49,25 @@ func swap_adjacent(slot_index: int) -> bool:
 	return true
 
 
+## Conveyor Clutch: moves the card in `slot_index` right by `steps` (clamped at
+## the last slot); the cards it passes shift left. A card already in the last
+## slot has nowhere to go, so that is refused.
+func slide_right(slot_index: int, steps: int) -> bool:
+	if slot_index < 1 or slot_index >= slots.size():
+		return false
+	var card := slots[slot_index - 1]
+	slots.remove_at(slot_index - 1)
+	slots.insert(mini(slot_index - 1 + steps, slots.size()), card)
+	return true
+
+
+## Reverse Gear: swap the first and last slots.
+func swap_ends() -> void:
+	var first := slots[0]
+	slots[0] = slots[slots.size() - 1]
+	slots[slots.size() - 1] = first
+
+
 func recycle(slot_index: int, depth: int) -> bool:
 	if depth == 0 or slot_index < 2 or slot_index > slots.size():
 		return false

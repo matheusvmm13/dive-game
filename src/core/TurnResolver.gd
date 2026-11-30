@@ -38,6 +38,9 @@ var lane_choices: Array[int] = []
 var temp_weight: int = 0
 var next_turn_temp_weight: int = 0
 
+var gadget_used_this_turn: bool = false
+var turn_counter: int = 0
+
 ## Current Cut / Power Winch immunity, consumed by the next resolve_environment().
 var _current_immunity: int = IMMUNE_NONE
 
@@ -64,9 +67,12 @@ func choose_lane(fork_index: int, lane: int) -> bool:
 
 
 func start_dive() -> void:
+	_reset_dive_effects()
 	depth = 0
 	o2 = max_o2()
 	carried = []
+	gadget_used_this_turn = false
+	turn_counter = 0
 	scrubber_reduction = 0
 	extracted = false
 	blacked_out = false
@@ -74,7 +80,6 @@ func start_dive() -> void:
 	next_turn_temp_weight = 0
 	_current_immunity = IMMUNE_NONE
 	_magnet_spent = false
-	_reset_treasure_effects()
 	conveyor.reset_to_dive_default()
 	if run.has_gear(PassiveGear.CAPACITOR_HARNESS):
 		conveyor.batteries = maxi(conveyor.batteries, PassiveGear.CAPACITOR_START_BATTERIES)
@@ -107,6 +112,23 @@ func play_propellers(slot_index: int, batteries_spent: int, direction: int, spac
 
 func play_tow_cable(slot_index: int, batteries_spent: int, spaces: int, quick_hook: int = ActionCards.QUICK_HOOK_NONE) -> bool:
 	return TowCableCard.play(self, slot_index, batteries_spent, spaces, quick_hook)
+
+
+## Phase 1 gadget play: at most one per turn, from the hand, burned on use.
+func use_gadget(gadget_id: String, target: GadgetTarget = GadgetTarget.new()) -> bool:
+	if extracted or blacked_out or gadget_used_this_turn or not run.hand.has(gadget_id):
+		return false
+	if not Gadgets.use(self, gadget_id, target):
+		return false
+	run.hand.remove(gadget_id)
+	gadget_used_this_turn = true
+	return true
+
+
+## Phase 5.
+func end_turn() -> void:
+	gadget_used_this_turn = false
+	turn_counter += 1
 
 
 func play_rebreather(slot_index: int, batteries_spent: int) -> bool:
@@ -243,10 +265,12 @@ func _current_is_blocked(tile: TrenchTile) -> bool:
 		or (_current_immunity == IMMUNE_DOWN and tile.current_dir == Direction.DOWN)
 
 
-func _reset_treasure_effects() -> void:
+## Undoes everything that lasts "for the rest of the dive".
+func _reset_dive_effects() -> void:
 	for treasure in carried:
 		treasure.reset_dive_effects()
 	for entry in trench.all_tiles(lane_choices):
+		entry.tile.restore_current()
 		for treasure in entry.tile.treasures:
 			treasure.reset_dive_effects()
 
