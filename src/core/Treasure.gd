@@ -25,6 +25,10 @@ var points: int
 var weight: int
 var o2_penalty: int
 
+## Per-dive effects (Salvage Magnet, Ballast Balloon). Reset when a dive starts.
+var weightless: bool = false
+var o2_free: bool = false
+
 ## Salvage at S >= 6 grabs loot whose drain is ignored for the turn it was taken.
 var drain_exempt_this_turn: bool = false
 
@@ -37,3 +41,13 @@ static func of_tier(tier_value: int, point_value: int) -> Treasure:
 	treasure.weight = TIER_STATS[tier_value].weight
 	treasure.o2_penalty = TIER_STATS[tier_value].o2_penalty
 	return treasure
+
+
+func effective_weight() -> int:
+	return 0 if weightless else weight
+
+
+func reset_dive_effects() -> void:
+	weightless = false
+	o2_free = false
+	drain_exempt_this_turn = false

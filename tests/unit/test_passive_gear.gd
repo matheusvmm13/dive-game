@@ -164,3 +164,25 @@ func test_hot_swap_on_a_one_treasure_stack_keeps_it_a_stack():
 	assert_true(tr.play_salvage(3, 0, true, [mine] as Array[Treasure]))
 	assert_true(g.tile_at(2, []).is_ruin_stack)
 	assert_eq(g.tile_at(2, []).treasures, [mine] as Array[Treasure])
+
+
+func test_dive_effects_live_on_the_treasure_and_reset_for_the_next_dive():
+	var prize := Treasure.of_tier(4, 20)
+	var g := TrenchGraph.new()
+	g.add_row(TrenchTile.with_treasure(prize))
+	g.add_row(TrenchTile.plain())
+	var tr := Factory.resolver_on(g, 1)
+	tr.run.gear.append(PassiveGear.SALVAGE_MAGNET)
+	tr.conveyor.batteries = 1
+	assert_true(tr.play_salvage(3, 1, true))
+	assert_true(prize.weightless, "Magnet marks the treasure itself")
+	tr.depth = 2
+	tr.conveyor.slots = [
+		ConveyorState.ID_TOW, ConveyorState.ID_REBREATHER, ConveyorState.ID_SONAR,
+		ConveyorState.ID_SALVAGE, ConveyorState.ID_PROPELLERS,
+	] as Array[String]
+	assert_true(tr.play_salvage(4, 0, false, [prize] as Array[Treasure]))
+	prize.o2_free = true
+	tr.start_dive()
+	assert_false(prize.weightless, "even loot lying on a tile is reset")
+	assert_false(prize.o2_free)

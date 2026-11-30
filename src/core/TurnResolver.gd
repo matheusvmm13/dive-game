@@ -41,8 +41,7 @@ var next_turn_temp_weight: int = 0
 ## Current Cut / Power Winch immunity, consumed by the next resolve_environment().
 var _current_immunity: int = IMMUNE_NONE
 
-## Salvage Magnet: the first treasure grabbed each dive weighs nothing.
-var _weightless: Treasure = null
+## Salvage Magnet frees the first grab of each dive (see Treasure.weightless).
 var _magnet_spent: bool = false
 
 
@@ -74,8 +73,8 @@ func start_dive() -> void:
 	temp_weight = 0
 	next_turn_temp_weight = 0
 	_current_immunity = IMMUNE_NONE
-	_weightless = null
 	_magnet_spent = false
+	_reset_treasure_effects()
 	conveyor.reset_to_dive_default()
 	if run.has_gear(PassiveGear.CAPACITOR_HARNESS):
 		conveyor.batteries = maxi(conveyor.batteries, PassiveGear.CAPACITOR_START_BATTERIES)
@@ -94,7 +93,7 @@ func max_o2() -> int:
 func total_weight() -> int:
 	var weight := 0
 	for t in carried:
-		weight += 0 if t == _weightless else t.weight
+		weight += t.effective_weight()
 	return weight + temp_weight
 
 
@@ -219,7 +218,7 @@ func pick_up(tile: TrenchTile, treasure: Treasure) -> void:
 	tile.take(treasure)
 	carried.append(treasure)
 	if run.has_gear(PassiveGear.SALVAGE_MAGNET) and not _magnet_spent:
-		_weightless = treasure
+		treasure.weightless = true
 		_magnet_spent = true
 
 
@@ -232,7 +231,7 @@ func move(direction: int, spaces: int) -> void:
 
 
 func _o2_penalty_of(treasure: Treasure) -> int:
-	if treasure.drain_exempt_this_turn:
+	if treasure.drain_exempt_this_turn or treasure.o2_free:
 		return 0
 	if run.has_gear(PassiveGear.PRESSURE_EXOSUIT) and treasure.tier >= 3:
 		return 1
@@ -242,6 +241,14 @@ func _o2_penalty_of(treasure: Treasure) -> int:
 func _current_is_blocked(tile: TrenchTile) -> bool:
 	return _current_immunity == IMMUNE_ALL \
 		or (_current_immunity == IMMUNE_DOWN and tile.current_dir == Direction.DOWN)
+
+
+func _reset_treasure_effects() -> void:
+	for treasure in carried:
+		treasure.reset_dive_effects()
+	for entry in trench.all_tiles(lane_choices):
+		for treasure in entry.tile.treasures:
+			treasure.reset_dive_effects()
 
 
 func _reset_lane_choices() -> void:
