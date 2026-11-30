@@ -44,8 +44,8 @@ trench-shift/
 
 ## Test pyramid for this game
 
-1. **Unit (most of the effort):** conveyor and flush, drain, backpack, card formulas, coral / vent / current movement, collapse, gadgets, Reward Draft.  
-2. **Integration:** a scripted level (surface, draft, blackout, Ruin Stack recovery, win) through `TurnMachine`, and the demo bot playing whole levels through the UI session.  
+1. **Unit (most of the effort):** conveyor and flush, drain, backpack, card formulas, coral / vent / current movement, collapse, gadgets, the Salvage Press (Bank / Melt, melt trays).  
+2. **Integration:** a scripted level (surface, Salvage Press, blackout, Ruin Stack recovery, win) through `TurnMachine`, and the demo bot playing whole levels through the UI session.  
 3. **Manual / playtest:** portrait tap flow, juice, balance (Weeks 3–4) — not a substitute for unit tests.
 
 ## Realignment to the locked rules (current)
@@ -154,6 +154,26 @@ Presentation only; no rule or mechanic changed. GDD section 5 (Tiles name themse
 
 Mutation-checked: the strong-current threshold and chevron count, the roman range, the numeral and pip wiring, the tier shape table, current direction, the stack count, the contrast formula and its luminance weights, tabular digits, and the ink colour.
 
+## Salvage Press and blackout end screens (branch `feat/salvage-press`)
+
+Plan: `docs/2026-11-30-salvage-press-plan.md` (store). Replaces the Reward Draft; GDD sections 1, 4, 5 and 6 and the locked rules were amended. Quotas, dive counts and the depth ramp are unchanged; only how Research Points arrive changed (Bank only).
+
+| Change | Tests |
+| :--- | :--- |
+| `Workbench`: Bank or Melt per relic, picks, live point preview, complete / confirm once, changeable until confirm, one tray per relic (no reroll), no duplicate lasting pick across relics | `test_workbench` |
+| `MeltTray` (from `RewardDraft`, now removed): 1-2 dots offer three Commons; 3-5 dots offer three better options with at least one lasting boost; no owned or already-picked flip or module; Level II flips only for cards at I; seeded | `test_melt_tray` |
+| `RunLoop`: `Phase.WORKBENCH` replaces `DRAFT`; an empty backpack skips it, a blackout never opens it; `confirm_workbench` banks and applies | `test_run_loop`, `test_full_run` |
+| `GameSession`: `SCREEN_WORKBENCH`, bank / melt / pick / confirm / Bank All, next dive after confirm, `retry_level`, level totals | `test_game_session` |
+| `WorkbenchModel` (rows, tray, RP preview, status, 14-row cap) and `ResultModel` (QUOTA MET / QUOTA FAILED / BLACKOUT, haul lines, RETRY LEVEL + NEW LEVEL after a loss; a lesson keeps one button) | `test_workbench_model`, `test_result_model` |
+| `UiMetrics` press and result-button geometry; `TapRouter.workbench_tap / result_tap` | `test_ui_metrics`, `test_tap_router` |
+| `WorkbenchScreen`, `QuotaBar`, reworked `IntermissionScreen` (blackout / empty-handed CONTINUE) and `ResultScreen`, all thin over the presenters | `test_scenes_smoke` |
+| Tutorial: one `Step.WORKBENCH` prompt (Bank scores, Melt trades) the first time lesson 1 reaches the press | `test_tutorial_coach`, `test_teaching_campaign` |
+| `DemoBot`: banks the biggest relics until on pace for the dive (all of the quota on the last), melts the surplus for the best option | `test_demo_bot`, `test_level_balance` |
+
+Balance smoke (careful bot, 120 seeds, bank-all so the haul bands are unchanged): level 0 100%, level 1 61%, level 2 49%, level 3 56% (the depth-ramp report had 100 / 66 / 52 / 68). The drop is the removed draft upgrades; not adjusted, per the plan. Two measurement bugs the press exposed were fixed: the sweep and `test_level_balance` now read Research Points after the press is confirmed, not at surfacing.
+
+Mutation-checked (27 mutants: tray band and size, the lasting-pick guarantee, owned / picked exclusion, the O2 boost, the Level II filter, what Bank counts, the melt-pick completeness, confirm gating, banked vs total points, the duplicate-pick refusal, tray reroll, clearing a pick, empty-backpack skip, blackout vs surface branch, focus clearing, level melt totals, retry-button rule, blackout kind, quota-reached edge, row cap, the bot's pace and ordering, tap routing and the lesson once-only). Two survivors got tests (the quota-reached edge, an invisible tray taking picks); the others died on the first run.
+
 ## Where things live
 
 | Rule | Code |
@@ -162,7 +182,8 @@ Mutation-checked: the strong-current threshold and chevron count, the roman rang
 | Card formulas | `src/core/cards/*Card.gd` |
 | Movement, coral, vents | `WalkPlan` + `TurnResolver.walk / resolve_tiles` |
 | Backpack | `TurnResolver.backpack_slots_used / backpack_has_room` |
-| Reward Draft | `RewardDraft` (bands), `RunLoop.choose_reward` |
+| Salvage Press (Bank / Melt), melt trays | `Workbench`, `MeltTray`, `RunLoop.confirm_workbench` |
+| Press and end screens | `WorkbenchModel`, `ResultModel`, `GameSession.bank_relic / melt_relic / pick_melt / confirm_workbench / retry_level` |
 | Level win / loss | `RunLoop._phase_after_dive` |
 | Preview focus, cancel, chips, floaters, air warning | `TurnPlanner`, `PreviewSummary`, `TurnFloaters`, `TurnaroundWarning` |
 | Depth ramp, quota cap | `LevelConfig`, `ChunkAssembler` |

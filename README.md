@@ -75,6 +75,7 @@ godot --path . res://src/ui/Main.tscn -- --tutorial-level=3       # jump to one 
 godot --path . res://src/ui/Main.tscn -- --no-tutorial            # a normal level (so do --seed=N and --demo)
 godot --path . res://src/ui/Main.tscn -- --tutorial-shots=DIR     # lesson 1's five beats, one screenshot each
 godot --path . res://src/ui/Main.tscn -- --lessons-shots=DIR      # lessons 2-4, one screenshot per beat
+godot --path . res://src/ui/Main.tscn -- --salvage-shots=DIR       # the Salvage Press and the blackout / quota end screens
 godot --path . res://src/ui/Main.tscn -- --polish-shots=DIR       # a normal level: every tile kind, preview/confirm, warnings, Salvage Press, result
 ```
 

@@ -117,3 +117,11 @@ func test_the_model_is_empty_away_from_the_workbench():
 	var model := WorkbenchModel.from(s)
 	assert_eq(model.rows.size(), 0)
 	assert_false(model.can_confirm)
+
+
+func test_banking_exactly_the_remaining_points_reaches_the_quota():
+	var s := _session_at_bench([3], 7)
+	s.bank_relic(0)
+	var model := WorkbenchModel.from(s)
+	assert_eq(model.projected, model.quota)
+	assert_true(model.reaches_quota)

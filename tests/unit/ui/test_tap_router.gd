@@ -230,6 +230,16 @@ func test_a_tray_tap_with_nothing_melted_does_nothing():
 	assert_false(TapRouter.workbench_tap(s, _centre(UiMetrics.bench_tray_rect(0))))
 
 
+func test_an_invisible_tray_takes_no_picks():
+	var s := _at_bench()
+	TapRouter.workbench_tap(s, _centre(UiMetrics.bench_melt_rect(0, 2)))
+	TapRouter.workbench_tap(s, _centre(UiMetrics.bench_melt_rect(1, 2)))
+	TapRouter.workbench_tap(s, _centre(UiMetrics.bench_bank_rect(1, 2)))
+	assert_eq(s.bench_focus, -1, "banking the open relic closes the tray")
+	assert_false(TapRouter.workbench_tap(s, _centre(UiMetrics.bench_tray_rect(0))))
+	assert_null(s.workbench().picked(0), "relic 0 is still melting but its tray is not on screen")
+
+
 func test_tapping_a_melted_relics_row_reopens_its_tray():
 	var s := _at_bench()
 	TapRouter.workbench_tap(s, _centre(UiMetrics.bench_melt_rect(0, 2)))
