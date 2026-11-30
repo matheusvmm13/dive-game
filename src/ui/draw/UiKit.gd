@@ -38,6 +38,11 @@ static func text(ci: CanvasItem, pos: Vector2, label: String, size: int, colour:
 	ci.draw_string(font(), pos, label, align, width, size, colour)
 
 
+## Word-wrapped text whose first line sits on `baseline`.
+static func paragraph(ci: CanvasItem, pos: Vector2, label: String, size: int, colour: Color, width: float) -> void:
+	ci.draw_multiline_string(font(), pos, label, HORIZONTAL_ALIGNMENT_LEFT, width, size, -1, colour)
+
+
 ## Text centred inside a rectangle.
 static func text_in(ci: CanvasItem, rect: Rect2, label: String, size: int, colour: Color) -> void:
 	var baseline := rect.position.y + rect.size.y / 2.0 + size * 0.36

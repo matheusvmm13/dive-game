@@ -14,6 +14,9 @@ static func paint(ci: CanvasItem, session: GameSession, slots: Array[String], of
 	var shifting := planner.ghost_slots()
 	for slot in range(1, 6):
 		var index := slot - 1
+		if index >= slots.size():
+			ci.draw_rect(UiMetrics.slot_rect(slot), UiKit.PANEL_EDGE, false, 1.0)
+			continue
 		var card_id := slots[index]
 		var rect := UiMetrics.slot_rect(slot)
 		rect.position.x += offsets[index]
@@ -21,7 +24,7 @@ static func paint(ci: CanvasItem, session: GameSession, slots: Array[String], of
 		if selected:
 			rect.position.y -= RAISE
 		_card(ci, session, card_id, rect, selected, slot, shifting.has(slot))
-		if slot == 5:
+		if slot == ConveyorState.FLUSH_SLOT:
 			_flush_tab(ci, planner)
 	if planner.has_selection() and not shifting.is_empty():
 		UiKit.text(ci, Vector2(4, UiMetrics.CONVEYOR.position.y + 5), ">".repeat(shifting.size()), 10, UiKit.GOLD)

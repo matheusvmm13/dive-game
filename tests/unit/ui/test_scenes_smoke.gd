@@ -181,3 +181,73 @@ func test_the_intermission_result_and_offer_screens_take_the_clicks_when_they_ar
 	main.session.finish_dive_if_over()
 	await wait_process_frames(2)
 	assert_eq(_topmost_at(main, _centre(UiMetrics.reward_rect(1))), main.intermission)
+
+
+# --- tutorial overlay ---------------------------------------------------------------
+
+func _tutorial_main() -> Control:
+	var main := await _main()
+	main.session.start_tutorial()
+	await wait_process_frames(3)
+	return main
+
+
+func test_the_tutorial_overlay_draws_and_takes_real_taps_through_every_step():
+	var main := await _tutorial_main()
+	var s: GameSession = main.session
+	assert_eq(s.tutorial.prompt().step, TutorialCoach.Step.BELT)
+	_click(main.game, _centre(UiMetrics.slot_rect(1)))
+	assert_false(s.planner.has_selection(), "the spotlight blocks the other cards")
+	_click(main.game, _centre(UiMetrics.slot_rect(3)))
+	await wait_process_frames(2)
+	_click(main.game, _centre(UiMetrics.tile_rect(3, 0)))
+	await wait_process_frames(3)
+	assert_eq(s.resolver().depth, 3)
+	assert_eq(s.tutorial.prompt().step, TutorialCoach.Step.SLIDE)
+	_click(main.game, _centre(UiMetrics.PROMPT))
+	await wait_process_frames(2)
+	assert_eq(s.tutorial.prompt().step, TutorialCoach.Step.PICKUP)
+	_click(main.game, _centre(UiMetrics.slot_rect(3)))
+	_click(main.game, _centre(UiMetrics.slot_rect(3)))
+	await wait_process_frames(3)
+	assert_eq(s.resolver().carried.size(), 1)
+	s.resolver().o2 = 14
+	s.planner.tap_card(s.resolver().conveyor.slots.find(ConveyorState.ID_PROPELLERS) + 1)
+	s.tap_destination(s.planner.destinations().filter(func(d): return d.depth == 2)[0])
+	await wait_process_frames(3)
+	assert_eq(s.tutorial.prompt().step, TutorialCoach.Step.LOW_AIR)
+
+
+func test_the_collapse_animation_runs_on_dive_two_and_finishes():
+	var main := await _tutorial_main()
+	var s: GameSession = main.session
+	s.resolver().extracted = true
+	s.finish_dive_if_over()
+	s.choose_reward(0)
+	await wait_process_frames(3)
+	assert_eq(s.tutorial.prompt().step, TutorialCoach.Step.COLLAPSE)
+	assert_not_null(main.game._collapse_plan, "the screen picked the animation up")
+	assert_gt(main.game._collapse_frames().size(), 0)
+	var paused_at: float = main.game._collapse_time
+	await wait_process_frames(4)
+	assert_eq(main.game._collapse_time, paused_at, "the animation waits behind the gadget offer")
+	main.session.choose_offer([0] as Array[int])
+	main.game._collapse_time = CollapseAnimation.DURATION
+	await wait_process_frames(3)
+	assert_eq(main.game._collapse_frames().size(), 0, "then the live trench shows")
+	_click(main.game, _centre(UiMetrics.PROMPT_SKIP))
+	await wait_process_frames(2)
+	assert_false(s.tutorial.is_active())
+
+
+func test_the_three_card_belt_draws_without_errors():
+	var main := await _tutorial_main()
+	main.session.tutorial.skip()
+	main.session.planner.tap_card(3)
+	await wait_process_frames(3)
+	assert_eq(main.session.screen, GameSession.SCREEN_DIVING)
+
+
+func test_the_tutorial_overlay_sits_above_the_game_screen_and_does_not_steal_clicks():
+	var main := await _tutorial_main()
+	assert_eq(_topmost_at(main, _centre(UiMetrics.PROMPT)), main.game)

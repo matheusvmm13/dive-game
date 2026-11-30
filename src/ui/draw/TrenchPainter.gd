@@ -5,16 +5,19 @@ extends RefCounted
 ## highlights from TurnPlanner destinations, the submarine and the diver.
 
 
-static func paint(ci: CanvasItem, session: GameSession, hud: HudModel, first_row: int, diver_row: float, destinations: Array[TurnPlanner.Destination], hint: String, time: float) -> void:
+static func paint(ci: CanvasItem, session: GameSession, hud: HudModel, first_row: int, diver_row: float, destinations: Array[TurnPlanner.Destination], hint: String, time: float, collapse: Array[CollapseAnimation.Frame] = []) -> void:
 	var background := DepthPalette.background(roundi(diver_row))
 	ci.draw_rect(UiMetrics.TRENCH, background)
 	ci.draw_rect(Rect2(UiMetrics.TRENCH.position, Vector2(UiMetrics.TRENCH.size.x, 60)), Color(1, 1, 1, 0.04))
 	_drifting_bubbles(ci, time, background)
 	if first_row == 0:
 		_submarine(ci, first_row)
-	for cell in TrenchLayout.cells(session.resolver()):
-		if cell.depth >= first_row and cell.depth < first_row + UiMetrics.VISIBLE_ROWS:
-			_tile(ci, cell, UiMetrics.tile_rect(cell.depth, first_row), background)
+	if collapse.is_empty():
+		for cell in TrenchLayout.cells(session.resolver()):
+			if cell.depth >= first_row and cell.depth < first_row + UiMetrics.VISIBLE_ROWS:
+				_tile(ci, cell, UiMetrics.tile_rect(cell.depth, first_row), background)
+	else:
+		_collapsing(ci, collapse, first_row, background)
 	_highlights(ci, destinations, first_row)
 	_diver(ci, hud, first_row, diver_row, time)
 	if hint != "":
@@ -64,6 +67,18 @@ static func _tile(ci: CanvasItem, cell: TrenchLayout.Cell, rect: Rect2, backgrou
 		ci.draw_circle(Vector2(feature_x, centre_y), 1.6, Color("#FEF3C7"))
 	if cell.has_coral:
 		_coral(ci, Vector2(feature_x, centre_y + 5.0))
+
+
+## The between-dives collapse: sand fades away (drawn over with the water colour),
+## deeper tiles slide up.
+static func _collapsing(ci: CanvasItem, frames: Array[CollapseAnimation.Frame], first_row: int, background: Color) -> void:
+	for frame in frames:
+		if frame.alpha <= 0.0:
+			continue
+		var rect := UiMetrics.tile_rect(frame.row, first_row)
+		_tile(ci, TrenchLayout.Cell.new(frame.tile, frame.from_depth), rect, background)
+		if frame.alpha < 1.0:
+			ci.draw_rect(rect.grow(1), Color(background, 1.0 - frame.alpha))
 
 
 static func _coral(ci: CanvasItem, base: Vector2) -> void:

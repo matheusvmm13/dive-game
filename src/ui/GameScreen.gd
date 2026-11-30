@@ -17,6 +17,8 @@ var _dim: float = 0.0
 var _flash: Color = Color(1, 1, 1, 0)
 var _bubbles: Array[Dictionary] = []
 var _shake: float = 0.0
+var _collapse_plan: CollapsePlan = null
+var _collapse_time: float = 0.0
 
 
 func setup(game: GameSession) -> void:
@@ -24,6 +26,7 @@ func setup(game: GameSession) -> void:
 	session.planner.changed.connect(_refresh)
 	session.turn_resolved.connect(_on_turn_resolved)
 	session.screen_changed.connect(_on_screen_changed)
+	session.tutorial.changed.connect(_on_tutorial_changed)
 	_reset_view()
 
 
@@ -37,6 +40,7 @@ func _process(delta: float) -> void:
 	_shake = maxf(0.0, _shake - delta * 14.0)
 	position = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * _shake
 	_update_bubbles(delta)
+	_update_collapse(delta)
 	queue_redraw()
 
 
@@ -56,11 +60,12 @@ func _draw() -> void:
 	var preview := _representative_preview()
 	var bar := O2BarModel.from(hud.o2, hud.max_o2, preview) if preview != null else O2BarModel.from(hud.o2, hud.max_o2, TurnReport.illegal("", null))
 	HudPainter.paint(self, hud, bar, _time)
-	TrenchPainter.paint(self, session, hud, _first_row(), diver_row, _destinations, HintText.for_session(session), _time)
+	TrenchPainter.paint(self, session, hud, _first_row(), diver_row, _destinations, HintText.for_session(session), _time, _collapse_frames())
 	_draw_bubbles()
 	TrayPainter.paint(self, session, hud, _time)
 	ConveyorPainter.paint(self, session, session.planner.display_slots(), _offsets, _time)
 	_draw_alert_overlays(hud)
+	TutorialPainter.paint(self, session.tutorial, _first_row(), _time)
 
 
 # --- what to show ---------------------------------------------------------------
@@ -122,6 +127,30 @@ func _on_turn_resolved(report: TurnReport, cues: Array[int]) -> void:
 func _on_screen_changed(screen: int) -> void:
 	if screen == GameSession.SCREEN_DIVING:
 		_reset_view()
+	else:
+		_collapse_plan = null
+
+
+func _on_tutorial_changed() -> void:
+	var plan := session.tutorial.take_collapse()
+	if plan != null:
+		_collapse_plan = plan
+		_collapse_time = 0.0
+
+
+## The collapse waits behind a pending gadget offer, so it is seen, not covered.
+func _update_collapse(delta: float) -> void:
+	if _collapse_plan == null or session.run.state.hand.has_pending_offer():
+		return
+	_collapse_time += delta
+	if CollapseAnimation.is_finished(_collapse_time):
+		_collapse_plan = null
+
+
+func _collapse_frames() -> Array[CollapseAnimation.Frame]:
+	if _collapse_plan == null:
+		return []
+	return CollapseAnimation.frames(_collapse_plan, CollapseAnimation.progress_at(_collapse_time))
 
 
 func _cue_visuals(cue: int) -> void:
