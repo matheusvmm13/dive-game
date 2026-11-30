@@ -36,11 +36,34 @@ Short version: write a failing GUT test in `tests/unit/` → implement the small
 
 ## Status
 
-**Waves A–D complete** (full core rules: conveyor, oxygen, movement, environment, forks, all five cards at Level I and II, Ruin Stack, shop, Passive Gear, quotas, seeded generator, eight gadgets, turn state machine with `simulate_action()` preview): 286 GUT tests green under Godot **4.7.2** + GUT **9.7.1**.
+**Waves A–E complete** (core rules plus a playable portrait UI with Tap-to-Preview driven by `simulate()`): 462 GUT tests green under Godot **4.7.2** + GUT **9.7.1**.
 
 ```bash
 export PATH="$HOME/.local/bin:$PATH"   # if godot installed there
 ./scripts/run_tests.sh
 ```
 
-Next: **Wave E** (portrait UI on top of the tested core).
+## Run it
+
+Needs [Godot 4.7.2](https://godotengine.org/download) (Standard build).
+
+```bash
+godot --path . res://src/ui/Main.tscn            # play (or open the project and press F5)
+godot --path . res://src/ui/Main.tscn -- --seed=7        # a fixed trench
+godot --path . res://src/ui/Main.tscn -- --demo --seed=7 # a scripted player plays a full run
+```
+
+Controls (mouse or touch, portrait 9:16): tap a card to preview it, then tap a highlighted tile (Propellers / Tow Cable) or the card again / CONFIRM (other cards). Tap a `R +1` tab to preview recycling, `+1` / `+2` to spend batteries, a gadget to arm it, empty water to cancel. After each dive the submarine shop opens; after dive 3 you get your quota tier.
+
+### Web build
+
+```bash
+./scripts/export_web.sh                                   # needs the 4.7.2 export templates
+python3 -m http.server 8060 --directory build/web         # then open http://127.0.0.1:8060/index.html
+```
+
+The preset is single-threaded (no special server headers) and uses the Compatibility renderer; UI text is ASCII-only because the Web export ships no system fonts.
+
+## Layout
+
+`src/core` rules (no scene code) · `src/ui/presenters` scene-free view-models and the tap router · `src/ui` thin scenes and `draw/` painters · `src/dev` demo driver · `tests/unit` GUT tests · `scripts` test runner, Web export, bot stats.

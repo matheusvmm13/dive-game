@@ -161,9 +161,38 @@ trench-shift/
 
 **Open after Wave D:** nothing from the GDD's core loop. Events that "occasionally bundle" gadgets do not exist in the MVP. Wave E (UI) is next.
 
-### Wave E — UI / art (Week 4)
+### Wave E — UI / art (Week 4) ✅
 
-No unit tests for pixels. Exit criteria: playable 9:16 export; core suite still green on every commit.
+| Order | What | Status |
+| :---: | :--- | :--- |
+| E0 | Refactor: `DiveClone.of()` and `TurnMachine.simulate()/execute()` replace the clone and turn methods on `TurnResolver` | ✅ |
+| E1 | Scene-free presenters under `src/ui/presenters/`, all unit-tested: `DepthPalette`, `PreviewHighlights`, `O2BarModel`, `OxygenAlert`, `TrenchLayout`, `TurnPlanner`, `GameSession`, `HudModel`, `ShopModel`, `FeedbackCues`, `DisplayNames`, `HintText`, `OfferModel`, `TapRouter` (+ `UiMetrics` geometry) | ✅ |
+| E2 | Thin scenes: `Main`, `GameScreen`, `ShopScreen`, `ResultScreen`, `OfferOverlay`, `Feedback`, plus small painters (`HudPainter`, `TrenchPainter`, `TrayPainter`, `ConveyorPainter`, `UiKit`) and synthesised SFX (`SfxBank`) | ✅ |
+| E3 | End-to-end: scene smoke tests that drive the real nodes, and `DemoBot` completing three dives on every tested seed through the same tap-level API | ✅ |
+| E4 | Run in the editor: real-window screenshots, real mouse clicks via `xdotool`, a 62 s recording of a full run | ✅ |
+| E5 | Web export (single-threaded, Compatibility renderer) played to the result screen in Chrome | ✅ |
+
+**Architecture.** `src/core` knows nothing about the screen. `TurnPlanner` models Tap-to-Preview / Tap-to-Confirm: every highlight and the oxygen preview is `TurnMachine.simulate()`, every commit is `TurnMachine.execute()`, so the screen cannot disagree with the rules. `TapRouter` decides what each tap means; scenes only find out *where* a tap landed (via `UiMetrics`) and draw what the models return. Evidence: the diving screen shows cyan/amber/red tile highlights, a ghost arrow for current pushes, the split oxygen bar (`25 -> 24 O2`), the lifted card with its strength badge, shift chevrons, recycle tabs, a CONFIRM banner, and a depth-shifted palette (GDD §5).
+
+**Bugs found only by running it** (each now has a regression test):
+- A preview went stale when something other than a tap changed the planner. `TurnPlanner` now emits `changed`, and persists across restarts via `bind()`.
+- Screens built in code had size (0, 0), so real clicks never landed (scene tests had called `_gui_input` directly). Fixed with `set_anchors_and_offsets_preset`; tests assert every screen fills the canvas and that the topmost input control for each tap target is the intended screen.
+- Tweening an array element by property path is invalid in Godot; replaced with `tween_method`.
+- Star, bolt and arrow glyphs rendered as boxes in the Web build (no system fonts). UI code is ASCII-only, icons are drawn shapes, and a guard test enforces it.
+
+**Rules settled while building Wave E** (GDD silent or ambiguous):
+- Propellers and Tow Cable are "targeted": tap a highlighted tile. Other cards confirm by tapping the card again or the CONFIRM banner; tapping a targeted card again, or empty water, cancels.
+- Fork lanes: tap a tile in the lane you want (the other lane's tile at that depth is a separate target). Once the diver is inside a fork the other lane is no longer offered.
+- Salvage exposes Grab and Drop 1-3 (dirtiest loot first) on the mode button; Tow Cable's Quick-Hook cycles on the same button.
+- An armed gadget's target is a tapped conveyor slot, trench tile or loot bubble; the conveyor shows the post-gadget order while it is armed. Battery spend buttons are +1/+2 toggles clamped to 0-2 regardless of the wallet, so batteries a gadget grants can be spent the same turn.
+- The oxygen preview for a targeted card is the hovered destination, else the nearest one. The view keeps the diver in the upper third and shows 16 rows.
+- Palette blends smoothly between zone centres (depth 3, 9, 15, 21). Juice follows the GDD timings (conveyor 180 ms cubic ease-out, 110 ms per tile, 40 ms grab hitstop, 350 ms blackout dim); haptics use `Input.vibrate_handheld` with a per-cue length table.
+- Placeholder audio is synthesised in code. The ambient chiptune bed and its low-pass filter are not built (no music assets); the heartbeat does loop while oxygen is critical.
+- A new launch uses a time-based seed (`--seed=N` overrides); "NEW RUN" moves to the next seed.
+
+**Not in the UI yet** (core supports them, flagged): Salvage Hot-Swap, Reach Claw and the second item; manual Sonar tile selection and Conveyor Nudge; wallet-aware dimming of the battery buttons; a "too far" message when a tap cannot reach the submarine; real sprite art; testing on an actual phone (only desktop Chrome and a desktop window were exercised).
+
+**Observation for balance:** the demo bot, playing cautiously, extracts on most dives but rarely reaches Bronze (the quota counts points left after purchases), so a human is expected to dive deeper than the bot's cap of 6/10/14 rows; worth a playtest pass against the GDD's 56-68 point target.
 
 ## Example first RED test (GUT)
 

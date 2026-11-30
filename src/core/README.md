@@ -28,6 +28,6 @@ Zero `Node` dependencies. Game rules live here so GUT can unit-test them headles
 | `DiveClone.gd` | Independent copy of a dive, used to preview turns |
 | `Direction.gd` | `DOWN = 1`, `UP = -1` |
 
-## Planned
+## Used by
 
-Nothing in the core. Next is `src/ui/` (Wave E), which only calls `TurnMachine.simulate()` / `execute()` and reads `TurnReport`.
+`src/ui` (Wave E) only calls `TurnMachine.simulate()` / `execute()` and reads `TurnReport`; see `src/ui/presenters`.
