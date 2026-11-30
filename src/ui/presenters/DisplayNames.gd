@@ -10,6 +10,13 @@ const CARD_TITLES := {
 	ConveyorState.ID_SONAR: "Sonar",
 	ConveyorState.ID_PROPELLERS: "Propellers",
 }
+const CARD_LABELS := {
+	ConveyorState.ID_TOW: "TOW",
+	ConveyorState.ID_REBREATHER: "AIR",
+	ConveyorState.ID_SALVAGE: "SALVAGE",
+	ConveyorState.ID_SONAR: "SONAR",
+	ConveyorState.ID_PROPELLERS: "PROPS",
+}
 const CARD_SHORT := {
 	ConveyorState.ID_TOW: "TOW",
 	ConveyorState.ID_REBREATHER: "O2",
@@ -73,6 +80,11 @@ static func reason(code: String) -> String:
 
 static func card(id: String) -> String:
 	return CARD_TITLES.get(id, "")
+
+
+## The name printed on the card face (fits a 48 px card in the pixel font).
+static func card_label(id: String) -> String:
+	return CARD_LABELS.get(id, "")
 
 
 static func card_short(id: String) -> String:

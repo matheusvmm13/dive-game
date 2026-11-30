@@ -81,7 +81,7 @@ static func row_at(pos: Vector2, first_row: int) -> int:
 
 
 static func gadget_rect(index: int) -> Rect2:
-	return Rect2(6 + index * 34, TRAY.position.y + 6, 30, 40)
+	return Rect2(6 + index * 34, TRAY.position.y + 13, 30, 35)
 
 
 static func battery_button_rect(spend: int) -> Rect2:
@@ -105,13 +105,15 @@ static func tray_hit(pos: Vector2) -> Vector2i:
 	return Vector2i(-1, -1)
 
 
+## CONFIRM and cancel sit on the conveyor's rail, in the thumb zone, so they never
+## cover the bottom rows of the trench (the richest relics live there).
 static func confirm_rect() -> Rect2:
-	return Rect2(60, TRAY.position.y - 46, 150, 24)
+	return Rect2(6, CONVEYOR.position.y + 3, 172, 16)
 
 
 ## Drops the selection and any previewed tile.
 static func cancel_rect() -> Rect2:
-	return Rect2(confirm_rect().end.x + 6, confirm_rect().position.y, 34, 24)
+	return Rect2(confirm_rect().end.x + 4, confirm_rect().position.y, 34, 16)
 
 
 static func cancel_hit(pos: Vector2) -> bool:
@@ -183,7 +185,7 @@ const REWARD_CARDS := 3
 
 
 static func reward_rect(index: int) -> Rect2:
-	return Rect2(10, 112 + index * 80, 250, 72)
+	return Rect2(10, 150 + index * 76, 250, 64)
 
 
 static func continue_rect() -> Rect2:

@@ -368,3 +368,89 @@ func test_a_fork_lesson_draws_the_second_dive_after_the_lane_collapse():
 	await wait_process_frames(3)
 	assert_eq(s.run.trench.forks().size(), 0, "the sand-only lane vanished and the fork unwrapped")
 	assert_eq(s.screen, GameSession.SCREEN_DIVING)
+
+
+# --- playtest polish ---------------------------------------------------------------------
+
+func test_a_normal_dive_after_the_first_opens_with_the_collapse_animation():
+	var main := await _main()
+	var s: GameSession = main.session
+	s.run.state.level = LevelConfig.new(3, 99)
+	s.resolver().extracted = true
+	s.finish_dive_if_over()
+	s.choose_reward(0)
+	await wait_process_frames(3)
+	assert_eq(s.screen, GameSession.SCREEN_DIVING)
+	assert_not_null(main.game._collapse_plan, "every dive after the first settles the trench in view")
+	main.game._collapse_time = CollapseAnimation.DURATION
+	s.choose_offer([0] as Array[int])
+	await wait_process_frames(3)
+	assert_eq(main.game._collapse_frames().size(), 0)
+
+
+func test_the_first_dive_of_a_level_has_no_collapse_to_show():
+	var main := await _main()
+	assert_null(main.game._collapse_plan)
+
+
+func test_preview_then_confirm_with_real_clicks():
+	var main := await _main()
+	var s: GameSession = main.session
+	_click(main.game, _centre(UiMetrics.slot_rect(5)))
+	await wait_process_frames(2)
+	_click(main.game, _centre(UiMetrics.tile_rect(1, 0)))
+	await wait_process_frames(2)
+	assert_eq(s.resolver().depth, 0, "the first tap only previews")
+	assert_not_null(s.planner.focus)
+	_click(main.game, _centre(UiMetrics.confirm_rect()))
+	await wait_process_frames(3)
+	assert_eq(s.resolver().depth, 1)
+	assert_null(s.planner.focus)
+
+
+func test_the_cancel_button_clears_the_selection_with_a_real_click():
+	var main := await _main()
+	var s: GameSession = main.session
+	_click(main.game, _centre(UiMetrics.slot_rect(5)))
+	await wait_process_frames(2)
+	assert_true(s.planner.has_selection())
+	_click(main.game, _centre(UiMetrics.cancel_rect()))
+	await wait_process_frames(2)
+	assert_false(s.planner.has_selection())
+
+
+func test_a_committed_turn_floats_its_air_cost_over_the_gauge():
+	var main := await _main()
+	var s: GameSession = main.session
+	s.planner.tap_card(5)
+	s.tap_destination(s.planner.destinations()[0])
+	await wait_process_frames(2)
+	assert_gt(main.game._floaters.size(), 0)
+	assert_eq(main.game._floaters[0].text, "AIR -1")
+	await get_tree().create_timer(1.3).timeout
+	assert_eq(main.game._floaters.size(), 0, "they fade away on their own")
+
+
+func test_the_air_warning_draws_in_every_state():
+	var main := await _main()
+	var s: GameSession = main.session
+	s.resolver().set_carried([Treasure.of_dots(2, 5)] as Array[Treasure])
+	s.resolver().o2 = 11
+	await wait_process_frames(3)
+	assert_eq(HudModel.from(s).warning, TurnaroundWarning.LOW_AIR)
+	s.resolver().o2 = 2
+	await wait_process_frames(3)
+	assert_eq(HudModel.from(s).warning, TurnaroundWarning.BLACKOUT_RISK)
+	assert_eq(s.screen, GameSession.SCREEN_DIVING)
+
+
+func test_the_reward_cards_answer_to_the_rectangles_they_are_drawn_in():
+	var main := await _main()
+	var s: GameSession = main.session
+	s.run.state.level = LevelConfig.new(3, 99)
+	s.resolver().extracted = true
+	s.finish_dive_if_over()
+	await wait_process_frames(30)
+	_click(main.intermission, _centre(UiMetrics.reward_rect(2)))
+	await wait_process_frames(3)
+	assert_eq(s.screen, GameSession.SCREEN_DIVING)

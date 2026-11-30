@@ -19,6 +19,8 @@ var _bubbles: Array[Dictionary] = []
 var _shake: float = 0.0
 var _collapse_plan: CollapsePlan = null
 var _collapse_time: float = 0.0
+var _animated_plan: CollapsePlan = null
+var _floaters: Array[Dictionary] = []
 
 
 func setup(game: GameSession) -> void:
@@ -41,6 +43,7 @@ func _process(delta: float) -> void:
 	position = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * _shake
 	_update_bubbles(delta)
 	_update_collapse(delta)
+	_update_floaters(delta)
 	queue_redraw()
 
 
@@ -60,10 +63,13 @@ func _draw() -> void:
 	var preview := _representative_preview()
 	var bar := O2BarModel.from(hud.o2, hud.max_o2, preview) if preview != null else O2BarModel.from(hud.o2, hud.max_o2, TurnReport.illegal("", null))
 	HudPainter.paint(self, hud, bar, _time)
-	TrenchPainter.paint(self, session, hud, _first_row(), diver_row, _destinations, HintText.for_session(session), _time, _collapse_frames())
+	TrenchPainter.paint(self, session, hud, _first_row(), diver_row, _destinations, _time, _collapse_frames())
 	_draw_bubbles()
+	PreviewPainter.paint_strip(self, session)
+	_draw_floaters()
 	TrayPainter.paint(self, session, hud, _time)
 	ConveyorPainter.paint(self, session, session.planner.display_slots(), _offsets, _time)
+	PreviewPainter.paint_buttons(self, session, _time)
 	_draw_alert_overlays(hud)
 	TooltipPainter.paint(self, HazardTooltips.for_session(session, _hover), _first_row(), _time)
 	TutorialPainter.paint(self, session.tutorial, _first_row(), _time)
@@ -105,6 +111,8 @@ func _representative_preview() -> TurnReport:
 		return null
 	if not planner.is_targeted():
 		return planner.preview()
+	if planner.focus != null:
+		return planner.focus.report
 	if _hover != null:
 		return _hover.report
 	return _destinations[0].report if not _destinations.is_empty() else null
@@ -122,6 +130,8 @@ func _destination_at(pos: Vector2) -> TurnPlanner.Destination:
 # --- animation ----------------------------------------------------------------------
 
 func _on_turn_resolved(report: TurnReport, cues: Array[int]) -> void:
+	for floater in TurnFloaters.for_turn(report, session.planner.last_o2_before, session.planner.last_relics_before):
+		_float(floater)
 	if report.legal:
 		var rows := absf(_row_now() - diver_row)
 		var tween := create_tween()
@@ -134,8 +144,20 @@ func _on_turn_resolved(report: TurnReport, cues: Array[int]) -> void:
 func _on_screen_changed(screen: int) -> void:
 	if screen == GameSession.SCREEN_DIVING:
 		_reset_view()
+		var plan := session.run.last_collapse
+		if plan != null and session.run.state.dive_number > 1:
+			_begin_collapse(plan)
 	else:
 		_collapse_plan = null
+
+
+## Every dive after the first opens with the trench settling: sand fades, the rest slides up.
+func _begin_collapse(plan: CollapsePlan) -> void:
+	if plan == _animated_plan:
+		return
+	_animated_plan = plan
+	_collapse_plan = plan
+	_collapse_time = 0.0
 
 
 func _on_tutorial_changed() -> void:
@@ -144,11 +166,9 @@ func _on_tutorial_changed() -> void:
 		_click_in(prompt.slot)
 	var plan := session.tutorial.take_collapse()
 	if plan != null:
-		_collapse_plan = plan
-		_collapse_time = 0.0
+		_begin_collapse(plan)
 
 
-## The collapse waits behind a pending gadget offer, so it is seen, not covered.
 ## A newly unlocked card clicks onto the belt from the right.
 func _click_in(slot: int) -> void:
 	var index := slot - 1
@@ -160,6 +180,7 @@ func _click_in(slot: int) -> void:
 		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
+## The collapse waits behind a pending gadget offer, so it is seen, not covered.
 func _update_collapse(delta: float) -> void:
 	if _collapse_plan == null or session.run.state.hand.has_pending_offer():
 		return
@@ -224,6 +245,27 @@ func _update_bubbles(delta: float) -> void:
 		bubble.pos += bubble.vel * delta
 		bubble.life -= delta
 	_bubbles = _bubbles.filter(func(b): return b.life > 0.0)
+
+
+func _float(floater: TurnFloaters.Floater) -> void:
+	var at := Vector2(206, 42) if floater.anchor == TurnFloaters.AIR else Vector2(UiMetrics.DIVER_X + 8.0, _diver_y() - 12.0)
+	var tone: Color = PreviewPainter.TONES[floater.tone].lightened(0.3)
+	_floaters.append({"text": floater.text, "pos": at, "life": 1.1, "colour": tone})
+
+
+func _update_floaters(delta: float) -> void:
+	for floater in _floaters:
+		floater.pos.y -= 16.0 * delta
+		floater.life -= delta
+	_floaters = _floaters.filter(func(f: Dictionary) -> bool: return f.life > 0.0)
+
+
+func _draw_floaters() -> void:
+	for floater in _floaters:
+		var colour: Color = floater.colour
+		colour.a = clampf(floater.life * 2.0, 0.0, 1.0)
+		UiKit.text(self, floater.pos + Vector2(1, 1), floater.text, 8, Color(0, 0, 0, colour.a * 0.7))
+		UiKit.text(self, floater.pos, floater.text, 8, colour)
 
 
 func _draw_bubbles() -> void:

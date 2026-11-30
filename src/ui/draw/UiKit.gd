@@ -126,6 +126,41 @@ static func button(ci: CanvasItem, rect: Rect2, label: String, enabled: bool = t
 	text_in(ci, rect, label, size, INK if enabled else DIM)
 
 
+## A flat pixel-art panel: fill with a light top-left edge and a dark bottom-right edge.
+static func bevel(ci: CanvasItem, rect: Rect2, fill: Color, light: Color = Color(1, 1, 1, 0.18), shadow: Color = Color(0, 0, 0, 0.35)) -> void:
+	ci.draw_rect(rect, fill)
+	ci.draw_rect(Rect2(rect.position, Vector2(rect.size.x, 1)), light)
+	ci.draw_rect(Rect2(rect.position, Vector2(1, rect.size.y)), light)
+	ci.draw_rect(Rect2(rect.position.x, rect.end.y - 1, rect.size.x, 1), shadow)
+	ci.draw_rect(Rect2(rect.end.x - 1, rect.position.y, 1, rect.size.y), shadow)
+
+
+## A relic gem: a diamond with a highlight.
+static func gem(ci: CanvasItem, centre: Vector2, radius: float, colour: Color) -> void:
+	ci.draw_colored_polygon(PackedVector2Array([
+		centre + Vector2(0, -radius), centre + Vector2(radius, 0), centre + Vector2(0, radius), centre + Vector2(-radius, 0)]), colour)
+	ci.draw_colored_polygon(PackedVector2Array([
+		centre + Vector2(0, -radius), centre + Vector2(radius, 0), centre]), colour.lightened(0.35))
+
+
+## A "V" (or inverted) chevron for currents.
+static func chevron(ci: CanvasItem, centre: Vector2, size: float, pointing_down: bool, colour: Color) -> void:
+	var dy := size * 0.6 if pointing_down else -size * 0.6
+	ci.draw_polyline(PackedVector2Array([centre + Vector2(-size, -dy), centre + Vector2(0, dy), centre + Vector2(size, -dy)]), colour, 2.0)
+
+
+## A drawn X (cancel).
+static func cross(ci: CanvasItem, rect: Rect2, colour: Color) -> void:
+	var pad := 3.0
+	ci.draw_line(rect.position + Vector2(pad, pad), rect.end - Vector2(pad, pad), colour, 2.0)
+	ci.draw_line(Vector2(rect.position.x + pad, rect.end.y - pad), Vector2(rect.end.x - pad, rect.position.y + pad), colour, 2.0)
+
+
+## Deterministic 0..1 noise for placing scenery.
+static func noise(n: int) -> float:
+	return fposmod(sin(n * 12.9898) * 43758.5453, 1.0)
+
+
 static func disc(ci: CanvasItem, centre: Vector2, radius: float, colour: Color) -> void:
 	ci.draw_circle(centre, radius, colour)
 

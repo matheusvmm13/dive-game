@@ -63,8 +63,14 @@ func test_tray_buttons_are_distinct_hit_targets_inside_the_tray():
 	assert_false(UiMetrics.gadget_rect(2).intersects(UiMetrics.battery_button_rect(1)))
 
 
-func test_confirm_banner_floats_over_the_trench_above_the_tray():
-	assert_true(UiMetrics.TRENCH.encloses(UiMetrics.confirm_rect()))
+func test_confirm_sits_on_the_conveyor_rail_clear_of_the_trench_the_flush_tab_and_the_lifted_card():
+	var confirm := UiMetrics.confirm_rect()
+	assert_true(UiMetrics.CONVEYOR.encloses(confirm))
+	assert_false(confirm.intersects(UiMetrics.TRENCH))
+	assert_false(confirm.merge(UiMetrics.cancel_rect()).intersects(UiMetrics.flush_tab_rect()))
+	var lifted := UiMetrics.slot_rect(3)
+	lifted.position.y -= 8
+	assert_false(confirm.intersects(lifted))
 	assert_true(UiMetrics.confirm_hit(UiMetrics.confirm_rect().get_center()))
 
 
@@ -171,8 +177,8 @@ func test_the_gadget_tray_spotlight_covers_all_three_gadget_slots_and_stays_in_t
 
 func test_the_cancel_button_sits_beside_confirm_without_overlapping_it():
 	var cancel := UiMetrics.cancel_rect()
-	assert_true(UiMetrics.TRENCH.encloses(cancel))
+	assert_true(UiMetrics.CONVEYOR.encloses(cancel))
 	assert_false(cancel.intersects(UiMetrics.confirm_rect()))
 	assert_true(UiMetrics.cancel_hit(cancel.get_center()))
 	assert_false(UiMetrics.cancel_hit(UiMetrics.confirm_rect().get_center()))
-	assert_true(cancel.size.x >= 24.0 and cancel.size.y >= 20.0, "big enough for a thumb")
+	assert_true(cancel.size.x >= 24.0 and cancel.size.y >= 16.0, "big enough for a thumb")

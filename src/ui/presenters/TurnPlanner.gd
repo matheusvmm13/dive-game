@@ -57,6 +57,8 @@ var focus: Destination = null
 
 var last_action: TurnAction = null
 var last_depth_before: int = 0
+var last_o2_before: int = 0
+var last_relics_before: int = 0
 
 
 func _init(resolver: TurnResolver) -> void:
@@ -274,8 +276,7 @@ func confirm() -> TurnReport:
 	var action := _build_action(Direction.DOWN, 0)
 	if action == null:
 		return TurnReport.illegal(TurnReport.REASON_GADGET, dive)
-	last_action = action
-	last_depth_before = dive.depth
+	_remember_before(action)
 	var report := TurnMachine.execute(dive, action)
 	if report.legal:
 		clear()
@@ -309,8 +310,7 @@ func is_focus(destination: Destination) -> bool:
 
 
 func tap_destination(destination: Destination) -> TurnReport:
-	last_action = destination.action
-	last_depth_before = dive.depth
+	_remember_before(destination.action)
 	var report := TurnMachine.execute(dive, destination.action)
 	if report.legal:
 		clear()
@@ -318,6 +318,13 @@ func tap_destination(destination: Destination) -> TurnReport:
 
 
 # --- internals ------------------------------------------------------------------------------
+
+func _remember_before(action: TurnAction) -> void:
+	last_action = action
+	last_depth_before = dive.depth
+	last_o2_before = dive.o2
+	last_relics_before = dive.carried.size()
+
 
 func _select(slot_index: int, flush: bool) -> void:
 	focus = null

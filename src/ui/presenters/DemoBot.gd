@@ -141,7 +141,10 @@ func _plan_move(down: bool) -> String:
 	_select(best_slot)
 	session.planner.set_batteries(best_spend)
 	var target := best
-	return _arm(func(): session.tap_destination(target), "move to D:%d" % best.depth)
+	for fresh in session.planner.destinations():
+		if fresh.depth == target.depth and fresh.column == target.column:
+			session.planner.focus_destination(fresh)
+	return _arm(session.confirm, "move to D:%d" % best.depth)
 
 
 func _score(destination: TurnPlanner.Destination, down: bool, dive: TurnResolver, spend: int) -> float:
