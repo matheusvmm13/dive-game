@@ -22,6 +22,11 @@ var o2_free: bool = false
 ## True while the treasure is part of the Abyssal Ruin Stack (one backpack slot).
 var stacked: bool = false
 
+## Its exact points are known to the player (Sonar showed them, it came out of a
+## face-up Ruin Stack, or it lay face-up). Otherwise only the Dot Level is known, so
+## the point range is all the HUD can promise.
+var known: bool = false
+
 
 static func of_dots(dot_level: int, point_value: int) -> Treasure:
 	assert(POINT_RANGES.has(dot_level))
@@ -49,4 +54,5 @@ func clone() -> Treasure:
 	copy.weightless = weightless
 	copy.o2_free = o2_free
 	copy.stacked = stacked
+	copy.known = known
 	return copy

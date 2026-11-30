@@ -41,6 +41,9 @@ var run: RunLoop
 var planner: TurnPlanner
 var screen: int = SCREEN_DIVING
 var last_dive: DiveSummary = null
+## The order slip shown before dive one, and the gold slam at a Salvage Press Confirm.
+var brief := LevelBrief.new()
+var ledger_snap := LedgerSnap.new()
 ## Which melted relic's tray the workbench shows (-1: none).
 var bench_focus: int = -1
 ## Totals for the end-of-level screen.
@@ -85,10 +88,12 @@ func _begin(new_seed: int, graph: TrenchGraph, level: LevelConfig, belt: Array[S
 	else:
 		planner.bind(run.resolver)
 	last_dive = null
+	ledger_snap.reset(0)
 	bench_focus = -1
 	level_melted = 0
 	level_lost_points = 0
 	run.begin_dive()
+	brief.show_for(graph.length(), level)
 	_show(SCREEN_DIVING, false)
 	tutorial.begin_level()
 
@@ -217,8 +222,15 @@ func pick_melt(index: int, option: int) -> bool:
 ## Confirms the press: banked relics score, melted ones become their picks, then the
 ## next dive starts (or the level ends).
 func confirm_workbench() -> bool:
-	if not has_workbench() or not run.confirm_workbench():
+	if not has_workbench():
 		return false
+	var gold_before := run.state.research_points
+	if not run.confirm_workbench():
+		return false
+	var gold_after := run.state.research_points
+	if gold_after > gold_before:
+		var quota := run.state.level.quota
+		ledger_snap.begin(gold_before, gold_after, gold_before < quota and gold_after >= quota)
 	last_dive.points_banked = run.last_banked_points
 	last_dive.relics_melted = run.last_melted_count
 	level_melted += run.last_melted_count
