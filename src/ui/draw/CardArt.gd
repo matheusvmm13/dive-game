@@ -6,6 +6,10 @@ extends RefCounted
 ## sonar rings. `active` cards animate.
 
 
+## How much a card colour is darkened for its header band (cream text sits on it).
+const BAND_DARKEN := 0.5
+
+
 static func paint(ci: CanvasItem, card_id: String, area: Rect2, colour: Color, time: float, active: bool) -> void:
 	var c := area.get_center()
 	match card_id:

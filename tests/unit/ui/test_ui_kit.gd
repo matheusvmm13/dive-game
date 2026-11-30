@@ -94,3 +94,9 @@ func test_the_brass_and_parchment_palette_is_warm_not_the_old_blue_grey():
 	for colour in [UiKit.BRASS, UiKit.BRASS_LIGHT, UiKit.PARCHMENT, UiKit.PARCHMENT_DARK]:
 		assert_gt(colour.r, colour.b, "warm: more red than blue")
 	assert_gt(UiKit.PARCHMENT.get_luminance(), UiKit.PARCHMENT_INK.get_luminance() * 5.0)
+
+
+func test_card_header_bands_carry_cream_text():
+	for id in UiKit.CARD_COLOURS:
+		var band: Color = UiKit.CARD_COLOURS[id].darkened(CardArt.BAND_DARKEN)
+		assert_gte(UiKit.contrast(UiKit.INK, band), 4.5, "%s card header" % id)

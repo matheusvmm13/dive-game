@@ -47,8 +47,9 @@ static func _holes(prompt: TutorialCoach.Prompt, first_row: int) -> Array[Rect2]
 
 
 static func _panel(ci: CanvasItem, prompt: TutorialCoach.Prompt) -> void:
-	UiKit.box(ci, UiMetrics.PROMPT, Color("#0B1220"), UiKit.GOLD)
+	UiKit.parchment(ci, UiMetrics.PROMPT, UiKit.BRASS_DARK)
+	ci.draw_rect(UiMetrics.PROMPT.grow(1), UiKit.GOLD, false, 1.0)
 	var pad := Vector2(7, 14)
-	UiKit.paragraph(ci, UiMetrics.PROMPT.position + pad, prompt.text, 9, UiKit.INK, UiMetrics.PROMPT.size.x - 14.0)
-	UiKit.text(ci, UiMetrics.PROMPT.position + Vector2(7, UiMetrics.PROMPT.size.y - 4), "tap to continue", 7, UiKit.DIM)
+	UiKit.paragraph(ci, UiMetrics.PROMPT.position + pad, prompt.text, 9, UiKit.PARCHMENT_INK, UiMetrics.PROMPT.size.x - 14.0)
+	UiKit.text(ci, UiMetrics.PROMPT.position + Vector2(7, UiMetrics.PROMPT.size.y - 4), "tap to continue", 7, UiKit.PARCHMENT_INK)
 	UiKit.button(ci, UiMetrics.PROMPT_SKIP, "SKIP", true, false, 7)

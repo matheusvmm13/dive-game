@@ -9,7 +9,7 @@ extends RefCounted
 static func paint(ci: CanvasItem, reward: RewardCard, centre: Vector2, time: float) -> void:
 	match reward.kind:
 		RewardCard.Kind.GADGET:
-			_box(ci, centre, Color("#2563EB"))
+			_box(ci, centre, UiKit.ACTIVE_FILL)
 			UiKit.bolt(ci, centre, 8.0, UiKit.GOLD)
 		RewardCard.Kind.SUIT_O2:
 			ci.draw_rect(Rect2(centre.x - 6, centre.y - 8, 12, 17), UiKit.GOOD)

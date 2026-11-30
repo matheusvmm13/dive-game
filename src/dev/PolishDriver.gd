@@ -31,6 +31,7 @@ func _play() -> void:
 	await _flush_and_gadget()
 	await _endings()
 	await _depth_ramp()
+	await _tile_key()
 	get_tree().quit()
 
 
@@ -40,6 +41,15 @@ func _depth_ramp() -> void:
 		_session.start_free_level(7, index)
 		await _settle(6)
 		await _shot("free-level-%d-%d-tiles" % [index, _session.run.trench.length()])
+
+
+## Every tile kind on one clean sheet, wide and lane width.
+func _tile_key() -> void:
+	var sheet := BadgeSheet.new()
+	get_parent().add_child(sheet)
+	await _settle(4)
+	await _shot("tile-key-every-kind-badges")
+	sheet.queue_free()
 
 
 func _warnings() -> void:

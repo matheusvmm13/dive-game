@@ -10,17 +10,17 @@ extends RefCounted
 ##   ocean current           chevrons    blue (down or up; a second chevron and a
 ##                                       deeper blue for the strong lesson current)
 ##   thermal vent            cone        orange
-##   mystery I..V            circle, diamond, hexagon, octagon, star; one colour per
+##   mystery I..V            circle, diamond, triangle, square, star; one colour per
 ##                           tier, numeral I-V and 1-5 pips
 ##   abyssal ruin stack      chest       gold, numeral of its highest dot, relic count
 
-enum Shape { DUNE, BRANCH, CHEVRON_DOWN, CHEVRON_UP, CONE, CIRCLE, DIAMOND, HEXAGON, OCTAGON, STAR, CHEST }
+enum Shape { DUNE, BRANCH, CHEVRON_DOWN, CHEVRON_UP, CONE, CIRCLE, DIAMOND, TRIANGLE, SQUARE, STAR, CHEST }
 
 const MYSTERY_SHAPES := {
 	1: Shape.CIRCLE,
 	2: Shape.DIAMOND,
-	3: Shape.HEXAGON,
-	4: Shape.OCTAGON,
+	3: Shape.TRIANGLE,
+	4: Shape.SQUARE,
 	5: Shape.STAR,
 }
 const ROMAN := ["", "I", "II", "III", "IV", "V"]

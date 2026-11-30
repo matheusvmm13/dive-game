@@ -6,7 +6,7 @@ extends RefCounted
 
 static func paint(ci: CanvasItem, session: GameSession, hud: HudModel, time: float) -> void:
 	var planner := session.planner
-	UiKit.bevel(ci, UiMetrics.TRAY, UiKit.PANEL, Color(1, 1, 1, 0.08), Color(0, 0, 0, 0.5))
+	UiKit.plate(ci, UiMetrics.TRAY, false)
 	UiKit.text(ci, Vector2(7, UiMetrics.TRAY.position.y + 10), "GADGETS", 8, UiKit.DIM)
 	for i in 3:
 		_gadget(ci, session, i, time)
@@ -16,7 +16,7 @@ static func paint(ci: CanvasItem, session: GameSession, hud: HudModel, time: flo
 		UiKit.button(ci, UiMetrics.mode_button_rect(), label, true, false, 8)
 	else:
 		var hint := _hint(session, hud)
-		UiKit.paragraph(ci, Vector2(114, UiMetrics.TRAY.position.y + 37), hint, 8, UiKit.INK if (session.planner.gadget_id != "" or session.planner.flushing) else Color(1, 1, 1, 0.4), 150.0)
+		UiKit.paragraph(ci, Vector2(114, UiMetrics.TRAY.position.y + 37), hint, 8, UiKit.INK if (session.planner.gadget_id != "" or session.planner.flushing) else UiKit.DIM, 150.0)
 
 
 static func _hint(session: GameSession, hud: HudModel) -> String:
@@ -33,15 +33,15 @@ static func _gadget(ci: CanvasItem, session: GameSession, index: int, time: floa
 	var rect := UiMetrics.gadget_rect(index)
 	var hand := session.run.state.hand.gadgets
 	if index >= hand.size():
-		ci.draw_rect(rect, Color("#0D1526"))
-		ci.draw_rect(rect, Color("#1B2A44"), false, 1.0)
-		UiKit.text_in(ci, rect, "-", 8, Color("#2A3B5C"))
+		UiKit.well(ci, rect)
+		UiKit.text_in(ci, rect, "-", 8, UiKit.DIM)
 		return
 	var id := hand[index]
 	var armed := session.planner.gadget_id == id
 	var pulse := 0.6 + 0.4 * sin(time * 7.0)
-	UiKit.bevel(ci, rect, Color("#2563EB") if armed else Color("#1E3A5F"))
-	ci.draw_rect(rect, Color(UiKit.GOLD, pulse) if armed else UiKit.GOOD, false, 1.0)
+	UiKit.well(ci, rect, UiKit.ACTIVE_FILL if armed else UiKit.BRASS_DARK)
+	if armed:
+		ci.draw_rect(rect, Color(UiKit.GOLD, pulse), false, 1.0)
 	UiKit.bolt(ci, rect.position + Vector2(rect.size.x / 2.0, 11), 6.0, UiKit.GOLD if armed else UiKit.INK)
 	UiKit.text_in(ci, Rect2(rect.position + Vector2(0, rect.size.y - 15), Vector2(rect.size.x, 12)), DisplayNames.gadget_initials(id), 8, UiKit.INK)
 

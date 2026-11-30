@@ -42,7 +42,13 @@ const TEXT_PAIRS := [
 	[PARCHMENT_INK, PARCHMENT_DARK, "ink on shaded parchment"],
 	[PARCHMENT_INK, BRASS_LIGHT, "ink on polished brass"],
 	[PARCHMENT_INK, BRASS, "ink on brass"],
+	[INK, ACTIVE_FILL, "cream on an active (green) button"],
+	[DIM, GLASS, "muted label on glass"],
+	[INK, PANEL, "cream on the dialog panel"],
+	[DIM, PANEL, "muted label on the dialog panel"],
 ]
+
+const ACTIVE_FILL := Color("#1F5A4A")
 
 const DOT_COLOURS := {
 	1: Color("#A7F3D0"),
@@ -189,11 +195,85 @@ static func box(ci: CanvasItem, rect: Rect2, fill: Color, border: Color = Color(
 
 
 static func button(ci: CanvasItem, rect: Rect2, label: String, enabled: bool = true, active: bool = false, size: int = 9) -> void:
-	var fill := PANEL_EDGE if enabled else PANEL
+	_button_face(ci, rect, enabled, active)
+	text_in(ci, rect, label, size, _button_ink(enabled, active))
+
+
+static func _button_face(ci: CanvasItem, rect: Rect2, enabled: bool, active: bool) -> void:
+	var fill := BRASS if enabled else BRASS_SHADOW
 	if active:
-		fill = Color("#1D4ED8")
-	box(ci, rect, fill, GOOD if active else PANEL_EDGE)
-	text_in(ci, rect, label, size, INK if enabled else DIM)
+		fill = ACTIVE_FILL
+	bevel(ci, rect, fill, Color(1, 1, 1, 0.32) if enabled else Color(1, 1, 1, 0.08), Color(0, 0, 0, 0.45))
+	ci.draw_rect(rect, GOOD if active else (BRASS_DARK if enabled else BRASS_DARK.darkened(0.3)), false, 1.0)
+
+
+static func _button_ink(enabled: bool, active: bool) -> Color:
+	if active:
+		return INK
+	return PARCHMENT_INK if enabled else DIM
+
+
+## A weathered brass bezel round a glass inset. Used for gauges and wells.
+static func brass_frame(ci: CanvasItem, rect: Rect2, fill: Color = GLASS) -> void:
+	ci.draw_rect(rect, BRASS_SHADOW)
+	var bezel := rect.grow(-1)
+	ci.draw_rect(bezel, BRASS)
+	ci.draw_rect(Rect2(bezel.position, Vector2(bezel.size.x, 1)), BRASS_LIGHT)
+	ci.draw_rect(Rect2(bezel.position, Vector2(1, bezel.size.y)), BRASS_LIGHT)
+	ci.draw_rect(Rect2(bezel.position.x, bezel.end.y - 1, bezel.size.x, 1), BRASS_DARK)
+	ci.draw_rect(Rect2(bezel.end.x - 1, bezel.position.y, 1, bezel.size.y), BRASS_DARK)
+	ci.draw_rect(rect.grow(-3), fill)
+	_patina(ci, rect)
+
+
+## A thin brass-rimmed glass recess for small slots (backpack, batteries, gadgets).
+static func well(ci: CanvasItem, rect: Rect2, fill: Color = GLASS) -> void:
+	ci.draw_rect(rect, BRASS_DARK)
+	ci.draw_rect(rect.grow(-1), fill)
+	ci.draw_rect(Rect2(rect.position.x + 1, rect.position.y + 1, rect.size.x - 2, 1), Color(0, 0, 0, 0.5))
+	ci.draw_rect(Rect2(rect.position.x + 1, rect.end.y - 1, rect.size.x - 2, 1), BRASS.darkened(0.1))
+
+
+## A full-width brass plate (HUD, tray, conveyor): dark brass with a bright rim on the
+## edge that faces the trench and a rivet at each end.
+static func plate(ci: CanvasItem, rect: Rect2, rim_below: bool = true) -> void:
+	ci.draw_rect(rect, BRASS_SHADOW)
+	var edge_y := rect.end.y - 3.0 if rim_below else rect.position.y
+	ci.draw_rect(Rect2(rect.position.x, edge_y, rect.size.x, 3), BRASS)
+	ci.draw_rect(Rect2(rect.position.x, edge_y if rim_below else edge_y + 2, rect.size.x, 1), BRASS_LIGHT if rim_below else BRASS_DARK)
+	ci.draw_rect(Rect2(rect.position.x, edge_y + (2 if rim_below else 0), rect.size.x, 1), BRASS_DARK if rim_below else BRASS_LIGHT)
+	var y := edge_y + 1.5
+	rivet(ci, Vector2(rect.position.x + 3, y))
+	rivet(ci, Vector2(rect.end.x - 3, y))
+	_patina(ci, Rect2(rect.position.x, edge_y, rect.size.x, 3))
+
+
+static func rivet(ci: CanvasItem, centre: Vector2) -> void:
+	ci.draw_rect(Rect2(centre - Vector2(1, 1), Vector2(2, 2)), BRASS_LIGHT)
+	ci.draw_rect(Rect2(centre + Vector2(0, 0), Vector2(1, 1)), BRASS_SHADOW)
+
+
+## A parchment card or label: aged paper with stained speckles, a shaded foot and a
+## thin brass rim. Ink on it is PARCHMENT_INK.
+static func parchment(ci: CanvasItem, rect: Rect2, rim: Color = BRASS_DARK) -> void:
+	ci.draw_rect(rect, PARCHMENT)
+	ci.draw_rect(Rect2(rect.position.x, rect.end.y - 3, rect.size.x, 3), PARCHMENT_DARK)
+	var seed_value := int(rect.position.x * 7.0 + rect.position.y * 13.0)
+	var count := clampi(int(rect.size.x * rect.size.y / 90.0), 4, 40)
+	for i in count:
+		var x := rect.position.x + 2.0 + noise(seed_value + i * 3) * (rect.size.x - 4.0)
+		var y := rect.position.y + 2.0 + noise(seed_value + i * 5 + 1) * (rect.size.y - 4.0)
+		ci.draw_rect(Rect2(floorf(x), floorf(y), 1, 1), Color(PARCHMENT_STAIN, 0.7))
+	ci.draw_rect(rect, rim, false, 1.0)
+	ci.draw_rect(Rect2(rect.position.x + 1, rect.position.y + 1, rect.size.x - 2, 1), Color(1, 1, 1, 0.35))
+
+
+static func _patina(ci: CanvasItem, rect: Rect2) -> void:
+	var seed_value := int(rect.position.x * 5.0 + rect.position.y * 11.0)
+	for i in 5:
+		var x := rect.position.x + 1.0 + noise(seed_value + i) * (rect.size.x - 2.0)
+		var edge_y := rect.position.y + 1.0 if i % 2 == 0 else rect.end.y - 2.0
+		ci.draw_rect(Rect2(floorf(x), edge_y, 1, 1), Color(VERDIGRIS, 0.8) if i % 3 == 0 else Color(BRASS_SHADOW, 0.55))
 
 
 ## A flat pixel-art panel: fill with a light top-left edge and a dark bottom-right edge.
@@ -279,14 +359,13 @@ static func star_label_right(ci: CanvasItem, right_x: float, baseline_y: float, 
 	text(ci, Vector2(right_x - width, baseline_y), label, size, colour)
 
 
-## A button whose label is followed by a lightning bolt (batteries).
+## A button whose label is followed by a lightning bolt (batteries); the figure is set
+## in the sans-serif number face.
 static func bolt_button(ci: CanvasItem, rect: Rect2, label: String, enabled: bool = true, active: bool = false, size: int = 9) -> void:
-	var fill := PANEL_EDGE if enabled else PANEL
-	if active:
-		fill = Color("#1D4ED8")
-	box(ci, rect, fill, GOOD if active else PANEL_EDGE)
-	var width := text_width(label, size)
+	_button_face(ci, rect, enabled, active)
+	var figure := size + 2
+	var width := number_width(label, figure)
 	var left := rect.position.x + (rect.size.x - width - size) / 2.0
-	var baseline := rect.position.y + rect.size.y / 2.0 + size * 0.36
-	text(ci, Vector2(left, baseline), label, size, INK if enabled else DIM)
-	bolt(ci, Vector2(left + width + size * 0.55, rect.position.y + rect.size.y / 2.0), size * 0.5, GOLD)
+	var baseline := rect.position.y + rect.size.y / 2.0 + figure * 0.36
+	number(ci, Vector2(left, baseline), label, figure, _button_ink(enabled, active))
+	bolt(ci, Vector2(left + width + size * 0.55, rect.position.y + rect.size.y / 2.0), size * 0.5, GOLD if (active or not enabled) else BRASS_SHADOW)

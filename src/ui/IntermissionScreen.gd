@@ -58,21 +58,26 @@ func _draw() -> void:
 		_draft(summary)
 	else:
 		_ruin_note(surfaced)
-		UiKit.bevel(self, UiMetrics.continue_rect(), Color("#1D4ED8"), Color(1, 1, 1, 0.4), Color(0, 0, 0, 0.4))
-		UiKit.text_in(self, UiMetrics.continue_rect(), "NEXT DIVE >>", 12, UiKit.INK)
+		UiKit.button(self, UiMetrics.continue_rect(), "NEXT DIVE >>", true, false, 12)
 
 
 func _progress(state: RunState) -> void:
 	var bar := Rect2(10, 76, 250, 16)
-	UiKit.box(self, bar, Color("#050A14"), UiKit.PANEL_EDGE)
+	UiKit.brass_frame(self, bar)
 	var share := clampf(float(state.research_points) / maxf(state.level.quota, 1.0), 0.0, 1.0)
-	draw_rect(Rect2(bar.position + Vector2(2, 2), Vector2((bar.size.x - 4.0) * share, bar.size.y - 4.0)), UiKit.GOLD)
-	UiKit.text(self, bar.position + Vector2(5, 12), "RP %d/%d" % [state.research_points, state.level.quota], 8, Color(0, 0, 0, 0.7))
-	UiKit.text(self, bar.position + Vector2(4, 11), "RP %d/%d" % [state.research_points, state.level.quota], 8, UiKit.INK)
+	draw_rect(Rect2(bar.position + Vector2(3, 3), Vector2((bar.size.x - 6.0) * share, bar.size.y - 6.0)), UiKit.GOLD)
+	var figure := "%d/%d" % [state.research_points, state.level.quota]
+	var tag := UiKit.text_width("RP", 8) + 3.0
+	var plate := Rect2(bar.position + Vector2(3, 3), Vector2(tag + UiKit.number_width(figure, 10) + 7, bar.size.y - 6))
+	draw_rect(plate, Color(UiKit.GLASS, 0.85))
+	UiKit.text(self, plate.position + Vector2(2, 8), "RP", 8, UiKit.DIM)
+	UiKit.number(self, plate.position + Vector2(2 + tag, 8), figure, 10, UiKit.INK)
 	var left := session.run.dives_left()
-	UiKit.text(self, Vector2(10, 104), "%d DIVE%s LEFT" % [left, "" if left == 1 else "S"], 8, UiKit.DIM)
+	UiKit.number(self, Vector2(10, 105), "%d" % left, 11, UiKit.INK)
+	UiKit.text(self, Vector2(10 + UiKit.number_width("%d" % left, 11) + 4, 104), "DIVE%s LEFT" % ("" if left == 1 else "S"), 8, UiKit.DIM)
 	for i in state.level.dives:
-		draw_circle(Vector2(256 - i * 10, 101), 3.0, UiKit.GOOD if i < left else UiKit.PANEL_EDGE)
+		draw_circle(Vector2(256 - i * 10, 101), 3.5, UiKit.BRASS_SHADOW)
+		draw_circle(Vector2(256 - i * 10, 101), 2.5, UiKit.GOOD if i < left else UiKit.BRASS_DARK)
 
 
 func _draft(summary: GameSession.DiveSummary) -> void:
@@ -85,8 +90,9 @@ func _draft(summary: GameSession.DiveSummary) -> void:
 		var rect := UiMetrics.reward_rect(i)
 		rect.position.y += (1.0 - eased) * 24.0
 		var alpha := eased
-		UiKit.bevel(self, rect, Color(Color("#16294A"), alpha), Color(1, 1, 1, 0.14 * alpha), Color(0, 0, 0, 0.4 * alpha))
-		draw_rect(rect, Color(UiKit.GOOD, alpha), false, 1.0)
+		UiKit.brass_frame(self, rect, UiKit.BRASS_SHADOW)
+		if alpha < 1.0:
+			draw_rect(rect, Color(0, 0, 0, 1.0 - alpha))
 		RewardArt.paint(self, session.run.draft[i], rect.position + Vector2(24, rect.size.y / 2.0), _time)
 		UiKit.text(self, rect.position + Vector2(46, 22), rows[i].title.to_upper(), 8, Color(UiKit.INK, alpha))
 		UiKit.paragraph(self, rect.position + Vector2(46, 35), rows[i].detail.to_upper(), 8, Color(UiKit.DIM, alpha), rect.size.x - 54.0)

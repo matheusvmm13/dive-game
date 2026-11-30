@@ -6,11 +6,12 @@ extends RefCounted
 ## CONFIRM and cancel buttons on the conveyor rail once a turn is ready.
 
 const STRIP_HEIGHT := 14.0
+const CHIP_SIZE := 9
 const TONES := {
-	PreviewSummary.GOOD: Color("#2DD4BF"),
-	PreviewSummary.WARN: Color("#FBBF24"),
-	PreviewSummary.BAD: Color("#F05252"),
-	PreviewSummary.INFO: Color("#7FA8D8"),
+	PreviewSummary.GOOD: UiKit.GOOD,
+	PreviewSummary.WARN: UiKit.WARN,
+	PreviewSummary.BAD: UiKit.BAD,
+	PreviewSummary.INFO: Color("#9CC4E8"),
 }
 
 
@@ -18,7 +19,8 @@ const TONES := {
 static func paint_strip(ci: CanvasItem, session: GameSession) -> void:
 	var planner := session.planner
 	var strip := Rect2(0, UiMetrics.TRENCH.end.y - STRIP_HEIGHT, 270, STRIP_HEIGHT)
-	ci.draw_rect(strip, Color(0.02, 0.04, 0.09, 0.82))
+	ci.draw_rect(strip, Color(UiKit.BRASS_SHADOW, 0.92))
+	ci.draw_rect(Rect2(strip.position, Vector2(strip.size.x, 1)), UiKit.BRASS)
 	var report := planner.preview()
 	if report != null:
 		_chips(ci, strip, PreviewSummary.chips(session.resolver(), report, planner.previewed_action()))
@@ -32,23 +34,25 @@ static func paint_buttons(ci: CanvasItem, session: GameSession, time: float) -> 
 	if planner.is_confirmable():
 		var pulse := 0.75 + 0.25 * sin(time * 6.0)
 		var rect := UiMetrics.confirm_rect()
-		UiKit.bevel(ci, rect, Color(0.18, 0.83, 0.75, pulse), Color(1, 1, 1, 0.5), Color(0, 0, 0, 0.35))
-		UiKit.text_in(ci, rect, "CONFIRM", 8, Color("#042F2E"))
+		UiKit.bevel(ci, rect, Color(UiKit.GOOD, pulse), Color(1, 1, 1, 0.5), Color(0, 0, 0, 0.35))
+		ci.draw_rect(rect, UiKit.BRASS_SHADOW, false, 1.0)
+		UiKit.text_in(ci, rect, "CONFIRM", 8, UiKit.PARCHMENT_INK)
 	if planner.has_selection():
 		var cancel := UiMetrics.cancel_rect()
-		UiKit.bevel(ci, cancel, Color("#7F1D1D"), Color(1, 1, 1, 0.3), Color(0, 0, 0, 0.4))
+		UiKit.bevel(ci, cancel, Color("#8A2A20"), Color(1, 1, 1, 0.3), Color(0, 0, 0, 0.4))
+		ci.draw_rect(cancel, UiKit.BRASS_LIGHT, false, 1.0)
 		UiKit.cross(ci, cancel, UiKit.INK)
 
 
 static func _chips(ci: CanvasItem, strip: Rect2, chips: Array[PreviewSummary.Chip]) -> void:
 	var total := 0.0
 	for chip in chips:
-		total += UiKit.text_width(chip.text, 8) + 10.0
+		total += UiKit.number_width(chip.text, CHIP_SIZE) + 10.0
 	var x := strip.position.x + (strip.size.x - total + 4.0) / 2.0
 	for chip in chips:
-		var width := UiKit.text_width(chip.text, 8) + 6.0
+		var width := UiKit.number_width(chip.text, CHIP_SIZE) + 6.0
 		var rect := Rect2(x, strip.position.y + 2, width, strip.size.y - 4)
-		ci.draw_rect(rect, Color(TONES[chip.tone], 0.22))
+		ci.draw_rect(rect, Color(UiKit.GLASS, 0.9))
 		ci.draw_rect(rect, TONES[chip.tone], false, 1.0)
-		UiKit.text_in(ci, rect, chip.text, 8, TONES[chip.tone].lightened(0.35))
+		UiKit.number_in(ci, rect, chip.text, CHIP_SIZE, TONES[chip.tone].lightened(0.2))
 		x += width + 4.0
