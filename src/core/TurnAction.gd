@@ -18,6 +18,10 @@ var spaces: int = 0
 var pick_up: bool = true
 var drop_index: int = -1
 
+## Lane to take at a fork before the card is played (-1: keep the current route).
+var fork_index: int = -1
+var fork_lane: int = 0
+
 var gadget_id: String = ""
 var gadget_slot: int = 0
 var gadget_treasure: int = -1
@@ -82,6 +86,13 @@ func using_gadget(id: String, target_slot: int = 0, treasure_index: int = -1, ti
 	gadget_slot = target_slot
 	gadget_treasure = treasure_index
 	gadget_tile = tile_depth
+	return self
+
+
+## Switches to `lane` of fork `fork` first; returns self so it chains.
+func choosing_lane(fork: int, lane: int) -> TurnAction:
+	fork_index = fork
+	fork_lane = lane
 	return self
 
 

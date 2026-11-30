@@ -9,8 +9,11 @@ var is_ruin_stack: bool = false
 var empty_sand: bool = false
 var has_coral: bool = false
 var has_vent: bool = false
-## 0 = no current, otherwise Direction.DOWN or Direction.UP. Always pushes 1 tile.
+## 0 = no current, otherwise Direction.DOWN or Direction.UP.
 var current_dir: int = 0
+## Tiles a current pushes at turn end. Locked rules and generated trenches use 1;
+## only the scripted teaching levels place a 2.
+var current_strength: int = 1
 ## A gadget flipped this current; it flips back when the next dive starts.
 var current_flipped: bool = false
 ## Sonar showed this tile's exact points. A stack is always face-up.
@@ -41,9 +44,10 @@ static func vent() -> TrenchTile:
 	return tile
 
 
-static func current(direction: int) -> TrenchTile:
+static func current(direction: int, strength: int = 1) -> TrenchTile:
 	var tile := TrenchTile.new()
 	tile.current_dir = direction
+	tile.current_strength = strength
 	return tile
 
 
@@ -130,6 +134,7 @@ func clone() -> TrenchTile:
 	copy.has_coral = has_coral
 	copy.has_vent = has_vent
 	copy.current_dir = current_dir
+	copy.current_strength = current_strength
 	copy.current_flipped = current_flipped
 	copy.revealed = revealed
 	for treasure in treasures:

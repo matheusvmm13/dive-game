@@ -158,3 +158,69 @@ func test_a_push_onto_a_vent_triggers_it():
 	tr.o2 = 10
 	tr.resolve_tiles()
 	assert_eq(tr.o2, 12)
+
+
+# --- strength-2 currents (teaching levels) -------------------------------------------
+
+func _strong(spec: String, depth: int, strength: int = 2) -> TurnResolver:
+	var tr := _dive(spec, depth)
+	for tile in tr.trench.tiles:
+		if tile.has_current():
+			tile.current_strength = strength
+	return tr
+
+
+func test_a_current_pushes_one_tile_by_default():
+	assert_eq(TrenchTile.current(Direction.DOWN).current_strength, 1)
+
+
+func test_a_strength_two_current_pushes_two_tiles():
+	var tr := _strong("..>.....", 3)
+	tr.depth = 3
+	tr.trench.tile_at(3).current_strength = 2
+	assert_eq(tr.resolve_tiles(), Direction.DOWN)
+	assert_eq(tr.depth, 5)
+
+
+func test_a_strong_push_stops_before_coral_and_at_the_trench_end():
+	var blocked := _strong("..>c...", 3)
+	blocked.resolve_tiles()
+	assert_eq(blocked.depth, 3, "coral right behind the current: no push")
+	var coral_second := _strong("..>.c..", 3)
+	coral_second.resolve_tiles()
+	assert_eq(coral_second.depth, 4, "one tile, then the coral stops it")
+	var end := _strong("..>.", 3)
+	end.resolve_tiles()
+	assert_eq(end.depth, 4)
+
+
+func test_a_strong_current_can_carry_the_diver_up_to_the_submarine():
+	var tr := _strong("<...", 1)
+	tr.resolve_tiles()
+	assert_eq(tr.depth, 0)
+	assert_true(tr.extracted)
+
+
+func test_a_strong_push_triggers_a_vent_it_passes_over():
+	var tr := _strong("..>v.", 3)
+	tr.o2 = 10
+	tr.resolve_tiles()
+	assert_eq(tr.depth, 5)
+	assert_eq(tr.o2, 12)
+
+
+func test_the_push_distance_is_reported_for_the_turn():
+	var tr := _strong("..>.....", 3)
+	tr.depth = 2
+	tr.begin_turn()
+	var report := TurnMachine.simulate(tr, TurnAction.propellers(5, 0, Direction.DOWN, 1))
+	assert_eq(report.depth_after_action, 3)
+	assert_eq(report.pushed_by_current, 2)
+	assert_eq(report.depth, 5)
+
+
+func test_a_flipped_strong_current_keeps_its_strength():
+	var tile := TrenchTile.current(Direction.DOWN, 2)
+	tile.flip_current()
+	assert_eq([tile.current_dir, tile.current_strength], [Direction.UP, 2])
+	assert_eq(tile.clone().current_strength, 2)

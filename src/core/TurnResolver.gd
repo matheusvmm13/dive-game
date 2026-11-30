@@ -54,7 +54,7 @@ func max_o2() -> int:
 func start_dive() -> void:
 	for treasure in carried:
 		treasure.reset_dive_effects()
-	for tile in trench.tiles:
+	for tile in trench.all_tiles():
 		tile.restore_current()
 		for treasure in tile.treasures:
 			treasure.reset_dive_effects()
@@ -211,22 +211,43 @@ func _trigger_vent() -> void:
 
 # --- step 5: tile triggers --------------------------------------------------------
 
-## Resolves end-of-turn terrain. An Ocean Current pushes one tile (never chaining,
-## never through coral or past the trench). Returns the push direction, or 0.
+## Resolves end-of-turn terrain. An Ocean Current pushes the diver one tile at a time
+## up to its strength (1 in normal play), never chaining into the next current and
+## stopping before coral or the trench ends. Returns the push direction, or 0.
 func resolve_tiles() -> int:
 	if is_over():
 		return 0
 	var tile := current_tile()
 	if tile == null or not tile.has_current():
 		return 0
-	var next := depth + tile.current_dir
-	if next < 0 or next > trench.length():
-		return 0
-	var target := trench.tile_at(next)
-	if target != null and target.has_coral:
-		return 0
-	walk(tile.current_dir, 1)
-	return tile.current_dir
+	var direction := tile.current_dir
+	var pushed := false
+	for _step in tile.current_strength:
+		var next := depth + direction
+		if next < 0 or next > trench.length():
+			break
+		var target := trench.tile_at(next)
+		if target != null and target.has_coral:
+			break
+		walk(direction, 1)
+		pushed = true
+		if extracted:
+			break
+	return direction if pushed else 0
+
+
+## Picks a lane of a fork. Allowed until the diver is inside the fork; keeping the
+## lane already in use is always fine.
+func choose_lane(fork_index: int, lane: int) -> bool:
+	var forks := trench.forks()
+	if fork_index < 0 or fork_index >= forks.size() or lane < 0 or lane > 1:
+		return false
+	var info := forks[fork_index]
+	if info.chosen == lane:
+		return true
+	if depth >= info.start or info.lane_length(lane) == 0:
+		return false
+	return trench.choose_lane(fork_index, lane)
 
 
 # --- shared card helpers ----------------------------------------------------------

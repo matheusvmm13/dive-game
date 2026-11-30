@@ -50,6 +50,11 @@ static func _phases(dive: TurnResolver, action: TurnAction, report: TurnReport) 
 		_refuse(report, TurnReport.REASON_GADGET)
 		return
 
+	# Lane choice at a fork (part of where this turn's movement goes).
+	if action.fork_index >= 0 and not dive.choose_lane(action.fork_index, action.fork_lane):
+		_refuse(report, TurnReport.REASON_TARGET)
+		return
+
 	# Steps 3 and 4: card or flush, then the belt shift.
 	if not _play(dive, action, report):
 		return
@@ -59,7 +64,8 @@ static func _phases(dive: TurnResolver, action: TurnAction, report: TurnReport) 
 		return
 
 	# Step 5: tile triggers.
-	report.pushed_by_current = absi(dive.resolve_tiles())
+	dive.resolve_tiles()
+	report.pushed_by_current = absi(dive.depth - report.depth_after_action)
 	if dive.extracted:
 		_finish(dive, report)
 		return

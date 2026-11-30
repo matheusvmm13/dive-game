@@ -20,6 +20,9 @@ const DEFAULT_ORDER: Array[String] = [
 ## always starts from DEFAULT_ORDER.
 const TUTORIAL_ORDER: Array[String] = [ID_REBREATHER, ID_SALVAGE, ID_PROPELLERS]
 
+## Second teaching level: Sonar clicks onto Slot 4.
+const TUTORIAL_ORDER_SONAR: Array[String] = [ID_REBREATHER, ID_SALVAGE, ID_PROPELLERS, ID_SONAR]
+
 ## Only the card in Slot 5 can be flushed; a shorter belt has nothing to flush.
 const FLUSH_SLOT := 5
 
