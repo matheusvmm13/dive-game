@@ -17,6 +17,18 @@ func add_fork(left: Array[TrenchTile], right: Array[TrenchTile]) -> void:
 	segments.append(ForkBlock.new(left, right))
 
 
+## Blackout loot goes into stack tiles appended below the last row (TrenchEnd).
+## Any stack already there is merged in and re-sorted so the best loot sits on
+## top, with at most RUIN_STACK_CAPACITY treasures per tile.
+func deposit_ruin_stack(loot: Array[Treasure]) -> void:
+	var pile: Array[Treasure] = loot.duplicate()
+	while not segments.is_empty() and segments.back() is TrenchTile and segments.back().is_ruin_stack:
+		pile.append_array(segments.pop_back().treasures)
+	pile.sort_custom(func(a: Treasure, b: Treasure): return a.points > b.points)
+	for start in range(0, pile.size(), TrenchTile.RUIN_STACK_CAPACITY):
+		segments.append(TrenchTile.ruin_stack(pile.slice(start, start + TrenchTile.RUIN_STACK_CAPACITY)))
+
+
 func fork_count() -> int:
 	var count := 0
 	for segment in segments:

@@ -1,6 +1,8 @@
 class_name TrenchTile
 extends RefCounted
 
+const RUIN_STACK_CAPACITY := 3
+
 ## One row of the trench. A tile holds at most one terrain feature.
 
 ## 0 = no current, otherwise Direction.DOWN or Direction.UP.
@@ -14,6 +16,9 @@ var vent_dormant: bool = false
 
 ## Treasure lying on the tile. A mystery tile holds one; dropped loot can add more.
 var treasures: Array[Treasure] = []
+## Abyssal Ruin Stack: dropped treasure, face-up, highest value first.
+var is_ruin_stack: bool = false
+
 ## Treasure already taken. Plain empty tiles vanish in the next collapse.
 var empty_sand: bool = false
 
@@ -31,6 +36,14 @@ static func empty() -> TrenchTile:
 static func with_treasure(treasure: Treasure) -> TrenchTile:
 	var tile := TrenchTile.new()
 	tile.treasures.append(treasure)
+	return tile
+
+
+static func ruin_stack(loot: Array[Treasure]) -> TrenchTile:
+	var tile := TrenchTile.new()
+	tile.is_ruin_stack = true
+	for treasure in loot:
+		tile.put(treasure)
 	return tile
 
 
@@ -55,19 +68,25 @@ func top_treasure() -> Treasure:
 	return treasures[0] if not treasures.is_empty() else null
 
 
-func can_accept_drop(_count: int) -> bool:
+func can_accept_drop(count: int) -> bool:
+	if is_ruin_stack:
+		return treasures.size() + count <= RUIN_STACK_CAPACITY
 	return treasures.is_empty()
 
 
+## An emptied Ruin Stack turns back into Empty Sand.
 func take(treasure: Treasure) -> void:
 	treasures.erase(treasure)
 	if treasures.is_empty():
+		is_ruin_stack = false
 		empty_sand = true
 
 
 func put(treasure: Treasure) -> void:
 	treasures.append(treasure)
 	empty_sand = false
+	if is_ruin_stack:
+		treasures.sort_custom(func(a: Treasure, b: Treasure): return a.points > b.points)
 
 
 ## Vents never collapse; a current tile is terrain, not Empty Sand.
