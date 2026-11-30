@@ -114,6 +114,8 @@ static func _figure_size(inner: Rect2) -> int:
 static func _figures(ci: CanvasItem, inner: Rect2, model: LedgerModel) -> void:
 	var size := _figure_size(inner)
 	var label := model.label
+	if model.shown_banked >= 0.0:
+		label = LedgerModel.label_for(roundi(model.shown_banked), model.ghost_known, model.unknown_count, model.quota)
 	var width := UiKit.number_width(label, size)
 	var baseline := inner.position.y + inner.size.y / 2.0 + size * 0.36
 	UiKit.number_outlined(ci, Vector2(inner.position.x + (inner.size.x - width) / 2.0, baseline), label, size, UiKit.INK, OUTLINE)
