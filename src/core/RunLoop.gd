@@ -8,9 +8,10 @@ var state := RunState.new()
 var resolver := TurnResolver.new()
 
 
-func _init(trench: TrenchGraph) -> void:
+func _init(trench: TrenchGraph, gadget_seed: int = 0) -> void:
 	resolver.run = state
 	resolver.set_trench(trench)
+	GadgetDeck.new(gadget_seed).attach(resolver)
 
 
 func is_complete() -> bool:

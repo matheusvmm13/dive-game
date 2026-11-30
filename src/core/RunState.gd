@@ -13,6 +13,7 @@ var dive_active: bool = false
 ## Only upgraded cards are stored: card id -> level. Everything else is level I.
 var card_levels: Dictionary = {}
 var gear: Array[String] = []
+var hand := GadgetHand.new()
 
 
 func level_of(card_id: String) -> int:
