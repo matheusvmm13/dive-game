@@ -24,6 +24,12 @@ var last_dive_warning: bool = false
 var quota_met_stamp: bool = false
 var label: String = ""
 
+## While a Confirm slam plays: the gold to draw (instead of `banked`), the flash and
+## how far the QUOTA MET stamp has landed. -1 / 0 / -1 when no slam is on screen.
+var shown_banked: float = -1.0
+var snap_flash: float = 0.0
+var snap_stamp: float = -1.0
+
 var has_ghost: bool:
 	get:
 		return ghost_max > 0
@@ -90,8 +96,29 @@ static func label_for(banked_points: int, known_points: int, unknown: int, quota
 	return "%s/%d" % [gold, quota_points]
 
 
+## Draws this model through a frame of the Confirm slam.
+func with_snap(frame: LedgerSnap.Frame) -> LedgerModel:
+	shown_banked = frame.points
+	snap_flash = frame.flash
+	snap_stamp = frame.stamp
+	return self
+
+
+## The gold as drawn: the slam's value while one plays, else what is banked.
+func gold_points() -> float:
+	return shown_banked if shown_banked >= 0.0 else float(banked)
+
+
+## 0 to 1: the QUOTA MET stamp. During a slam it lands with the animation; otherwise
+## it is simply on the bar for the level that met the quota.
+func stamp_alpha() -> float:
+	if snap_stamp >= 0.0:
+		return snap_stamp if quota_met_stamp else 0.0
+	return 1.0 if quota_met_stamp else 0.0
+
+
 func gold_share() -> float:
-	return _share(banked)
+	return _share(gold_points())
 
 
 ## Where the ghost is certain to reach (gold plus the lowest the carried relics can be).
@@ -104,8 +131,8 @@ func ghost_share() -> float:
 	return _share(banked + ghost_max)
 
 
-func _share(points: int) -> float:
-	return clampf(float(points) / maxf(quota, 1.0), 0.0, 1.0)
+func _share(points: float) -> float:
+	return clampf(points / maxf(quota, 1.0), 0.0, 1.0)
 
 
 static func _base(session: GameSession) -> LedgerModel:

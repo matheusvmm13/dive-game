@@ -172,7 +172,7 @@ static func gadget_tray_rect() -> Rect2:
 
 ## The oxygen gauge in the HUD.
 static func o2_bar_rect() -> Rect2:
-	return Rect2(8, 20, 254, 14)
+	return Rect2(6, 17, 258, 14)
 
 
 ## A conveyor card plus the lift it gets when selected, with a little margin.

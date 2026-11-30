@@ -105,6 +105,13 @@ static func number_font() -> Font:
 	return _numbers
 
 
+## A figure with a one-pixel dark outline, so it stays readable over any fill behind it.
+static func number_outlined(ci: CanvasItem, pos: Vector2, label: String, size: int, colour: Color, outline: Color) -> void:
+	for offset in [Vector2(-1, 0), Vector2(1, 0), Vector2(0, -1), Vector2(0, 1)]:
+		number(ci, pos + offset, label, size, outline)
+	number(ci, pos, label, size, colour)
+
+
 static func number_width(label: String, size: int) -> float:
 	return number_font().get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
 
@@ -224,6 +231,20 @@ static func brass_frame(ci: CanvasItem, rect: Rect2, fill: Color = GLASS) -> voi
 	ci.draw_rect(Rect2(bezel.end.x - 1, bezel.position.y, 1, bezel.size.y), BRASS_DARK)
 	ci.draw_rect(rect.grow(-3), fill)
 	_patina(ci, rect)
+
+
+## A slim brass tube: dark outline, a bright-topped brass bezel, glass inside. Returns
+## the glass rectangle to draw the fill in.
+static func tube_frame(ci: CanvasItem, rect: Rect2, fill: Color = GLASS) -> Rect2:
+	ci.draw_rect(rect, BRASS_SHADOW)
+	var bezel := rect.grow(-1)
+	ci.draw_rect(bezel, BRASS)
+	ci.draw_rect(Rect2(bezel.position, Vector2(bezel.size.x, 1)), BRASS_LIGHT)
+	ci.draw_rect(Rect2(bezel.position.x, bezel.end.y - 1, bezel.size.x, 1), BRASS_DARK)
+	var inner := rect.grow(-2)
+	ci.draw_rect(inner, fill)
+	ci.draw_rect(Rect2(inner.position, Vector2(inner.size.x, 1)), Color(1, 1, 1, 0.1))
+	return inner
 
 
 ## A thin brass-rimmed glass recess for small slots (backpack, batteries, gadgets).
