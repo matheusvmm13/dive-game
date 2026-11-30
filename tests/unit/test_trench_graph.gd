@@ -102,3 +102,11 @@ func test_reactivate_vents_reaches_vents_inside_fork_lanes():
 	var g := Factory.with_fork(1, left, Factory.tiles(1), 1)
 	g.reactivate_vents()
 	assert_false(vent.vent_dormant)
+
+
+func test_all_tiles_say_which_lane_each_tile_is_in():
+	var g := Factory.with_fork(1, Factory.tiles(1), Factory.tiles(1), 1)
+	var lanes := []
+	for entry in g.all_tiles([]):
+		lanes.append(entry.lane)
+	assert_eq(lanes, [TrenchGraph.SINGLE_FILE, ForkBlock.LEFT, ForkBlock.RIGHT, TrenchGraph.SINGLE_FILE])

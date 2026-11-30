@@ -116,9 +116,11 @@ func take(treasure: Treasure) -> void:
 		empty_sand = true
 
 
+## Dropped loot lies face-up.
 func put(treasure: Treasure) -> void:
 	treasures.append(treasure)
 	empty_sand = false
+	revealed = true
 	if is_ruin_stack:
 		treasures.sort_custom(func(a: Treasure, b: Treasure): return a.points > b.points)
 

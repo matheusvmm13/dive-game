@@ -6,16 +6,22 @@ extends RefCounted
 ## takes; depth 0 is the submarine and has no tile. Lane choices are indexed by
 ## fork order and default to the left lane.
 
+## `TileAt.lane` for tiles that are not in a fork (otherwise ForkBlock.LEFT / RIGHT).
+const SINGLE_FILE := -1
+
+
 ## A tile with the depth it has along its own route.
 class TileAt:
 	var depth: int
 	var order: int
 	var tile: TrenchTile
+	var lane: int
 
-	func _init(tile_depth: int, tile_order: int, tile_ref: TrenchTile) -> void:
+	func _init(tile_depth: int, tile_order: int, tile_ref: TrenchTile, tile_lane: int) -> void:
 		depth = tile_depth
 		order = tile_order
 		tile = tile_ref
+		lane = tile_lane
 
 
 var segments: Array = []
@@ -93,14 +99,15 @@ func all_tiles(lane_choices: Array[int]) -> Array[TileAt]:
 	var fork_index := 0
 	for segment in segments:
 		if segment is ForkBlock:
-			for lane_tiles in [segment.left, segment.right]:
+			for lane in [ForkBlock.LEFT, ForkBlock.RIGHT]:
+				var lane_tiles: Array[TrenchTile] = segment.lane(lane)
 				for i in lane_tiles.size():
-					found.append(TileAt.new(depth + 1 + i, found.size(), lane_tiles[i]))
+					found.append(TileAt.new(depth + 1 + i, found.size(), lane_tiles[i], lane))
 			depth += segment.lane(_lane_for(lane_choices, fork_index)).size()
 			fork_index += 1
 		else:
 			depth += 1
-			found.append(TileAt.new(depth, found.size(), segment))
+			found.append(TileAt.new(depth, found.size(), segment, SINGLE_FILE))
 	found.sort_custom(func(a: TileAt, b: TileAt): return a.depth < b.depth or (a.depth == b.depth and a.order < b.order))
 	return found
 

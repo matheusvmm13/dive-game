@@ -98,3 +98,13 @@ func test_drop_only_accepts_treasures_actually_carried():
 func test_salvage_with_no_grab_and_nothing_to_drop_is_illegal():
 	var tr := _resolver_on_loot(null)
 	assert_false(tr.play_salvage(3, 0, false))
+
+
+func test_dropped_loot_lies_face_up_and_is_not_a_hidden_mystery_tile():
+	var tr := _resolver_on_loot(null)
+	var haul := Factory.weighted(1)
+	tr.set_carried(haul)
+	assert_true(tr.play_salvage(3, 0, false, haul))
+	var tile := tr.trench.tile_at(5, tr.lane_choices)
+	assert_true(tile.revealed)
+	assert_false(tile.is_unrevealed_mystery())
