@@ -163,6 +163,29 @@ func current_tile() -> TrenchTile:
 	return trench.tile_at(depth)
 
 
+func adjacent_tiles() -> Array[TrenchTile]:
+	var tiles: Array[TrenchTile] = []
+	for neighbour in [depth - 1, depth + 1]:
+		var tile := trench.tile_at(neighbour)
+		if tile != null:
+			tiles.append(tile)
+	return tiles
+
+
+# --- gadgets (step 2) --------------------------------------------------------------
+
+## Plays a held gadget: one per turn, never once the dive is over. A refused use
+## burns nothing and does not count as the turn's gadget.
+func use_gadget(gadget_id: String, target: GadgetTarget) -> bool:
+	if is_over() or gadget_used_this_turn or not run.hand.has(gadget_id):
+		return false
+	if not Gadgets.use(self, gadget_id, target):
+		return false
+	run.hand.remove(gadget_id)
+	gadget_used_this_turn = true
+	return true
+
+
 # --- movement ---------------------------------------------------------------------
 
 func plan_walk(direction: int, points: int) -> WalkPlan:
