@@ -127,3 +127,19 @@ func put(treasure: Treasure) -> void:
 func vanishes_on_collapse() -> bool:
 	return empty_sand and treasures.is_empty() and not has_vent and not has_current() \
 		and not has_gadget_cache
+
+
+func clone() -> TrenchTile:
+	var copy := TrenchTile.new()
+	copy.current_dir = current_dir
+	copy.current_strength = current_strength
+	copy.current_flipped = current_flipped
+	copy.has_gadget_cache = has_gadget_cache
+	copy.has_vent = has_vent
+	copy.vent_dormant = vent_dormant
+	copy.is_ruin_stack = is_ruin_stack
+	copy.revealed = revealed
+	copy.empty_sand = empty_sand
+	for treasure in treasures:
+		copy.treasures.append(treasure.clone())
+	return copy

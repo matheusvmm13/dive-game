@@ -41,6 +41,30 @@ func deposit_ruin_stack(loot: Array[Treasure]) -> void:
 		segments.append(TrenchTile.ruin_stack(pile.slice(start, start + TrenchTile.RUIN_STACK_CAPACITY)))
 
 
+func clone() -> TrenchGraph:
+	var copy := TrenchGraph.new()
+	for segment in segments:
+		copy.segments.append(segment.clone())
+	return copy
+
+
+## Every tile in a fixed order (single rows; a fork's left lane then its right
+## lane), so a tile can be named by index and the index survives clone().
+func flat_tiles() -> Array[TrenchTile]:
+	var flat: Array[TrenchTile] = []
+	for segment in segments:
+		if segment is ForkBlock:
+			flat.append_array(segment.left)
+			flat.append_array(segment.right)
+		else:
+			flat.append(segment)
+	return flat
+
+
+func tile_index(tile: TrenchTile) -> int:
+	return flat_tiles().find(tile)
+
+
 func fork_count() -> int:
 	var count := 0
 	for segment in segments:

@@ -51,3 +51,13 @@ func reset_dive_effects() -> void:
 	weightless = false
 	o2_free = false
 	drain_exempt_this_turn = false
+
+
+func clone() -> Treasure:
+	var copy := Treasure.of_tier(tier, points)
+	copy.weight = weight
+	copy.o2_penalty = o2_penalty
+	copy.weightless = weightless
+	copy.o2_free = o2_free
+	copy.drain_exempt_this_turn = drain_exempt_this_turn
+	return copy

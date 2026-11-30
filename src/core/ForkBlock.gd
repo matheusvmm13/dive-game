@@ -18,3 +18,13 @@ func _init(left_lane: Array[TrenchTile], right_lane: Array[TrenchTile]) -> void:
 
 func lane(index: int) -> Array[TrenchTile]:
 	return right if index == RIGHT else left
+
+
+func clone() -> ForkBlock:
+	var left_copy: Array[TrenchTile] = []
+	for tile in left:
+		left_copy.append(tile.clone())
+	var right_copy: Array[TrenchTile] = []
+	for tile in right:
+		right_copy.append(tile.clone())
+	return ForkBlock.new(left_copy, right_copy)

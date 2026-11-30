@@ -50,6 +50,30 @@ var _current_immunity: int = IMMUNE_NONE
 var _magnet_spent: bool = false
 
 
+## An independent copy of the whole dive, used to preview a turn. Signals are
+## not copied, so nothing listening to this resolver hears about the copy.
+func clone() -> TurnResolver:
+	var copy := TurnResolver.new()
+	copy.depth = depth
+	copy.o2 = o2
+	copy.scrubber_reduction = scrubber_reduction
+	copy.extracted = extracted
+	copy.blacked_out = blacked_out
+	copy.run = run.clone()
+	copy.conveyor = conveyor.clone()
+	copy.trench = trench.clone()
+	copy.lane_choices = lane_choices.duplicate()
+	copy.temp_weight = temp_weight
+	copy.next_turn_temp_weight = next_turn_temp_weight
+	copy.gadget_used_this_turn = gadget_used_this_turn
+	copy.turn_counter = turn_counter
+	copy._current_immunity = _current_immunity
+	copy._magnet_spent = _magnet_spent
+	for treasure in carried:
+		copy.carried.append(treasure.clone())
+	return copy
+
+
 func set_trench(graph: TrenchGraph) -> void:
 	trench = graph
 	_reset_lane_choices()

@@ -93,3 +93,10 @@ func try_spend_batteries(amount: int) -> bool:
 		return false
 	batteries -= amount
 	return true
+
+
+func clone() -> ConveyorState:
+	var copy := ConveyorState.new()
+	copy.slots = slots.duplicate()
+	copy.batteries = batteries
+	return copy

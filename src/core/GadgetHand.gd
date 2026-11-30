@@ -88,3 +88,11 @@ func _distinct_in_range(indices: Array[int], size: int) -> bool:
 			return false
 		seen[index] = true
 	return true
+
+
+func clone() -> GadgetHand:
+	var copy := GadgetHand.new()
+	copy.gadgets = gadgets.duplicate()
+	for pending in _offers:
+		copy._offers.append(Offer.new(pending.options.duplicate(), pending.keep_count))
+	return copy

@@ -26,3 +26,14 @@ func upgraded_card_count() -> int:
 
 func has_gear(gear_id: String) -> bool:
 	return gear.has(gear_id)
+
+
+func clone() -> RunState:
+	var copy := RunState.new()
+	copy.banked_points = banked_points
+	copy.dive_number = dive_number
+	copy.dive_active = dive_active
+	copy.card_levels = card_levels.duplicate()
+	copy.gear = gear.duplicate()
+	copy.hand = hand.clone()
+	return copy
