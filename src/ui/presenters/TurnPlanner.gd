@@ -350,7 +350,7 @@ func _evaluate(target_depth: int, column: int, flat_index: int, to_submarine: bo
 			destination.fork_index = fork_index
 			destination.lane = lane
 	var report := TurnMachine.simulate(scratch, action)
-	if not report.legal or report.depth_after_action != target_depth:
+	if not report.legal:
 		return null
 	destination.report = report
 	destination.highlight = PreviewHighlights.classify(report)
