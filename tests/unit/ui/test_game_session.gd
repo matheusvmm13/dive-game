@@ -1,0 +1,160 @@
+extends GutTest
+
+const Factory := preload("res://tests/support/trench_factory.gd")
+
+var _screens: Array = []
+var _turns: Array = []
+
+
+func _session(seed_value: int = 3) -> GameSession:
+	var s := GameSession.new(seed_value)
+	_screens = []
+	_turns = []
+	s.screen_changed.connect(func(screen: int) -> void: _screens.append(screen))
+	s.turn_resolved.connect(func(report: TurnReport, cues: Array[int]) -> void: _turns.append([report.legal, cues]))
+	return s
+
+
+func _surface(s: GameSession, points_loot: Array[Treasure] = []) -> void:
+	s.resolver().set_carried(points_loot)
+	s.resolver().extracted = true
+	s.finish_dive_if_over()
+
+
+func _blackout(s: GameSession, loot: Array[Treasure] = []) -> void:
+	s.resolver().set_carried(loot)
+	s.resolver().blacked_out = true
+	s.finish_dive_if_over()
+
+
+func test_a_session_starts_diving_with_the_first_turns_drain_paid():
+	var s := _session()
+	assert_eq(s.screen, GameSession.SCREEN_DIVING)
+	assert_eq([s.resolver().depth, s.resolver().o2, s.run.state.dive_number], [0, 24, 1])
+	assert_eq(s.run.state.level.dives, LevelConfig.for_seed(3).dives)
+
+
+func test_the_same_seed_gives_the_same_level_and_trench():
+	var a := GameSession.new(11)
+	var b := GameSession.new(11)
+	assert_eq(a.run.state.level.dives, b.run.state.level.dives)
+	assert_eq(a.run.trench.length(), b.run.trench.length())
+
+
+func test_a_committed_turn_announces_its_report_and_cues():
+	var s := _session()
+	s.planner.tap_card(5)
+	var destination: TurnPlanner.Destination = s.planner.destinations()[0]
+	var report := s.tap_destination(destination)
+	assert_true(report.legal)
+	assert_eq(_turns.size(), 1)
+	assert_true(_turns[0][0])
+	assert_true((_turns[0][1] as Array).has(FeedbackCues.SHIFT))
+
+
+func test_a_refused_play_announces_a_denied_cue_and_changes_nothing():
+	var s := _session()
+	s.planner.tap_card(3)
+	var report := s.confirm()
+	assert_false(report.legal)
+	assert_eq(_turns[0][1], [FeedbackCues.DENIED])
+	assert_eq(s.screen, GameSession.SCREEN_DIVING)
+
+
+func test_surfacing_banks_points_and_opens_the_reward_draft():
+	var s := _session()
+	_surface(s, [Treasure.of_dots(2, 5), Treasure.of_dots(1, 3)] as Array[Treasure])
+	assert_eq(s.screen, GameSession.SCREEN_INTERMISSION)
+	assert_eq(s.last_dive.outcome, TurnResolver.OUTCOME_EXTRACTED)
+	assert_eq([s.last_dive.points_banked, s.last_dive.points_lost], [8, 0])
+	assert_eq(s.run.state.research_points, 8)
+	assert_true(s.has_draft())
+	assert_eq(s.run.draft.size(), 3)
+
+
+func test_choosing_a_reward_starts_the_next_dive():
+	var s := _session()
+	s.run.state.level = LevelConfig.new(3, 99)
+	_surface(s)
+	assert_true(s.choose_reward(0))
+	assert_eq(s.screen, GameSession.SCREEN_DIVING)
+	assert_eq([s.run.state.dive_number, s.resolver().o2, s.resolver().depth], [2, 24, 0])
+	assert_false(s.choose_reward(0), "no draft is open any more")
+
+
+func test_a_bad_reward_index_keeps_the_draft_open():
+	var s := _session()
+	_surface(s)
+	assert_false(s.choose_reward(7))
+	assert_eq(s.screen, GameSession.SCREEN_INTERMISSION)
+
+
+func test_a_blackout_loses_the_loot_to_a_ruin_stack_and_skips_the_draft():
+	var s := _session()
+	s.run.state.level = LevelConfig.new(3, 99)
+	_blackout(s, [Treasure.of_dots(3, 8)] as Array[Treasure])
+	assert_eq(s.screen, GameSession.SCREEN_INTERMISSION)
+	assert_eq(s.last_dive.outcome, TurnResolver.OUTCOME_BLACKOUT)
+	assert_eq([s.last_dive.points_banked, s.last_dive.points_lost], [0, 8])
+	assert_false(s.has_draft())
+	assert_false(s.choose_reward(0))
+	assert_true(s.continue_from_intermission())
+	assert_eq(s.screen, GameSession.SCREEN_DIVING)
+	var bottom := s.run.trench.tile_at(s.run.trench.length())
+	assert_true(bottom.is_ruin_stack)
+
+
+func test_continue_is_refused_while_a_reward_is_waiting():
+	var s := _session()
+	_surface(s)
+	assert_false(s.continue_from_intermission())
+
+
+func test_meeting_the_quota_ends_the_level_in_a_win():
+	var s := _session()
+	s.run.state.level = LevelConfig.new(4, 5)
+	_surface(s, [Treasure.of_dots(3, 9)] as Array[Treasure])
+	assert_true(s.choose_reward(0))
+	assert_eq(s.screen, GameSession.SCREEN_RESULT)
+	assert_true(s.won())
+
+
+func test_running_out_of_dives_ends_the_level_in_a_loss():
+	var s := _session()
+	s.run.state.level = LevelConfig.new(1, 99)
+	_blackout(s)
+	assert_eq(s.screen, GameSession.SCREEN_RESULT)
+	assert_false(s.won())
+
+
+func test_a_new_run_starts_the_next_seed_fresh():
+	var s := _session()
+	s.run.state.level = LevelConfig.new(1, 99)
+	_blackout(s)
+	s.new_run()
+	assert_eq(s.seed_value, 4)
+	assert_eq([s.screen, s.run.state.dive_number, s.run.state.research_points], [GameSession.SCREEN_DIVING, 1, 0])
+
+
+func test_the_screen_changes_are_announced():
+	var s := _session()
+	_surface(s)
+	s.choose_reward(0)
+	assert_eq(_screens, [GameSession.SCREEN_INTERMISSION, GameSession.SCREEN_DIVING])
+
+
+func test_gadget_offers_pass_through_to_the_hand():
+	var s := _session()
+	s.run.state.hand.offer([Gadgets.REVERSE_GEAR, Gadgets.SPARE_O2_CANISTER] as Array[String], 1)
+	assert_eq(s.pending_offer().size(), 2)
+	assert_true(s.choose_offer([1] as Array[int]))
+	assert_eq(s.run.state.hand.gadgets, [Gadgets.SPARE_O2_CANISTER] as Array[String])
+
+
+func test_a_gadget_reward_arrives_as_an_offer_on_the_next_dive():
+	var s := _session()
+	s.run.state.level = LevelConfig.new(3, 99)
+	_surface(s)
+	s.run.draft = [RewardCard.gadget(Gadgets.REVERSE_GEAR)] as Array[RewardCard]
+	s.choose_reward(0)
+	assert_true(s.run.state.hand.has_pending_offer())

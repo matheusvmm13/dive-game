@@ -37,3 +37,14 @@ static func loot(count: int, dots: int = 1) -> Array[Treasure]:
 	for _i in count:
 		items.append(Treasure.of_dots(dots, Treasure.POINT_RANGES[dots].x))
 	return items
+
+
+## A started dive on `spec` that has already paid the first turn's drain, so the
+## player may act. Optionally starts at `depth`.
+static func dive(spec: String, depth: int = 0) -> TurnResolver:
+	var resolver := TurnResolver.new()
+	resolver.set_trench(trench(spec))
+	resolver.start_dive()
+	resolver.depth = depth
+	resolver.begin_turn()
+	return resolver

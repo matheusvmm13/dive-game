@@ -29,3 +29,12 @@ var revealed_count: int = 0
 var gadget_draws: Array[Vector2i] = []
 
 var after: TurnResolver = null
+
+
+static func illegal(why: String, state: TurnResolver, why_detail: String = "") -> TurnReport:
+	var report := TurnReport.new()
+	report.legal = false
+	report.reason = why
+	report.detail = why_detail
+	report.after = state
+	return report

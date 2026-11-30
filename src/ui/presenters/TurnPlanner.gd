@@ -1,0 +1,391 @@
+class_name TurnPlanner
+extends RefCounted
+
+## Tap-to-Preview / Tap-to-Confirm as a scene-free model. It holds what the player
+## has selected (a card or the flush, battery spend, an armed gadget, card options)
+## and turns it into TurnActions. Every preview is TurnMachine.simulate() and every
+## commit is TurnMachine.execute(), so the screen can never disagree with the
+## rules. Scenes only forward taps here and draw what it returns.
+
+## Emitted whenever the selection, options or armed gadget change, so views can
+## refresh their previews without polling.
+signal changed
+
+const NEED_NOTHING := 0
+const NEED_SLOT := 1
+const NEED_TILE := 2
+const NEED_TREASURE := 3
+
+
+## A tile the selected Propellers or Tow Cable play can reach, with its preview.
+class Destination:
+	var depth: int
+	var is_submarine: bool = false
+	## The play only smashes the Brittle Coral on this tile; the diver stays put.
+	var smash_only: bool = false
+	var action: TurnAction
+	var report: TurnReport
+	var highlight: int
+
+
+var dive: TurnResolver
+
+var slot: int = 0
+var flushing: bool = false
+var batteries: int = 0
+
+var salvage_drop: bool = false
+## Carried treasure the Salvage drop gives up, or -1 for the cheapest one.
+var drop_index: int = -1
+
+var gadget_id: String = ""
+var gadget_slot: int = 0
+## Depth of the tile a gadget targets, or -1.
+var gadget_tile: int = -1
+var gadget_treasure: int = -1
+
+## The most recently committed play and where the diver was before it, for feedback.
+var last_action: TurnAction = null
+var last_depth_before: int = 0
+
+
+func _init(resolver: TurnResolver) -> void:
+	dive = resolver
+
+
+## Points the planner at a new dive (a new run) and drops any selection.
+func bind(resolver: TurnResolver) -> void:
+	dive = resolver
+	clear()
+
+
+# --- selection ------------------------------------------------------------------
+
+func has_selection() -> bool:
+	return slot != 0
+
+
+## The card in the selected slot as the turn will see it: after an armed gadget
+## (Clutch, Reverse Gear) has rearranged the belt.
+func selected_card_id() -> String:
+	var slots := display_slots() if gadget_id != "" else dive.conveyor.slots
+	if slot < 1 or slot > slots.size():
+		return ""
+	return slots[slot - 1]
+
+
+func is_targeted() -> bool:
+	var card := selected_card_id()
+	return not flushing and (card == ConveyorState.ID_PROPELLERS or card == ConveyorState.ID_TOW)
+
+
+func clear() -> void:
+	slot = 0
+	flushing = false
+	batteries = 0
+	salvage_drop = false
+	drop_index = -1
+	_disarm_gadget()
+	changed.emit()
+
+
+## Returns the turn's report when this tap committed a play, otherwise null.
+func tap_card(slot_index: int) -> TurnReport:
+	if gadget_needs() == NEED_SLOT and gadget_slot == 0:
+		if slot_index >= 1 and slot_index <= dive.conveyor.slots.size():
+			gadget_slot = slot_index
+			changed.emit()
+		return null
+	if slot == slot_index and not flushing:
+		if is_targeted():
+			_deselect()
+			return null
+		return confirm()
+	_select(slot_index, false)
+	return null
+
+
+## Only the Slot 5 card can be flushed; a second tap confirms.
+func tap_flush() -> TurnReport:
+	var last_slot := dive.conveyor.slots.size()
+	if slot == last_slot and flushing:
+		return confirm()
+	_select(last_slot, true)
+	return null
+
+
+## Batteries to spend this turn, up to what is held. A flush spends none.
+func set_batteries(spend: int) -> void:
+	batteries = 0 if flushing else clampi(spend, 0, dive.conveyor.batteries)
+	changed.emit()
+
+
+## Slots 1..k-1 slide right when the card in slot k is played.
+func ghost_slots() -> Array[int]:
+	var shifted: Array[int] = []
+	for i in range(1, slot):
+		shifted.append(i)
+	return shifted
+
+
+# --- card options -------------------------------------------------------------------
+
+func toggle_salvage_mode() -> void:
+	salvage_drop = not salvage_drop
+	drop_index = -1
+	changed.emit()
+
+
+## The treasure a Salvage drop gives up: the chosen one, else the cheapest.
+func drop_target() -> int:
+	if drop_index >= 0 and drop_index < dive.carried.size():
+		return drop_index
+	var cheapest := -1
+	for i in dive.carried.size():
+		if cheapest == -1 or dive.carried[i].points < dive.carried[cheapest].points:
+			cheapest = i
+	return cheapest
+
+
+# --- gadgets --------------------------------------------------------------------------
+
+## Arms a gadget from the hand (or disarms it if it is already armed) and says
+## what it still needs the player to tap.
+func toggle_gadget(id: String) -> int:
+	if gadget_id == id:
+		_disarm_gadget()
+		changed.emit()
+		return NEED_NOTHING
+	if not dive.run.hand.has(id):
+		return NEED_NOTHING
+	_disarm_gadget()
+	gadget_id = id
+	changed.emit()
+	return gadget_needs()
+
+
+func gadget_needs() -> int:
+	match gadget_id:
+		Gadgets.CONVEYOR_CLUTCH:
+			return NEED_SLOT
+		Gadgets.HYDRO_ANCHOR, Gadgets.MAGNETIC_GRAPPLE:
+			return NEED_TILE
+		Gadgets.BALLAST_BALLOON:
+			return NEED_TREASURE
+	return NEED_NOTHING
+
+
+func gadget_ready() -> bool:
+	if gadget_id == "":
+		return false
+	match gadget_needs():
+		NEED_SLOT:
+			return gadget_slot >= 1
+		NEED_TILE:
+			return gadget_tile >= 1
+		NEED_TREASURE:
+			return gadget_treasure >= 0
+	return true
+
+
+## A tap on trench row `depth` while a tile-targeting gadget is armed.
+func tap_tile(depth: int) -> bool:
+	if gadget_needs() != NEED_TILE or depth < 1 or depth > dive.trench.length():
+		return false
+	gadget_tile = depth
+	changed.emit()
+	return true
+
+
+## A tap on a carried treasure: names it for an armed gadget, or picks which
+## treasure a Salvage drop gives up.
+func tap_treasure(index: int) -> bool:
+	if index < 0 or index >= dive.carried.size():
+		return false
+	if gadget_needs() == NEED_TREASURE:
+		gadget_treasure = index
+	elif selected_card_id() == ConveyorState.ID_SALVAGE and salvage_drop and not flushing:
+		drop_index = index
+	else:
+		return false
+	changed.emit()
+	return true
+
+
+## The conveyor as the player should see it: rearranged when the armed gadget
+## (Clutch, Reverse Gear) is ready.
+func display_slots() -> Array[String]:
+	if not gadget_ready():
+		return dive.conveyor.slot_names()
+	var scratch := DiveClone.of(dive)
+	if not scratch.use_gadget(gadget_id, _gadget_target(scratch)):
+		return dive.conveyor.slot_names()
+	return scratch.conveyor.slot_names()
+
+
+# --- previews and commits -----------------------------------------------------------------
+
+## Preview of a non-targeted selection (Rebreather, Sonar, Salvage, flush).
+func preview() -> TurnReport:
+	if not has_selection() or is_targeted():
+		return null
+	var action := _build_action(Direction.DOWN, 0)
+	return TurnMachine.simulate(dive, action) if action != null else null
+
+
+func is_confirmable() -> bool:
+	var report := preview()
+	return report != null and report.legal
+
+
+## Commits the selected non-targeted play. A refused play returns its report and
+## leaves both the dive and the selection alone.
+func confirm() -> TurnReport:
+	var action := _build_action(Direction.DOWN, 0)
+	if action == null:
+		return TurnReport.illegal(TurnReport.REASON_GADGET, dive)
+	last_action = action
+	last_depth_before = dive.depth
+	var report := TurnMachine.execute(dive, action)
+	if report.legal:
+		clear()
+	return report
+
+
+## Every row the selected Propellers / Tow Cable play can reach, each previewed.
+func destinations() -> Array[Destination]:
+	var found: Array[Destination] = []
+	if not is_targeted() or (gadget_id != "" and not gadget_ready()):
+		return found
+	for depth in range(0, dive.trench.length() + 1):
+		var destination := _evaluate(depth)
+		if destination != null:
+			found.append(destination)
+	return found
+
+
+func tap_destination(destination: Destination) -> TurnReport:
+	last_action = destination.action
+	last_depth_before = dive.depth
+	var report := TurnMachine.execute(dive, destination.action)
+	if report.legal:
+		clear()
+	return report
+
+
+# --- internals ------------------------------------------------------------------------------
+
+func _select(slot_index: int, flush: bool) -> void:
+	slot = slot_index
+	flushing = flush
+	if flush:
+		batteries = 0
+	salvage_drop = false
+	drop_index = -1
+	changed.emit()
+
+
+func _deselect() -> void:
+	slot = 0
+	flushing = false
+	changed.emit()
+
+
+func _disarm_gadget() -> void:
+	gadget_id = ""
+	gadget_slot = 0
+	gadget_tile = -1
+	gadget_treasure = -1
+
+
+func _gadget_target(on: TurnResolver) -> GadgetTarget:
+	var target := GadgetTarget.new()
+	target.slot = gadget_slot
+	if gadget_treasure >= 0 and gadget_treasure < on.carried.size():
+		target.treasure = on.carried[gadget_treasure]
+	target.tile = on.trench.tile_at(gadget_tile)
+	return target
+
+
+## The action for the current selection, or null while an armed gadget still
+## needs a target. Targeted cards take a direction and a number of movement points.
+func _build_action(direction: int, spaces: int) -> TurnAction:
+	if gadget_id != "" and not gadget_ready():
+		return null
+	var action: TurnAction
+	if flushing:
+		action = TurnAction.flush(slot)
+	else:
+		match selected_card_id():
+			ConveyorState.ID_PROPELLERS:
+				action = TurnAction.propellers(slot, batteries, direction, spaces)
+			ConveyorState.ID_TOW:
+				action = TurnAction.tow_cable(slot, batteries, spaces)
+			ConveyorState.ID_SALVAGE:
+				action = TurnAction.salvage(slot, batteries, not salvage_drop, drop_target() if salvage_drop else -1)
+			ConveyorState.ID_REBREATHER:
+				action = TurnAction.rebreather(slot, batteries)
+			ConveyorState.ID_SONAR:
+				action = TurnAction.sonar(slot, batteries)
+			_:
+				return null
+	if gadget_id != "":
+		action.using_gadget(gadget_id, gadget_slot, gadget_treasure, gadget_tile)
+	return action
+
+
+## The cheapest legal play that ends on `target_depth`: movement points equal to
+## the distance, plus one for each Brittle Coral smashed on the way.
+func _evaluate(target_depth: int) -> Destination:
+	var delta := target_depth - dive.depth
+	if delta == 0:
+		return null
+	var card := selected_card_id()
+	if card == ConveyorState.ID_TOW and delta > 0:
+		return null
+	var direction := Direction.DOWN if delta > 0 else Direction.UP
+	var reach := _plan_to(target_depth, direction)
+	if reach == null:
+		return _smash_only(target_depth, direction)
+	return reach
+
+
+func _plan_to(target_depth: int, direction: int) -> Destination:
+	var distance := absi(target_depth - dive.depth)
+	var most := distance + dive.trench.length()
+	for spaces in range(distance, most + 1):
+		if dive.plan_walk(direction, spaces).end_depth != target_depth:
+			continue
+		var action := _build_action(direction, spaces)
+		if action == null:
+			return null
+		var report := TurnMachine.simulate(dive, action)
+		if not report.legal:
+			return null
+		return _destination(target_depth, action, report, false)
+	return null
+
+
+## A coral tile one step away that the available movement can only smash.
+func _smash_only(target_depth: int, direction: int) -> Destination:
+	var tile := dive.trench.tile_at(target_depth)
+	if tile == null or not tile.has_coral or absi(target_depth - dive.depth) != 1:
+		return null
+	var action := _build_action(direction, 1)
+	if action == null:
+		return null
+	var report := TurnMachine.simulate(dive, action)
+	if not report.legal:
+		return null
+	return _destination(target_depth, action, report, true)
+
+
+func _destination(target_depth: int, action: TurnAction, report: TurnReport, smash: bool) -> Destination:
+	var destination := Destination.new()
+	destination.depth = target_depth
+	destination.is_submarine = target_depth == 0
+	destination.smash_only = smash
+	destination.action = action
+	destination.report = report
+	destination.highlight = PreviewHighlights.classify(report)
+	return destination

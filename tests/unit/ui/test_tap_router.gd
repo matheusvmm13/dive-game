@@ -1,0 +1,191 @@
+extends GutTest
+
+const PROPS := ConveyorState.ID_PROPELLERS
+
+
+func _session() -> GameSession:
+	return GameSession.new(3)
+
+
+func _first_descent(session: GameSession, depth: int) -> void:
+	session.planner.tap_card(5)
+	var d: TurnPlanner.Destination = session.planner.destinations().filter(func(x): return x.depth == depth)[0]
+	session.tap_destination(d)
+
+
+func _centre(rect: Rect2) -> Vector2:
+	return rect.position + rect.size / 2.0
+
+
+func test_tapping_a_slot_selects_then_confirms():
+	var s := _session()
+	_first_descent(s, 1)
+	var breather := s.resolver().conveyor.slots.find(ConveyorState.ID_REBREATHER) + 1
+	assert_null(TapRouter.screen_tap(s, _centre(UiMetrics.slot_rect(breather)), 0))
+	assert_eq(s.planner.slot, breather)
+	var report := TapRouter.screen_tap(s, _centre(UiMetrics.slot_rect(breather)), 0)
+	assert_true(report.legal)
+
+
+func test_tapping_the_flush_tab_selects_the_flush_then_confirms_it():
+	var s := _session()
+	assert_null(TapRouter.screen_tap(s, _centre(UiMetrics.flush_tab_rect()), 0))
+	assert_true(s.planner.flushing)
+	var report := TapRouter.screen_tap(s, _centre(UiMetrics.flush_tab_rect()), 0)
+	assert_true(report.legal)
+	assert_eq(s.resolver().conveyor.batteries, 1)
+
+
+func test_tapping_a_highlighted_row_moves_there():
+	var s := _session()
+	s.planner.tap_card(5)
+	var report := TapRouter.trench_tap(s, 1)
+	assert_true(report.legal)
+	assert_eq(s.resolver().depth, 1)
+
+
+func test_tapping_the_submarine_row_heads_home():
+	var s := _session()
+	_first_descent(s, 1)
+	var slot := s.resolver().conveyor.slots.find(PROPS) + 1
+	s.planner.tap_card(slot)
+	TapRouter.trench_tap(s, 0)
+	assert_eq(s.screen, GameSession.SCREEN_INTERMISSION)
+
+
+func test_tapping_empty_water_cancels_the_selection():
+	var s := _session()
+	s.planner.tap_card(5)
+	assert_null(TapRouter.trench_tap(s, 40))
+	assert_false(s.planner.has_selection())
+	assert_eq(s.resolver().depth, 0)
+
+
+func test_a_tile_gadget_takes_the_tapped_tile():
+	var s := _session()
+	s.run.state.hand.add(Gadgets.HYDRO_ANCHOR)
+	s.planner.toggle_gadget(Gadgets.HYDRO_ANCHOR)
+	TapRouter.trench_tap(s, 3)
+	assert_eq(s.planner.gadget_tile, 3)
+
+
+func test_screen_tap_routes_each_region():
+	var s := _session()
+	s.run.state.hand.add(Gadgets.REVERSE_GEAR)
+	s.resolver().conveyor.batteries = 2
+	TapRouter.screen_tap(s, _centre(UiMetrics.gadget_rect(0)), 0)
+	assert_eq(s.planner.gadget_id, Gadgets.REVERSE_GEAR)
+	TapRouter.screen_tap(s, _centre(UiMetrics.battery_button_rect(2)), 0)
+	assert_eq(s.planner.batteries, 2)
+	TapRouter.screen_tap(s, _centre(UiMetrics.battery_button_rect(2)), 0)
+	assert_eq(s.planner.batteries, 0, "tapping the active spend turns it off")
+	TapRouter.screen_tap(s, _centre(UiMetrics.slot_rect(2)), 0)
+	assert_eq(s.planner.slot, 2)
+
+
+func test_the_confirm_banner_commits_a_ready_play():
+	var s := _session()
+	_first_descent(s, 1)
+	var breather := s.resolver().conveyor.slots.find(ConveyorState.ID_REBREATHER) + 1
+	s.planner.tap_card(breather)
+	var report := TapRouter.screen_tap(s, _centre(UiMetrics.confirm_rect()), 0)
+	assert_not_null(report)
+	assert_true(report.legal)
+
+
+func test_the_mode_button_only_shows_for_salvage():
+	var s := _session()
+	assert_eq(TapRouter.mode_label(s), "")
+	var salvage := s.resolver().conveyor.slots.find(ConveyorState.ID_SALVAGE) + 1
+	s.planner.tap_card(salvage)
+	assert_eq(TapRouter.mode_label(s), "PICK UP")
+	TapRouter.screen_tap(s, _centre(UiMetrics.mode_button_rect()), 0)
+	assert_true(s.planner.salvage_drop)
+	assert_eq(TapRouter.mode_label(s), "DROP (tap loot)")
+	s.planner.tap_flush()
+	assert_eq(TapRouter.mode_label(s), "")
+
+
+func test_tapping_a_backpack_bubble_names_that_treasure_for_the_gadget():
+	var s := _session()
+	var loot: Array[Treasure] = [Treasure.of_dots(1, 2), Treasure.of_dots(3, 8)]
+	s.resolver().set_carried(loot)
+	s.run.state.hand.add(Gadgets.BALLAST_BALLOON)
+	s.planner.toggle_gadget(Gadgets.BALLAST_BALLOON)
+	TapRouter.screen_tap(s, _centre(UiMetrics.loot_rect(1)), 0)
+	assert_eq(s.planner.gadget_treasure, 1)
+
+
+func test_a_stack_bubble_names_the_first_treasure_of_the_stack():
+	var s := _session()
+	var loot: Array[Treasure] = [Treasure.of_dots(1, 2), Treasure.of_dots(3, 8), Treasure.of_dots(2, 5)]
+	loot[1].stacked = true
+	loot[2].stacked = true
+	s.resolver().set_carried(loot)
+	s.run.state.hand.add(Gadgets.BALLAST_BALLOON)
+	s.planner.toggle_gadget(Gadgets.BALLAST_BALLOON)
+	TapRouter.screen_tap(s, _centre(UiMetrics.loot_rect(1)), 0)
+	assert_eq(s.planner.gadget_treasure, 1)
+
+
+func test_taps_outside_every_control_do_nothing():
+	var s := _session()
+	assert_null(TapRouter.screen_tap(s, Vector2(100, 20), 0))
+	assert_false(s.planner.has_selection())
+
+
+# --- intermission, result, offers ---------------------------------------------------
+
+func _surfaced() -> GameSession:
+	var s := _session()
+	s.run.state.level = LevelConfig.new(3, 99)
+	s.resolver().extracted = true
+	s.finish_dive_if_over()
+	return s
+
+
+func test_tapping_a_reward_card_picks_it_and_dives_on():
+	var s := _surfaced()
+	assert_true(TapRouter.intermission_tap(s, _centre(UiMetrics.reward_rect(1))))
+	assert_eq(s.screen, GameSession.SCREEN_DIVING)
+	assert_eq(s.run.state.dive_number, 2)
+
+
+func test_tapping_between_reward_cards_does_nothing():
+	var s := _surfaced()
+	assert_false(TapRouter.intermission_tap(s, Vector2(2, 2)))
+	assert_false(TapRouter.intermission_tap(s, _centre(UiMetrics.continue_rect())), "continue is not offered while a draft is open")
+	assert_eq(s.screen, GameSession.SCREEN_INTERMISSION)
+
+
+func test_after_a_blackout_the_continue_button_starts_the_next_dive():
+	var s := _session()
+	s.run.state.level = LevelConfig.new(3, 99)
+	s.resolver().blacked_out = true
+	s.finish_dive_if_over()
+	assert_false(TapRouter.intermission_tap(s, _centre(UiMetrics.reward_rect(0))))
+	assert_true(TapRouter.intermission_tap(s, _centre(UiMetrics.continue_rect())))
+	assert_eq(s.screen, GameSession.SCREEN_DIVING)
+
+
+func test_the_result_button_starts_a_new_level():
+	var s := _session()
+	s.run.state.level = LevelConfig.new(1, 99)
+	s.resolver().blacked_out = true
+	s.finish_dive_if_over()
+	TapRouter.result_tap(s, _centre(UiMetrics.result_button_rect()))
+	assert_eq(s.screen, GameSession.SCREEN_DIVING)
+	assert_eq(s.seed_value, 4)
+
+
+func test_offer_taps_toggle_options_and_finish():
+	var s := _session()
+	s.run.state.hand.add(Gadgets.REVERSE_GEAR)
+	s.run.state.hand.offer([Gadgets.SPARE_O2_CANISTER, Gadgets.EMERGENCY_OVERCLOCK] as Array[String], 1)
+	var model := OfferModel.new(s)
+	assert_false(TapRouter.offer_tap(model, _centre(UiMetrics.offer_option_rect(1))))
+	assert_eq(model.kept, [1] as Array[int])
+	assert_false(TapRouter.offer_tap(model, _centre(UiMetrics.offer_hand_rect(0))))
+	assert_eq(model.discarded, [0] as Array[int])
+	assert_true(TapRouter.offer_tap(model, _centre(UiMetrics.offer_done_rect())))
+	assert_eq(s.run.state.hand.gadgets, [Gadgets.EMERGENCY_OVERCLOCK] as Array[String])

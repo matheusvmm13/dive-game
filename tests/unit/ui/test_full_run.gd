@@ -1,0 +1,70 @@
+extends GutTest
+
+## A whole level driven through the real turn machine on a hand-built trench:
+## surface with loot, take a reward, black out, recover the Ruin Stack, win.
+
+const Factory := preload("res://tests/support/trench_factory.gd")
+
+const PROPS := ConveyorState.ID_PROPELLERS
+const TOW := ConveyorState.ID_TOW
+const SALVAGE := ConveyorState.ID_SALVAGE
+
+
+func _slot_of(loop: RunLoop, card_id: String) -> int:
+	return loop.resolver.conveyor.slots.find(card_id) + 1
+
+
+func _play(loop: RunLoop, action: TurnAction, label: String) -> TurnReport:
+	var report := TurnMachine.execute(loop.resolver, action)
+	assert_true(report.legal, "%s: %s %s" % [label, report.reason, report.detail])
+	return report
+
+
+func test_a_level_from_first_descent_to_quota():
+	var loop := RunLoop.new(Factory.trench(".3.<.4"), LevelConfig.new(3, 18), 1)
+
+	# Dive 1: take the 3-dot treasure at depth 2 and winch it home.
+	assert_true(loop.begin_dive())
+	assert_eq(loop.resolver.o2, 24, "turn one's drain")
+	_play(loop, TurnAction.propellers(5, 0, Direction.DOWN, 2), "descend")
+	_play(loop, TurnAction.salvage(_slot_of(loop, SALVAGE), 0, true), "pick up")
+	assert_eq(loop.resolver.carried.size(), 1)
+	_play(loop, TurnAction.tow_cable(_slot_of(loop, TOW), 0, 2), "winch")
+	assert_true(loop.resolver.extracted)
+	loop.end_dive()
+	assert_eq(loop.state.research_points, Treasure.POINT_RANGES[3].x)
+	assert_eq(loop.phase, RunLoop.Phase.DRAFT)
+	assert_eq(loop.trench.length(), 2, "the emptied tile and the sand collapsed away")
+	assert_true(loop.choose_reward(0))
+	assert_eq(loop.phase, RunLoop.Phase.BETWEEN)
+
+	# Dive 2: grab the 4-dot with a battery, then black out carrying it.
+	loop.resolver.conveyor.batteries = 1
+	assert_true(loop.begin_dive())
+	assert_eq(loop.resolver.conveyor.batteries, 1, "batteries carry over")
+	_play(loop, TurnAction.propellers(5, 0, Direction.DOWN, 2), "descend")
+	assert_eq(loop.resolver.depth, 2)
+	_play(loop, TurnAction.salvage(_slot_of(loop, SALVAGE), 1, true), "pick up with a battery")
+	loop.resolver.o2 = 2
+	var report := _play(loop, TurnAction.flush(5), "last breath")
+	assert_eq(report.outcome, TurnResolver.OUTCOME_BLACKOUT)
+	loop.end_dive()
+	assert_eq(loop.state.research_points, Treasure.POINT_RANGES[3].x, "a blackout banks nothing")
+	assert_eq(loop.phase, RunLoop.Phase.BETWEEN, "and offers no draft")
+	assert_true(loop.trench.tile_at(loop.trench.length()).is_ruin_stack)
+
+	# Dive 3: recover the Ruin Stack and winch it home to meet the quota.
+	loop.resolver.conveyor.batteries = 1
+	assert_true(loop.begin_dive())
+	_play(loop, TurnAction.propellers(5, 0, Direction.DOWN, 2), "descend")
+	var stack_depth := loop.trench.length()
+	assert_eq(loop.resolver.depth, stack_depth)
+	_play(loop, TurnAction.salvage(_slot_of(loop, SALVAGE), 1, true), "recover the stack")
+	assert_eq(loop.resolver.backpack_slots_used(), 1)
+	_play(loop, TurnAction.tow_cable(_slot_of(loop, TOW), 0, stack_depth), "winch")
+	assert_true(loop.resolver.extracted)
+	loop.end_dive()
+	assert_gte(loop.state.research_points, 18)
+	assert_true(loop.choose_reward(0))
+	assert_eq(loop.phase, RunLoop.Phase.WON)
+	assert_false(loop.begin_dive())

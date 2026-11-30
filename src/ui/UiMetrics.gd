@@ -1,0 +1,169 @@
+class_name UiMetrics
+extends RefCounted
+
+## Screen geometry on the 270x480 logical canvas and the hit-testing that goes
+## with it. Pure maths so taps can be tested without a scene.
+
+const SIZE := Vector2i(270, 480)
+
+const HUD := Rect2(0, 0, 270, 48)
+const TRENCH := Rect2(0, 48, 270, 260)
+const TRAY := Rect2(0, 308, 270, 52)
+const CONVEYOR := Rect2(0, 360, 270, 120)
+
+const ROW_HEIGHT := 16
+const VISIBLE_ROWS := 16
+const COLUMN_X := 142.0
+const TILE_SIZE := Vector2(196, 14)
+const DIVER_X := 24.0
+
+const SLOT_WIDTH := 54.0
+
+const BTN_GADGET := 0
+const BTN_BATTERY := 1
+const BTN_MODE := 2
+
+const MAX_GADGET_BUTTONS := 3
+const MAX_BATTERY_BUTTONS := 3
+const BACKPACK_BUBBLES := 3
+
+
+static func slot_rect(slot: int) -> Rect2:
+	return Rect2((slot - 1) * SLOT_WIDTH + 3, CONVEYOR.position.y + 28, 48, 88)
+
+
+## Only the Slot 5 card can be flushed, so only slot 5 has a tab.
+static func flush_tab_rect() -> Rect2:
+	return Rect2(4 * SLOT_WIDTH + 5, CONVEYOR.position.y + 3, 44, 14)
+
+
+static func slot_at(pos: Vector2) -> int:
+	for slot in range(1, 6):
+		if slot_rect(slot).has_point(pos):
+			return slot
+	return 0
+
+
+static func flush_tab_hit(pos: Vector2) -> bool:
+	return flush_tab_rect().has_point(pos)
+
+
+static func tile_rect(row: int, first_row: int) -> Rect2:
+	var top := TRENCH.position.y + (row - first_row) * ROW_HEIGHT + 1
+	return Rect2(Vector2(COLUMN_X - TILE_SIZE.x / 2.0, top), TILE_SIZE)
+
+
+## Row under a tap in the trench (0 is the submarine), or -1 outside it.
+static func row_at(pos: Vector2, first_row: int) -> int:
+	if not TRENCH.has_point(pos):
+		return -1
+	var row := first_row + floori((pos.y - TRENCH.position.y) / ROW_HEIGHT)
+	return row if row < first_row + VISIBLE_ROWS else -1
+
+
+static func gadget_rect(index: int) -> Rect2:
+	return Rect2(6 + index * 34, TRAY.position.y + 6, 30, 40)
+
+
+static func battery_button_rect(spend: int) -> Rect2:
+	return Rect2(114 + (spend - 1) * 50, TRAY.position.y + 6, 46, 18)
+
+
+static func mode_button_rect() -> Rect2:
+	return Rect2(114, TRAY.position.y + 28, 150, 18)
+
+
+## (kind, index) of the tray button under a tap, or (-1, -1).
+static func tray_hit(pos: Vector2) -> Vector2i:
+	for i in MAX_GADGET_BUTTONS:
+		if gadget_rect(i).has_point(pos):
+			return Vector2i(BTN_GADGET, i)
+	for spend in range(1, MAX_BATTERY_BUTTONS + 1):
+		if battery_button_rect(spend).has_point(pos):
+			return Vector2i(BTN_BATTERY, spend)
+	if mode_button_rect().has_point(pos):
+		return Vector2i(BTN_MODE, 0)
+	return Vector2i(-1, -1)
+
+
+static func confirm_rect() -> Rect2:
+	return Rect2(60, TRAY.position.y - 46, 150, 24)
+
+
+static func confirm_hit(pos: Vector2) -> bool:
+	return confirm_rect().has_point(pos)
+
+
+## Backpack slot bubbles along the bottom of the HUD (tap one to name its treasure
+## for a gadget or a Salvage drop).
+static func loot_rect(index: int) -> Rect2:
+	return Rect2(8 + index * 18, 36, 16, 11)
+
+
+static func loot_at(pos: Vector2) -> int:
+	for i in BACKPACK_BUBBLES:
+		if loot_rect(i).has_point(pos):
+			return i
+	return -1
+
+
+# --- intermission, result and gadget-offer screens ---------------------------------
+
+const REWARD_CARDS := 3
+
+
+static func reward_rect(index: int) -> Rect2:
+	return Rect2(10, 112 + index * 80, 250, 72)
+
+
+static func continue_rect() -> Rect2:
+	return Rect2(45, 432, 180, 32)
+
+
+static func reward_at(pos: Vector2) -> int:
+	for i in REWARD_CARDS:
+		if reward_rect(i).has_point(pos):
+			return i
+	return -1
+
+
+static func continue_hit(pos: Vector2) -> bool:
+	return continue_rect().has_point(pos)
+
+
+static func result_button_rect() -> Rect2:
+	return Rect2(55, 380, 160, 34)
+
+
+static func result_button_hit(pos: Vector2) -> bool:
+	return result_button_rect().has_point(pos)
+
+
+static func offer_option_rect(index: int) -> Rect2:
+	return Rect2(25, 150 + index * 40, 220, 34)
+
+
+static func offer_hand_rect(index: int) -> Rect2:
+	return Rect2(25 + index * 74, 292, 70, 28)
+
+
+static func offer_done_rect() -> Rect2:
+	return Rect2(85, 336, 100, 30)
+
+
+static func offer_option_at(pos: Vector2) -> int:
+	for i in 3:
+		if offer_option_rect(i).has_point(pos):
+			return i
+	return -1
+
+
+static func offer_hand_at(pos: Vector2) -> int:
+	for i in 3:
+		if offer_hand_rect(i).has_point(pos):
+			return i
+	return -1
+
+
+static func offer_done_hit(pos: Vector2) -> bool:
+	return offer_done_rect().has_point(pos)
