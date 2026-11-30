@@ -5,6 +5,8 @@ extends RefCounted
 ## headless; the UI only calls into it.
 
 const MAX_O2 := 25
+const VENT_O2_GAIN := 2
+const VENT_TEMP_WEIGHT := 1
 
 const OUTCOME_OK := "ok"
 const OUTCOME_BLACKOUT := "blackout"
@@ -21,6 +23,10 @@ var conveyor := ConveyorState.new()
 var trench := TrenchGraph.new()
 var lane_choices: Array[int] = []
 
+## Extra weight from a vent, applied for exactly one turn.
+var temp_weight: int = 0
+var next_turn_temp_weight: int = 0
+
 
 func set_trench(graph: TrenchGraph) -> void:
 	trench = graph
@@ -33,7 +39,10 @@ func start_dive() -> void:
 	scrubber_reduction = 0
 	extracted = false
 	blacked_out = false
+	temp_weight = 0
+	next_turn_temp_weight = 0
 	conveyor.reset_to_dive_default()
+	trench.reactivate_vents()
 
 
 func set_carried(items: Array[Dictionary]) -> void:
@@ -44,7 +53,7 @@ func total_weight() -> int:
 	var weight := 0
 	for t in carried:
 		weight += int(t.get("weight", 0))
-	return weight
+	return weight + temp_weight
 
 
 func trench_end() -> int:
@@ -59,6 +68,24 @@ func play_propellers(slot_index: int, batteries_spent: int, direction: int, spac
 
 func play_tow_cable(slot_index: int, batteries_spent: int, spaces: int) -> bool:
 	return _play_move_card(ConveyorState.ID_TOW, slot_index, batteries_spent, Direction.UP, spaces)
+
+
+## Phase 3. Applies the terrain feature of the tile the action ended on. The
+## current push is free (ignores weight) and never chains into another current.
+## Vent weight set this turn becomes TempWeight for the next one.
+func resolve_environment() -> void:
+	if extracted:
+		return
+	var tile := trench.tile_at(depth, lane_choices)
+	if tile != null:
+		if tile.has_vent and not tile.vent_dormant:
+			o2 = mini(MAX_O2, o2 + VENT_O2_GAIN)
+			next_turn_temp_weight = VENT_TEMP_WEIGHT
+			tile.vent_dormant = true
+		elif tile.has_current():
+			_move(tile.current_dir, tile.current_strength)
+	temp_weight = next_turn_temp_weight
+	next_turn_temp_weight = 0
 
 
 func turn_o2_drain() -> int:

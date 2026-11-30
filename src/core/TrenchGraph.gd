@@ -11,6 +11,11 @@ func add_row(tile: TrenchTile) -> void:
 	segments.append(tile)
 
 
+func reactivate_vents() -> void:
+	for tile in segments:
+		tile.vent_dormant = false
+
+
 func route(_lane_choices: Array[int]) -> Array[TrenchTile]:
 	return segments.duplicate()
 
