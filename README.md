@@ -2,7 +2,7 @@
 
 Single-player turn-based push-your-luck roguelike (Godot **4.7.2**). Working title; project codename **No Oxigen Included**.
 
-Design locked in the GDD: **no Rival AI**, **no Brittle Coral**. Core loop = 3 dives, 25 O2, 5-slot action conveyor, Ocean Currents, Mini-Forks, gadgets, submarine upgrades.
+Rules are locked in [`docs/core-rules-mvp-constraints.md`](docs/core-rules-mvp-constraints.md): no AI opponents, no shop currency (Research Points only). Core loop = a level of X dives (2-4) against a quota, 25 O2 and a 3-slot backpack per dive, oxygen drained at the start of every turn, a 5-slot action conveyor with flush, batteries (max 3), Ocean Currents, Brittle Coral, Thermal Vents, the Abyssal Ruin Stack, and a Reward Draft after each safe return.
 
 ## Do I need to download Godot?
 
@@ -36,7 +36,7 @@ Short version: write a failing GUT test in `tests/unit/` → implement the small
 
 ## Status
 
-**Waves A–E complete** (core rules plus a playable portrait UI with Tap-to-Preview driven by `simulate()`): 462 GUT tests green under Godot **4.7.2** + GUT **9.7.1**.
+Realigned to the locked core rules (see [docs/tdd-implementation-overview.md](docs/tdd-implementation-overview.md)): core rules plus a playable portrait UI, all behind `TurnMachine.simulate()` previews. GUT suite green under Godot **4.7.2** + GUT **9.7.1**.
 
 ```bash
 export PATH="$HOME/.local/bin:$PATH"   # if godot installed there
@@ -50,10 +50,10 @@ Needs [Godot 4.7.2](https://godotengine.org/download) (Standard build).
 ```bash
 godot --path . res://src/ui/Main.tscn            # play (or open the project and press F5)
 godot --path . res://src/ui/Main.tscn -- --seed=7        # a fixed trench
-godot --path . res://src/ui/Main.tscn -- --demo --seed=7 # a scripted player plays a full run
+godot --path . res://src/ui/Main.tscn -- --demo --seed=7 # a scripted player plays a full level
 ```
 
-Controls (mouse or touch, portrait 9:16): tap a card to preview it, then tap a highlighted tile (Propellers / Tow Cable) or the card again / CONFIRM (other cards). Tap a `R +1` tab to preview recycling, `+1` / `+2` to spend batteries, a gadget to arm it, empty water to cancel. After each dive the submarine shop opens; after dive 3 you get your quota tier.
+Controls (mouse or touch, portrait 9:16): tap a card to preview it, then tap a highlighted tile (Propellers / Tow Cable) or the card again / CONFIRM (other cards). Tap the `FLUSH` tab above Slot 5 to preview flushing it for a battery, `+1` / `+2` / `+3` to spend batteries, a gadget to arm it, the Salvage mode button to switch between pick-up and drop (then tap a backpack bubble to choose what to drop), empty water to cancel. After a safe return pick one of three Reward Draft cards; the level ends when the quota is met or the dives run out.
 
 ### Web build
 
@@ -66,4 +66,4 @@ The preset is single-threaded (no special server headers) and uses the Compatibi
 
 ## Layout
 
-`src/core` rules (no scene code) · `src/ui/presenters` scene-free view-models and the tap router · `src/ui` thin scenes and `draw/` painters · `src/dev` demo driver · `tests/unit` GUT tests · `scripts` test runner, Web export, bot stats.
+`src/core` rules (no scene code) · `src/ui/presenters` scene-free view-models and the tap router · `src/ui` thin scenes and `draw/` painters · `src/dev` demo driver · `tests/unit` GUT tests · `scripts` test runner and Web export.

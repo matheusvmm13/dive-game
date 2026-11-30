@@ -1,33 +1,29 @@
 # Core (pure GDScript)
 
-Zero `Node` dependencies. Game rules live here so GUT can unit-test them headlessly.
+Zero `Node` dependencies. Game rules live here so GUT can unit-test them headlessly. The rules are the locked ones in `docs/core-rules-mvp-constraints.md`.
 
 **Rule:** no production logic in `src/ui/` without a failing test in `tests/unit/` first.
 
-## Present (Waves A–D)
-
 | File | Responsibility |
 | :--- | :--- |
-| `ConveyorState.gd` | 5-slot conveyor, play/recycle shifts, battery tokens |
-| `TurnResolver.gd` | One dive: state, O2 drain, extraction, Phase 3 environment, lane choice, gear effects; card-play facades and the services `cards/` use |
-| `ActionCards.gd` | Stateless card math with Level I / II (Propellers, Tow, Salvage, Rebreather, Sonar) |
-| `cards/*Card.gd` | One class per card play (`static play(dive, ...)`): Propellers, TowCable, Salvage, Rebreather, Sonar |
-| `TrenchGenerator.gd` | Seeded Dive 1 trench: 24 rows, 21 treasures, hazards, 2 forks |
-| `TrenchGraph.gd` | Segments (rows + forks), route by lane choice, TrenchEnd, collapse, Ruin Stack deposit |
-| `TrenchTile.gd` | One row: current, vent, treasures, Ruin Stack, Empty Sand |
-| `ForkBlock.gd` | Two parallel lanes (left/right) |
-| `Treasure.gd` | Tier-derived weight and O2 penalty, point ranges |
-| `RunState.gd` | Per-run data: banked points, dive counter, card levels, gear |
-| `RunLoop.gd` | 3-dive lifecycle: bank / drop loot, collapse between dives, final tier |
-| `Shop.gd` | Intermission rules: card upgrades, gear purchase and offers |
-| `PassiveGear.gd` | Gear ids, prices, constants |
-| `Quota.gd` | 45 / 65 / 85 tiers |
-| `Gadgets.gd`, `GadgetTarget.gd` | The 8 gadget effects and what they act on |
-| `GadgetHand.gd`, `GadgetDeck.gd` | 3-gadget hand with draw offers; seeded deck fed by Sonar and caches |
-| `TurnAction.gd`, `TurnMachine.gd`, `TurnReport.gd` | One turn as data, the Phase 0-5 machine (Submarine Lock) with `simulate` / `execute`, and its result |
+| `Treasure.gd` | 1-5 dot treasure, locked point ranges, per-dive weightless / oxygen-free flags |
+| `TrenchTile.gd` | One tile: mystery, empty sand, current, brittle coral, vent, Abyssal Ruin Stack |
+| `TrenchGraph.gd` | The trench as a flat column; collapse between dives; bottom-tile Ruin Stack deposit |
+| `TrenchGenerator.gd` | Seeded, deterministic 14-tile trench |
+| `ConveyorState.gd` | 5-slot conveyor, play and flush shifts, battery tokens (max 3) |
+| `TurnResolver.gd` | One dive: drain at turn start, blackout, backpack, walking, tile triggers, gadget use |
+| `WalkPlan.gd` | Pure walk planning (coral smash cost, vents entered, surfacing) shared by previews and real walks |
+| `cards/*Card.gd` | One class per card (`check` / `play`): Propellers, TowCable, Salvage, Rebreather, Sonar |
+| `TurnAction.gd`, `TurnMachine.gd`, `TurnReport.gd` | One turn as data, the step 2-5 machine with `simulate` / `execute`, and its result |
 | `DiveClone.gd` | Independent copy of a dive, used to preview turns |
+| `Gadgets.gd`, `GadgetTarget.gd` | The 8 gadget effects (Common / Rare lists) and what they act on |
+| `GadgetHand.gd`, `GadgetDeck.gd` | 3-gadget hand with keep offers; seeded gadget luck and draft sampling |
+| `LevelConfig.gd` | X dives (2-4) and the Research Point quota |
+| `RunState.gd`, `SuitModules.gd` | Research Points, card levels, suit stats, passive modules |
+| `RewardCard.gd`, `RewardDraft.gd` | Between-dive Reward Draft: bands, offers, applying a pick |
+| `RunLoop.gd` | One level: dives, banking, collapse, blackout stack, draft, win / loss |
 | `Direction.gd` | `DOWN = 1`, `UP = -1` |
 
 ## Used by
 
-`src/ui` (Wave E) only calls `TurnMachine.simulate()` / `execute()` and reads `TurnReport`; see `src/ui/presenters`.
+`src/ui` only calls `TurnMachine.simulate()` / `execute()` and reads `TurnReport`; see `src/ui/presenters`.
