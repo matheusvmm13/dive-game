@@ -84,9 +84,12 @@ func _capture_if_wanted(label: String, is_preview: bool) -> void:
 	_capture(label)
 
 
+## Waits for the frame that shows the current state to be drawn, then saves it.
 func _capture(label: String) -> void:
 	if _shots_dir == "":
 		return
+	await RenderingServer.frame_post_draw
+	await RenderingServer.frame_post_draw
 	var image := get_viewport().get_texture().get_image()
 	if image == null or image.is_empty():
 		return

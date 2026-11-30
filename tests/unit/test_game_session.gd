@@ -180,3 +180,11 @@ func test_new_run_moves_on_to_the_next_seed():
 	assert_eq(session.seed_value, 21)
 	assert_ne(Factory.describe(session.resolver().trench), first)
 	assert_eq(session.screen, GameSession.SCREEN_DIVING)
+
+
+func test_the_planner_survives_a_restart_and_follows_the_new_dive():
+	var session := _session(30)
+	var planner := session.planner
+	session.restart(31)
+	assert_same(session.planner, planner, "views stay connected to the same planner")
+	assert_same(planner.dive, session.resolver())

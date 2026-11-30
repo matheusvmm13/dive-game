@@ -37,7 +37,10 @@ func _init(initial_seed: int = 0) -> void:
 func restart(new_seed: int) -> void:
 	seed_value = new_seed
 	run = RunLoop.new(TrenchGenerator.generate(seed_value), seed_value)
-	planner = TurnPlanner.new(run.resolver)
+	if planner == null:
+		planner = TurnPlanner.new(run.resolver)
+	else:
+		planner.bind(run.resolver)
 	_gear_rng.seed = seed_value + 1
 	last_dive = null
 	shop_offers = []

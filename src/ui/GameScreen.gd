@@ -21,6 +21,7 @@ var _shake: float = 0.0
 
 func setup(game: GameSession) -> void:
 	session = game
+	session.planner.changed.connect(_refresh)
 	session.turn_resolved.connect(_on_turn_resolved)
 	session.screen_changed.connect(_on_screen_changed)
 	_reset_view()
@@ -44,7 +45,6 @@ func _gui_input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		TapRouter.screen_tap(session, event.position, _first_row())
-		_refresh()
 	elif event is InputEventMouseMotion:
 		_hover = _destination_at(event.position)
 

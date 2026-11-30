@@ -352,3 +352,71 @@ func test_quick_hook_cycles_only_when_power_winch_allows_it():
 	assert_eq(p.quick_hook, ActionCards.QUICK_HOOK_BATTERY)
 	p.cycle_quick_hook()
 	assert_eq(p.quick_hook, ActionCards.QUICK_HOOK_NONE)
+
+
+# --- change notification -------------------------------------------------------------
+
+func _count_changes(p: TurnPlanner) -> Array:
+	var count := [0]
+	p.changed.connect(func(): count[0] += 1)
+	return count
+
+
+func test_every_selection_change_announces_itself():
+	var p := _planner()
+	var count := _count_changes(p)
+	p.tap_card(2)
+	assert_eq(count[0], 1)
+	p.set_batteries(1)
+	assert_eq(count[0], 2)
+	p.tap_card(3)
+	p.toggle_salvage_mode()
+	p.adjust_drop(1)
+	assert_eq(count[0], 5)
+	p.clear()
+	assert_eq(count[0], 6)
+
+
+func test_gadget_changes_announce_themselves_too():
+	var p := _planner()
+	p.dive.run.hand.add(Gadgets.CONVEYOR_CLUTCH)
+	var count := _count_changes(p)
+	p.toggle_gadget(Gadgets.CONVEYOR_CLUTCH)
+	assert_eq(count[0], 1)
+	p.tap_card(3) # names the clutch target
+	assert_eq(count[0], 2)
+	p.toggle_gadget(Gadgets.CONVEYOR_CLUTCH)
+	assert_eq(count[0], 3)
+
+
+func test_a_commit_announces_the_cleared_selection_and_a_refusal_does_not():
+	var p := _planner()
+	p.tap_card(2)
+	var count := _count_changes(p)
+	p.tap_card(2) # Rebreather confirms
+	assert_true(count[0] >= 1)
+	var refused := _planner()
+	refused.tap_card(3) # Salvage with nothing underfoot
+	var quiet := _count_changes(refused)
+	refused.tap_card(3)
+	assert_eq(quiet[0], 0, "a refused play changes nothing")
+
+
+func test_ignored_taps_stay_quiet():
+	var p := _planner()
+	var count := _count_changes(p)
+	assert_false(p.tap_tile(3))
+	assert_false(p.tap_treasure(0))
+	p.tap_recycle(1)
+	assert_eq(count[0], 0)
+
+
+func test_rebinding_to_a_new_dive_clears_the_selection():
+	var p := _planner()
+	p.tap_card(2)
+	var fresh := Factory.resolver_on(Factory.straight(10), 0)
+	var count := _count_changes(p)
+	p.bind(fresh)
+	assert_same(p.dive, fresh)
+	assert_false(p.has_selection())
+	assert_eq(count[0], 1)

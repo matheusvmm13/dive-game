@@ -7,6 +7,10 @@ extends RefCounted
 ## and every commit is TurnMachine.execute(), so the screen can never disagree
 ## with the rules. Scenes only forward taps here and draw what it returns.
 
+## Emitted whenever the selection, options or armed gadget change, so views can
+## refresh their previews without polling.
+signal changed
+
 const NEED_NOTHING := 0
 const NEED_SLOT := 1
 const NEED_TILE := 2
@@ -51,6 +55,12 @@ func _init(resolver: TurnResolver) -> void:
 	dive = resolver
 
 
+## Points the planner at a new dive (a new run) and drops any selection.
+func bind(resolver: TurnResolver) -> void:
+	dive = resolver
+	clear()
+
+
 # --- selection ------------------------------------------------------------------
 
 func has_selection() -> bool:
@@ -79,6 +89,7 @@ func clear() -> void:
 	gadget_slot = 0
 	gadget_tile = -1
 	gadget_treasure = -1
+	changed.emit()
 
 
 ## Returns the turn's report when this tap committed a play, otherwise null.
@@ -86,6 +97,7 @@ func tap_card(slot_index: int) -> TurnReport:
 	if gadget_needs() == NEED_SLOT and gadget_slot == 0:
 		if slot_index >= 1 and slot_index <= dive.conveyor.slots.size():
 			gadget_slot = slot_index
+			changed.emit()
 		return null
 	if slot == slot_index and not recycling:
 		if is_targeted():
@@ -107,6 +119,7 @@ func tap_recycle(slot_index: int) -> TurnReport:
 
 func set_batteries(spend: int) -> void:
 	batteries = clampi(spend, 0, ConveyorState.MAX_SPEND_PER_TURN)
+	changed.emit()
 
 
 ## Slots 1..k-1 slide right when the card in slot k is played.
@@ -121,10 +134,12 @@ func ghost_slots() -> Array[int]:
 
 func toggle_salvage_mode() -> void:
 	salvage_drop = not salvage_drop
+	changed.emit()
 
 
 func adjust_drop(delta: int) -> void:
 	drop_count = clampi(drop_count + delta, 1, maxi(1, dive.carried.size()))
+	changed.emit()
 
 
 func quick_hook_available() -> bool:
@@ -138,6 +153,7 @@ func quick_hook_available() -> bool:
 func cycle_quick_hook() -> void:
 	if quick_hook_available():
 		quick_hook = (quick_hook + 1) % 3
+		changed.emit()
 
 
 # --- gadgets --------------------------------------------------------------------------
@@ -147,11 +163,13 @@ func cycle_quick_hook() -> void:
 func toggle_gadget(id: String) -> int:
 	if gadget_id == id:
 		_disarm_gadget()
+		changed.emit()
 		return NEED_NOTHING
 	if not dive.run.hand.has(id):
 		return NEED_NOTHING
 	_disarm_gadget()
 	gadget_id = id
+	changed.emit()
 	return gadget_needs()
 
 
@@ -183,6 +201,7 @@ func tap_tile(flat_index: int) -> bool:
 	if gadget_needs() != NEED_TILE or flat_index < 0 or flat_index >= dive.trench.flat_tiles().size():
 		return false
 	gadget_tile = flat_index
+	changed.emit()
 	return true
 
 
@@ -190,6 +209,7 @@ func tap_treasure(index: int) -> bool:
 	if gadget_needs() != NEED_TREASURE or index < 0 or index >= dive.carried.size():
 		return false
 	gadget_treasure = index
+	changed.emit()
 	return true
 
 
@@ -268,11 +288,13 @@ func _select(slot_index: int, recycle: bool) -> void:
 	salvage_drop = false
 	drop_count = 1
 	quick_hook = ActionCards.QUICK_HOOK_NONE
+	changed.emit()
 
 
 func _deselect() -> void:
 	slot = 0
 	recycling = false
+	changed.emit()
 
 
 func _disarm_gadget() -> void:
