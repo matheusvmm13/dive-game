@@ -14,6 +14,14 @@ const RETURN_MARGIN := 5
 const ROWS_PER_TURN_HOME := 2.0
 const MAX_DIVE_TURNS := 40
 
+## Tuning knobs. The defaults are the careful player the balance sweep calibrated the
+## quotas against (never deeper than depth 6); depth_cap_base 5 with depth_cap_step 3
+## is the reckless novice that blacks out far more often.
+var depth_cap_base: int = 6
+var depth_cap_step: int = 0
+var return_margin: int = RETURN_MARGIN
+var rows_per_turn_home: float = ROWS_PER_TURN_HOME
+
 var session: GameSession
 
 var _pending := Callable()
@@ -163,14 +171,14 @@ func _score(destination: TurnPlanner.Destination, down: bool, dive: TurnResolver
 
 
 func _heading_home(dive: TurnResolver) -> bool:
-	var turns_home := ceili(dive.depth / ROWS_PER_TURN_HOME)
-	return dive.o2 <= turns_home * dive.next_turn_drain() + RETURN_MARGIN \
+	var turns_home := ceili(dive.depth / rows_per_turn_home)
+	return dive.o2 <= turns_home * dive.next_turn_drain() + return_margin \
 		or dive.depth >= _depth_cap() or not dive.backpack_has_room() \
 		or dive.turn_number >= MAX_DIVE_TURNS
 
 
 func _depth_cap() -> int:
-	return 5 + 3 * (session.run.state.dive_number - 1)
+	return depth_cap_base + depth_cap_step * (session.run.state.dive_number - 1)
 
 
 func _loot_underfoot(dive: TurnResolver) -> bool:

@@ -21,6 +21,8 @@ class DiveSummary:
 
 
 var seed_value: int = 0
+## Which free level this session is on (0 is the first); picks the dive count and quota.
+var level_index: int = 0
 ## 0 for a normal level, otherwise which scripted lesson (1..TutorialCampaign.LEVEL_COUNT).
 var tutorial_level: int = 0
 var is_tutorial: bool:
@@ -40,9 +42,15 @@ func _init(initial_seed: int = 0, store: TutorialProgress = null) -> void:
 	restart(initial_seed)
 
 
+## A fresh first free level on `new_seed`.
 func restart(new_seed: int) -> void:
+	_begin_free_level(new_seed, 0)
+
+
+func _begin_free_level(new_seed: int, index: int) -> void:
 	tutorial_level = 0
-	_begin(new_seed, TrenchGenerator.generate(new_seed), LevelConfig.for_seed(new_seed), [] as Array[String])
+	level_index = index
+	_begin(new_seed, TrenchGenerator.generate(new_seed), LevelConfig.for_level(index), [] as Array[String])
 
 
 ## One of the scripted lessons: a hand-placed trench, maybe a short first belt, and
@@ -77,7 +85,9 @@ func new_run() -> void:
 		if tutorial_level < TutorialCampaign.LEVEL_COUNT:
 			start_tutorial(tutorial_level + 1)
 			return
-	restart(seed_value + 1)
+		restart(seed_value + 1)
+		return
+	_begin_free_level(seed_value + 1, 0 if is_tutorial else level_index + 1)
 
 
 ## Text for the result screen's button.

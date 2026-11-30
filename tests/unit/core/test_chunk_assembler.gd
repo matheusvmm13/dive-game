@@ -175,7 +175,7 @@ func test_only_locked_tile_kinds_appear_and_generated_currents_push_one():
 
 
 func test_a_whole_generated_level_can_be_played_end_to_end():
-	var loop := RunLoop.new(ChunkAssembler.assemble(3), LevelConfig.for_seed(3), 3)
+	var loop := RunLoop.new(ChunkAssembler.assemble(3), LevelConfig.for_level(0), 3)
 	loop.begin_dive()
 	var report := TurnMachine.execute(loop.resolver, TurnAction.propellers(5, 0, Direction.DOWN, 4))
 	assert_true(report.legal, report.detail)

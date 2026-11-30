@@ -207,3 +207,35 @@ func test_a_special_starting_belt_applies_to_the_first_dive_only():
 	loop.choose_reward(0)
 	loop.begin_dive()
 	assert_eq(loop.resolver.conveyor.slot_names(), ConveyorState.DEFAULT_ORDER)
+
+
+# --- quota edges with the real numbers --------------------------------------------------
+
+func _surface_with_points(level: LevelConfig, points: int) -> RunLoop:
+	var loop := RunLoop.new(Factory.trench("...."), level, 1)
+	loop.begin_dive()
+	_surface_with(loop, [Treasure.of_dots(5, points)] as Array[Treasure])
+	loop.choose_reward(0)
+	return loop
+
+
+func test_a_level_is_won_at_exactly_its_quota_and_not_one_point_short():
+	for dives in [2, 3, 4]:
+		var quota := LevelConfig.quota_for_dives(dives)
+		var level := LevelConfig.new(dives, quota)
+		assert_eq(_surface_with_points(level, quota).phase, RunLoop.Phase.WON, "%d dives at %d" % [dives, quota])
+		var short := _surface_with_points(level, quota - 1)
+		assert_ne(short.phase, RunLoop.Phase.WON, "%d dives at %d" % [dives, quota - 1])
+
+
+func test_the_last_dive_short_of_the_quota_loses_and_exactly_at_it_wins():
+	var level := LevelConfig.for_level(2)
+	var loop := RunLoop.new(Factory.trench("...."), level, 1)
+	loop.begin_dive()
+	_surface_with(loop, [Treasure.of_dots(5, 10)] as Array[Treasure])
+	loop.choose_reward(0)
+	loop.begin_dive()
+	_surface_with(loop, [Treasure.of_dots(5, 9)] as Array[Treasure])
+	loop.choose_reward(0)
+	assert_eq(loop.state.research_points, 19)
+	assert_eq(loop.phase, RunLoop.Phase.LOST, "19 of 20 on the last dive")

@@ -7,20 +7,50 @@ func test_a_level_gives_x_dives_to_reach_a_quota():
 	assert_eq([level.dives, level.quota], [3, 30])
 
 
-func test_levels_allow_between_two_and_four_dives():
-	for seed_value in 30:
-		var level := LevelConfig.for_seed(seed_value)
-		assert_true(level.dives >= 2 and level.dives <= 4, "seed %d" % seed_value)
-		assert_true(level.quota > 0)
-	var seen := {}
-	for seed_value in 30:
-		seen[LevelConfig.for_seed(seed_value).dives] = true
-	assert_eq(seen.size(), 3, "all of 2, 3 and 4 occur")
+func test_the_quota_is_twelve_per_dive_minus_four():
+	assert_eq(LevelConfig.quota_for_dives(2), 20)
+	assert_eq(LevelConfig.quota_for_dives(3), 32)
+	assert_eq(LevelConfig.quota_for_dives(4), 44)
 
 
-func test_more_dives_ask_for_a_higher_quota():
-	assert_true(LevelConfig.quota_for_dives(4) > LevelConfig.quota_for_dives(3))
-	assert_true(LevelConfig.quota_for_dives(3) > LevelConfig.quota_for_dives(2))
+func test_more_dives_ask_for_a_strictly_higher_quota():
+	assert_gt(LevelConfig.quota_for_dives(3), LevelConfig.quota_for_dives(2))
+	assert_gt(LevelConfig.quota_for_dives(4), LevelConfig.quota_for_dives(3))
+
+
+func test_a_dive_count_outside_two_to_four_is_clamped_for_the_quota():
+	assert_eq(LevelConfig.quota_for_dives(1), 20)
+	assert_eq(LevelConfig.quota_for_dives(0), 20)
+	assert_eq(LevelConfig.quota_for_dives(9), 44)
+
+
+func test_free_levels_cycle_three_four_then_two_dives_by_level_index():
+	var dives: Array[int] = []
+	for index in 7:
+		dives.append(LevelConfig.for_level(index).dives)
+	assert_eq(dives, [3, 4, 2, 3, 4, 2, 3] as Array[int])
+	assert_eq(LevelConfig.DIVE_CYCLE, [3, 4, 2] as Array[int])
+
+
+func test_every_level_uses_two_to_four_dives_and_the_matching_quota():
+	for index in 12:
+		var level := LevelConfig.for_level(index)
+		assert_true(level.dives >= LevelConfig.MIN_DIVES and level.dives <= LevelConfig.MAX_DIVES, "level %d" % index)
+		assert_eq(level.quota, LevelConfig.quota_for_dives(level.dives), "level %d" % index)
+
+
+func test_the_first_free_level_is_the_friendly_three_dive_one():
+	var first := LevelConfig.for_level(0)
+	assert_eq([first.dives, first.quota], [3, 32])
+
+
+func test_a_negative_level_index_wraps_instead_of_failing():
+	assert_eq(LevelConfig.for_level(-1).dives, LevelConfig.for_level(2).dives)
+
+
+func test_no_level_can_be_won_by_one_dive_alone_on_the_per_dive_numbers():
+	assert_gt(LevelConfig.quota_for_dives(LevelConfig.MIN_DIVES), LevelConfig.BEST_MODELED_DIVE)
+	assert_eq(LevelConfig.BEST_MODELED_DIVE, 16)
 
 
 func test_a_new_run_starts_with_the_locked_suit_stats():

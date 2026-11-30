@@ -31,7 +31,7 @@ func test_a_session_starts_diving_with_the_first_turns_drain_paid():
 	var s := _session()
 	assert_eq(s.screen, GameSession.SCREEN_DIVING)
 	assert_eq([s.resolver().depth, s.resolver().o2, s.run.state.dive_number], [0, 24, 1])
-	assert_eq(s.run.state.level.dives, LevelConfig.for_seed(3).dives)
+	assert_eq([s.level_index, s.run.state.level.dives, s.run.state.level.quota], [0, 3, 32])
 
 
 func test_the_same_seed_gives_the_same_level_and_trench():
@@ -201,3 +201,81 @@ func test_the_collapse_plan_is_available_to_the_ui_after_a_dive():
 	s.resolver().extracted = true
 	s.finish_dive_if_over()
 	assert_not_null(s.run.last_collapse)
+
+
+# --- level index: dive count and quota follow the level, not the seed ---------------------------
+
+func _signature(graph: TrenchGraph) -> String:
+	var parts: Array[String] = []
+	for tile in graph.all_tiles():
+		parts.append("%d:%d:%d" % [tile.highest_dots(), tile.treasures[0].points if tile.is_mystery() else 0, tile.current_dir])
+	return ",".join(parts)
+
+
+func test_new_runs_step_through_three_four_and_two_dives():
+	var s := GameSession.new(5)
+	var seen: Array = [[s.level_index, s.run.state.level.dives, s.run.state.level.quota]]
+	for _i in 3:
+		s.new_run()
+		seen.append([s.level_index, s.run.state.level.dives, s.run.state.level.quota])
+	assert_eq(seen, [[0, 3, 32], [1, 4, 44], [2, 2, 20], [3, 3, 32]])
+
+
+func test_restarting_a_seed_goes_back_to_the_first_level():
+	var s := GameSession.new(5)
+	s.new_run()
+	s.new_run()
+	s.restart(9)
+	assert_eq([s.level_index, s.run.state.level.dives, s.seed_value], [0, 3, 9])
+
+
+func test_the_seed_only_picks_the_trench_not_the_dive_count():
+	var fresh := GameSession.new(6)
+	var later := GameSession.new(5)
+	later.new_run()
+	assert_eq(later.seed_value, 6)
+	assert_eq(_signature(later.run.trench), _signature(fresh.run.trench), "same seed, same trench at any level")
+	assert_ne(later.run.state.level.dives, fresh.run.state.level.dives)
+
+
+func test_the_first_free_level_after_the_lessons_is_level_zero():
+	var s := GameSession.new(5)
+	s.start_tutorial(TutorialCampaign.LEVEL_COUNT)
+	s.run.state.level = LevelConfig.new(3, 1)
+	s.resolver().set_carried([Treasure.of_dots(2, 5)] as Array[Treasure])
+	s.resolver().extracted = true
+	s.finish_dive_if_over()
+	s.choose_reward(0)
+	s.new_run()
+	assert_false(s.is_tutorial)
+	assert_eq([s.level_index, s.run.state.level.dives], [0, 3])
+
+
+func test_a_lost_free_level_still_moves_on_to_the_next_level():
+	var s := GameSession.new(5)
+	s.run.state.level = LevelConfig.new(1, 99)
+	s.resolver().blacked_out = true
+	s.finish_dive_if_over()
+	s.new_run()
+	assert_eq(s.level_index, 1)
+
+
+func test_lessons_have_no_free_level_index():
+	var s := GameSession.new(5)
+	s.new_run()
+	s.start_tutorial(2)
+	assert_eq(s.tutorial_level, 2)
+	assert_eq(s.run.state.level.quota, TutorialCampaign.level(2).quota, "lessons keep their own scripted quota")
+
+
+func test_skipping_the_lessons_also_starts_free_play_at_level_zero():
+	var s := GameSession.new(5)
+	s.new_run()
+	s.new_run()
+	s.start_tutorial(2)
+	s.tutorial.skip()
+	s.run.state.level = LevelConfig.new(1, 99)
+	s.resolver().blacked_out = true
+	s.finish_dive_if_over()
+	s.new_run()
+	assert_eq([s.tutorial_level, s.level_index, s.run.state.level.dives], [0, 0, 3])
