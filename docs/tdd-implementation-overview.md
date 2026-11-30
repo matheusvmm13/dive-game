@@ -187,7 +187,7 @@ Design and plan: `docs/2026-11-30-brass-ledger-gauge-design.md` and `-plan.md` (
 | `LedgerPainter` + `UiKit.tube_frame / number_outlined`: tube, gold, hatched ghost, `?`, pace ticks, outlined figures, amber pulse, stamp, dive bells; `QuotaBar` removed. Dive HUD row one now holds the tube (the `N/M RP` text is gone) and the oxygen gauge slimmed to fit | `test_ledger_painter` (geometry, hatch bounds, WCAG), `test_ui_metrics`, scene smoke |
 | `BriefOverlay` (thin) and the screens' snap clocks (dive HUD, result shake); `--ledger-shots` tour | `test_scenes_smoke` |
 
-Mutation-checked: see the list in the report; survivors got tests (an idle snap overriding the gold was found by looking at the stills, then pinned by `test_an_idle_snap_never_overrides_the_banked_gold`).
+Mutation-checked (27 mutants: range ends, the known split, pace rounding and start, the last-dive edges, press ghost vs total, stamp gating, the slam gates and shake, brief timing and enable, `known` at pickup, hatch bounds and coverage, the question-mark placement, bell order, tube size). Two survivors got tests (the last-dive warning edge, hatching to the end of its span); two more are equivalent (`crossed or won` and `before <= quota`: crossing the quota always ends the level, so a level can never confirm from at or above it). An idle snap overriding the gold was found by looking at the stills, then pinned by `test_an_idle_snap_never_overrides_the_banked_gold`.
 
 ## Where things live
 
