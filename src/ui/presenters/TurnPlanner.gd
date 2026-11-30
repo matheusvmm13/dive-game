@@ -42,6 +42,10 @@ var gadget_slot: int = 0
 var gadget_tile: int = -1
 var gadget_treasure: int = -1
 
+## The most recently committed play and where the diver was before it, for feedback.
+var last_action: TurnAction = null
+var last_depth_before: int = 0
+
 
 func _init(resolver: TurnResolver) -> void:
 	dive = resolver
@@ -218,6 +222,8 @@ func confirm() -> TurnReport:
 	var action := _build_action(Direction.DOWN, 0)
 	if action == null:
 		return TurnReport.illegal(TurnReport.REASON_GADGET, dive)
+	last_action = action
+	last_depth_before = dive.depth
 	var report := TurnMachine.execute(dive, action)
 	if report.legal:
 		clear()
@@ -243,6 +249,8 @@ func destinations() -> Array[Destination]:
 func tap_destination(destination: Destination) -> TurnReport:
 	if destination.fork_index != -1:
 		dive.choose_lane(destination.fork_index, destination.lane)
+	last_action = destination.action
+	last_depth_before = dive.depth
 	var report := TurnMachine.execute(dive, destination.action)
 	if report.legal:
 		clear()
