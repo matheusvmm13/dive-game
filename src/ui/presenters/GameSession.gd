@@ -21,7 +21,12 @@ class DiveSummary:
 
 
 var seed_value: int = 0
-var is_tutorial: bool = false
+## 0 for a normal level, otherwise which scripted lesson (1..TutorialCampaign.LEVEL_COUNT).
+var tutorial_level: int = 0
+var is_tutorial: bool:
+	get:
+		return tutorial_level > 0
+var progress: TutorialProgress
 var tutorial: TutorialCoach
 var run: RunLoop
 var planner: TurnPlanner
@@ -29,41 +34,60 @@ var screen: int = SCREEN_DIVING
 var last_dive: DiveSummary = null
 
 
-func _init(initial_seed: int = 0, progress: TutorialProgress = null) -> void:
-	tutorial = TutorialCoach.new(self, progress)
+func _init(initial_seed: int = 0, store: TutorialProgress = null) -> void:
+	progress = store
+	tutorial = TutorialCoach.new(self, store)
 	restart(initial_seed)
 
 
 func restart(new_seed: int) -> void:
-	is_tutorial = false
-	_begin(new_seed, TrenchGenerator.generate(new_seed), LevelConfig.for_seed(new_seed))
+	tutorial_level = 0
+	_begin(new_seed, TrenchGenerator.generate(new_seed), LevelConfig.for_seed(new_seed), [] as Array[String])
 
 
-## The scripted first level: a hand-placed trench and a three-card first belt, with
+## One of the scripted lessons: a hand-placed trench, maybe a short first belt, and
 ## the coach walking the player through it.
-func start_tutorial() -> void:
-	is_tutorial = true
-	_begin(TutorialLevel.SEED, TutorialLevel.trench(), TutorialLevel.level())
+func start_tutorial(lesson: int = 1) -> void:
+	tutorial_level = clampi(lesson, 1, TutorialCampaign.LEVEL_COUNT)
+	_begin(tutorial_level - 1, TutorialCampaign.trench(tutorial_level), TutorialCampaign.level(tutorial_level),
+		TutorialCampaign.belt(tutorial_level))
 
 
-func _begin(new_seed: int, graph: TrenchGraph, level: LevelConfig) -> void:
+func _begin(new_seed: int, graph: TrenchGraph, level: LevelConfig, belt: Array[String]) -> void:
 	seed_value = new_seed
 	run = RunLoop.new(graph, level, seed_value)
-	if is_tutorial:
-		run.state.starting_belt = TutorialLevel.BELT.duplicate()
+	run.state.starting_belt = belt
 	if planner == null:
 		planner = TurnPlanner.new(run.resolver)
 	else:
 		planner.bind(run.resolver)
 	last_dive = null
 	run.begin_dive()
-	_show(SCREEN_DIVING)
+	_show(SCREEN_DIVING, false)
 	tutorial.begin_level()
 
 
-## A fresh level on the next seed (the result screen's "new run").
+## The next level: the next lesson after a won one, the same lesson again after a
+## lost one, and a normal level once the lessons are over (or were skipped).
 func new_run() -> void:
+	if is_tutorial and not tutorial.skipped:
+		if not won():
+			start_tutorial(tutorial_level)
+			return
+		if tutorial_level < TutorialCampaign.LEVEL_COUNT:
+			start_tutorial(tutorial_level + 1)
+			return
 	restart(seed_value + 1)
+
+
+## Text for the result screen's button.
+func result_label() -> String:
+	if is_tutorial and not tutorial.skipped:
+		if not won():
+			return "RETRY LESSON >>"
+		if tutorial_level < TutorialCampaign.LEVEL_COUNT:
+			return "NEXT LESSON >>"
+	return "NEW LEVEL >>"
 
 
 func resolver() -> TurnResolver:
@@ -141,7 +165,11 @@ func pending_offer() -> Array[String]:
 
 
 func choose_offer(keep: Array[int], discard_from_hand: Array[int] = []) -> bool:
-	return run.state.hand.choose(keep, discard_from_hand)
+	var had_gadgets := not run.state.hand.gadgets.is_empty()
+	var chosen := run.state.hand.choose(keep, discard_from_hand)
+	if chosen and not had_gadgets and not run.state.hand.gadgets.is_empty():
+		tutorial.on_gadget_gained()
+	return chosen
 
 
 # --- internals ------------------------------------------------------------------------
@@ -149,6 +177,8 @@ func choose_offer(keep: Array[int], discard_from_hand: Array[int] = []) -> bool:
 func _show_after_dive() -> void:
 	match run.phase:
 		RunLoop.Phase.WON, RunLoop.Phase.LOST:
+			if run.phase == RunLoop.Phase.WON and is_tutorial and progress != null:
+				progress.mark_level_done(tutorial_level)
 			_show(SCREEN_RESULT)
 		_:
 			_show(SCREEN_INTERMISSION)
@@ -164,7 +194,8 @@ func _committed(report: TurnReport) -> TurnReport:
 	return report
 
 
-func _show(next_screen: int) -> void:
+func _show(next_screen: int, notify_coach: bool = true) -> void:
 	screen = next_screen
 	screen_changed.emit(next_screen)
-	tutorial.on_screen(next_screen)
+	if notify_coach:
+		tutorial.on_screen(next_screen)

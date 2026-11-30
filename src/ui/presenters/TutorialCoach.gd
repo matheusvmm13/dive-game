@@ -6,15 +6,19 @@ extends RefCounted
 ## told about turns and screen changes, so it is testable without a scene; the
 ## overlay just draws `prompt()`.
 ##
-## Five lessons, each shown at most once: the belt (Propellers, Slot 3), the slide
-## (cards that shift right), the pickup (Salvage, with the oxygen cost of relics),
-## low air (turn back), and the between-dive collapse (Dive 2). The belt and pickup
-## steps wait for the spotlighted action; the others only teach. Tapping a prompt
-## dismisses it; SKIP ends the tutorial. Finishing or skipping saves the flag.
+## Lessons, each shown at most once for the whole campaign:
+##   level 1: the belt (Propellers, Slot 3), the slide, the pickup (Salvage, with the
+##            oxygen cost of relics), low air, and the between-dive collapse
+##   level 2: Sonar clicks onto Slot 4
+##   level 3: the first two-lane fork
+##   any:     the first gadget gained (spotlight the gadget tray)
+## Level 4 teaches with hazard tooltips instead (see HazardTooltips).
+## The belt, pickup and Sonar steps wait for the spotlighted action; the others only
+## teach. Tapping a prompt dismisses it; SKIP ends the tutorial for good.
 
 signal changed
 
-enum Step { NONE, BELT, SLIDE, PICKUP, LOW_AIR, COLLAPSE }
+enum Step { NONE, BELT, SLIDE, PICKUP, LOW_AIR, COLLAPSE, SONAR, FORK, GADGET }
 
 const TEXT := {
 	Step.BELT: "Slot position = Action Power. Tap Propellers (3) to dive 3 tiles down.",
@@ -22,7 +26,21 @@ const TEXT := {
 	Step.PICKUP: "Tap Salvage to grab the relic. Warning: Each relic drains -1 Extra Oxygen per turn and slows movement!",
 	Step.LOW_AIR: "Air is getting low! Head back to the submarine before hitting 0 O2, or you'll drop everything.",
 	Step.COLLAPSE: "Empty tiles vanish between dives, pulling deeper relics closer to the surface.",
+	Step.SONAR: "Sonar reveals hidden relic values ahead and draws single-use Gadget Cards.",
+	Step.FORK: "The trench splits! Choose the safe fast lane or the risky relic lane.",
+	Step.GADGET: "Gadgets are free single-use tools. Play them anytime without shifting your belt.",
 }
+
+## Which lessons each scripted level can teach (the gadget lesson is open to all).
+const LESSONS := {
+	1: [Step.BELT, Step.SLIDE, Step.PICKUP, Step.LOW_AIR, Step.COLLAPSE],
+	2: [Step.SONAR],
+	3: [Step.FORK],
+	4: [],
+}
+const HAZARD_LEVEL := 4
+const SONAR_SLOT := 4
+const SONAR_TARGET_DOTS := 2
 
 ## Half of the 25 starting oxygen.
 const LOW_AIR_O2 := 12
@@ -42,6 +60,12 @@ class Prompt:
 	var o2: bool = false
 	var submarine: bool = false
 	var trench: bool = false
+	## Trench row to spotlight (the 2-dot tile Sonar points at), or 0.
+	var tile_row: int = 0
+	## First row and row count of a fork whose two lanes pulse, or (0, 0).
+	var fork_rows: Vector2i = Vector2i.ZERO
+	## Spotlight the gadget tray.
+	var tray: bool = false
 	## Dim the rest of the screen around the spotlight.
 	var dim: bool = false
 	## While set, only this slot (and `expected_row`) accept taps.
@@ -57,6 +81,11 @@ var _current: Prompt = null
 var _queue: Array[int] = []
 var _shown: Dictionary = {}
 var _collapse: CollapsePlan = null
+## A gadget was gained while another prompt was up; teach it next.
+var _gadget_pending: bool = false
+
+## The player skipped: this campaign is over and later levels are normal ones.
+var skipped: bool = false
 
 
 func _init(game: GameSession, store: TutorialProgress = null) -> void:
@@ -72,6 +101,11 @@ func is_active() -> bool:
 
 func prompt() -> Prompt:
 	return _current
+
+
+## Hazard tooltips belong to the hazards lesson only.
+func tooltips_enabled() -> bool:
+	return _active and session.tutorial_level == HAZARD_LEVEL
 
 
 ## True while a prompt waits for the spotlighted action.
@@ -104,15 +138,20 @@ func take_collapse() -> CollapsePlan:
 
 # --- driving ---------------------------------------------------------------------
 
-## A level (tutorial or not) just started.
+## A level (tutorial or not) just started. Lessons already taught stay taught for
+## the rest of the campaign; the first lesson starts it afresh.
 func begin_level() -> void:
 	_current = null
 	_queue.clear()
-	_shown.clear()
 	_collapse = null
 	_active = session.is_tutorial
+	skipped = false
+	if session.tutorial_level <= 1:
+		_shown.clear()
+		_gadget_pending = false
 	if _active:
-		_present(Step.BELT)
+		_queue_opening_lessons()
+		_advance()
 	else:
 		changed.emit()
 
@@ -133,17 +172,24 @@ func handle_panel_tap(pos: Vector2) -> bool:
 func dismiss() -> void:
 	if _current == null:
 		return
-	var finished := _current.step
 	_current = null
-	if finished == Step.COLLAPSE:
-		_finish()
-	else:
-		_advance()
+	_advance()
 
 
 func skip() -> void:
 	if _active:
+		skipped = true
 		_finish()
+
+
+## The first gadget landed in the hand (a reward pick or a Salvage draw).
+func on_gadget_gained() -> void:
+	if not _active or _shown.has(Step.GADGET):
+		return
+	if _current != null or session.screen != GameSession.SCREEN_DIVING:
+		_gadget_pending = true
+	else:
+		_present(Step.GADGET)
 
 
 ## A committed turn. Prompts that no longer apply are dropped, then the lessons
@@ -154,12 +200,14 @@ func on_turn(report: TurnReport) -> void:
 	_current = null
 	_queue.clear()
 	var dive := session.resolver()
-	if _shown.has(Step.BELT) and not _shown.has(Step.SLIDE):
+	if _teaches(Step.SLIDE) and _shown.has(Step.BELT) and not _shown.has(Step.SLIDE):
 		_queue.append(Step.SLIDE)
-	if not _shown.has(Step.PICKUP) and _pickup_ready(dive):
+	if _teaches(Step.PICKUP) and not _shown.has(Step.PICKUP) and _pickup_ready(dive):
 		_queue.append(Step.PICKUP)
-	if not _shown.has(Step.LOW_AIR) and _low_air(dive):
+	if _teaches(Step.LOW_AIR) and not _shown.has(Step.LOW_AIR) and _low_air(dive):
 		_queue.append(Step.LOW_AIR)
+	if _fork_ready(dive):
+		_queue.append(Step.FORK)
 	_advance()
 
 
@@ -168,21 +216,56 @@ func on_screen(screen: int) -> void:
 		return
 	match screen:
 		GameSession.SCREEN_DIVING:
-			if session.run.state.dive_number == COLLAPSE_DIVE and session.run.last_collapse != null \
-					and not _shown.has(Step.COLLAPSE):
-				_current = null
-				_queue.clear()
-				_collapse = session.run.last_collapse
-				_present(Step.COLLAPSE)
-		GameSession.SCREEN_INTERMISSION:
+			_on_dive_screen()
+		GameSession.SCREEN_INTERMISSION, GameSession.SCREEN_RESULT:
 			_current = null
 			_queue.clear()
 			changed.emit()
-		GameSession.SCREEN_RESULT:
-			_finish()
 
 
 # --- internals ------------------------------------------------------------------------
+
+func _teaches(step: int) -> bool:
+	return LESSONS.get(session.tutorial_level, []).has(step)
+
+
+func _queue_opening_lessons() -> void:
+	match session.tutorial_level:
+		1:
+			_queue.append(Step.BELT)
+		2:
+			_queue.append(Step.SONAR)
+	if _fork_ready(session.resolver()):
+		_queue.append(Step.FORK)
+
+
+## Entering a dive: the collapse lesson on dive 2 of the first level, or the fork
+## lesson when the dive starts right before a split.
+func _on_dive_screen() -> void:
+	_current = null
+	_queue.clear()
+	if _teaches(Step.COLLAPSE) and session.run.state.dive_number == COLLAPSE_DIVE \
+			and session.run.last_collapse != null and not _shown.has(Step.COLLAPSE):
+		_collapse = session.run.last_collapse
+		_queue.append(Step.COLLAPSE)
+	if _fork_ready(session.resolver()):
+		_queue.append(Step.FORK)
+	if not _queue.is_empty():
+		_advance()
+	else:
+		changed.emit()
+
+
+## Standing on the tile right before a fork splits (the submarine, if it splits at
+## depth 1).
+func _fork_ready(dive: TurnResolver) -> bool:
+	if not _teaches(Step.FORK) or _shown.has(Step.FORK) or dive.is_over():
+		return false
+	for info in dive.trench.forks():
+		if info.start - 1 == dive.depth:
+			return true
+	return false
+
 
 func _pickup_ready(dive: TurnResolver) -> bool:
 	var tile := dive.current_tile()
@@ -196,14 +279,18 @@ func _low_air(dive: TurnResolver) -> bool:
 
 
 func _advance() -> void:
-	if _queue.is_empty():
-		changed.emit()
-	else:
+	if not _queue.is_empty():
 		_present(_queue.pop_front())
+	elif _gadget_pending and session.screen == GameSession.SCREEN_DIVING:
+		_present(Step.GADGET)
+	else:
+		changed.emit()
 
 
 func _present(step: int) -> void:
 	_shown[step] = true
+	if step == Step.GADGET:
+		_gadget_pending = false
 	_current = _build(step)
 	changed.emit()
 
@@ -240,4 +327,24 @@ func _build(step: int) -> Prompt:
 			built.submarine = true
 		Step.COLLAPSE:
 			built.trench = true
+		Step.SONAR:
+			built.slot = dive.conveyor.slots.find(ConveyorState.ID_SONAR) + 1
+			built.tile_row = _sonar_target(dive)
+			built.dim = true
+			built.expected_slot = built.slot
+		Step.FORK:
+			for info in dive.trench.forks():
+				if info.start - 1 == dive.depth:
+					built.fork_rows = Vector2i(info.start, info.rows())
+		Step.GADGET:
+			built.tray = true
+			built.dim = true
 	return built
+
+
+## Depth of the nearest face-down 2-dot tile ahead, or 0.
+func _sonar_target(dive: TurnResolver) -> int:
+	for entry in dive.trench.tiles_below(dive.depth):
+		if entry.tile.is_unrevealed_mystery() and entry.tile.highest_dots() == SONAR_TARGET_DOTS:
+			return entry.depth
+	return 0

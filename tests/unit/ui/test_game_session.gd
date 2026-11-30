@@ -182,12 +182,14 @@ func test_a_restart_leaves_the_tutorial_and_gets_the_full_belt():
 	assert_eq(s.resolver().conveyor.slot_names(), ConveyorState.DEFAULT_ORDER)
 
 
-func test_a_new_run_after_the_tutorial_is_a_normal_level():
+func test_a_new_run_after_the_last_lesson_is_a_normal_level():
 	var s := GameSession.new(5)
-	s.start_tutorial()
-	s.run.state.level = LevelConfig.new(1, 99)
-	s.resolver().blacked_out = true
+	s.start_tutorial(TutorialCampaign.LEVEL_COUNT)
+	s.run.state.level = LevelConfig.new(3, 1)
+	s.resolver().set_carried([Treasure.of_dots(2, 5)] as Array[Treasure])
+	s.resolver().extracted = true
 	s.finish_dive_if_over()
+	s.choose_reward(0)
 	s.new_run()
 	assert_false(s.is_tutorial)
 	assert_eq(s.resolver().conveyor.slots.size(), 5)

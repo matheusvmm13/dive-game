@@ -1,13 +1,24 @@
 class_name TrenchLayout
 extends RefCounted
 
-## What each tile shows, derived from the dive. The trench is one column, so a
-## tile's row is its depth. No drawing here, so it is testable without a scene.
+## What each tile shows, derived from the dive. A tile's row is its depth; the two
+## lanes of a fork are drawn side by side in the LEFT and RIGHT columns. No drawing here, so it is testable without a scene.
+
+
+const LEFT := 0
+const CENTRE := 1
+const RIGHT := 2
 
 
 class Cell:
 	var tile: TrenchTile
 	var depth: int
+	## LEFT / RIGHT for a fork lane, CENTRE for a plain tile.
+	var column: int = CENTRE
+	var fork_index: int = -1
+	var lane: int = -1
+	## False for the fork lane the diver is not on.
+	var on_route: bool = true
 	## Dot Level of the treasure here (shown even face-down); 0 when none.
 	var dots: int = 0
 	## Exact points, shown once Sonar revealed the tile or a stack/dropped loot is face-up.
@@ -18,6 +29,7 @@ class Cell:
 	var has_coral: bool = false
 	var has_vent: bool = false
 	var current_dir: int = 0
+	var current_strength: int = 1
 
 	func _init(tile_ref: TrenchTile, tile_depth: int) -> void:
 		tile = tile_ref
@@ -27,6 +39,7 @@ class Cell:
 		has_coral = tile.has_coral
 		has_vent = tile.has_vent
 		current_dir = tile.current_dir
+		current_strength = tile.current_strength
 		treasure_count = tile.treasures.size()
 		dots = tile.highest_dots()
 		if tile.revealed and not tile.treasures.is_empty():
@@ -37,14 +50,25 @@ class Cell:
 
 static func cells(dive: TurnResolver) -> Array[Cell]:
 	var found: Array[Cell] = []
-	for depth in range(1, dive.trench.length() + 1):
-		found.append(Cell.new(dive.trench.tile_at(depth), depth))
+	for placement in dive.trench.placements():
+		var cell := Cell.new(placement.tile, placement.depth)
+		cell.fork_index = placement.fork_index
+		cell.lane = placement.lane
+		cell.on_route = placement.on_route
+		if placement.lane == 0:
+			cell.column = LEFT
+		elif placement.lane == 1:
+			cell.column = RIGHT
+		found.append(cell)
 	return found
 
 
-## Submarine row plus every tile.
+## Submarine row plus the deepest row of any lane.
 static func total_rows(dive: TurnResolver) -> int:
-	return dive.trench.length() + 1
+	var deepest := 0
+	for placement in dive.trench.placements():
+		deepest = maxi(deepest, placement.depth)
+	return deepest + 1
 
 
 ## Top visible row: keeps the player about a third of the way down the view

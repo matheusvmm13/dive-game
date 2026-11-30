@@ -32,7 +32,9 @@ static func screen_tap(session: GameSession, pos: Vector2, first_row: int) -> Tu
 			loot_tap(session, loot)
 		return null
 	var row := UiMetrics.row_at(pos, first_row)
-	return trench_tap(session, row) if row >= 0 and coach.permits_row(row) else null
+	if row < 0 or not coach.permits_row(row):
+		return null
+	return trench_tap(session, row, UiMetrics.column_at(pos))
 
 
 ## Returns true when the tap picked a reward or started the next dive.
@@ -61,15 +63,16 @@ static func offer_tap(model: OfferModel, pos: Vector2) -> bool:
 	return UiMetrics.offer_done_hit(pos) and model.finish()
 
 
-## A tap on trench row `row`. Row 0 is the submarine.
-static func trench_tap(session: GameSession, row: int) -> TurnReport:
+## A tap on trench row `row` (0 is the submarine). On a fork row the column says which
+## lane; a plain row answers to any column.
+static func trench_tap(session: GameSession, row: int, column: int = TrenchLayout.CENTRE) -> TurnReport:
 	var planner := session.planner
 	if planner.gadget_needs() == TurnPlanner.NEED_TILE:
 		planner.tap_tile(row)
 		return null
 	if planner.is_targeted():
 		for destination in planner.destinations():
-			if destination.depth == row:
+			if destination.depth == row and (destination.column == TrenchLayout.CENTRE or destination.column == column or column == TrenchLayout.CENTRE):
 				return session.tap_destination(destination)
 	planner.clear()
 	return null

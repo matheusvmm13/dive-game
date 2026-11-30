@@ -336,3 +336,84 @@ func test_a_short_belt_ignores_taps_on_slots_it_does_not_have():
 	assert_false(planner.has_selection())
 	planner.tap_card(3)
 	assert_eq(planner.selected_card_id(), PROPS)
+
+
+# --- forks ----------------------------------------------------------------------------
+
+func _fork_planner(depth: int = 0) -> TurnPlanner:
+	var left: Array[TrenchTile] = [TrenchTile.sand(), TrenchTile.sand()]
+	var right: Array[TrenchTile] = [TrenchTile.mystery(Treasure.of_dots(2, 5)), TrenchTile.mystery(Treasure.of_dots(3, 8)), TrenchTile.mystery(Treasure.of_dots(1, 3))]
+	var graph := TrenchGraph.new()
+	graph.add_fork(left, right)
+	graph.add(TrenchTile.sand())
+	graph.add(TrenchTile.sand())
+	var resolver := TurnResolver.new()
+	resolver.set_trench(graph)
+	resolver.start_dive()
+	resolver.depth = depth
+	resolver.begin_turn()
+	var planner := TurnPlanner.new(resolver)
+	return planner
+
+
+func _at(planner: TurnPlanner, depth: int, column: int) -> TurnPlanner.Destination:
+	var found := planner.destinations().filter(func(d: TurnPlanner.Destination) -> bool: return d.depth == depth and d.column == column)
+	return found[0] if not found.is_empty() else null
+
+
+func test_both_lanes_of_a_fork_are_offered_as_separate_destinations():
+	var planner := _fork_planner()
+	planner.tap_card(5)
+	assert_not_null(_at(planner, 2, TrenchLayout.LEFT))
+	assert_not_null(_at(planner, 2, TrenchLayout.RIGHT))
+	assert_null(_at(planner, 2, TrenchLayout.CENTRE))
+	assert_not_null(_at(planner, 3, TrenchLayout.RIGHT))
+	assert_eq(planner.destinations().filter(func(d): return d.depth == 1 and d.column == TrenchLayout.LEFT).size(), 1)
+
+
+func test_the_lane_in_use_needs_no_switch_and_the_other_one_carries_it():
+	var planner := _fork_planner()
+	planner.tap_card(5)
+	assert_eq(_at(planner, 2, TrenchLayout.LEFT).action.fork_index, -1)
+	var right := _at(planner, 2, TrenchLayout.RIGHT)
+	assert_eq([right.action.fork_index, right.action.fork_lane], [0, 1])
+	assert_eq(right.tile.highest_dots(), 3, "the second right-lane tile is deeper")
+
+
+func test_tapping_a_right_lane_destination_takes_that_lane():
+	var planner := _fork_planner()
+	planner.tap_card(5)
+	var report := planner.tap_destination(_at(planner, 3, TrenchLayout.RIGHT))
+	assert_true(report.legal, report.reason)
+	assert_eq(planner.dive.trench.forks()[0].chosen, 1)
+	assert_eq(planner.dive.depth, 3)
+	assert_eq(planner.dive.current_tile().highest_dots(), 1)
+
+
+func test_once_inside_a_lane_the_other_lane_is_no_longer_offered():
+	var planner := _fork_planner()
+	planner.tap_card(5)
+	planner.tap_destination(_at(planner, 1, TrenchLayout.RIGHT))
+	planner.dive.conveyor.slots = [ConveyorState.ID_REBREATHER, ConveyorState.ID_SALVAGE, ConveyorState.ID_SONAR, ConveyorState.ID_TOW, ConveyorState.ID_PROPELLERS] as Array[String]
+	planner.tap_card(5)
+	assert_null(_at(planner, 2, TrenchLayout.LEFT))
+	assert_not_null(_at(planner, 2, TrenchLayout.RIGHT))
+
+
+func test_the_suffix_after_a_fork_follows_the_lane_in_use():
+	var planner := _fork_planner()
+	planner.tap_card(5)
+	assert_not_null(_at(planner, 3, TrenchLayout.CENTRE), "left lane is two tiles, so the suffix starts at depth 3")
+	assert_not_null(_at(planner, 3, TrenchLayout.RIGHT), "while depth 3 in the right lane is its last tile")
+	assert_null(_at(planner, 5, TrenchLayout.CENTRE), "five points reach depth 4 on this route, which ends there")
+
+
+func test_destinations_remember_the_coral_they_smash_and_the_tile_they_land_on():
+	var planner := _planner("..c...........", 0)
+	planner.tap_card(5)
+	var past: TurnPlanner.Destination = planner.destinations().filter(func(d): return d.depth == 4)[0]
+	assert_eq(past.smashed, [3] as Array[int])
+	assert_true(past.tile.is_empty_sand())
+	var plain: TurnPlanner.Destination = planner.destinations().filter(func(d): return d.depth == 1)[0]
+	assert_eq(plain.smashed.size(), 0)
+	assert_eq(plain.column, TrenchLayout.CENTRE)

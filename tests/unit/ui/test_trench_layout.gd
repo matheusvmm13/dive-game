@@ -54,3 +54,51 @@ func test_the_view_follows_the_diver_without_scrolling_past_either_end():
 	assert_eq(TrenchLayout.first_visible_row(12, 16, 30), 7)
 	assert_eq(TrenchLayout.first_visible_row(29, 16, 30), 14)
 	assert_eq(TrenchLayout.first_visible_row(5, 16, 15), 0, "a short trench never scrolls")
+
+
+# --- forks ---------------------------------------------------------------------------
+
+func _forked_dive() -> TurnResolver:
+	var left: Array[TrenchTile] = [TrenchTile.sand(), TrenchTile.sand()]
+	var right: Array[TrenchTile] = [TrenchTile.mystery(Treasure.of_dots(2, 5)), TrenchTile.mystery(Treasure.of_dots(3, 8)), TrenchTile.coral()]
+	var graph := TrenchGraph.new()
+	graph.add(TrenchTile.sand())
+	graph.add_fork(left, right)
+	graph.add(TrenchTile.mystery(Treasure.of_dots(4, 13)))
+	var dive := TurnResolver.new()
+	dive.set_trench(graph)
+	dive.start_dive()
+	return dive
+
+
+func test_plain_tiles_sit_in_the_centre_and_fork_lanes_in_the_left_and_right_columns():
+	var cells := TrenchLayout.cells(_forked_dive())
+	assert_eq(cells.size(), 1 + 2 + 3 + 1)
+	assert_eq(cells[0].column, TrenchLayout.CENTRE)
+	var lanes := cells.filter(func(c: TrenchLayout.Cell) -> bool: return c.fork_index == 0)
+	assert_eq(lanes.size(), 5)
+	assert_eq(lanes.filter(func(c): return c.column == TrenchLayout.LEFT).map(func(c): return c.depth), [2, 3])
+	assert_eq(lanes.filter(func(c): return c.column == TrenchLayout.RIGHT).map(func(c): return c.depth), [2, 3, 4])
+	assert_eq(cells[cells.size() - 1].column, TrenchLayout.CENTRE)
+	assert_eq(cells[cells.size() - 1].depth, 4, "the suffix follows the lane in use")
+
+
+func test_the_lane_not_taken_is_marked_off_route():
+	var cells := TrenchLayout.cells(_forked_dive())
+	var right := cells.filter(func(c: TrenchLayout.Cell) -> bool: return c.column == TrenchLayout.RIGHT)
+	assert_true(right.all(func(c): return not c.on_route))
+	var left := cells.filter(func(c: TrenchLayout.Cell) -> bool: return c.column == TrenchLayout.LEFT)
+	assert_true(left.all(func(c): return c.on_route))
+
+
+func test_rows_cover_the_longest_lane():
+	var dive := _forked_dive()
+	assert_eq(TrenchLayout.total_rows(dive), 5, "the deepest tile is at depth 4, plus the submarine row")
+	dive.trench.choose_lane(0, 1)
+	assert_eq(TrenchLayout.total_rows(dive), 6, "the right lane is a tile longer, so the suffix moves down")
+
+
+func test_a_fork_cell_remembers_its_lane_and_fork_for_lane_switching():
+	var cells := TrenchLayout.cells(_forked_dive())
+	var right_first: TrenchLayout.Cell = cells.filter(func(c: TrenchLayout.Cell) -> bool: return c.column == TrenchLayout.RIGHT)[0]
+	assert_eq([right_first.fork_index, right_first.lane, right_first.dots], [0, 1, 2])

@@ -1,12 +1,14 @@
 class_name TutorialProgress
 extends RefCounted
 
-## The "tutorial completed" flag: one key in a small config file in the user
-## directory. A missing or damaged file just means the tutorial has not been seen.
+## What the player has learned, saved in a small config file in the user directory:
+## how many scripted lessons are finished and whether the whole tutorial is done
+## (finished, or skipped). A missing or damaged file just means "not seen yet".
 
 const DEFAULT_PATH := "user://tutorial.cfg"
 const SECTION := "tutorial"
-const KEY := "completed"
+const KEY_COMPLETED := "completed"
+const KEY_LEVELS := "levels_done"
 
 var path: String
 
@@ -16,21 +18,45 @@ func _init(file_path: String = DEFAULT_PATH) -> void:
 
 
 func is_completed() -> bool:
-	var config := ConfigFile.new()
-	if config.load(path) != OK:
-		return false
-	return bool(config.get_value(SECTION, KEY, false))
+	var config := _load()
+	return bool(config.get_value(SECTION, KEY_COMPLETED, false)) or levels_done() >= TutorialCampaign.LEVEL_COUNT
 
 
+func levels_done() -> int:
+	return int(_load().get_value(SECTION, KEY_LEVELS, 0))
+
+
+## The lesson a new launch should start with.
+func next_level() -> int:
+	return clampi(levels_done() + 1, 1, TutorialCampaign.LEVEL_COUNT)
+
+
+## Lessons are won in order; finishing an earlier one again never moves this back.
+func mark_level_done(level_number: int) -> void:
+	var config := _load()
+	var done := maxi(levels_done(), level_number)
+	config.set_value(SECTION, KEY_LEVELS, done)
+	if done >= TutorialCampaign.LEVEL_COUNT:
+		config.set_value(SECTION, KEY_COMPLETED, true)
+	config.save(path)
+
+
+## Skipped or finished: later launches go straight to a normal level.
 func mark_completed() -> void:
-	_write(true)
+	var config := _load()
+	config.set_value(SECTION, KEY_COMPLETED, true)
+	config.save(path)
 
 
 func reset() -> void:
-	_write(false)
-
-
-func _write(value: bool) -> void:
 	var config := ConfigFile.new()
-	config.set_value(SECTION, KEY, value)
+	config.set_value(SECTION, KEY_COMPLETED, false)
+	config.set_value(SECTION, KEY_LEVELS, 0)
 	config.save(path)
+
+
+func _load() -> ConfigFile:
+	var config := ConfigFile.new()
+	if config.load(path) != OK:
+		return ConfigFile.new()
+	return config

@@ -221,15 +221,14 @@ func test_starting_dive_two_teaches_the_collapse_and_hands_over_the_animation():
 	assert_eq(s.resolver().conveyor.slots.size(), 5, "dive 2 has the full belt")
 
 
-func test_dismissing_the_collapse_step_completes_the_tutorial_and_remembers_it():
+func test_dismissing_the_collapse_step_leaves_the_coach_watching_for_later_lessons():
 	var s := _tutorial()
 	_surface_with_relic(s)
 	s.choose_reward(0)
-	assert_false(_progress.is_completed())
 	s.tutorial.dismiss()
-	assert_false(s.tutorial.is_active())
-	assert_true(_progress.is_completed())
+	assert_true(s.tutorial.is_active())
 	assert_eq(_step(s), TutorialCoach.Step.NONE)
+	assert_false(_progress.is_completed(), "a lesson counts when it is won, not when its last prompt is closed")
 
 
 func test_a_blackout_in_dive_one_still_shows_the_collapse_in_dive_two():
@@ -269,13 +268,25 @@ func test_a_normal_level_has_no_tutorial():
 	assert_true(s.tutorial.permits_row(7))
 
 
-func test_the_result_screen_completes_a_tutorial_that_was_played_through():
+func test_losing_the_lesson_does_not_complete_it():
 	var s := _tutorial()
 	s.run.state.level = LevelConfig.new(1, 99)
 	s.resolver().blacked_out = true
 	s.finish_dive_if_over()
 	assert_eq(s.screen, GameSession.SCREEN_RESULT)
-	assert_true(_progress.is_completed())
+	assert_false(_progress.is_completed())
+	assert_eq(_progress.levels_done(), 0)
+
+
+func test_winning_the_lesson_marks_it_done():
+	var s := _tutorial()
+	s.run.state.level = LevelConfig.new(3, 1)
+	s.resolver().set_carried([Treasure.of_dots(2, 5)] as Array[Treasure])
+	s.resolver().extracted = true
+	s.finish_dive_if_over()
+	s.choose_reward(0)
+	assert_eq(s.screen, GameSession.SCREEN_RESULT)
+	assert_eq(_progress.levels_done(), 1)
 
 
 func test_starting_a_normal_level_switches_the_coach_off():

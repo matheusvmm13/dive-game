@@ -122,3 +122,47 @@ func test_spotlight_targets_are_inside_the_canvas():
 func test_tile_rows_can_be_fractional_for_animation():
 	var between := UiMetrics.tile_rect(2.5, 0)
 	assert_eq(between.position.y, (UiMetrics.tile_rect(2, 0).position.y + UiMetrics.tile_rect(3, 0).position.y) / 2.0)
+
+
+# --- lanes, tooltip and gadget tray ------------------------------------------------------
+
+func test_lane_tiles_sit_side_by_side_inside_the_trench_and_the_centre_tile_spans_both():
+	var left := UiMetrics.tile_rect(2, 0, TrenchLayout.LEFT)
+	var right := UiMetrics.tile_rect(2, 0, TrenchLayout.RIGHT)
+	var centre := UiMetrics.tile_rect(2, 0, TrenchLayout.CENTRE)
+	assert_false(left.intersects(right))
+	assert_true(centre.encloses(left.merge(right)) or centre.grow(1).encloses(left.merge(right)))
+	assert_eq(left.position.y, centre.position.y)
+	assert_lt(left.size.x, centre.size.x)
+	assert_true(UiMetrics.TRENCH.encloses(left))
+	assert_true(UiMetrics.TRENCH.encloses(right))
+
+
+func test_a_tap_picks_the_column_by_which_side_of_the_centre_it_lands():
+	assert_eq(UiMetrics.column_at(Vector2(60, 100)), TrenchLayout.LEFT)
+	assert_eq(UiMetrics.column_at(Vector2(220, 100)), TrenchLayout.RIGHT)
+	assert_eq(UiMetrics.column_at(UiMetrics.tile_rect(3, 0, TrenchLayout.LEFT).get_center()), TrenchLayout.LEFT)
+	assert_eq(UiMetrics.column_at(UiMetrics.tile_rect(3, 0, TrenchLayout.RIGHT).get_center()), TrenchLayout.RIGHT)
+
+
+func test_the_fork_spotlight_covers_both_lanes_for_every_row_of_the_fork():
+	var rect := UiMetrics.fork_rect(1, 3, 0)
+	for row in [1, 2, 3]:
+		for column in [TrenchLayout.LEFT, TrenchLayout.RIGHT]:
+			assert_true(rect.encloses(UiMetrics.tile_rect(row, 0, column)), "row %d" % row)
+	assert_false(rect.encloses(UiMetrics.tile_rect(4, 0, TrenchLayout.LEFT)))
+
+
+func test_the_hazard_tooltip_sits_under_a_level_four_sized_trench_above_the_confirm_banner():
+	var last_tile := UiMetrics.tile_rect(TutorialCampaign.trench(4).length(), 0)
+	assert_true(UiMetrics.TOOLTIP.position.y > last_tile.end.y)
+	assert_true(UiMetrics.TOOLTIP.end.y <= UiMetrics.confirm_rect().position.y)
+	assert_true(UiMetrics.TRENCH.encloses(UiMetrics.TOOLTIP))
+
+
+func test_the_gadget_tray_spotlight_covers_all_three_gadget_slots_and_stays_in_the_tray():
+	var tray := UiMetrics.gadget_tray_rect()
+	for i in 3:
+		assert_true(tray.encloses(UiMetrics.gadget_rect(i)))
+	assert_true(UiMetrics.TRAY.grow(2).encloses(tray))
+	assert_false(tray.intersects(UiMetrics.battery_button_rect(1)))

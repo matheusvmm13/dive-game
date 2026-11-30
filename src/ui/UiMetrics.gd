@@ -15,6 +15,8 @@ const ROW_HEIGHT := 16
 const VISIBLE_ROWS := 16
 const COLUMN_X := 142.0
 const TILE_SIZE := Vector2(196, 14)
+const LANE_SIZE := Vector2(96, 14)
+const LANE_GAP := 4.0
 const DIVER_X := 24.0
 
 const SLOT_WIDTH := 54.0
@@ -48,9 +50,26 @@ static func flush_tab_hit(pos: Vector2) -> bool:
 	return flush_tab_rect().has_point(pos)
 
 
-static func tile_rect(row: float, first_row: int) -> Rect2:
+static func tile_rect(row: float, first_row: int, column: int = TrenchLayout.CENTRE) -> Rect2:
 	var top := TRENCH.position.y + (row - first_row) * ROW_HEIGHT + 1
+	match column:
+		TrenchLayout.LEFT:
+			return Rect2(COLUMN_X - LANE_GAP / 2.0 - LANE_SIZE.x, top, LANE_SIZE.x, LANE_SIZE.y)
+		TrenchLayout.RIGHT:
+			return Rect2(COLUMN_X + LANE_GAP / 2.0, top, LANE_SIZE.x, LANE_SIZE.y)
 	return Rect2(Vector2(COLUMN_X - TILE_SIZE.x / 2.0, top), TILE_SIZE)
+
+
+## Which lane a tap on a fork row means: left or right of the centre line.
+static func column_at(pos: Vector2) -> int:
+	return TrenchLayout.LEFT if pos.x < COLUMN_X else TrenchLayout.RIGHT
+
+
+## Both lanes of a fork that starts at `start_row` and spans `rows` rows.
+static func fork_rect(start_row: int, rows: int, first_row: int) -> Rect2:
+	var top := tile_rect(start_row, first_row, TrenchLayout.LEFT)
+	var bottom := tile_rect(start_row + rows - 1, first_row, TrenchLayout.RIGHT)
+	return top.merge(bottom).grow(3)
 
 
 ## Row under a tap in the trench (0 is the submarine), or -1 outside it.
@@ -121,6 +140,14 @@ static func prompt_hit(pos: Vector2) -> bool:
 
 static func prompt_skip_hit(pos: Vector2) -> bool:
 	return PROMPT_SKIP.has_point(pos)
+
+
+## Contextual hazard tooltip: in the water under a short trench, above CONFIRM.
+const TOOLTIP := Rect2(10, 224, 250, 36)
+
+## The three gadget slots as one spotlight.
+static func gadget_tray_rect() -> Rect2:
+	return gadget_rect(0).merge(gadget_rect(MAX_GADGET_BUTTONS - 1)).grow(3)
 
 
 ## The oxygen gauge in the HUD.

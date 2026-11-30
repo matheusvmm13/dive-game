@@ -20,6 +20,11 @@ const NEED_TREASURE := 3
 ## A tile the selected Propellers or Tow Cable play can reach, with its preview.
 class Destination:
 	var depth: int
+	## CENTRE for plain tiles and the submarine, LEFT / RIGHT for a fork lane.
+	var column: int = TrenchLayout.CENTRE
+	var tile: TrenchTile = null
+	## Coral depths the play smashes on the way (each costs a movement point).
+	var smashed: Array[int] = []
 	var is_submarine: bool = false
 	## The play only smashes the Brittle Coral on this tile; the diver stays put.
 	var smash_only: bool = false
@@ -255,13 +260,17 @@ func confirm() -> TurnReport:
 	return report
 
 
-## Every row the selected Propellers / Tow Cable play can reach, each previewed.
+## Every tile the selected Propellers / Tow Cable play can reach, each previewed.
+## A tile in the lane of a fork not yet taken is reached by choosing that lane.
 func destinations() -> Array[Destination]:
 	var found: Array[Destination] = []
 	if not is_targeted() or (gadget_id != "" and not gadget_ready()):
 		return found
-	for depth in range(0, dive.trench.length() + 1):
-		var destination := _evaluate(depth)
+	var home := _evaluate(null)
+	if home != null:
+		found.append(home)
+	for placement in dive.trench.placements():
+		var destination := _evaluate(placement)
 		if destination != null:
 			found.append(destination)
 	return found
@@ -337,57 +346,79 @@ func _build_action(direction: int, spaces: int) -> TurnAction:
 	return action
 
 
-## The cheapest legal play that ends on `target_depth`: movement points equal to
-## the distance, plus one for each Brittle Coral smashed on the way.
-func _evaluate(target_depth: int) -> Destination:
+## The cheapest legal play that ends on a tile (null: the submarine): movement
+## points equal to the distance, plus one for each Brittle Coral smashed on the way.
+func _evaluate(placement: TrenchGraph.Placement) -> Destination:
+	var target_depth := 0 if placement == null else placement.depth
 	var delta := target_depth - dive.depth
 	if delta == 0:
 		return null
 	var card := selected_card_id()
 	if card == ConveyorState.ID_TOW and delta > 0:
 		return null
+	var scope := dive
+	var switch_fork := -1
+	var switch_lane := 0
+	if placement != null and not placement.on_route:
+		scope = DiveClone.of(dive)
+		if not scope.choose_lane(placement.fork_index, placement.lane):
+			return null
+		switch_fork = placement.fork_index
+		switch_lane = placement.lane
 	var direction := Direction.DOWN if delta > 0 else Direction.UP
-	var reach := _plan_to(target_depth, direction)
-	if reach == null:
-		return _smash_only(target_depth, direction)
-	return reach
+	var destination := _plan_to(scope, target_depth, direction, switch_fork, switch_lane)
+	if destination == null:
+		destination = _smash_only(scope, target_depth, direction, switch_fork, switch_lane)
+	if destination != null and placement != null:
+		destination.tile = placement.tile
+		if placement.lane == 0:
+			destination.column = TrenchLayout.LEFT
+		elif placement.lane == 1:
+			destination.column = TrenchLayout.RIGHT
+	return destination
 
 
-func _plan_to(target_depth: int, direction: int) -> Destination:
-	var distance := absi(target_depth - dive.depth)
-	var most := distance + dive.trench.length()
+func _plan_to(scope: TurnResolver, target_depth: int, direction: int, fork: int, lane: int) -> Destination:
+	var distance := absi(target_depth - scope.depth)
+	var most := distance + scope.trench.length()
 	for spaces in range(distance, most + 1):
-		if dive.plan_walk(direction, spaces).end_depth != target_depth:
+		var plan := scope.plan_walk(direction, spaces)
+		if plan.end_depth != target_depth:
 			continue
 		var action := _build_action(direction, spaces)
 		if action == null:
 			return null
+		if fork >= 0:
+			action.choosing_lane(fork, lane)
 		var report := TurnMachine.simulate(dive, action)
 		if not report.legal:
 			return null
-		return _destination(target_depth, action, report, false)
+		return _destination(target_depth, action, report, false, plan)
 	return null
 
 
 ## A coral tile one step away that the available movement can only smash.
-func _smash_only(target_depth: int, direction: int) -> Destination:
-	var tile := dive.trench.tile_at(target_depth)
-	if tile == null or not tile.has_coral or absi(target_depth - dive.depth) != 1:
+func _smash_only(scope: TurnResolver, target_depth: int, direction: int, fork: int, lane: int) -> Destination:
+	var tile := scope.trench.tile_at(target_depth)
+	if tile == null or not tile.has_coral or absi(target_depth - scope.depth) != 1:
 		return null
 	var action := _build_action(direction, 1)
 	if action == null:
 		return null
+	if fork >= 0:
+		action.choosing_lane(fork, lane)
 	var report := TurnMachine.simulate(dive, action)
 	if not report.legal:
 		return null
-	return _destination(target_depth, action, report, true)
+	return _destination(target_depth, action, report, true, scope.plan_walk(direction, 1))
 
 
-func _destination(target_depth: int, action: TurnAction, report: TurnReport, smash: bool) -> Destination:
+func _destination(target_depth: int, action: TurnAction, report: TurnReport, smash: bool, plan: WalkPlan) -> Destination:
 	var destination := Destination.new()
 	destination.depth = target_depth
 	destination.is_submarine = target_depth == 0
 	destination.smash_only = smash
+	destination.smashed = plan.smashed.duplicate()
 	destination.action = action
 	destination.report = report
 	destination.highlight = PreviewHighlights.classify(report)

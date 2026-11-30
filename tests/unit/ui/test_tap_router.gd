@@ -256,3 +256,37 @@ func test_slots_beyond_a_short_belt_do_nothing():
 	assert_false(s.planner.has_selection())
 	TapRouter.screen_tap(s, _centre(UiMetrics.flush_tab_rect()), 0)
 	assert_false(s.planner.has_selection(), "a three-card belt has no Slot 5 to flush")
+
+
+# --- fork columns ------------------------------------------------------------------------
+
+func test_tapping_the_left_or_right_tile_of_a_fork_row_takes_that_lane():
+	var s := _tutorial_at(3)
+	s.tutorial.skip()
+	s.planner.tap_card(5)
+	var right := UiMetrics.tile_rect(2, 0, TrenchLayout.RIGHT).get_center()
+	var report := TapRouter.screen_tap(s, right, 0)
+	assert_true(report.legal, report.reason)
+	assert_eq(s.run.trench.forks()[0].chosen, 1)
+	assert_eq(s.resolver().depth, 2)
+
+	var other := _tutorial_at(3)
+	other.tutorial.skip()
+	other.planner.tap_card(5)
+	TapRouter.screen_tap(other, UiMetrics.tile_rect(2, 0, TrenchLayout.LEFT).get_center(), 0)
+	assert_eq(other.run.trench.forks()[0].chosen, 0)
+	assert_eq(other.resolver().depth, 2)
+
+
+func test_a_single_lane_row_ignores_which_side_was_tapped():
+	var s := _session()
+	s.planner.tap_card(5)
+	var report := TapRouter.trench_tap(s, 1, TrenchLayout.RIGHT)
+	assert_true(report.legal)
+
+
+func _tutorial_at(level_number: int) -> GameSession:
+	DirAccess.remove_absolute(TUTORIAL_PATH)
+	var s := GameSession.new(1, TutorialProgress.new(TUTORIAL_PATH))
+	s.start_tutorial(level_number)
+	return s
