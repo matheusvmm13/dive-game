@@ -79,7 +79,7 @@ func score_label() -> String:
 
 
 func o2_label() -> String:
-	return "%d O2 (-%d/t)" % [o2, drain]
+	return "%d/%d O2 (-%d/t)" % [o2, max_o2, drain]
 
 
 func backpack_label() -> String:

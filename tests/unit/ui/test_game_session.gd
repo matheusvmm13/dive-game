@@ -158,3 +158,44 @@ func test_a_gadget_reward_arrives_as_an_offer_on_the_next_dive():
 	s.run.draft = [RewardCard.gadget(Gadgets.REVERSE_GEAR)] as Array[RewardCard]
 	s.choose_reward(0)
 	assert_true(s.run.state.hand.has_pending_offer())
+
+
+# --- tutorial level -------------------------------------------------------------------
+
+func test_the_tutorial_level_starts_with_the_scripted_trench_and_three_card_belt():
+	var s := GameSession.new(5)
+	s.start_tutorial()
+	assert_true(s.is_tutorial)
+	assert_eq(s.screen, GameSession.SCREEN_DIVING)
+	assert_eq(s.resolver().conveyor.slot_names(), TutorialLevel.BELT)
+	assert_eq([s.resolver().depth, s.resolver().o2, s.run.state.dive_number], [0, 24, 1])
+	assert_eq(s.run.state.level.dives, TutorialLevel.DIVES)
+	assert_eq(s.run.trench.length(), TutorialLevel.LAYOUT.size())
+	assert_eq(s.seed_value, TutorialLevel.SEED)
+
+
+func test_a_restart_leaves_the_tutorial_and_gets_the_full_belt():
+	var s := GameSession.new(5)
+	s.start_tutorial()
+	s.restart(5)
+	assert_false(s.is_tutorial)
+	assert_eq(s.resolver().conveyor.slot_names(), ConveyorState.DEFAULT_ORDER)
+
+
+func test_a_new_run_after_the_tutorial_is_a_normal_level():
+	var s := GameSession.new(5)
+	s.start_tutorial()
+	s.run.state.level = LevelConfig.new(1, 99)
+	s.resolver().blacked_out = true
+	s.finish_dive_if_over()
+	s.new_run()
+	assert_false(s.is_tutorial)
+	assert_eq(s.resolver().conveyor.slots.size(), 5)
+
+
+func test_the_collapse_plan_is_available_to_the_ui_after_a_dive():
+	var s := GameSession.new(5)
+	s.start_tutorial()
+	s.resolver().extracted = true
+	s.finish_dive_if_over()
+	assert_not_null(s.run.last_collapse)

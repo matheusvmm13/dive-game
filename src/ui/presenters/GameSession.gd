@@ -21,19 +21,36 @@ class DiveSummary:
 
 
 var seed_value: int = 0
+var is_tutorial: bool = false
+var tutorial: TutorialCoach
 var run: RunLoop
 var planner: TurnPlanner
 var screen: int = SCREEN_DIVING
 var last_dive: DiveSummary = null
 
 
-func _init(initial_seed: int = 0) -> void:
+func _init(initial_seed: int = 0, progress: TutorialProgress = null) -> void:
+	tutorial = TutorialCoach.new(self, progress)
 	restart(initial_seed)
 
 
 func restart(new_seed: int) -> void:
+	is_tutorial = false
+	_begin(new_seed, TrenchGenerator.generate(new_seed), LevelConfig.for_seed(new_seed))
+
+
+## The scripted first level: a hand-placed trench and a three-card first belt, with
+## the coach walking the player through it.
+func start_tutorial() -> void:
+	is_tutorial = true
+	_begin(TutorialLevel.SEED, TutorialLevel.trench(), TutorialLevel.level())
+
+
+func _begin(new_seed: int, graph: TrenchGraph, level: LevelConfig) -> void:
 	seed_value = new_seed
-	run = RunLoop.new(TrenchGenerator.generate(seed_value), LevelConfig.for_seed(seed_value), seed_value)
+	run = RunLoop.new(graph, level, seed_value)
+	if is_tutorial:
+		run.state.starting_belt = TutorialLevel.BELT.duplicate()
 	if planner == null:
 		planner = TurnPlanner.new(run.resolver)
 	else:
@@ -41,6 +58,7 @@ func restart(new_seed: int) -> void:
 	last_dive = null
 	run.begin_dive()
 	_show(SCREEN_DIVING)
+	tutorial.begin_level()
 
 
 ## A fresh level on the next seed (the result screen's "new run").
@@ -142,9 +160,11 @@ func _committed(report: TurnReport) -> TurnReport:
 	turn_resolved.emit(report, FeedbackCues.for_turn(planner.last_action, report, planner.last_depth_before))
 	if report.legal:
 		finish_dive_if_over()
+		tutorial.on_turn(report)
 	return report
 
 
 func _show(next_screen: int) -> void:
 	screen = next_screen
 	screen_changed.emit(next_screen)
+	tutorial.on_screen(next_screen)

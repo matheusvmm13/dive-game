@@ -189,3 +189,70 @@ func test_offer_taps_toggle_options_and_finish():
 	assert_eq(model.discarded, [0] as Array[int])
 	assert_true(TapRouter.offer_tap(model, _centre(UiMetrics.offer_done_rect())))
 	assert_eq(s.run.state.hand.gadgets, [Gadgets.EMERGENCY_OVERCLOCK] as Array[String])
+
+
+# --- tutorial gating ----------------------------------------------------------------
+
+const TUTORIAL_PATH := "user://test_router_progress.cfg"
+
+
+func _tutorial() -> GameSession:
+	DirAccess.remove_absolute(TUTORIAL_PATH)
+	var s := GameSession.new(1, TutorialProgress.new(TUTORIAL_PATH))
+	s.start_tutorial()
+	return s
+
+
+func test_the_first_tutorial_step_ignores_every_tap_except_propellers_then_the_target_tile():
+	var s := _tutorial()
+	TapRouter.screen_tap(s, _centre(UiMetrics.slot_rect(1)), 0)
+	TapRouter.screen_tap(s, _centre(UiMetrics.slot_rect(2)), 0)
+	TapRouter.screen_tap(s, _centre(UiMetrics.flush_tab_rect()), 0)
+	TapRouter.screen_tap(s, _centre(UiMetrics.battery_button_rect(1)), 0)
+	assert_false(s.planner.has_selection(), "nothing but slot 3 can be selected")
+	TapRouter.screen_tap(s, _centre(UiMetrics.slot_rect(3)), 0)
+	assert_eq(s.planner.slot, 3)
+	assert_null(TapRouter.screen_tap(s, _centre(UiMetrics.tile_rect(2, 0)), 0))
+	assert_true(s.planner.has_selection(), "a wrong tile neither moves nor cancels")
+	assert_eq(s.resolver().depth, 0)
+	var report := TapRouter.screen_tap(s, _centre(UiMetrics.tile_rect(3, 0)), 0)
+	assert_true(report.legal)
+	assert_eq(s.resolver().depth, 3)
+
+
+func test_tapping_the_prompt_dismisses_it_and_unlocks_the_screen():
+	var s := _tutorial()
+	assert_null(TapRouter.screen_tap(s, _centre(UiMetrics.PROMPT), 0))
+	assert_null(s.tutorial.prompt())
+	TapRouter.screen_tap(s, _centre(UiMetrics.slot_rect(1)), 0)
+	assert_eq(s.planner.slot, 1)
+
+
+func test_tapping_skip_ends_the_tutorial():
+	var s := _tutorial()
+	TapRouter.screen_tap(s, _centre(UiMetrics.PROMPT_SKIP), 0)
+	assert_false(s.tutorial.is_active())
+	assert_true(s.tutorial.permits_slot(1))
+
+
+func test_the_pickup_step_takes_salvage_taps_and_nothing_else():
+	var s := _tutorial()
+	TapRouter.screen_tap(s, _centre(UiMetrics.slot_rect(3)), 0)
+	TapRouter.screen_tap(s, _centre(UiMetrics.tile_rect(3, 0)), 0)
+	s.tutorial.dismiss()
+	TapRouter.screen_tap(s, _centre(UiMetrics.slot_rect(2)), 0)
+	assert_eq(s.planner.slot, 0)
+	TapRouter.screen_tap(s, _centre(UiMetrics.slot_rect(3)), 0)
+	var report := TapRouter.screen_tap(s, _centre(UiMetrics.slot_rect(3)), 0)
+	assert_true(report.legal)
+	assert_eq(s.resolver().carried.size(), 1)
+
+
+func test_slots_beyond_a_short_belt_do_nothing():
+	var s := _tutorial()
+	s.tutorial.skip()
+	TapRouter.screen_tap(s, _centre(UiMetrics.slot_rect(4)), 0)
+	TapRouter.screen_tap(s, _centre(UiMetrics.slot_rect(5)), 0)
+	assert_false(s.planner.has_selection())
+	TapRouter.screen_tap(s, _centre(UiMetrics.flush_tab_rect()), 0)
+	assert_false(s.planner.has_selection(), "a three-card belt has no Slot 5 to flush")

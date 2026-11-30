@@ -97,3 +97,28 @@ func test_result_and_offer_controls_fit_the_canvas():
 		assert_true(CANVAS.encloses(UiMetrics.offer_hand_rect(i)))
 		assert_eq(UiMetrics.offer_hand_at(UiMetrics.offer_hand_rect(i).get_center()), i)
 	assert_true(UiMetrics.offer_done_hit(UiMetrics.offer_done_rect().get_center()))
+
+
+func test_the_tutorial_prompt_sits_in_the_water_below_the_tutorial_trench():
+	var last_tile := UiMetrics.tile_rect(TutorialLevel.LAYOUT.size(), 0)
+	assert_true(UiMetrics.PROMPT.position.y > last_tile.end.y)
+	assert_true(UiMetrics.TRENCH.encloses(UiMetrics.PROMPT))
+	assert_true(UiMetrics.PROMPT.end.y <= UiMetrics.confirm_rect().position.y)
+	assert_true(UiMetrics.PROMPT.encloses(UiMetrics.PROMPT_SKIP))
+	assert_true(UiMetrics.prompt_hit(UiMetrics.PROMPT.position + Vector2(5, 5)))
+	assert_false(UiMetrics.prompt_hit(Vector2(5, 5)))
+	assert_true(UiMetrics.prompt_skip_hit(UiMetrics.PROMPT_SKIP.get_center()))
+	assert_false(UiMetrics.prompt_skip_hit(UiMetrics.PROMPT.position + Vector2(5, 5)))
+
+
+func test_spotlight_targets_are_inside_the_canvas():
+	assert_true(UiMetrics.HUD.encloses(UiMetrics.o2_bar_rect()))
+	for slot in range(1, 6):
+		assert_true(CANVAS.encloses(UiMetrics.spotlight_slot_rect(slot)))
+		assert_true(UiMetrics.spotlight_slot_rect(slot).encloses(UiMetrics.slot_rect(slot)))
+	assert_true(CANVAS.encloses(UiMetrics.submarine_rect(0)))
+
+
+func test_tile_rows_can_be_fractional_for_animation():
+	var between := UiMetrics.tile_rect(2.5, 0)
+	assert_eq(between.position.y, (UiMetrics.tile_rect(2, 0).position.y + UiMetrics.tile_rect(3, 0).position.y) / 2.0)

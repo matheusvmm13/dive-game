@@ -91,6 +91,8 @@ func clear() -> void:
 
 ## Returns the turn's report when this tap committed a play, otherwise null.
 func tap_card(slot_index: int) -> TurnReport:
+	if slot_index < 1 or slot_index > dive.conveyor.slots.size():
+		return null
 	if gadget_needs() == NEED_SLOT and gadget_slot == 0:
 		if slot_index >= 1 and slot_index <= dive.conveyor.slots.size():
 			gadget_slot = slot_index
@@ -107,10 +109,11 @@ func tap_card(slot_index: int) -> TurnReport:
 
 ## Only the Slot 5 card can be flushed; a second tap confirms.
 func tap_flush() -> TurnReport:
-	var last_slot := dive.conveyor.slots.size()
-	if slot == last_slot and flushing:
+	if dive.conveyor.slots.size() < ConveyorState.FLUSH_SLOT:
+		return null
+	if slot == ConveyorState.FLUSH_SLOT and flushing:
 		return confirm()
-	_select(last_slot, true)
+	_select(ConveyorState.FLUSH_SLOT, true)
 	return null
 
 

@@ -17,7 +17,7 @@ func test_the_hud_reads_the_dive_and_run():
 	assert_eq(hud.depth_label(), "D:9")
 	assert_eq(hud.dive_label(), "DIVE 1/%d" % session.run.state.level.dives)
 	assert_eq(hud.score_label(), "24/%d RP" % session.run.state.level.quota)
-	assert_eq(hud.o2_label(), "18 O2 (-3/t)")
+	assert_eq(hud.o2_label(), "18/25 O2 (-3/t)")
 
 
 func test_batteries_and_gadgets_are_listed_for_the_tray():

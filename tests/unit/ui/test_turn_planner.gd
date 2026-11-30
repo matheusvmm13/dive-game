@@ -322,3 +322,17 @@ func test_clear_drops_everything():
 	planner.toggle_gadget(Gadgets.REVERSE_GEAR)
 	planner.clear()
 	assert_eq([planner.slot, planner.batteries, planner.gadget_id, planner.flushing], [0, 0, "", false])
+
+
+# --- a three-card belt ---------------------------------------------------------------
+
+func test_a_short_belt_ignores_taps_on_slots_it_does_not_have():
+	var planner := _planner()
+	planner.dive.conveyor.reset_to_dive_default(ConveyorState.TUTORIAL_ORDER)
+	assert_null(planner.tap_card(4))
+	assert_null(planner.tap_card(5))
+	assert_false(planner.has_selection())
+	assert_null(planner.tap_flush())
+	assert_false(planner.has_selection())
+	planner.tap_card(3)
+	assert_eq(planner.selected_card_id(), PROPS)

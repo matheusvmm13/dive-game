@@ -11,25 +11,28 @@ const MAX_DROP_CHOICES := 3
 ## One tap anywhere on the diving screen. The banner wins over the trench it
 ## floats on; otherwise the region under the finger decides.
 static func screen_tap(session: GameSession, pos: Vector2, first_row: int) -> TurnReport:
+	var coach := session.tutorial
+	if coach.handle_panel_tap(pos):
+		return null
 	if UiMetrics.confirm_hit(pos) and session.planner.is_confirmable():
 		return confirm_tap(session)
 	if UiMetrics.CONVEYOR.has_point(pos):
 		if UiMetrics.flush_tab_hit(pos):
-			return session.tap_flush()
+			return session.tap_flush() if coach.permits_flush() else null
 		var slot := UiMetrics.slot_at(pos)
-		return session.tap_card(slot) if slot > 0 else null
+		return session.tap_card(slot) if slot > 0 and coach.permits_slot(slot) else null
 	if UiMetrics.TRAY.has_point(pos):
 		var button := UiMetrics.tray_hit(pos)
-		if button.x >= 0:
+		if button.x >= 0 and coach.permits_tray():
 			tray_tap(session, button.x, button.y)
 		return null
 	if UiMetrics.HUD.has_point(pos):
 		var loot := UiMetrics.loot_at(pos)
-		if loot >= 0:
+		if loot >= 0 and coach.permits_tray():
 			loot_tap(session, loot)
 		return null
 	var row := UiMetrics.row_at(pos, first_row)
-	return trench_tap(session, row) if row >= 0 else null
+	return trench_tap(session, row) if row >= 0 and coach.permits_row(row) else null
 
 
 ## Returns true when the tap picked a reward or started the next dive.

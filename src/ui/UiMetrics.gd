@@ -48,7 +48,7 @@ static func flush_tab_hit(pos: Vector2) -> bool:
 	return flush_tab_rect().has_point(pos)
 
 
-static func tile_rect(row: int, first_row: int) -> Rect2:
+static func tile_rect(row: float, first_row: int) -> Rect2:
 	var top := TRENCH.position.y + (row - first_row) * ROW_HEIGHT + 1
 	return Rect2(Vector2(COLUMN_X - TILE_SIZE.x / 2.0, top), TILE_SIZE)
 
@@ -105,6 +105,40 @@ static func loot_at(pos: Vector2) -> int:
 		if loot_rect(i).has_point(pos):
 			return i
 	return -1
+
+
+# --- tutorial overlay ---------------------------------------------------------------
+
+## The coaching prompt floats in the empty water under a short trench, above the
+## CONFIRM banner. Tapping it dismisses it; SKIP ends the tutorial.
+const PROMPT := Rect2(10, 204, 250, 56)
+const PROMPT_SKIP := Rect2(214, 243, 42, 13)
+
+
+static func prompt_hit(pos: Vector2) -> bool:
+	return PROMPT.has_point(pos)
+
+
+static func prompt_skip_hit(pos: Vector2) -> bool:
+	return PROMPT_SKIP.has_point(pos)
+
+
+## The oxygen gauge in the HUD.
+static func o2_bar_rect() -> Rect2:
+	return Rect2(8, 20, 254, 14)
+
+
+## A conveyor card plus the lift it gets when selected, with a little margin.
+static func spotlight_slot_rect(slot: int) -> Rect2:
+	var rect := slot_rect(slot).grow(3)
+	rect.position.y -= 8
+	rect.size.y += 8
+	return rect
+
+
+static func submarine_rect(first_row: int) -> Rect2:
+	var centre := tile_rect(0, first_row).get_center()
+	return Rect2(centre - Vector2(34, 12), Vector2(68, 24))
 
 
 # --- intermission, result and gadget-offer screens ---------------------------------
