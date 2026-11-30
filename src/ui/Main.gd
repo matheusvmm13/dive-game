@@ -1,7 +1,8 @@
 extends Control
 
 ## Entry scene: builds the session and the screens and shows the right one.
-## Command-line user args (after `--`): `--seed=N` picks the trench seed.
+## Command-line user args (after `--`): `--seed=N` picks the trench seed;
+## `--demo` lets a scripted player play the run, `--shots=DIR` saves screenshots.
 
 var session: GameSession
 
@@ -25,6 +26,10 @@ func _ready() -> void:
 	feedback.setup(session)
 	session.screen_changed.connect(_show_screen)
 	_show_screen(session.screen)
+	if _arg("--demo") != null:
+		var driver := DemoDriver.new()
+		add_child(driver)
+		driver.setup(session, str(_arg("--shots", "")), true)
 
 
 func _show_screen(screen: int) -> void:
@@ -34,7 +39,15 @@ func _show_screen(screen: int) -> void:
 
 
 func _seed_from_args() -> int:
+	var seed_arg: Variant = _arg("--seed")
+	return int(seed_arg) if seed_arg != null else int(Time.get_unix_time_from_system())
+
+
+## `--name=value` gives the value, a bare `--name` gives true, absent gives `fallback`.
+func _arg(name: String, fallback: Variant = null) -> Variant:
 	for arg in OS.get_cmdline_user_args():
-		if arg.begins_with("--seed="):
-			return int(arg.get_slice("=", 1))
-	return int(Time.get_unix_time_from_system())
+		if arg == name:
+			return true
+		if arg.begins_with(name + "="):
+			return arg.get_slice("=", 1)
+	return fallback
