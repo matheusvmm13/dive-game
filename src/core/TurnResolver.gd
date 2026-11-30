@@ -4,6 +4,12 @@ extends RefCounted
 ## Dive state and turn rules (oxygen, movement). Node-free so GUT can run it
 ## headless; the UI only calls into it.
 
+## Sonar scanned these Mystery Tiles.
+signal tiles_revealed(tiles: Array[TrenchTile])
+## Sonar earned gadgets: draw `draw_count`, keep `keep_count`. The gadget deck
+## (Wave D) listens; nothing here knows what a gadget is.
+signal gadgets_drawn(draw_count: int, keep_count: int)
+
 const MAX_O2 := 25
 const VENT_O2_GAIN := 2
 const VENT_TEMP_WEIGHT := 1
@@ -106,6 +112,10 @@ func play_tow_cable(slot_index: int, batteries_spent: int, spaces: int, quick_ho
 
 func play_rebreather(slot_index: int, batteries_spent: int) -> bool:
 	return RebreatherCard.play(self, slot_index, batteries_spent)
+
+
+func play_sonar(slot_index: int, batteries_spent: int, targets: Array[TrenchTile] = [], nudge_slot: int = 0) -> bool:
+	return SonarCard.play(self, slot_index, batteries_spent, targets, nudge_slot)
 
 
 func play_salvage(slot_index: int, batteries_spent: int, grab: bool, drop: Array[Treasure] = []) -> bool:

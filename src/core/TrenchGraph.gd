@@ -6,6 +6,18 @@ extends RefCounted
 ## takes; depth 0 is the submarine and has no tile. Lane choices are indexed by
 ## fork order and default to the left lane.
 
+## A tile with the depth it has along its own route.
+class TileAt:
+	var depth: int
+	var order: int
+	var tile: TrenchTile
+
+	func _init(tile_depth: int, tile_order: int, tile_ref: TrenchTile) -> void:
+		depth = tile_depth
+		order = tile_order
+		tile = tile_ref
+
+
 var segments: Array = []
 
 
@@ -47,6 +59,26 @@ func route(lane_choices: Array[int]) -> Array[TrenchTile]:
 		else:
 			tiles.append(segment)
 	return tiles
+
+
+## Every tile in the trench, both lanes of each fork included, shallowest first
+## (left lane before right at equal depth). Depths follow the chosen route.
+func all_tiles(lane_choices: Array[int]) -> Array[TileAt]:
+	var found: Array[TileAt] = []
+	var depth := 0
+	var fork_index := 0
+	for segment in segments:
+		if segment is ForkBlock:
+			for lane_tiles in [segment.left, segment.right]:
+				for i in lane_tiles.size():
+					found.append(TileAt.new(depth + 1 + i, found.size(), lane_tiles[i]))
+			depth += segment.lane(_lane_for(lane_choices, fork_index)).size()
+			fork_index += 1
+		else:
+			depth += 1
+			found.append(TileAt.new(depth, found.size(), segment))
+	found.sort_custom(func(a: TileAt, b: TileAt): return a.depth < b.depth or (a.depth == b.depth and a.order < b.order))
+	return found
 
 
 func length(lane_choices: Array[int]) -> int:

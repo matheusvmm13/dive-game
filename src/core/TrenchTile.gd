@@ -19,6 +19,9 @@ var treasures: Array[Treasure] = []
 ## Abyssal Ruin Stack: dropped treasure, face-up, highest value first.
 var is_ruin_stack: bool = false
 
+## Sonar flips Mystery Tiles face-up for good, even across dives.
+var revealed: bool = false
+
 ## Treasure already taken. Plain empty tiles vanish in the next collapse.
 var empty_sand: bool = false
 
@@ -42,6 +45,7 @@ static func with_treasure(treasure: Treasure) -> TrenchTile:
 static func ruin_stack(loot: Array[Treasure]) -> TrenchTile:
 	var tile := TrenchTile.new()
 	tile.is_ruin_stack = true
+	tile.revealed = true
 	for treasure in loot:
 		tile.put(treasure)
 	return tile
@@ -62,6 +66,10 @@ static func with_current(direction: int, strength: int) -> TrenchTile:
 
 func has_current() -> bool:
 	return current_dir != 0
+
+
+func is_unrevealed_mystery() -> bool:
+	return not treasures.is_empty() and not revealed and not is_ruin_stack
 
 
 func top_treasure() -> Treasure:

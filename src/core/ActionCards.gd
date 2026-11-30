@@ -57,3 +57,37 @@ static func rebreather_drain_reduction(strength: int, level: int) -> int:
 static func rebreather_overcharge_batteries(excess_o2: int, level: int) -> int:
 	var cap := 2 if level >= RunState.LEVEL_II else 1
 	return mini(floori(excess_o2 / 2.0), cap)
+
+
+## Tiles scanned: S at Level I, S + 2 at Level II (Deep-Array Ping).
+static func sonar_scan_count(strength: int, level: int) -> int:
+	return strength + (2 if level >= RunState.LEVEL_II else 0)
+
+
+## Gadgets drawn (x) and kept (y) by a Sonar play (GDD §2 table).
+static func sonar_gadget_draw(strength: int, level: int) -> Vector2i:
+	if level >= RunState.LEVEL_II:
+		if strength <= 2:
+			return Vector2i(1, 1)
+		if strength <= 4:
+			return Vector2i(2, 1)
+		return Vector2i(2, 2) if strength == 5 else Vector2i(3, 2)
+	if strength <= 2:
+		return Vector2i(0, 0)
+	if strength <= 4:
+		return Vector2i(1, 1)
+	return Vector2i(2, 1) if strength == 5 else Vector2i(2, 2)
+
+
+static func sonar_battery_bonus(strength: int, _level: int) -> int:
+	return 1 if strength >= 5 else 0
+
+
+## Conveyor Nudge: swap two adjacent cards after the shift.
+static func sonar_nudge_available(strength: int, level: int) -> bool:
+	return level >= RunState.LEVEL_II and strength >= 3
+
+
+## Level I reaches down to Depth + 2S; Level II ("Deep-Array Ping") has no limit.
+static func sonar_in_range(tile_depth: int, player_depth: int, strength: int, level: int) -> bool:
+	return level >= RunState.LEVEL_II or tile_depth <= player_depth + 2 * strength

@@ -39,6 +39,16 @@ func play_card(slot_index: int) -> String:
 	return played
 
 
+## Swaps the cards in `slot_index` and the slot after it (Conveyor Nudge).
+func swap_adjacent(slot_index: int) -> bool:
+	if slot_index < 1 or slot_index >= slots.size():
+		return false
+	var card := slots[slot_index - 1]
+	slots[slot_index - 1] = slots[slot_index]
+	slots[slot_index] = card
+	return true
+
+
 func recycle(slot_index: int, depth: int) -> bool:
 	if depth == 0 or slot_index < 2 or slot_index > slots.size():
 		return false
