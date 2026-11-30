@@ -34,4 +34,11 @@ Short version: write a failing GUT test in `tests/unit/` → implement the small
 
 ## Status
 
-Scaffold + TDD plan only. Core scripts and GUT addon are not implemented yet — that is Wave A of the overview.
+**Wave A complete** (conveyor + O2 math): `ConveyorState.gd`, `TurnResolver.gd` oxygen helpers, 10 GUT tests green under Godot **4.3** + GUT **9.2.1**.
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"   # if godot installed there
+godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests/unit -gexit
+```
+
+Next: **Wave B** (Propellers / Tow movement, Currents, Vents, Mini-Forks).

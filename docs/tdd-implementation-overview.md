@@ -48,17 +48,19 @@ trench-shift/
 
 ## Vertical slice order (maps to GDD §6)
 
-### Wave A — Conveyor & oxygen math (Week 1 start)
+### Wave A — Conveyor & oxygen math (Week 1 start) ✅
 
-| Order | Behavior under test | First assertion idea |
+| Order | Behavior under test | Status |
 | :---: | :--- | :--- |
-| A1 | Default conveyor order at dive start | Slots = `[Tow, Rebreather, Salvage, Sonar, Propellers]` |
-| A2 | Play Slot `k` → card to Slot 1; left cards shift +1 | After play Slot 5 Propellers, Slot 1 is Propellers |
-| A3 | Recycle Slot 2–5 → +1 ⚡, no effect; illegal Slot 1 / Depth 0 | Battery 0→1; Depth 0 recycle rejected |
-| A4 | `S = SlotIndex + BatteriesSpent` (cap spend 2, max S 7) | Slot 5 + 2⚡ → S=7 |
-| A5 | `TurnO2Drain = 1 + Σ o2_penalty`; Phase 4 applies drain | Carry Tier2+Tier3 → drain 4 |
-| A6 | Extract at Depth 0 before Phase 4 drain | Arrive with 1 O2 carrying drain 5 → safe extract |
-| A7 | Rebreather anti-stall: net O2 per cycle ≤ 0 | Documented proof as parameterized tests |
+| A1 | Default conveyor order at dive start | ✅ |
+| A2 | Play Slot `k` → card to Slot 1; left cards shift +1 | ✅ (+ mid-slot 3) |
+| A3 | Recycle Slot 2–5 → +1 ⚡; illegal Slot 1 / Depth 0 | ✅ |
+| A4 | `S = SlotIndex + BatteriesSpent` (cap spend 2, max S 7) | ✅ |
+| A5 | `TurnO2Drain = 1 + Σ o2_penalty`; Phase 4 applies drain | ✅ |
+| A6 | Extract at Depth 0 before Phase 4 drain | ✅ |
+| A7 | Rebreather anti-stall: net O2 per cycle ≤ 0 | ✅ |
+
+**Impl:** `src/core/ConveyorState.gd`, `src/core/TurnResolver.gd`. **Runner:** Godot 4.3 + GUT 9.2.1 (newer GUT needs newer Godot).
 
 ### Wave B — Movement & environment (Week 1–2)
 
