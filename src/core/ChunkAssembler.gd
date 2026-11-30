@@ -69,15 +69,14 @@ static func _pick_all(rng: RandomNumberGenerator) -> Array[ChunkTemplate]:
 	return picks
 
 
-## A random chunk from the pool that is not the one just picked (if the pool allows),
-## and, in the deep zone, not a repeat of the first risk chunk.
+## A random chunk of the pool that has not been picked yet (if the pool allows), so no
+## chunk ever sits next to a copy of itself and the two deep chunks differ.
 static func _pick(rng: RandomNumberGenerator, zone: int, tag: String, picked: Array[ChunkTemplate]) -> ChunkTemplate:
 	var pool := ChunkLibrary.pool(zone, tag)
 	var candidates: Array[ChunkTemplate] = []
 	for chunk in pool:
-		if picked.is_empty() or chunk.id != picked[picked.size() - 1].id:
-			if not picked.any(func(earlier: ChunkTemplate) -> bool: return earlier.id == chunk.id):
-				candidates.append(chunk)
+		if not picked.any(func(earlier: ChunkTemplate) -> bool: return earlier.id == chunk.id):
+			candidates.append(chunk)
 	if candidates.is_empty():
 		candidates = pool
 	return candidates[rng.randi_range(0, candidates.size() - 1)]

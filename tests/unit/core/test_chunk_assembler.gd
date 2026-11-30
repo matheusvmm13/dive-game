@@ -41,6 +41,19 @@ func test_the_plan_has_one_entry_a_fork_and_an_obstacle_two_risks_and_a_jackpot(
 		assert_eq(plan[5].tag, ChunkTemplate.TAG_JACKPOT)
 
 
+func test_the_fork_comes_first_in_some_levels_and_second_in_others():
+	var orders := {}
+	for seed_value in 40:
+		orders[ChunkAssembler.plan(seed_value)[1].tag] = true
+	assert_eq(orders.size(), 2)
+
+
+func test_an_exhausted_pool_still_yields_a_chunk_rather_than_failing():
+	var only := ChunkLibrary.pool(D, ChunkTemplate.TAG_JACKPOT)[0]
+	var already: Array[ChunkTemplate] = [only, ChunkLibrary.pool(D, ChunkTemplate.TAG_JACKPOT)[1]]
+	assert_not_null(ChunkAssembler._pick(RandomNumberGenerator.new(), D, ChunkTemplate.TAG_JACKPOT, already))
+
+
 func test_every_zone_is_filled_to_exactly_its_depths():
 	for seed_value in 25:
 		var height := {A: 0, B: 0, C: 0, D: 0}
