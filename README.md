@@ -36,11 +36,11 @@ Short version: write a failing GUT test in `tests/unit/` → implement the small
 
 ## Status
 
-**Waves A + B complete** (conveyor, oxygen, movement, currents, vents, mini-forks): 60 GUT tests green under Godot **4.7.2** + GUT **9.7.1**.
+**Waves A–C complete** (conveyor, oxygen, movement, environment, forks, Salvage, Ruin Stack, shop, Level II cards, Passive Gear, quotas): 130 GUT tests green under Godot **4.7.2** + GUT **9.7.1**.
 
 ```bash
 export PATH="$HOME/.local/bin:$PATH"   # if godot installed there
 ./scripts/run_tests.sh
 ```
 
-Next: **Wave C** (Salvage/Drop, blackout and Ruin Stack, shop, quotas).
+Next: **Wave D** (8 gadgets, `simulate_action()` preview parity).

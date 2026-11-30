@@ -85,15 +85,33 @@ trench-shift/
 - Phase 3 applies the feature of the tile the action ended on; a current push that lands on a vent does not trigger it.
 - Level II card variants are not built yet (they arrive with the Wave C upgrades).
 
-### Wave C — Economy & 3-dive loop (Week 2)
+### Wave C — Economy & 3-dive loop (Week 2) ✅
 
-| Order | Behavior under test | Notes |
+| Order | Behavior under test | Status |
 | :---: | :--- | :--- |
-| C1 | Salvage / Drop Dot Tier limits by S | Table from GDD §2 |
-| C2 | Blackout → face-up Abyssal Ruin Stack | Banked points safe |
-| C3 | Intermission upgrade costs 8 / 12 / 16; max 3 L2 cards | Cap enforced |
-| C4 | Passive gear pool (5 items) | Effects match GDD table |
-| C5 | Quota win/lose after Dive 3 | 45 / 65 / 85 tiers |
+| C0 | `Treasure` type (tier weight / O2 penalty, point ranges) replaces untyped dictionaries | ✅ |
+| C1 | Salvage grab / drop, Dot Tier limits `min(4, S)` | ✅ |
+| C2 | Extract banks points; blackout feeds the face-up Ruin Stack (max 3 per tile, overflow adjacent); collapse after dives 1–2 only | ✅ |
+| C3 | Shop: upgrade costs 8 / 12 / 16, max 3 cards, open only between dives | ✅ |
+| C3b | Level II: Twin Turbines, Power Winch (+ Quick-Hook), Hydraulic Claw (+ Hot-Swap) | ✅ |
+| C4 | Passive Gear (5): prices, 3 seeded offers, all five effects | ✅ |
+| C5 | Quota tiers 45 / 65 / 85 and a scripted 3-dive run through real plays | ✅ |
+
+**Impl:** `Treasure`, `RunState`, `RunLoop`, `Shop`, `PassiveGear`, `Quota`; `ActionCards` gained level parameters; `TurnResolver` gained Salvage, Level II behavior and gear effects. `RunLoop` owns the dive lifecycle so `TurnResolver` stays per-dive.
+
+**Rules settled while building Wave C** (GDD silent or ambiguous):
+- Ruin Stack tiles are appended *below* the last row (TrenchEnd), so a stack never shares a tile with a mystery treasure. A second blackout merges into the existing stack and re-sorts it.
+- Hot-Swap is a one-for-one exchange on the current tile; it drops first so a swap on a one-treasure stack keeps it a stack.
+- A tile accepts a drop when it holds no treasure, or when it is a Ruin Stack with room (cap 3).
+- Current Cut (Propellers II, S >= 4) ignores any push; Power Winch ignores only down-currents. Both last until the next Phase 3.
+- Quick-Hook requires Level II and S >= 4; choosing Grab with nothing underfoot is illegal.
+- Gear: Titanium Fins reduce weight for Propellers only; Capacitor Harness tops batteries up to 2 (never reduces); Salvage Magnet frees the first grab per dive (Salvage and Quick-Hook count).
+- The shop is open after dives 1 and 2, closed mid-dive and after dive 3. Gear offers take the RNG from the caller so runs can be seeded.
+
+**Not built yet** (flagged, not forgotten):
+- Salvage extras: Reach Claw, the S >= 5 bonuses (second item / +1 battery / ignore drain).
+- Rebreather and Sonar card plays (only the Rebreather cycle math exists). Upgrading them flips the level but has no effect yet.
+- Trench generator (24 rows, 21 treasures, zones, vent/current placement): no wave in this plan covers it yet.
 
 ### Wave D — Gadgets & preview parity (Week 3)
 

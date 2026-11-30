@@ -17,6 +17,11 @@ func is_complete() -> bool:
 	return state.dive_number >= RunState.DIVES_PER_RUN and not state.dive_active
 
 
+## Quota tier once the run is over, Quota.NONE before that.
+func final_tier() -> String:
+	return Quota.tier_for(state.banked_points) if is_complete() else Quota.NONE
+
+
 func begin_dive() -> bool:
 	if state.dive_active or is_complete():
 		return false
