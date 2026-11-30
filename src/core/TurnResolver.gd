@@ -13,6 +13,8 @@ signal gadgets_drawn(draw_count: int, keep_count: int)
 const MAX_O2 := 25
 const VENT_O2_GAIN := 2
 const VENT_TEMP_WEIGHT := 1
+const GADGET_CACHE_DRAW := 1
+const GADGET_CACHE_KEEP := 1
 
 const IMMUNE_NONE := 0
 const IMMUNE_ALL := 1
@@ -143,7 +145,8 @@ func play_salvage(slot_index: int, batteries_spent: int, grab: bool, drop: Array
 	return SalvageCard.play(self, slot_index, batteries_spent, grab, drop, from_tile, second_from)
 
 
-## Phase 3. Applies the terrain feature of the tile the action ended on. The
+## Phase 3. Applies the terrain feature of the tile the action ended on (a
+## Gadget Cache is collected, a vent or current takes effect). The
 ## current push is free (ignores weight) and never chains into another current.
 ## Vent weight set this turn becomes TempWeight for the next one.
 func resolve_environment() -> void:
@@ -151,7 +154,10 @@ func resolve_environment() -> void:
 		return
 	var tile := current_tile()
 	if tile != null:
-		if tile.has_vent and not tile.vent_dormant:
+		if tile.has_gadget_cache:
+			tile.has_gadget_cache = false
+			gadgets_drawn.emit(GADGET_CACHE_DRAW, GADGET_CACHE_KEEP)
+		elif tile.has_vent and not tile.vent_dormant:
 			o2 = mini(max_o2(), o2 + VENT_O2_GAIN)
 			next_turn_temp_weight = VENT_TEMP_WEIGHT
 			tile.vent_dormant = true

@@ -131,3 +131,52 @@ func test_vents_reactivate_at_the_start_of_the_next_dive():
 	tr.o2 = 10
 	tr.resolve_environment()
 	assert_eq(tr.o2, 12)
+
+
+func _trench_with_cache(rows: int, at_depth: int) -> TrenchGraph:
+	var g := TrenchGraph.new()
+	for depth in range(1, rows + 1):
+		var tile := TrenchTile.plain()
+		tile.has_gadget_cache = depth == at_depth
+		g.add_row(tile)
+	return g
+
+
+func test_ending_a_turn_on_a_gadget_cache_announces_one_draw_and_empties_the_cache():
+	var g := _trench_with_cache(12, 6)
+	var tr := Factory.resolver_on(g, 6)
+	var draws := []
+	tr.gadgets_drawn.connect(func(draw_count, keep_count): draws.append([draw_count, keep_count]))
+	tr.resolve_environment()
+	assert_eq(draws, [[1, 1]])
+	assert_false(g.tile_at(6, []).has_gadget_cache)
+	tr.resolve_environment()
+	assert_eq(draws.size(), 1, "a cache pays out once")
+
+
+func test_a_cache_feeds_the_hand_through_the_deck():
+	var tr := Factory.resolver_on(_trench_with_cache(12, 6), 6)
+	GadgetDeck.new(2).attach(tr)
+	tr.resolve_environment()
+	assert_eq(tr.run.hand.current_offer().size(), 1)
+	assert_true(tr.run.hand.choose([0] as Array[int]))
+	assert_eq(tr.run.hand.gadgets.size(), 1)
+
+
+func test_passing_over_a_cache_does_not_collect_it():
+	var g := _trench_with_cache(12, 6)
+	var tr := Factory.resolver_on(g, 4)
+	var draws := []
+	tr.gadgets_drawn.connect(func(draw_count, keep_count): draws.append(draw_count))
+	assert_true(tr.play_propellers(5, 0, Direction.DOWN, 4)) # depth 8, past the cache
+	tr.resolve_environment()
+	assert_eq(draws, [])
+	assert_true(g.tile_at(6, []).has_gadget_cache)
+
+
+func test_a_cache_does_not_disturb_oxygen_or_position():
+	var tr := Factory.resolver_on(_trench_with_cache(12, 6), 6)
+	tr.o2 = 17
+	tr.resolve_environment()
+	assert_eq(tr.o2, 17)
+	assert_eq(tr.depth, 6)
