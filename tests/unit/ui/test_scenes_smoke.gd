@@ -426,7 +426,7 @@ func test_a_committed_turn_floats_its_air_cost_over_the_gauge():
 	s.tap_destination(s.planner.destinations()[0])
 	await wait_process_frames(2)
 	assert_gt(main.game._floaters.size(), 0)
-	assert_eq(main.game._floaters[0].text, "AIR -1")
+	assert_eq(main.game._floaters[0].text, "O2 -1")
 	await get_tree().create_timer(1.3).timeout
 	assert_eq(main.game._floaters.size(), 0, "they fade away on their own")
 

@@ -70,3 +70,9 @@ func test_no_card_copy_promises_what_the_locked_rules_do_not_give():
 		assert_false(DisplayNames.card_level_two(id).to_lower().contains("winch"))
 	assert_false(DisplayNames.card_level_two(ConveyorState.ID_SONAR).to_lower().contains("gadget"))
 	assert_false(TutorialCoach.TEXT[TutorialCoach.Step.SONAR].to_lower().contains("gadget"))
+
+
+func test_every_card_face_label_fits_a_card_in_the_pixel_font():
+	for id in ConveyorState.DEFAULT_ORDER:
+		assert_ne(DisplayNames.card_label(id), "", id)
+		assert_lte(UiKit.text_width(DisplayNames.card_label(id), 8), 44.0, id)

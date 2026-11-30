@@ -91,4 +91,4 @@ func backpack_label() -> String:
 
 
 func drain_label() -> String:
-	return "-%d AIR/TURN" % drain
+	return "-%d O2/TURN" % drain

@@ -16,7 +16,7 @@ func _texts(found: Array[TurnFloaters.Floater]) -> Array:
 
 func test_every_turn_floats_the_air_it_cost():
 	var found := _play(Factory.dive("..........", 0), TurnAction.propellers(5, 0, Direction.DOWN, 3))
-	assert_eq(_texts(found), ["AIR -1"])
+	assert_eq(_texts(found), ["O2 -1"])
 	assert_eq(found[0].tone, PreviewSummary.BAD)
 	assert_eq(found[0].anchor, TurnFloaters.AIR)
 
@@ -25,13 +25,13 @@ func test_breathing_floats_the_air_gained():
 	var dive := Factory.dive("....", 2)
 	dive.o2 = 10
 	var found := _play(dive, TurnAction.rebreather(2, 0))
-	assert_eq(_texts(found), ["AIR +1"], "+2 breathed, -1 drained")
+	assert_eq(_texts(found), ["O2 +1"], "+2 breathed, -1 drained")
 	assert_eq(found[0].tone, PreviewSummary.GOOD)
 
 
 func test_picking_up_a_relic_floats_it_at_the_diver_as_well():
 	var found := _play(Factory.dive("..2....", 3), TurnAction.salvage(3, 0, true))
-	assert_eq(_texts(found), ["AIR -2", "+1 RELIC"])
+	assert_eq(_texts(found), ["O2 -2", "+1 RELIC"])
 	assert_eq(found[1].anchor, TurnFloaters.DIVER)
 
 

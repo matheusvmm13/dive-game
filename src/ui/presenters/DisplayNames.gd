@@ -12,7 +12,7 @@ const CARD_TITLES := {
 }
 const CARD_LABELS := {
 	ConveyorState.ID_TOW: "TOW",
-	ConveyorState.ID_REBREATHER: "AIR",
+	ConveyorState.ID_REBREATHER: "BREATHE",
 	ConveyorState.ID_SALVAGE: "SALVAGE",
 	ConveyorState.ID_SONAR: "SONAR",
 	ConveyorState.ID_PROPELLERS: "PROPS",

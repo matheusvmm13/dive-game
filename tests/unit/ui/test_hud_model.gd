@@ -75,5 +75,5 @@ func test_the_hud_lists_the_drain_the_next_turn_will_take_and_the_dive_pips():
 	session.resolver().set_carried(Factory.loot(2))
 	var hud := HudModel.from(session)
 	assert_eq(hud.drain, 3)
-	assert_eq(hud.drain_label(), "-3 AIR/TURN")
+	assert_eq(hud.drain_label(), "-3 O2/TURN")
 	assert_eq(hud.dives_left, session.run.dives_left())

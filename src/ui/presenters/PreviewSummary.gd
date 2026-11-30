@@ -1,7 +1,7 @@
 class_name PreviewSummary
 extends RefCounted
 
-## What a previewed turn would do, as a few short chips ("DEPTH 0>3", "AIR 24>21",
+## What a previewed turn would do, as a few short chips ("DEPTH 0>3", "O2 24>21",
 ## "RELIC +1") so the player sees the cost before confirming. Built from the same
 ## TurnReport the highlights use; the most important chips come first and at most
 ## MAX_CHIPS are shown.
@@ -36,7 +36,7 @@ static func chips(before: TurnResolver, report: TurnReport) -> Array[Chip]:
 	if report.depth != before.depth and report.outcome != TurnResolver.OUTCOME_EXTRACTED:
 		found.append(Chip.new("DEPTH %d>%d" % [before.depth, report.depth], INFO))
 	if report.outcome != TurnResolver.OUTCOME_EXTRACTED:
-		found.append(Chip.new("AIR %d>%d" % [before.o2, report.o2], _air_tone(report)))
+		found.append(Chip.new("O2 %d>%d" % [before.o2, report.o2], _air_tone(report)))
 	var relics := report.after.carried.size() - before.carried.size()
 	if relics != 0:
 		found.append(Chip.new("RELIC %s%d" % ["+" if relics > 0 else "-", absi(relics)], GOOD if relics > 0 else INFO))

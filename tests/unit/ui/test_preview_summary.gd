@@ -18,7 +18,7 @@ func _chips_for(dive: TurnResolver, action: TurnAction) -> Array[PreviewSummary.
 func test_a_move_shows_depth_and_the_air_after_the_next_drain():
 	var dive := Factory.dive("..........", 0)
 	var chips := _chips_for(dive, TurnAction.propellers(5, 0, Direction.DOWN, 3))
-	assert_eq(_texts(chips), ["DEPTH 0>3", "AIR 24>23"])
+	assert_eq(_texts(chips), ["DEPTH 0>3", "O2 24>23"])
 
 
 func test_a_refused_play_says_why():
@@ -33,7 +33,7 @@ func test_picking_up_a_relic_shows_the_relic_and_the_bigger_drain():
 	var dive := Factory.dive("..2....", 3)
 	var chips := _chips_for(dive, TurnAction.salvage(3, 0, true))
 	assert_true(_texts(chips).has("RELIC +1"))
-	assert_true(_texts(chips).has("AIR 24>22"))
+	assert_true(_texts(chips).has("O2 24>22"))
 
 
 func test_dropping_a_relic_shows_it_leaving_and_the_air_it_buys():
@@ -42,7 +42,7 @@ func test_dropping_a_relic_shows_it_leaving_and_the_air_it_buys():
 	dive.set_carried(Factory.loot(1))
 	var chips := _chips_for(dive, TurnAction.salvage(3, 0, false, 0))
 	assert_true(_texts(chips).has("RELIC -1"))
-	assert_true(_texts(chips).has("AIR 10>12"))
+	assert_true(_texts(chips).has("O2 10>12"))
 
 
 func test_a_flush_shows_the_battery():

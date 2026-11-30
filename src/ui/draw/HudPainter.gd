@@ -44,9 +44,9 @@ static func _oxygen(ci: CanvasItem, hud: HudModel, bar: O2BarModel, time: float)
 	if hud.warning != TurnaroundWarning.NONE:
 		var pulse := 0.5 + 0.5 * sin(time * 8.0)
 		ci.draw_rect(FRAME.grow(1), Color(UiKit.BAD if hud.warning == TurnaroundWarning.BLACKOUT_RISK else UiKit.WARN, 0.4 + 0.6 * pulse), false, 1.5)
-	var label := "AIR %d/%d" % [hud.o2, hud.max_o2]
+	var label := "O2 %d/%d" % [hud.o2, hud.max_o2]
 	if bar.current != bar.after:
-		label = "AIR %d>%d" % [bar.current, bar.after]
+		label = "O2 %d>%d" % [bar.current, bar.after]
 	var plate := Rect2(FRAME.position.x + 3, FRAME.position.y + 3, UiKit.text_width(label, 8) + 5, FRAME.size.y - 6)
 	ci.draw_rect(plate, Color(0, 0, 0, 0.6))
 	UiKit.text(ci, Vector2(FRAME.position.x + 5, FRAME.position.y + 12), label, 8, UiKit.INK)
