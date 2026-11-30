@@ -15,18 +15,14 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.local/share/godot
-          key: godot-4.3-stable
+          key: godot-4.7.2-stable
 
       - name: Setup Godot
         uses: chickensoft-games/setup-godot@v2
         with:
-          version: 4.3-stable
+          version: 4.7.2-stable
           include-templates: false
 
       - name: Run GUT (headless)
         run: |
-          if [ ! -f addons/gut/gut_cmdln.gd ]; then
-            echo "GUT addon not vendored yet — skip until addons/gut is committed."
-            exit 0
-          fi
           godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests/unit -gexit

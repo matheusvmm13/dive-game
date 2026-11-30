@@ -7,7 +7,7 @@ cursor:
 
 > **Working Title:** Trench Shift *(Project Codename: No Oxigen Included)*  
 > **Genre:** Single-Player Turn-Based Tactical Push-Your-Luck Roguelike  
-> **Engine Target:** Godot 4.x (GDScript, 2D Integer-Scaled Pixel Art)  
+> **Engine Target:** Godot 4.7.2 (GDScript, 2D Integer-Scaled Pixel Art, GL Compatibility)  
 > **Status:** Production-Ready Solo Vertical Slice Specification  
 > **Scope:** One player diver, one trench, one 5-slot conveyor. The 4-week solo Godot slice below is the complete game loop.
 

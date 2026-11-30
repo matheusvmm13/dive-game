@@ -1,7 +1,7 @@
 # Trench Shift — TDD Implementation Overview
 
 > Spec source: Project GDD `trench-conveyor-gdd.md` (No Rival AI, No Brittle Coral).  
-> Engine: Godot 4.x + GUT. Core rules stay Node-free for headless tests.
+> Engine: **Godot 4.7.2** + **GUT 9.7.1**. Core rules stay Node-free for headless tests.
 
 ## How we build (Iron Law)
 
@@ -21,12 +21,12 @@ UI scenes (`src/ui/`) only wrap already-tested `src/core/` APIs. Preview highlig
 
 | Goal | Need Godot? |
 | :--- | :--- |
-| Run unit tests (headless) | **Yes** — Godot 4.x binary (CLI / headless is enough) |
-| Play / greybox in editor | **Yes** — Godot 4.x editor |
+| Run unit tests (headless) | **Yes** — Godot **4.7.2** binary (CLI / headless is enough) |
+| Play / greybox in editor | **Yes** — Godot **4.7.2** editor |
 | Read this plan / edit docs | No |
-| CI on GitHub Actions | Godot installed by the workflow (you still download locally for day-to-day) |
+| CI on GitHub Actions | Godot 4.7.2 installed by the workflow |
 
-Download: [Godot 4.3+ Standard](https://godotengine.org/download) (or Steam). No separate compiler. Optional: export templates later for Web/Android builds (Week 4).
+Download: [Godot 4.7.2 Standard](https://godotengine.org/download) (or Steam). No separate compiler. Optional: export templates later for Web/Android builds (Week 4).
 
 ## Repo layout
 
@@ -60,7 +60,7 @@ trench-shift/
 | A6 | Extract at Depth 0 before Phase 4 drain | ✅ |
 | A7 | Rebreather anti-stall: net O2 per cycle ≤ 0 | ✅ |
 
-**Impl:** `src/core/ConveyorState.gd`, `src/core/TurnResolver.gd`. **Runner:** Godot 4.3 + GUT 9.2.1 (newer GUT needs newer Godot).
+**Impl:** `src/core/ConveyorState.gd`, `src/core/TurnResolver.gd`. **Runner:** Godot **4.7.2** + GUT **9.7.1**.
 
 ### Wave B — Movement & environment (Week 1–2)
 
