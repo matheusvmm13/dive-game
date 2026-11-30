@@ -151,6 +151,22 @@ func use_gadget(gadget_id: String, target: GadgetTarget = GadgetTarget.new()) ->
 	return true
 
 
+## Runs one whole turn (Phases 0-5). The action is first proven on a clone, so
+## a refused turn leaves this dive exactly as it was, gadget included.
+func execute_turn(action: TurnAction) -> TurnReport:
+	var preview := simulate_action(action)
+	if not preview.legal:
+		preview.after = self
+		return preview
+	return TurnMachine.run(self, action)
+
+
+## Previews a turn without touching this dive: the same machine, run on a clone.
+func simulate_action(action: TurnAction) -> TurnReport:
+	var scratch := clone()
+	return TurnMachine.run(scratch, action)
+
+
 ## Phase 5.
 func end_turn() -> void:
 	gadget_used_this_turn = false
@@ -199,10 +215,15 @@ func turn_o2_drain() -> int:
 	return 1 + penalty_sum
 
 
+## What Phase 4 will take this turn: base drain minus the Scrubber, at least 1.
+func pending_drain() -> int:
+	return maxi(1, turn_o2_drain() - scrubber_reduction)
+
+
 func apply_oxygen_drain() -> String:
 	if extracted:
 		return OUTCOME_EXTRACTED
-	var drain := maxi(1, turn_o2_drain() - scrubber_reduction)
+	var drain := pending_drain()
 	scrubber_reduction = 0
 	for treasure in carried:
 		treasure.drain_exempt_this_turn = false
