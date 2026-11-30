@@ -139,3 +139,42 @@ func test_the_demo_driver_plays_a_run_to_the_result_screen_one_tick_at_a_time():
 	assert_eq(main.session.screen, GameSession.SCREEN_RESULT)
 	driver.tick() # one more tick: the bot reports it is done
 	assert_true(driver.finished)
+
+
+func test_every_screen_fills_the_canvas_so_the_gui_can_hit_it():
+	var main := await _main()
+	for screen in [main.game, main.shop, main.result, main.offers]:
+		assert_eq(screen.size, Vector2(UiMetrics.SIZE), "%s covers the portrait canvas" % screen.get_class())
+
+
+## The control Godot's GUI would hand a click at `pos` to: the topmost visible
+## child that stops the mouse and contains the point.
+func _topmost_at(main: Control, pos: Vector2) -> Control:
+	var children := main.get_children()
+	children.reverse()
+	for child in children:
+		if child is Control and child.visible and child.mouse_filter == Control.MOUSE_FILTER_STOP and child.get_global_rect().has_point(pos):
+			return child
+	return null
+
+
+func test_every_tap_target_on_the_diving_screen_reaches_the_diving_screen():
+	var main := await _main()
+	var targets: Array[Vector2] = [_centre(UiMetrics.slot_rect(1)), _centre(UiMetrics.slot_rect(5)),
+		_centre(UiMetrics.recycle_tab_rect(3)), _centre(UiMetrics.tile_rect(2, TrenchLayout.CENTRE, 0)),
+		_centre(UiMetrics.gadget_rect(0)), _centre(UiMetrics.battery_button_rect(2)), _centre(UiMetrics.confirm_rect()),
+		_centre(UiMetrics.loot_rect(0))]
+	for pos in targets:
+		assert_eq(_topmost_at(main, pos), main.game, "a click at %s lands on the diving screen" % pos)
+
+
+func test_the_shop_result_and_offer_screens_take_the_clicks_when_they_are_showing():
+	var main := await _main()
+	main.session.run.state.hand.offer([Gadgets.REVERSE_GEAR] as Array[String], 1)
+	await wait_process_frames(2)
+	assert_eq(_topmost_at(main, _centre(UiMetrics.offer_done_rect())), main.offers)
+	main.session.choose_offer([0] as Array[int])
+	main.session.resolver().resolve_arrival_at_sub()
+	main.session.finish_dive_if_over()
+	await wait_process_frames(2)
+	assert_eq(_topmost_at(main, _centre(UiMetrics.shop_next_rect())), main.shop)
