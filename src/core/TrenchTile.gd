@@ -10,6 +10,9 @@ var current_dir: int = 0
 ## Tiles pushed per turn (1 or 2).
 var current_strength: int = 0
 
+## Risky-lane Gadget Cache. Picking it up is a gadget-wave concern.
+var has_gadget_cache: bool = false
+
 var has_vent: bool = false
 ## A vent triggers once per dive; TrenchGraph.reactivate_vents() resets it.
 var vent_dormant: bool = false
@@ -68,6 +71,16 @@ func has_current() -> bool:
 	return current_dir != 0
 
 
+## Overlays for generation: a tile holds at most one terrain feature.
+func add_current(direction: int, strength: int) -> void:
+	current_dir = direction
+	current_strength = strength
+
+
+func add_vent() -> void:
+	has_vent = true
+
+
 func is_unrevealed_mystery() -> bool:
 	return not treasures.is_empty() and not revealed and not is_ruin_stack
 
@@ -97,6 +110,7 @@ func put(treasure: Treasure) -> void:
 		treasures.sort_custom(func(a: Treasure, b: Treasure): return a.points > b.points)
 
 
-## Vents never collapse; a current tile is terrain, not Empty Sand.
+## Vents never collapse; current and cache tiles are terrain, not Empty Sand.
 func vanishes_on_collapse() -> bool:
-	return empty_sand and treasures.is_empty() and not has_vent and not has_current()
+	return empty_sand and treasures.is_empty() and not has_vent and not has_current() \
+		and not has_gadget_cache

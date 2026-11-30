@@ -113,6 +113,29 @@ trench-shift/
 - Rebreather and Sonar card plays (only the Rebreather cycle math exists). Upgrading them flips the level but has no effect yet.
 - Trench generator (24 rows, 21 treasures, zones, vent/current placement): no wave in this plan covers it yet.
 
+### Wave C2 — Gap closure before gadgets ✅
+
+| Order | Behavior under test | Status |
+| :---: | :--- | :--- |
+| C2.1 | Refactor: Propellers / Tow Cable / Salvage plays extracted to `src/core/cards/`; `TurnResolver` keeps facades (suite unchanged) | ✅ |
+| C2.2 | Rebreather L1 + L2: O2 = S capped at MaxO2, overcharge to batteries (cap 1 / 2), Scrubber (one turn, min drain 1), Vent Purge; GDD net-O2 table end to end | ✅ |
+| C2.3 | Sonar L1 + L2: scan counts, range, default and tap-selected targets, persistent reveal, `tiles_revealed` and `gadgets_drawn` signals, +1 battery at S >= 5, Conveyor Nudge | ✅ |
+| C2.4 | Seeded trench generator: 24 rows, 4 zones, 21 treasures (6/6/5/4), 7 currents, 3 vents, 2 forks, risky-lane loot / cache / down-current | ✅ |
+
+**Impl:** `src/core/cards/{Propellers,TowCable,Salvage,Rebreather,Sonar}Card.gd`, `TrenchGenerator.gd`; `ActionCards` gained Rebreather and Sonar math; `TrenchGraph.all_tiles()`, `TrenchTile.revealed` / `has_gadget_cache`, `ConveyorState.swap_adjacent`. Each card class is a static `play(dive, ...)`; `TurnResolver` exposes a small service surface to them (`card_strength`, `commit_card`, `move`, `pick_up`, ...).
+
+**Rules settled while building Wave C2** (GDD silent or ambiguous):
+- Generator: the left (Safe) lane is the main-route row itself; the right (Risky) lane is extra tiles, so risky loot sits on top of the 21 base treasures. Every risky tile holds a zone-tier treasure and 1–2 of them are upgraded by one tier.
+- Each tier's treasures go on distinct rows of its band (so tiers 3 and 4 leave 1 and 2 rows bare). Single-file hazards avoid depth 1 and 24; zone 2's vent is single-file, zone 3's vent is in fork 2's safe lane, zone 4 holds a vent, a ↓2 and a ↑2 on distinct rows. One terrain feature per tile; a feature may overlay a treasure.
+- The Gadget Cache is a tile flag only; picking it up belongs to the gadget wave. A cache tile does not collapse away.
+- Rebreather overcharge measures overflow against MaxO2 (29 with the Aux O2 Tank), not a literal 25. The Scrubber reduction lasts for one drain.
+- Sonar range: a tile is in range when its depth is <= player depth + 2S (Level I). Default targets are the nearest unrevealed treasure tiles below the player; tap-selected targets may be anywhere in range. Scanning fewer than S tiles, even none, is legal. Tiles in the lane you did not choose are scannable, at the depth they would have along their own lane.
+- Gadget draws are only announced (`gadgets_drawn(draw, keep)`); the keep choice and the 3-gadget hand limit belong to Wave D. `nudge_slot = n` swaps slots n and n + 1 after the shift.
+
+**Still open** (flagged):
+- Salvage Reach Claw and the S >= 5 / S >= 6 bonuses are deferred. The GDD's MVP list says "all 5 Action Cards (Level I & II)", which arguably includes them, so a small follow-up wave should close this before the slice ships.
+- Phase 0 "Submarine Lock" (at Depth 0 the player must play Propellers) is not enforced anywhere, so Rebreather or Sonar can be played at the submarine. It needs the full turn state machine.
+
 ### Wave D — Gadgets & preview parity (Week 3)
 
 | Order | Behavior under test | Notes |

@@ -39,3 +39,13 @@ static func with_fork(before: int, left: Array[TrenchTile], right: Array[TrenchT
 	for _i in after:
 		g.add_row(TrenchTile.plain())
 	return g
+
+
+## Stable text fingerprint of every tile (both fork lanes), for determinism checks.
+static func describe(graph: TrenchGraph) -> String:
+	var parts: PackedStringArray = []
+	for entry in graph.all_tiles([]):
+		var t: TrenchTile = entry.tile
+		var loot := ",".join(t.treasures.map(func(x): return "%d:%d" % [x.tier, x.points]))
+		parts.append("%d[%s|c%d.%d|v%d|g%d]" % [entry.depth, loot, t.current_dir, t.current_strength, int(t.has_vent), int(t.has_gadget_cache)])
+	return " ".join(parts)
