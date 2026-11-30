@@ -4,7 +4,7 @@ Zero `Node` dependencies. Game rules live here so GUT can unit-test them headles
 
 **Rule:** no production logic in `src/ui/` without a failing test in `tests/unit/` first.
 
-## Present (Waves A–C)
+## Present (Waves A–D)
 
 | File | Responsibility |
 | :--- | :--- |
@@ -22,11 +22,11 @@ Zero `Node` dependencies. Game rules live here so GUT can unit-test them headles
 | `Shop.gd` | Intermission rules: card upgrades, gear purchase and offers |
 | `PassiveGear.gd` | Gear ids, prices, constants |
 | `Quota.gd` | 45 / 65 / 85 tiers |
+| `Gadgets.gd`, `GadgetTarget.gd` | The 8 gadget effects and what they act on |
+| `GadgetHand.gd`, `GadgetDeck.gd` | 3-gadget hand with draw offers; seeded deck fed by Sonar and caches |
+| `TurnAction.gd`, `TurnMachine.gd`, `TurnReport.gd` | One turn as data, the Phase 0-5 machine (Submarine Lock), and its result |
 | `Direction.gd` | `DOWN = 1`, `UP = -1` |
 
-## Planned (later waves)
+## Planned
 
-| File | Responsibility |
-| :--- | :--- |
-| `Gadgets.gd` | 8 one-shot gadgets |
-| `cards/SalvageCard.gd` (extend) | Reach Claw and the S >= 5 bonuses |
+Nothing in the core. Next is `src/ui/` (Wave E), which only calls `TurnResolver.simulate_action()` / `execute_turn()` and reads `TurnReport`.

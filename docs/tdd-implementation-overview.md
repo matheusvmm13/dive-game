@@ -136,13 +136,30 @@ trench-shift/
 - Salvage Reach Claw and the S >= 5 / S >= 6 bonuses are deferred. The GDD's MVP list says "all 5 Action Cards (Level I & II)", which arguably includes them, so a small follow-up wave should close this before the slice ships.
 - Phase 0 "Submarine Lock" (at Depth 0 the player must play Propellers) is not enforced anywhere, so Rebreather or Sonar can be played at the submarine. It needs the full turn state machine.
 
-### Wave D — Gadgets & preview parity (Week 3)
+### Wave D — Gadgets & preview parity (Week 3) ✅
 
-| Order | Behavior under test | Notes |
+| Order | Behavior under test | Status |
 | :---: | :--- | :--- |
-| D1 | Each of 8 gadgets: exact one-shot effect | One test class per gadget |
-| D2 | Max 1 gadget/turn; hand limit 3 | Excess discarded on draw |
-| D3 | `simulate_action()` == real resolve for range + current + O2 | Preview never desyncs |
+| D0 | Salvage finished: Reach Claw (adjacent row / parallel fork tile), second item, S5 and S6–7 bonuses, drain exemption | ✅ |
+| D1a | Gadget hand: limit 3, draw offers, keep up to K, discard on overflow; seeded `GadgetDeck` fed by Sonar and caches | ✅ |
+| D1b | All 8 gadgets with exact one-shot effects; max 1 per turn; O2-cost rule; burned on use | ✅ |
+| D1c | Gadget Cache pickup in Phase 3 (draw 1, keep 1, once) | ✅ |
+| D2 | Turn state machine Phases 0–5 (`TurnAction` → `TurnMachine` → `TurnReport`) with the Submarine Lock; atomic turns | ✅ |
+| D3 | `simulate_action()` == `execute_turn()` (range, current, O2, draws, state); previews never mutate or consume RNG | ✅ |
+
+**Impl:** `Gadgets`, `GadgetTarget`, `GadgetHand`, `GadgetDeck`, `TurnAction`, `TurnReport`, `TurnMachine`; `clone()` on the dive and everything it holds; `TrenchGraph.flat_tiles()` / `adjacent_tiles()` / `depth_of()`; per-dive treasure effects are flags on `Treasure`. `SalvageCard` now takes a Reach Claw source and a second-item source.
+
+**How parity is guaranteed:** `simulate_action(action)` runs the turn machine on a full clone of the dive; `execute_turn(action)` first proves the action on a clone (so a refused turn, including its gadget, leaves the real dive untouched) and then runs the same machine on the real dive. Actions name targets by index (tiles via `flat_tiles()`, treasures by position in `carried`) so one action works on either. Tests: scripted scenarios, a no-RNG-consumed check, and a seeded fuzz of random turns on generated trenches.
+
+**Rules settled while building Wave D** (GDD silent or ambiguous):
+- Adjacent = one row above or below along the route, plus the parallel tile of the other lane inside a fork; the submarine touches row 1. Depth ranges (Hydro-Anchor 4, Grapple 2, Sonar) use each tile's depth along its own lane.
+- Salvage bonuses apply only when something was grabbed. Level I's second item (exactly S5) must come from the Ruin Stack underfoot and replaces the battery; Level II (S5+) may take the second item from the current or an adjacent tile and always gets the battery. Hot-Swap through Reach Claw exchanges on the tile grabbed from, and cannot combine with a second item. The S6–7 drain exemption lasts for the turn the loot was taken.
+- Submarine Lock: at Depth 0 the only legal turn is Propellers down at least one row (a gadget may precede it); nothing else, including recycle, is allowed. The lock belongs to `execute_turn`; the low-level `play_*` calls stay unrestricted.
+- A turn is one optional gadget plus one required card play or recycle. An extraction (by card or current) or a blackout skips the remaining phases; Phase 5 only runs when the dive continues.
+- Conveyor Clutch refuses slot 5 (nothing to slide). Ballast Balloon and Hydro-Anchor effects last until the next dive starts. Thermal Siphon neither wakes the vent nor adds TempWeight. Magnetic Grapple can take the top treasure of a Ruin Stack and counts as a Salvage Magnet grab. Emergency Overclock needs more than 2 O2 left.
+- A Gadget Cache is collected when a turn ends on it, once. Draws become queued offers; keeping fewer than K (even none) is allowed, and a full hand must discard to keep more. The deck draws with replacement from the eight gadgets, seeded per run.
+
+**Open after Wave D:** nothing from the GDD's core loop. Events that "occasionally bundle" gadgets do not exist in the MVP. Wave E (UI) is next.
 
 ### Wave E — UI / art (Week 4)
 
