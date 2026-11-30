@@ -95,7 +95,7 @@ Presentation work on the finished rules: no new mechanics, levels or economy. Pr
 | Belt feedback | `TurnPlanner.shift_preview` (`3>4` growth on the cards that slide right); card art, name and big power number; a rail that drifts; eased slide-in when a card unlocks | `test_turn_planner`, scene smoke |
 | Air readability | `TurnaroundWarning` (low O2 at half with a relic, blackout next turn), HUD gauge as one cell per breath, drain readout, pulsing submarine; `TurnFloaters` (`O2 -1`, `+1 RELIC`) | `test_turnaround_warning`, `test_turn_floaters`, `test_hud_model` |
 | Tile readability | `TileLabels` captions, gem-per-dot relics, coral, vent, flowing current chevrons, Ruin Stack chest | `test_tile_labels`, `test_trench_layout` |
-| Look | Silkscreen / Press Start 2P (OFL) drawn unsmoothed on the 8 px grid via `UiKit` (snap, wrap, width); `AtmospherePainter` (gradient, shafts, parallax rock and kelp, snow, surface); intermission, result and offer screens restyled with the same backdrop | `test_ui_kit`, `test_ui_text_is_font_safe` |
+| Look | (superseded by the brass pass below) Silkscreen / Press Start 2P (OFL) drawn unsmoothed on the 8 px grid via `UiKit` (snap, wrap, width); `AtmospherePainter` (gradient, shafts, parallax rock and kelp, snow, surface); intermission, result and offer screens restyled with the same backdrop | `test_ui_kit`, `test_ui_text_is_font_safe` |
 | Collapse | Every dive after the first opens with the collapse animation (it was tutorial-only) | scene smoke |
 | Copy vs locked rules | Level II cards named `X II` with the locked effect text; Sonar lesson no longer claims gadgets; "O2" wording throughout | `test_display_names`, `test_teaching_campaign` |
 
@@ -141,6 +141,19 @@ Spec: `docs/2026-11-30-early-depth-ramp.md` (store). Free levels are 10 / 14 / 1
 
 Mutation-checked (ramp values, index clamp, cap value and cap use, the 14 and 18 snap boundaries, the trimmed pick, the depth wiring in the session); one boundary mutant (17 vs 18) got its own test, and swapping two tiles inside `C_LITE_01` is not a rule change so it is not pinned.
 
+## Brass HUD and tile badges (branch `polish/brass-hud-tiles`)
+
+Presentation only; no rule or mechanic changed. GDD section 5 (Tiles name themselves, HUD, Look).
+
+| Change | Tests |
+| :--- | :--- |
+| `TileBadges` (scene-free): each tile maps to a `Badge` (shape, colour, numeral, pips, chevrons, count); no two kinds share shape and colour, tiers I-V are circle / diamond / triangle / square / star, terrain has no numeral, a strong current has two chevrons, a stack shows its highest dot, revealing a tile does not change its badge | `test_tile_badges` |
+| `UiKit`: brass and parchment palette, `contrast()` (WCAG), `TEXT_PAIRS` (every drawn text and background pair at >= 4.5:1), card header bands carry cream text, tabular sans number face (`number`, `number_in`, `number_width`), `brass_frame`, `well`, `plate`, `parchment`, `rivet` | `test_ui_kit` |
+| `BadgePainter` draws the silhouettes; `TilePainter` is the badge well, numeral cartouche, pips and caption; HUD, tray, conveyor, preview strip, tutorial and hazard panels, intermission, result and offer screens use the same helpers (no second visual system) | scene smoke and the full-run tests render every painter; stills in the store `media/brass-polish/` |
+| Font: Atkinson Hyperlegible Bold (OFL) in `assets/fonts/` | `test_ui_kit` |
+
+Mutation-checked: the strong-current threshold and chevron count, the roman range, the numeral and pip wiring, the tier shape table, current direction, the stack count, the contrast formula and its luminance weights, tabular digits, and the ink colour.
+
 ## Where things live
 
 | Rule | Code |
@@ -153,6 +166,8 @@ Mutation-checked (ramp values, index clamp, cap value and cap use, the 14 and 18
 | Level win / loss | `RunLoop._phase_after_dive` |
 | Preview focus, cancel, chips, floaters, air warning | `TurnPlanner`, `PreviewSummary`, `TurnFloaters`, `TurnaroundWarning` |
 | Depth ramp, quota cap | `LevelConfig`, `ChunkAssembler` |
+| Tile silhouettes, numerals, pips | `TileBadges` (presenter), `BadgePainter` / `TilePainter` (draw) |
+| Brass, parchment, number face, contrast pairs | `UiKit` |
 | Flush slots, chunk generation | `ConveyorState`, `ChunkTemplate` / `ChunkLibrary` / `ChunkAssembler` |
 | Mini-forks, lane choice, display rows | `TrenchGraph` (+ `TurnResolver.choose_lane`, `TurnMachine`) |
 | Tutorial belt, level and flag | `TutorialLevel`, `RunState.starting_belt`, `TutorialCoach`, `TutorialProgress` |
