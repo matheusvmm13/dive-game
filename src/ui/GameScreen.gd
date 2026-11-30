@@ -1,0 +1,195 @@
+class_name GameScreen
+extends Control
+
+## The diving screen. It forwards taps to TapRouter, keeps a little animation
+## state (diver position, conveyor slide, flashes, particles) and asks the
+## painters to draw. No game rules live here.
+
+var session: GameSession
+
+var diver_row: float = 0.0
+var _time: float = 0.0
+var _destinations: Array[TurnPlanner.Destination] = []
+var _hover: TurnPlanner.Destination = null
+var _shown_slots: Array[String] = []
+var _offsets: Array[float] = [0.0, 0.0, 0.0, 0.0, 0.0]
+var _dim: float = 0.0
+var _flash: Color = Color(1, 1, 1, 0)
+var _bubbles: Array[Dictionary] = []
+var _shake: float = 0.0
+
+
+func setup(game: GameSession) -> void:
+	session = game
+	session.turn_resolved.connect(_on_turn_resolved)
+	session.screen_changed.connect(_on_screen_changed)
+	_reset_view()
+
+
+func _ready() -> void:
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_STOP
+
+
+func _process(delta: float) -> void:
+	_time += delta
+	_shake = maxf(0.0, _shake - delta * 14.0)
+	position = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * _shake
+	_update_bubbles(delta)
+	queue_redraw()
+
+
+func _gui_input(event: InputEvent) -> void:
+	if session == null:
+		return
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		TapRouter.screen_tap(session, event.position, _first_row())
+		_refresh()
+	elif event is InputEventMouseMotion:
+		_hover = _destination_at(event.position)
+
+
+func _draw() -> void:
+	if session == null or session.screen != GameSession.SCREEN_DIVING:
+		return
+	var hud := HudModel.from(session)
+	var preview := _representative_preview()
+	var bar := O2BarModel.from(hud.o2, hud.max_o2, preview) if preview != null else O2BarModel.from(hud.o2, hud.max_o2, TurnReport.illegal("", null))
+	HudPainter.paint(self, hud, bar, _time)
+	TrenchPainter.paint(self, session, hud, _first_row(), diver_row, _destinations, HintText.for_session(session), _time)
+	_draw_bubbles()
+	TrayPainter.paint(self, session, hud, _time)
+	ConveyorPainter.paint(self, session, session.planner.display_slots(), _offsets, _time)
+	_draw_alert_overlays(hud)
+
+
+# --- what to show ---------------------------------------------------------------
+
+func _first_row() -> int:
+	return TrenchLayout.first_visible_row(floori(diver_row), UiMetrics.VISIBLE_ROWS, TrenchLayout.total_rows(session.resolver()))
+
+
+func _refresh() -> void:
+	_destinations = session.planner.destinations()
+	_hover = null
+	var shown := session.planner.display_slots()
+	if not _shown_slots.is_empty() and shown != _shown_slots:
+		_slide_conveyor(_shown_slots, shown)
+	_shown_slots = shown
+
+
+func _reset_view() -> void:
+	diver_row = float(session.resolver().depth)
+	_dim = 0.0
+	_offsets = [0.0, 0.0, 0.0, 0.0, 0.0]
+	_shown_slots = session.planner.display_slots()
+	_refresh()
+
+
+## While previewing a non-targeted card, its report; for a targeted card, the
+## hovered destination or else the nearest one.
+func _representative_preview() -> TurnReport:
+	var planner := session.planner
+	if not planner.has_selection():
+		return null
+	if not planner.is_targeted():
+		return planner.preview()
+	if _hover != null:
+		return _hover.report
+	return _destinations[0].report if not _destinations.is_empty() else null
+
+
+func _destination_at(pos: Vector2) -> TurnPlanner.Destination:
+	var cell := UiMetrics.tile_at(pos, _first_row())
+	for destination in _destinations:
+		var row := 0 if destination.is_submarine else destination.depth
+		if row == cell.x and (destination.is_submarine or destination.column == cell.y):
+			return destination
+	return null
+
+
+# --- animation ----------------------------------------------------------------------
+
+func _on_turn_resolved(report: TurnReport, cues: Array[int]) -> void:
+	if report.legal:
+		var rows := absf(float(session.resolver().depth) - diver_row)
+		var tween := create_tween()
+		tween.tween_property(self, "diver_row", float(session.resolver().depth), maxf(0.12, rows * 0.11))
+	for cue in cues:
+		_cue_visuals(cue)
+	_refresh()
+
+
+func _on_screen_changed(screen: int) -> void:
+	if screen == GameSession.SCREEN_DIVING:
+		_reset_view()
+
+
+func _cue_visuals(cue: int) -> void:
+	match cue:
+		FeedbackCues.MOVE, FeedbackCues.CURRENT:
+			_burst(Vector2(UiMetrics.COLUMN_CENTRES[TrenchLayout.player_column(session.resolver())] - 18.0, _diver_y()), 6, Color(1, 1, 1, 0.6))
+		FeedbackCues.GRAB:
+			_burst(Vector2(UiMetrics.COLUMN_CENTRES[TrenchLayout.player_column(session.resolver())] - 18.0, _diver_y()), 10, UiKit.GOLD)
+			_hitstop()
+		FeedbackCues.DENIED:
+			_shake = 1.5
+			_flash = Color(1, 0.2, 0.2, 0.25)
+			create_tween().tween_property(self, "_flash:a", 0.0, 0.25)
+		FeedbackCues.EXTRACT:
+			_flash = Color(1, 1, 1, 0.5)
+			create_tween().tween_property(self, "_flash:a", 0.0, 0.45)
+		FeedbackCues.BLACKOUT:
+			_shake = 4.0
+			create_tween().tween_property(self, "_dim", 0.85, 0.35)
+
+
+func _diver_y() -> float:
+	return UiMetrics.TRENCH.position.y + (float(session.resolver().depth) - _first_row()) * UiMetrics.ROW_HEIGHT + 8.0
+
+
+## 40 ms freeze-frame on a grab, ignoring the slowed time scale.
+func _hitstop() -> void:
+	Engine.time_scale = 0.05
+	get_tree().create_timer(0.04, true, false, true).timeout.connect(func(): Engine.time_scale = 1.0)
+
+
+## Cards that moved slide from where they were to where they are (180 ms, ease out).
+func _slide_conveyor(before: Array[String], after: Array[String]) -> void:
+	for new_index in after.size():
+		var old_index := before.find(after[new_index])
+		if old_index != -1 and old_index != new_index:
+			var start := (old_index - new_index) * UiMetrics.SLOT_WIDTH
+			var tween := create_tween()
+			tween.tween_method(func(offset: float): _offsets[new_index] = offset, start, 0.0, 0.18) \
+				.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+
+func _burst(at: Vector2, count: int, colour: Color) -> void:
+	for i in count:
+		_bubbles.append({"pos": at, "vel": Vector2(randf_range(-30, 30), randf_range(-45, -10)), "life": randf_range(0.4, 0.8), "colour": colour})
+
+
+func _update_bubbles(delta: float) -> void:
+	for bubble in _bubbles:
+		bubble.pos += bubble.vel * delta
+		bubble.life -= delta
+	_bubbles = _bubbles.filter(func(b): return b.life > 0.0)
+
+
+func _draw_bubbles() -> void:
+	for bubble in _bubbles:
+		draw_circle(bubble.pos, 1.5, bubble.colour * Color(1, 1, 1, clampf(bubble.life * 2.0, 0.0, 1.0)))
+
+
+func _draw_alert_overlays(hud: HudModel) -> void:
+	if hud.vignette > 0.0:
+		var pulse := 0.5 + 0.5 * sin(_time * 7.0)
+		var alpha := hud.vignette * (0.18 + 0.22 * pulse)
+		for i in 5:
+			var inset := i * 5.0
+			draw_rect(Rect2(inset, inset, 270 - inset * 2, 480 - inset * 2), Color(0.85, 0.05, 0.1, alpha / (i + 1)), false, 5.0)
+	if _flash.a > 0.0:
+		draw_rect(Rect2(0, 0, 270, 480), _flash)
+	if _dim > 0.0:
+		draw_rect(Rect2(0, 0, 270, 480), Color(0, 0, 0, _dim))
