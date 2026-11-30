@@ -93,12 +93,29 @@ func test_the_lane_not_taken_is_marked_off_route():
 
 func test_rows_cover_the_longest_lane():
 	var dive := _forked_dive()
-	assert_eq(TrenchLayout.total_rows(dive), 5, "the deepest tile is at depth 4, plus the submarine row")
+	assert_eq(TrenchLayout.total_rows(dive), 6, "the suffix is drawn below the longer lane, plus the submarine row")
 	dive.trench.choose_lane(0, 1)
-	assert_eq(TrenchLayout.total_rows(dive), 6, "the right lane is a tile longer, so the suffix moves down")
+	assert_eq(TrenchLayout.total_rows(dive), 6, "the right lane leaves no gap")
 
 
 func test_a_fork_cell_remembers_its_lane_and_fork_for_lane_switching():
 	var cells := TrenchLayout.cells(_forked_dive())
 	var right_first: TrenchLayout.Cell = cells.filter(func(c: TrenchLayout.Cell) -> bool: return c.column == TrenchLayout.RIGHT)[0]
 	assert_eq([right_first.fork_index, right_first.lane, right_first.dots], [0, 1, 2])
+
+
+func test_cells_carry_the_display_row_which_leaves_a_gap_below_the_shorter_lane():
+	var dive := _forked_dive()
+	var cells := TrenchLayout.cells(dive)
+	var suffix: TrenchLayout.Cell = cells[cells.size() - 1]
+	assert_eq([suffix.depth, suffix.row], [4, 5])
+	assert_eq(TrenchLayout.total_rows(dive), 6, "rows go to the suffix, so one more than its depth")
+
+
+func test_a_tap_row_and_column_find_the_depth_of_the_route_tile_there():
+	var dive := _forked_dive()
+	assert_eq(TrenchLayout.depth_at(dive, 1, TrenchLayout.CENTRE), 1)
+	assert_eq(TrenchLayout.depth_at(dive, 2, TrenchLayout.LEFT), 2)
+	assert_eq(TrenchLayout.depth_at(dive, 2, TrenchLayout.RIGHT), -1, "the lane not taken is not on the route")
+	assert_eq(TrenchLayout.depth_at(dive, 5, TrenchLayout.CENTRE), 4)
+	assert_eq(TrenchLayout.depth_at(dive, 9, TrenchLayout.CENTRE), -1)

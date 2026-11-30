@@ -36,6 +36,8 @@ class ForkInfo:
 	var index: int
 	## Depth of the first tile of either lane.
 	var start: int
+	## Display row of the first tile of either lane.
+	var start_row: int
 	var chosen: int
 
 	func lane_length(lane: int) -> int:
@@ -59,10 +61,13 @@ class TileAt:
 		tile = tile_ref
 
 
-## Where a tile is drawn: its depth and, for fork lanes, which lane.
+## Where a tile is drawn: its depth, its row and, for fork lanes, which lane.
 class Placement:
 	var tile: TrenchTile
 	var depth: int
+	## Display row. Equal to the depth, except below a fork whose lane in use is the
+	## shorter one: the rest of the trench is drawn below the longer lane.
+	var row: int
 	var fork_index: int = -1
 	var lane: int = -1
 	var on_route: bool = true
@@ -143,6 +148,7 @@ func all_tiles() -> Array[TrenchTile]:
 func placements() -> Array[Placement]:
 	var found: Array[Placement] = []
 	var depth := 0
+	var extra_rows := 0
 	var fork_index := 0
 	for segment in _segments:
 		if segment is ForkBlock:
@@ -151,19 +157,34 @@ func placements() -> Array[Placement]:
 					var placed := Placement.new()
 					placed.tile = segment.lanes[lane][i]
 					placed.depth = depth + 1 + i
+					placed.row = placed.depth + extra_rows
 					placed.fork_index = fork_index
 					placed.lane = lane
 					placed.on_route = lane == segment.chosen
 					found.append(placed)
-			depth += segment.lanes[segment.chosen].size()
+			var used: int = segment.lanes[segment.chosen].size()
+			var longest: int = maxi(segment.lanes[0].size(), segment.lanes[1].size())
+			depth += used
+			extra_rows += longest - used
 			fork_index += 1
 		else:
 			depth += 1
 			var placed := Placement.new()
 			placed.tile = segment
 			placed.depth = depth
+			placed.row = depth + extra_rows
 			found.append(placed)
 	return found
+
+
+## The display row of a depth on the route (0 for the submarine).
+func row_of(depth: int) -> int:
+	if depth <= 0:
+		return 0
+	for placed in placements():
+		if placed.on_route and placed.depth == depth:
+			return placed.row
+	return depth
 
 
 ## Between dives Empty Sand vanishes and deeper tiles slide up, lane by lane. A fork
@@ -227,14 +248,17 @@ func _without_sand(lane: Array) -> Array[TrenchTile]:
 func _rebuild() -> void:
 	tiles = []
 	_forks = []
+	var extra_rows := 0
 	for segment in _segments:
 		if segment is ForkBlock:
 			var info := ForkInfo.new()
 			info.block = segment
 			info.index = _forks.size()
 			info.start = tiles.size() + 1
+			info.start_row = info.start + extra_rows
 			info.chosen = segment.chosen
 			_forks.append(info)
 			tiles.append_array(segment.lanes[segment.chosen])
+			extra_rows += info.rows() - segment.lanes[segment.chosen].size()
 		else:
 			tiles.append(segment)

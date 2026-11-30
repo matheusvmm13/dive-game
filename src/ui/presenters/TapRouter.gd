@@ -68,11 +68,11 @@ static func offer_tap(model: OfferModel, pos: Vector2) -> bool:
 static func trench_tap(session: GameSession, row: int, column: int = TrenchLayout.CENTRE) -> TurnReport:
 	var planner := session.planner
 	if planner.gadget_needs() == TurnPlanner.NEED_TILE:
-		planner.tap_tile(row)
+		planner.tap_tile(TrenchLayout.depth_at(session.resolver(), row, column))
 		return null
 	if planner.is_targeted():
 		for destination in planner.destinations():
-			if destination.depth == row and (destination.column == TrenchLayout.CENTRE or destination.column == column or column == TrenchLayout.CENTRE):
+			if destination.row == row and (destination.column == TrenchLayout.CENTRE or destination.column == column or column == TrenchLayout.CENTRE):
 				return session.tap_destination(destination)
 	planner.clear()
 	return null

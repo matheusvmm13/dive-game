@@ -13,6 +13,8 @@ const RIGHT := 2
 class Cell:
 	var tile: TrenchTile
 	var depth: int
+	## Row it is drawn on; differs from `depth` below a fork whose lane in use is the shorter one.
+	var row: int
 	## LEFT / RIGHT for a fork lane, CENTRE for a plain tile.
 	var column: int = CENTRE
 	var fork_index: int = -1
@@ -52,6 +54,7 @@ static func cells(dive: TurnResolver) -> Array[Cell]:
 	var found: Array[Cell] = []
 	for placement in dive.trench.placements():
 		var cell := Cell.new(placement.tile, placement.depth)
+		cell.row = placement.row
 		cell.fork_index = placement.fork_index
 		cell.lane = placement.lane
 		cell.on_route = placement.on_route
@@ -67,8 +70,17 @@ static func cells(dive: TurnResolver) -> Array[Cell]:
 static func total_rows(dive: TurnResolver) -> int:
 	var deepest := 0
 	for placement in dive.trench.placements():
-		deepest = maxi(deepest, placement.depth)
+		deepest = maxi(deepest, placement.row)
 	return deepest + 1
+
+
+## Depth of the route tile drawn at `row` in `column` (a plain row answers to any
+## column), or -1 when nothing on the route is there.
+static func depth_at(dive: TurnResolver, row: int, column: int) -> int:
+	for cell in cells(dive):
+		if cell.row == row and cell.on_route and (cell.column == CENTRE or cell.column == column or column == CENTRE):
+			return cell.depth
+	return -1
 
 
 ## Top visible row: keeps the player about a third of the way down the view

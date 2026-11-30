@@ -15,7 +15,7 @@ const CURRENT_TEXT := "Ocean Current: Pushes you 1-2 tiles in the arrow's direct
 class Tooltip:
 	var kind: int
 	var text: String
-	## Trench row of the hazard to point at.
+	## Row the hazard is drawn on, to point at.
 	var row: int
 
 
@@ -29,14 +29,14 @@ static func for_session(session: GameSession, hover: TurnPlanner.Destination = n
 		return null
 	var destinations := planner.destinations()
 	if hover != null and hover.tile != null and hover.tile.has_current():
-		return _make(Kind.CURRENT, hover.depth)
+		return _make(Kind.CURRENT, hover.row)
 	if planner.selected_card_id() == ConveyorState.ID_PROPELLERS:
-		var coral_row := _first_coral(destinations)
-		if coral_row > 0:
-			return _make(Kind.CORAL, coral_row)
+		var coral_depth := _first_coral(destinations)
+		if coral_depth > 0:
+			return _make(Kind.CORAL, planner.dive.trench.row_of(coral_depth))
 	for destination in destinations:
 		if destination.tile != null and destination.tile.has_current():
-			return _make(Kind.CURRENT, destination.depth)
+			return _make(Kind.CURRENT, destination.row)
 	return null
 
 

@@ -65,10 +65,16 @@ func _draw() -> void:
 	TrayPainter.paint(self, session, hud, _time)
 	ConveyorPainter.paint(self, session, session.planner.display_slots(), _offsets, _time)
 	_draw_alert_overlays(hud)
+	TooltipPainter.paint(self, HazardTooltips.for_session(session, _hover), _first_row(), _time)
 	TutorialPainter.paint(self, session.tutorial, _first_row(), _time)
 
 
 # --- what to show ---------------------------------------------------------------
+
+## The row the diver is drawn on.
+func _row_now() -> float:
+	return float(session.run.trench.row_of(session.resolver().depth))
+
 
 func _first_row() -> int:
 	return TrenchLayout.first_visible_row(floori(diver_row), UiMetrics.VISIBLE_ROWS, TrenchLayout.total_rows(session.resolver()))
@@ -84,7 +90,7 @@ func _refresh() -> void:
 
 
 func _reset_view() -> void:
-	diver_row = float(session.resolver().depth)
+	diver_row = _row_now()
 	_dim = 0.0
 	_offsets = [0.0, 0.0, 0.0, 0.0, 0.0]
 	_shown_slots = session.planner.display_slots()
@@ -106,8 +112,9 @@ func _representative_preview() -> TurnReport:
 
 func _destination_at(pos: Vector2) -> TurnPlanner.Destination:
 	var row := UiMetrics.row_at(pos, _first_row())
+	var column := UiMetrics.column_at(pos)
 	for destination in _destinations:
-		if destination.depth == row:
+		if destination.row == row and (destination.column == TrenchLayout.CENTRE or destination.column == column):
 			return destination
 	return null
 
@@ -116,9 +123,9 @@ func _destination_at(pos: Vector2) -> TurnPlanner.Destination:
 
 func _on_turn_resolved(report: TurnReport, cues: Array[int]) -> void:
 	if report.legal:
-		var rows := absf(float(session.resolver().depth) - diver_row)
+		var rows := absf(_row_now() - diver_row)
 		var tween := create_tween()
-		tween.tween_property(self, "diver_row", float(session.resolver().depth), maxf(0.12, rows * 0.11))
+		tween.tween_property(self, "diver_row", _row_now(), maxf(0.12, rows * 0.11))
 	for cue in cues:
 		_cue_visuals(cue)
 	_refresh()
@@ -132,6 +139,9 @@ func _on_screen_changed(screen: int) -> void:
 
 
 func _on_tutorial_changed() -> void:
+	var prompt := session.tutorial.prompt()
+	if prompt != null and prompt.step == TutorialCoach.Step.SONAR:
+		_click_in(prompt.slot)
 	var plan := session.tutorial.take_collapse()
 	if plan != null:
 		_collapse_plan = plan
@@ -139,6 +149,17 @@ func _on_tutorial_changed() -> void:
 
 
 ## The collapse waits behind a pending gadget offer, so it is seen, not covered.
+## A newly unlocked card clicks onto the belt from the right.
+func _click_in(slot: int) -> void:
+	var index := slot - 1
+	if index < 0 or index >= _offsets.size():
+		return
+	_offsets[index] = UiMetrics.SLOT_WIDTH * 1.2
+	var tween := create_tween()
+	tween.tween_method(func(offset: float) -> void: _offsets[index] = offset, _offsets[index], 0.0, 0.45) \
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
 func _update_collapse(delta: float) -> void:
 	if _collapse_plan == null or session.run.state.hand.has_pending_offer():
 		return
@@ -173,7 +194,7 @@ func _cue_visuals(cue: int) -> void:
 
 
 func _diver_y() -> float:
-	return UiMetrics.TRENCH.position.y + (float(session.resolver().depth) - _first_row()) * UiMetrics.ROW_HEIGHT + 8.0
+	return UiMetrics.TRENCH.position.y + (_row_now() - _first_row()) * UiMetrics.ROW_HEIGHT + 8.0
 
 
 ## 40 ms freeze-frame on a grab, ignoring the slowed time scale.

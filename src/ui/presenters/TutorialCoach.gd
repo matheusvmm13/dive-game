@@ -314,7 +314,7 @@ func _build(step: int) -> Prompt:
 			built.slot = dive.conveyor.slots.find(ConveyorState.ID_PROPELLERS) + 1
 			built.dim = true
 			built.expected_slot = built.slot
-			built.expected_row = mini(dive.depth + PropellersCard.budget(dive, built.slot), dive.trench.length())
+			built.expected_row = dive.trench.row_of(mini(dive.depth + PropellersCard.budget(dive, built.slot), dive.trench.length()))
 		Step.SLIDE:
 			for slot in range(2, dive.conveyor.slots.size() + 1):
 				built.pulse_slots.append(slot)
@@ -329,13 +329,13 @@ func _build(step: int) -> Prompt:
 			built.trench = true
 		Step.SONAR:
 			built.slot = dive.conveyor.slots.find(ConveyorState.ID_SONAR) + 1
-			built.tile_row = _sonar_target(dive)
+			built.tile_row = dive.trench.row_of(_sonar_target(dive))
 			built.dim = true
 			built.expected_slot = built.slot
 		Step.FORK:
 			for info in dive.trench.forks():
 				if info.start - 1 == dive.depth:
-					built.fork_rows = Vector2i(info.start, info.rows())
+					built.fork_rows = Vector2i(info.start_row, info.rows())
 		Step.GADGET:
 			built.tray = true
 			built.dim = true

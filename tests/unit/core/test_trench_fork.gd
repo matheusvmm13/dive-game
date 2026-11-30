@@ -151,3 +151,41 @@ func test_a_ruin_stack_goes_below_a_fork_that_ends_the_trench():
 	g.deposit_ruin_stack([Treasure.of_dots(2, 5)] as Array[Treasure])
 	assert_eq(g.length(), 2)
 	assert_true(g.tile_at(2).is_ruin_stack)
+
+
+# --- display rows: the suffix sits below the longer lane --------------------------------
+
+func test_the_suffix_is_drawn_below_the_longer_lane_even_when_the_route_is_shorter():
+	var g := _forked()
+	var plain := g.placements().filter(func(p: TrenchGraph.Placement) -> bool: return p.fork_index == -1)
+	assert_eq(plain.map(func(p): return p.depth), [1, 4])
+	assert_eq(plain.map(func(p): return p.row), [1, 5], "the left lane is a tile shorter than the right")
+	var lanes := g.placements().filter(func(p: TrenchGraph.Placement) -> bool: return p.fork_index == 0)
+	assert_eq(lanes.map(func(p): return p.row), lanes.map(func(p): return p.depth), "lane tiles keep their depth as their row")
+
+
+func test_the_row_of_a_depth_follows_the_lane_in_use():
+	var g := _forked()
+	assert_eq(g.row_of(0), 0)
+	assert_eq(g.row_of(1), 1)
+	assert_eq(g.row_of(3), 3)
+	assert_eq(g.row_of(4), 5, "past the short lane")
+	g.choose_lane(0, 1)
+	assert_eq(g.row_of(4), 4, "the long lane leaves no gap")
+	assert_eq(g.row_of(5), 5)
+
+
+func test_a_fork_knows_its_first_row():
+	var g := _forked()
+	assert_eq(g.forks()[0].start_row, 2)
+
+
+func test_rows_after_two_forks_add_up():
+	var g := TrenchGraph.new()
+	g.add_fork(_lane("."), _lane(".."))
+	g.add(TrenchTile.sand())
+	g.add_fork(_lane("."), _lane("..."))
+	g.add(TrenchTile.sand())
+	var last := g.placements().filter(func(p: TrenchGraph.Placement) -> bool: return p.fork_index == -1)
+	assert_eq(last.map(func(p): return p.row), [3, 7])
+	assert_eq(g.forks()[1].start_row, 4)

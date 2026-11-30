@@ -35,5 +35,8 @@ func _draw() -> void:
 	UiKit.text(self, Vector2(0, 160), DisplayNames.level_result(won), 24, UiKit.GOOD if won else UiKit.BAD, 270.0, HORIZONTAL_ALIGNMENT_CENTER)
 	UiKit.star_label_centred(self, 135.0, 200.0, "%d / %d RP" % [state.research_points, state.level.quota], 14, UiKit.GOLD)
 	UiKit.text(self, Vector2(0, 224), "%d of %d dives used" % [state.dive_number, state.level.dives], 9, UiKit.DIM, 270.0, HORIZONTAL_ALIGNMENT_CENTER)
-	UiKit.text(self, Vector2(0, 252), "Trench seed %d" % session.seed_value, 9, UiKit.DIM, 270.0, HORIZONTAL_ALIGNMENT_CENTER)
-	UiKit.button(self, UiMetrics.result_button_rect(), "NEW LEVEL >>", true, true, 12)
+	var caption := "Trench seed %d" % session.seed_value
+	if session.is_tutorial:
+		caption = "Lesson %d of %d: %s" % [session.tutorial_level, TutorialCampaign.LEVEL_COUNT, TutorialCampaign.title(session.tutorial_level)]
+	UiKit.text(self, Vector2(0, 252), caption, 9, UiKit.DIM, 270.0, HORIZONTAL_ALIGNMENT_CENTER)
+	UiKit.button(self, UiMetrics.result_button_rect(), session.result_label(), true, true, 12)

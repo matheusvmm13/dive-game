@@ -100,8 +100,9 @@ func test_result_and_offer_controls_fit_the_canvas():
 
 
 func test_the_tutorial_prompt_sits_in_the_water_below_the_tutorial_trench():
-	var last_tile := UiMetrics.tile_rect(TutorialLevel.LAYOUT.size(), 0)
-	assert_true(UiMetrics.PROMPT.position.y > last_tile.end.y)
+	for n in range(1, TutorialCampaign.LEVEL_COUNT + 1):
+		var last_tile := UiMetrics.tile_rect(TutorialCampaign.trench(n).length(), 0)
+		assert_true(UiMetrics.PROMPT.position.y > last_tile.end.y, "lesson %d" % n)
 	assert_true(UiMetrics.TRENCH.encloses(UiMetrics.PROMPT))
 	assert_true(UiMetrics.PROMPT.end.y <= UiMetrics.confirm_rect().position.y)
 	assert_true(UiMetrics.PROMPT.encloses(UiMetrics.PROMPT_SKIP))

@@ -417,3 +417,11 @@ func test_destinations_remember_the_coral_they_smash_and_the_tile_they_land_on()
 	var plain: TurnPlanner.Destination = planner.destinations().filter(func(d): return d.depth == 1)[0]
 	assert_eq(plain.smashed.size(), 0)
 	assert_eq(plain.column, TrenchLayout.CENTRE)
+
+
+func test_destinations_carry_the_row_they_are_drawn_on():
+	var planner := _fork_planner()
+	planner.tap_card(5)
+	var suffix := planner.destinations().filter(func(d: TurnPlanner.Destination) -> bool: return d.depth == 3 and d.column == TrenchLayout.CENTRE)
+	assert_eq(suffix[0].row, 4, "the suffix starts below the three-row right lane")
+	assert_eq(_at(planner, 2, TrenchLayout.RIGHT).row, 2)

@@ -14,8 +14,11 @@ static func paint(ci: CanvasItem, session: GameSession, hud: HudModel, first_row
 		_submarine(ci, first_row)
 	if collapse.is_empty():
 		for cell in TrenchLayout.cells(session.resolver()):
-			if cell.depth >= first_row and cell.depth < first_row + UiMetrics.VISIBLE_ROWS:
-				_tile(ci, cell, UiMetrics.tile_rect(cell.depth, first_row), background)
+			if cell.row >= first_row and cell.row < first_row + UiMetrics.VISIBLE_ROWS:
+				var rect := UiMetrics.tile_rect(cell.row, first_row, cell.column)
+				_tile(ci, cell, rect, background)
+				if not cell.on_route:
+					ci.draw_rect(rect.grow(1), Color(background, 0.45))
 	else:
 		_collapsing(ci, collapse, first_row, background)
 	_highlights(ci, destinations, first_row)
@@ -60,8 +63,8 @@ static func _tile(ci: CanvasItem, cell: TrenchLayout.Cell, rect: Rect2, backgrou
 	if cell.is_stack:
 		UiKit.text(ci, Vector2(rect.position.x + 96, centre_y + 4), "RUIN STACK x%d" % cell.treasure_count, 8, UiKit.GOLD)
 	var feature_x := rect.end.x - 12.0
-	if cell.current_dir != 0:
-		UiKit.triangle(ci, Vector2(feature_x, centre_y), 3.0, cell.current_dir == Direction.DOWN, DepthPalette.accent(cell.depth))
+	for k in cell.current_strength if cell.current_dir != 0 else 0:
+		UiKit.triangle(ci, Vector2(feature_x - k * 8.0, centre_y), 3.0, cell.current_dir == Direction.DOWN, DepthPalette.accent(cell.depth))
 	if cell.has_vent:
 		ci.draw_circle(Vector2(feature_x, centre_y), 4.0, Color("#FB923C"))
 		ci.draw_circle(Vector2(feature_x, centre_y), 1.6, Color("#FEF3C7"))
@@ -90,9 +93,9 @@ static func _coral(ci: CanvasItem, base: Vector2) -> void:
 
 static func _highlights(ci: CanvasItem, destinations: Array[TurnPlanner.Destination], first_row: int) -> void:
 	for destination in destinations:
-		if destination.depth < first_row or destination.depth >= first_row + UiMetrics.VISIBLE_ROWS:
+		if destination.row < first_row or destination.row >= first_row + UiMetrics.VISIBLE_ROWS:
 			continue
-		var rect := UiMetrics.tile_rect(destination.depth, first_row)
+		var rect := UiMetrics.tile_rect(destination.row, first_row, destination.column)
 		ci.draw_rect(rect, PreviewHighlights.fill(destination.highlight))
 		if destination.smash_only:
 			UiKit.text_in(ci, rect, "SMASH", 8, UiKit.INK)
@@ -100,7 +103,7 @@ static func _highlights(ci: CanvasItem, destinations: Array[TurnPlanner.Destinat
 			ci.draw_line(rect.position + Vector2(4, 3), rect.end - Vector2(4, 3), UiKit.INK, 1.5)
 			ci.draw_line(Vector2(rect.position.x + 4, rect.end.y - 3), Vector2(rect.end.x - 4, rect.position.y + 3), UiKit.INK, 1.5)
 		if destination.report.pushed_by_current != 0:
-			_ghost_arrow(ci, rect, UiMetrics.tile_rect(destination.report.depth, first_row))
+			_ghost_arrow(ci, rect, UiMetrics.tile_rect(destination.report.after.trench.row_of(destination.report.depth), first_row, destination.column))
 
 
 ## Curved arrow from where the card leaves you to where a current carries you on.

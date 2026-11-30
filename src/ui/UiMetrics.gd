@@ -130,8 +130,8 @@ static func loot_at(pos: Vector2) -> int:
 
 ## The coaching prompt floats in the empty water under a short trench, above the
 ## CONFIRM banner. Tapping it dismisses it; SKIP ends the tutorial.
-const PROMPT := Rect2(10, 204, 250, 56)
-const PROMPT_SKIP := Rect2(214, 243, 42, 13)
+const PROMPT := Rect2(10, 210, 250, 50)
+const PROMPT_SKIP := Rect2(214, 244, 42, 13)
 
 
 static func prompt_hit(pos: Vector2) -> bool:

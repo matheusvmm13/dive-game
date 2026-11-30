@@ -20,6 +20,8 @@ const NEED_TREASURE := 3
 ## A tile the selected Propellers or Tow Cable play can reach, with its preview.
 class Destination:
 	var depth: int
+	## Row it is drawn on (see TrenchLayout.Cell.row).
+	var row: int
 	## CENTRE for plain tiles and the submarine, LEFT / RIGHT for a fork lane.
 	var column: int = TrenchLayout.CENTRE
 	var tile: TrenchTile = null
@@ -370,6 +372,7 @@ func _evaluate(placement: TrenchGraph.Placement) -> Destination:
 	if destination == null:
 		destination = _smash_only(scope, target_depth, direction, switch_fork, switch_lane)
 	if destination != null and placement != null:
+		destination.row = placement.row
 		destination.tile = placement.tile
 		if placement.lane == 0:
 			destination.column = TrenchLayout.LEFT

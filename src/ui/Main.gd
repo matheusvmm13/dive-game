@@ -3,8 +3,9 @@ extends Control
 ## Entry scene: builds the session and the screens and shows the right one.
 ## Command-line user args (after `--`): `--seed=N` picks the trench seed;
 ## `--demo` lets a scripted player play the run, `--shots=DIR` saves screenshots.
-## `--tutorial` forces the first-level tutorial, `--no-tutorial` skips it, and
-## `--tutorial-shots=DIR` plays its five beats and saves a screenshot of each.
+## `--tutorial` forces the teaching levels (`--tutorial-level=N` picks one),
+## `--no-tutorial` skips them, `--tutorial-shots=DIR` plays the first lesson's five
+## beats and `--lessons-shots=DIR` lessons 2-4, saving a screenshot of each.
 
 var session: GameSession
 
@@ -17,8 +18,9 @@ var offers: OfferOverlay
 func _ready() -> void:
 	var progress := TutorialProgress.new()
 	session = GameSession.new(_seed_from_args(), progress)
-	if _should_start_tutorial(progress):
-		session.start_tutorial()
+	var lesson := _tutorial_lesson(progress)
+	if lesson > 0:
+		session.start_tutorial(lesson)
 	game = GameScreen.new()
 	intermission = IntermissionScreen.new()
 	result = ResultScreen.new()
@@ -31,6 +33,10 @@ func _ready() -> void:
 	feedback.setup(session)
 	session.screen_changed.connect(_show_screen)
 	_show_screen(session.screen)
+	if _arg("--lessons-shots") != null:
+		var lessons := LessonsDriver.new()
+		add_child(lessons)
+		lessons.setup(session, str(_arg("--lessons-shots")))
 	if _arg("--tutorial-shots") != null:
 		var tour := TutorialDriver.new()
 		add_child(tour)
@@ -47,14 +53,18 @@ func _show_screen(screen: int) -> void:
 	result.visible = screen == GameSession.SCREEN_RESULT
 
 
-## First launch teaches; later launches go straight to a normal level. `--tutorial`
-## forces it, `--no-tutorial` / `--seed` / `--demo` skip it.
-func _should_start_tutorial(progress: TutorialProgress) -> bool:
-	if _arg("--tutorial") != null or _arg("--tutorial-shots") != null:
-		return true
+## Which scripted lesson to start with (0: a normal level). A first launch begins
+## the lessons where the player left off; `--tutorial` forces them (from lesson 1, or
+## `--tutorial-level=N`); `--no-tutorial`, `--seed` and `--demo` skip them.
+func _tutorial_lesson(progress: TutorialProgress) -> int:
+	var forced: Variant = _arg("--tutorial-level")
+	if forced != null:
+		return clampi(int(forced), 1, TutorialCampaign.LEVEL_COUNT)
+	if _arg("--tutorial") != null or _arg("--tutorial-shots") != null or _arg("--lessons-shots") != null:
+		return 1
 	if _arg("--no-tutorial") != null or _arg("--seed") != null or _arg("--demo") != null:
-		return false
-	return not progress.is_completed()
+		return 0
+	return 0 if progress.is_completed() else progress.next_level()
 
 
 func _seed_from_args() -> int:

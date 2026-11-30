@@ -251,3 +251,114 @@ func test_the_three_card_belt_draws_without_errors():
 func test_the_tutorial_overlay_sits_above_the_game_screen_and_does_not_steal_clicks():
 	var main := await _tutorial_main()
 	assert_eq(_topmost_at(main, _centre(UiMetrics.PROMPT)), main.game)
+
+
+# --- teaching levels 2-4 ---------------------------------------------------------------
+
+func _lesson_main(level_number: int) -> Control:
+	var main := await _main()
+	main.session.start_tutorial(level_number)
+	await wait_process_frames(3)
+	return main
+
+
+func test_lesson_two_takes_real_taps_on_sonar_and_reveals_the_tile():
+	var main := await _lesson_main(2)
+	var s: GameSession = main.session
+	assert_eq(s.tutorial.prompt().step, TutorialCoach.Step.SONAR)
+	_click(main.game, _centre(UiMetrics.slot_rect(3)))
+	assert_false(s.planner.has_selection(), "only Sonar is allowed")
+	_click(main.game, _centre(UiMetrics.slot_rect(4)))
+	_click(main.game, _centre(UiMetrics.slot_rect(4)))
+	await wait_process_frames(3)
+	assert_true(s.run.trench.tile_at(TutorialCampaign.SONAR_TARGET_DEPTH).revealed)
+	assert_null(s.tutorial.prompt())
+
+
+func test_the_sonar_card_clicks_onto_the_belt_with_a_slide_in():
+	var main := await _lesson_main(2)
+	await wait_process_frames(2)
+	assert_gt(main.game._offsets[3], 0.0, "the new card starts to the right of its slot")
+	await get_tree().create_timer(0.7).timeout
+	assert_eq(main.game._offsets[3], 0.0)
+
+
+func test_lesson_three_draws_both_lanes_and_a_real_tap_takes_the_right_one():
+	var main := await _lesson_main(3)
+	var s: GameSession = main.session
+	assert_eq(s.tutorial.prompt().step, TutorialCoach.Step.FORK)
+	_click(main.game, _centre(UiMetrics.PROMPT))
+	_click(main.game, _centre(UiMetrics.slot_rect(5)))
+	await wait_process_frames(2)
+	_click(main.game, _centre(UiMetrics.tile_rect(2, 0, TrenchLayout.RIGHT)))
+	await get_tree().create_timer(0.8).timeout
+	assert_eq(s.run.trench.forks()[0].chosen, 1)
+	assert_eq(s.resolver().depth, 2)
+	assert_eq(main.game.diver_row, float(s.run.trench.row_of(2)))
+
+
+func test_the_diver_row_includes_the_gap_below_a_shorter_lane():
+	var main := await _lesson_main(3)
+	var s: GameSession = main.session
+	s.tutorial.skip()
+	s.planner.tap_card(5)
+	s.tap_destination(s.planner.destinations().filter(func(d): return d.depth == 3 and d.column == TrenchLayout.CENTRE)[0])
+	await get_tree().create_timer(1.0).timeout
+	assert_eq(main.game.diver_row, 4.0, "depth 3 on the short route is drawn on row 4")
+
+
+func test_lesson_four_shows_the_coral_tooltip_for_propellers_and_then_the_current_one():
+	var main := await _lesson_main(4)
+	var s: GameSession = main.session
+	s.resolver().conveyor.slots = [ConveyorState.ID_REBREATHER, ConveyorState.ID_SALVAGE, ConveyorState.ID_SONAR, ConveyorState.ID_TOW, ConveyorState.ID_PROPELLERS] as Array[String]
+	s.planner.tap_card(5)
+	await wait_process_frames(3)
+	assert_eq(HazardTooltips.for_session(s, null).kind, HazardTooltips.Kind.CORAL)
+	s.planner.clear()
+	s.run.trench.tile_at(3).smash()
+	s.resolver().depth = 4
+	s.planner.tap_card(5)
+	await wait_process_frames(3)
+	assert_eq(HazardTooltips.for_session(s, null).kind, HazardTooltips.Kind.CURRENT)
+	main.game._hover = s.planner.destinations().filter(func(d): return d.depth == TutorialCampaign.CURRENT_DEPTH)[0]
+	await wait_process_frames(2)
+	assert_eq(HazardTooltips.for_session(s, main.game._hover).kind, HazardTooltips.Kind.CURRENT)
+
+
+func test_the_gadget_lesson_dims_the_screen_around_the_tray_and_draws():
+	var main := await _lesson_main(4)
+	var s: GameSession = main.session
+	s.run.state.hand.offer([Gadgets.SPARE_O2_CANISTER] as Array[String], 1)
+	await wait_process_frames(2)
+	s.choose_offer([0] as Array[int])
+	await wait_process_frames(3)
+	assert_eq(s.tutorial.prompt().step, TutorialCoach.Step.GADGET)
+	assert_true(s.tutorial.prompt().tray)
+
+
+func test_the_result_screen_names_the_lesson_and_its_button():
+	var main := await _lesson_main(2)
+	var s: GameSession = main.session
+	s.run.state.level = LevelConfig.new(1, 99)
+	s.resolver().blacked_out = true
+	s.finish_dive_if_over()
+	await wait_process_frames(3)
+	assert_true(main.result.visible)
+	assert_eq(s.result_label(), "RETRY LESSON >>")
+	_click(main.result, _centre(UiMetrics.result_button_rect()))
+	await wait_process_frames(3)
+	assert_true(main.game.visible)
+	assert_eq(s.tutorial_level, 2)
+
+
+func test_a_fork_lesson_draws_the_second_dive_after_the_lane_collapse():
+	var main := await _lesson_main(3)
+	var s: GameSession = main.session
+	s.tutorial.skip()
+	s.resolver().extracted = true
+	s.finish_dive_if_over()
+	s.choose_reward(0)
+	s.choose_offer([0] as Array[int])
+	await wait_process_frames(3)
+	assert_eq(s.run.trench.forks().size(), 0, "the sand-only lane vanished and the fork unwrapped")
+	assert_eq(s.screen, GameSession.SCREEN_DIVING)

@@ -13,7 +13,7 @@ static func paint(ci: CanvasItem, coach: TutorialCoach, first_row: int, time: fl
 	if prompt == null:
 		return
 	var pulse := 0.55 + 0.45 * sin(time * 6.0)
-	var holes := _holes(prompt)
+	var holes := _holes(prompt, first_row)
 	if prompt.dim:
 		for rect in SpotlightMask.dim_rects(CANVAS, holes):
 			ci.draw_rect(rect, DIM)
@@ -23,13 +23,22 @@ static func paint(ci: CanvasItem, coach: TutorialCoach, first_row: int, time: fl
 		ci.draw_rect(UiMetrics.spotlight_slot_rect(slot), Color(UiKit.GOLD, pulse), false, 2.0)
 	if prompt.submarine:
 		ci.draw_rect(UiMetrics.submarine_rect(first_row), Color(UiKit.GOOD, pulse), false, 2.0)
+	if prompt.fork_rows.y > 0:
+		var fork := UiMetrics.fork_rect(prompt.fork_rows.x, prompt.fork_rows.y, first_row)
+		ci.draw_rect(fork, Color(UiKit.GOLD, pulse), false, 2.0)
+		var inner := Color(UiKit.GOOD, 0.25 * pulse)
+		ci.draw_rect(UiMetrics.fork_rect(prompt.fork_rows.x, prompt.fork_rows.y, first_row).grow(-2), inner)
 	if prompt.trench:
 		ci.draw_rect(UiMetrics.TRENCH.grow(-1), Color(UiKit.GOOD, pulse * 0.6), false, 2.0)
 	_panel(ci, prompt)
 
 
-static func _holes(prompt: TutorialCoach.Prompt) -> Array[Rect2]:
+static func _holes(prompt: TutorialCoach.Prompt, first_row: int) -> Array[Rect2]:
 	var holes: Array[Rect2] = []
+	if prompt.tile_row > 0:
+		holes.append(UiMetrics.tile_rect(prompt.tile_row, first_row).grow(3))
+	if prompt.tray:
+		holes.append(UiMetrics.gadget_tray_rect())
 	if prompt.slot > 0:
 		holes.append(UiMetrics.spotlight_slot_rect(prompt.slot))
 	if prompt.o2:
