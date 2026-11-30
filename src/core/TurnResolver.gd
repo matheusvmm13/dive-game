@@ -103,6 +103,33 @@ func resolve_environment() -> void:
 	next_turn_temp_weight = 0
 
 
+## Grab the top treasure on the current tile (up to the tier limit) and/or drop
+## carried treasures onto it. Everything is validated before state changes.
+func play_salvage(slot_index: int, batteries_spent: int, grab: bool, drop: Array[Treasure] = []) -> bool:
+	if not _can_play_card(ConveyorState.ID_SALVAGE, slot_index, batteries_spent):
+		return false
+	var tile := trench.tile_at(depth, lane_choices)
+	if tile == null or (grab and not drop.is_empty()) or (not grab and drop.is_empty()):
+		return false
+	var strength := conveyor.effective_strength(slot_index, batteries_spent)
+	var target: Treasure = null
+	if grab:
+		target = tile.top_treasure()
+		if target == null or target.tier > ActionCards.salvage_max_tier(strength):
+			return false
+	elif drop.size() > strength or not _carries_all(drop) or not tile.can_accept_drop(drop.size()):
+		return false
+	_commit_card(slot_index, batteries_spent)
+	if grab:
+		tile.take(target)
+		carried.append(target)
+	else:
+		for treasure in drop:
+			carried.erase(treasure)
+			tile.put(treasure)
+	return true
+
+
 func turn_o2_drain() -> int:
 	var penalty_sum := 0
 	for t in carried:
@@ -140,18 +167,34 @@ func rebreather_cycle_net_o2(slot_s: int, drain_per_turn: int) -> int:
 
 ## Validates everything before touching state so an illegal play is a no-op.
 func _play_move_card(card_id: String, slot_index: int, batteries_spent: int, direction: int, spaces: int) -> bool:
-	if slot_index < 1 or slot_index > conveyor.slots.size():
-		return false
-	if conveyor.slots[slot_index - 1] != card_id:
-		return false
-	if not conveyor.can_spend_batteries(batteries_spent):
+	if not _can_play_card(card_id, slot_index, batteries_spent):
 		return false
 	var strength := conveyor.effective_strength(slot_index, batteries_spent)
 	if spaces < 0 or spaces > _max_move_spaces(card_id, strength):
 		return false
+	_commit_card(slot_index, batteries_spent)
+	_move(direction, spaces)
+	return true
+
+
+func _can_play_card(card_id: String, slot_index: int, batteries_spent: int) -> bool:
+	return slot_index >= 1 and slot_index <= conveyor.slots.size() \
+		and conveyor.slots[slot_index - 1] == card_id \
+		and conveyor.can_spend_batteries(batteries_spent)
+
+
+func _commit_card(slot_index: int, batteries_spent: int) -> void:
 	conveyor.try_spend_batteries(batteries_spent)
 	conveyor.play_card(slot_index)
-	_move(direction, spaces)
+
+
+func _carries_all(items: Array[Treasure]) -> bool:
+	var remaining := carried.duplicate()
+	for item in items:
+		var index := remaining.find(item)
+		if index == -1:
+			return false
+		remaining.remove_at(index)
 	return true
 
 
