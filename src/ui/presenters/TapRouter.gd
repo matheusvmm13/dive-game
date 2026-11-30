@@ -42,16 +42,48 @@ static func screen_tap(session: GameSession, pos: Vector2, first_row: int) -> Tu
 	return trench_tap(session, row, UiMetrics.column_at(pos))
 
 
-## Returns true when the tap picked a reward or started the next dive.
+## Returns true when the tap started the next dive.
 static func intermission_tap(session: GameSession, pos: Vector2) -> bool:
-	if session.has_draft():
-		var index := UiMetrics.reward_at(pos)
-		return index >= 0 and session.choose_reward(index)
 	return UiMetrics.continue_hit(pos) and session.continue_from_intermission()
 
 
+## A tap on the Salvage Press. Returns true when it changed anything (a prompt tap,
+## a bank or melt, a pick, Bank All, or CONFIRM).
+static func workbench_tap(session: GameSession, pos: Vector2) -> bool:
+	if session.tutorial.handle_panel_tap(pos):
+		return true
+	if not session.has_workbench():
+		return false
+	var count := mini(session.workbench().relic_count(), WorkbenchModel.MAX_ROWS)
+	if UiMetrics.bench_confirm_rect().has_point(pos):
+		return session.confirm_workbench()
+	if UiMetrics.bench_bank_all_rect().has_point(pos):
+		session.bank_undecided()
+		return true
+	var option := UiMetrics.bench_tray_at(pos)
+	if option >= 0:
+		return session.bench_focus >= 0 and session.pick_melt(session.bench_focus, option)
+	var banked := UiMetrics.bench_bank_at(pos, count)
+	if banked >= 0:
+		return session.bank_relic(banked)
+	var melted := UiMetrics.bench_melt_at(pos, count)
+	if melted >= 0:
+		return session.melt_relic(melted)
+	var row := UiMetrics.bench_row_at(pos, count)
+	if row >= 0 and session.workbench().choice_of(row) == Workbench.Choice.MELT:
+		session.bench_focus = row
+		return true
+	return false
+
+
 static func result_tap(session: GameSession, pos: Vector2) -> void:
-	if UiMetrics.result_button_hit(pos):
+	var buttons := ResultModel.from(session).buttons
+	var index := UiMetrics.result_button_at(pos, buttons.size())
+	if index < 0:
+		return
+	if buttons[index].action == ResultModel.Action.RETRY:
+		session.retry_level()
+	else:
 		session.new_run()
 
 

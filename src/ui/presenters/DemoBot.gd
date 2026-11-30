@@ -46,8 +46,10 @@ func plan() -> String:
 	match session.screen:
 		GameSession.SCREEN_RESULT:
 			return DONE
+		GameSession.SCREEN_WORKBENCH:
+			return _arm(_press, "press")
 		GameSession.SCREEN_INTERMISSION:
-			return _arm(_intermission, "reward")
+			return _arm(session.continue_from_intermission, "continue")
 	if session.run.state.hand.has_pending_offer():
 		return _arm(_take_offer, "take gadgets")
 	return _plan_dive()
@@ -198,7 +200,7 @@ func _select(slot: int) -> void:
 		planner.tap_card(slot)
 
 
-# --- intermission and offers ------------------------------------------------------------------
+# --- the Salvage Press and gadget offers -----------------------------------------------------
 
 const REWARD_PRIORITY := [
 	RewardCard.Kind.UPGRADE, RewardCard.Kind.MODULE, RewardCard.Kind.SUIT_O2,
@@ -206,18 +208,36 @@ const REWARD_PRIORITY := [
 ]
 
 
-func _intermission() -> void:
-	if not session.has_draft():
-		session.continue_from_intermission()
-		return
-	var best := 0
-	var best_rank := REWARD_PRIORITY.size()
-	for i in session.run.draft.size():
-		var rank := REWARD_PRIORITY.find(session.run.draft[i].kind)
-		if rank < best_rank:
-			best = i
-			best_rank = rank
-	session.choose_reward(best)
+## Banks the most valuable relics until the quota is on pace for this dive (all of
+## it on the last), melts the surplus for the best option on each tray, and confirms.
+func _press() -> void:
+	var bench := session.workbench()
+	var state := session.run.state
+	var target := ceili(float(state.level.quota) * state.dive_number / maxf(state.level.dives, 1))
+	var order: Array[int] = []
+	for i in bench.relic_count():
+		order.append(i)
+	order.sort_custom(func(a: int, b: int) -> bool: return bench.relics[a].points > bench.relics[b].points)
+	var total := state.research_points
+	for i in order:
+		if total < target:
+			bench.bank(i)
+			total += bench.relics[i].points
+		else:
+			bench.melt(i)
+			_pick_best(bench, i)
+	session.confirm_workbench()
+
+
+func _pick_best(bench: Workbench, relic: int) -> void:
+	var options := bench.tray(relic)
+	var ranked: Array[int] = []
+	for i in options.size():
+		ranked.append(i)
+	ranked.sort_custom(func(a: int, b: int) -> bool: return REWARD_PRIORITY.find(options[a].kind) < REWARD_PRIORITY.find(options[b].kind))
+	for option in ranked:
+		if bench.pick(relic, option):
+			return
 
 
 func _take_offer() -> void:

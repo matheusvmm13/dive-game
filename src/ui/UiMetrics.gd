@@ -188,36 +188,102 @@ static func submarine_rect(first_row: int) -> Rect2:
 	return Rect2(centre - Vector2(34, 12), Vector2(68, 24))
 
 
-# --- intermission, result and gadget-offer screens ---------------------------------
-
-const REWARD_CARDS := 3
-
-
-static func reward_rect(index: int) -> Rect2:
-	return Rect2(10, 150 + index * 76, 250, 64)
-
+# --- intermission, result, workbench and gadget-offer screens -----------------------
 
 static func continue_rect() -> Rect2:
 	return Rect2(45, 432, 180, 32)
-
-
-static func reward_at(pos: Vector2) -> int:
-	for i in REWARD_CARDS:
-		if reward_rect(i).has_point(pos):
-			return i
-	return -1
 
 
 static func continue_hit(pos: Vector2) -> bool:
 	return continue_rect().has_point(pos)
 
 
-static func result_button_rect() -> Rect2:
-	return Rect2(55, 380, 160, 34)
+## The end-of-level buttons: one centred, or RETRY above NEW LEVEL.
+static func result_button_rect(index: int = 0, count: int = 1) -> Rect2:
+	if count < 2:
+		return Rect2(55, 380, 160, 34)
+	return Rect2(55, 352 + index * 42, 160, 34)
+
+
+static func result_button_at(pos: Vector2, count: int = 1) -> int:
+	for i in count:
+		if result_button_rect(i, count).has_point(pos):
+			return i
+	return -1
 
 
 static func result_button_hit(pos: Vector2) -> bool:
-	return result_button_rect().has_point(pos)
+	return result_button_at(pos, 1) >= 0
+
+
+## Salvage Press: relic rows fill the band under the Research Point bar, each with a
+## BANK and a MELT button; the focused relic's three-option tray sits under them and
+## CONFIRM is the same big button as the intermission's.
+const BENCH_ROWS_TOP := 100.0
+const BENCH_ROWS_HEIGHT := 196.0
+const BENCH_MIN_ROW := 14.0
+const BENCH_MAX_ROW := 26.0
+const BENCH_TRAY_TOP := 310.0
+const BENCH_TRAY_OPTIONS := 3
+
+
+static func bench_row_height(count: int) -> float:
+	return clampf(floorf(BENCH_ROWS_HEIGHT / maxi(count, 1)), BENCH_MIN_ROW, BENCH_MAX_ROW)
+
+
+static func bench_row_rect(index: int, count: int) -> Rect2:
+	var height := bench_row_height(count)
+	return Rect2(10, BENCH_ROWS_TOP + index * height, 250, height - 2.0)
+
+
+static func bench_bank_rect(index: int, count: int) -> Rect2:
+	var row := bench_row_rect(index, count)
+	return Rect2(row.position.x + 112.0, row.position.y, 66, row.size.y)
+
+
+static func bench_melt_rect(index: int, count: int) -> Rect2:
+	var row := bench_row_rect(index, count)
+	return Rect2(row.position.x + 182.0, row.position.y, 68, row.size.y)
+
+
+static func bench_bank_all_rect() -> Rect2:
+	return Rect2(190, 78, 70, 14)
+
+
+static func bench_tray_rect(option: int) -> Rect2:
+	return Rect2(10, BENCH_TRAY_TOP + option * 36.0, 250, 33)
+
+
+static func bench_confirm_rect() -> Rect2:
+	return continue_rect()
+
+
+static func bench_bank_at(pos: Vector2, count: int) -> int:
+	for i in count:
+		if bench_bank_rect(i, count).has_point(pos):
+			return i
+	return -1
+
+
+static func bench_melt_at(pos: Vector2, count: int) -> int:
+	for i in count:
+		if bench_melt_rect(i, count).has_point(pos):
+			return i
+	return -1
+
+
+static func bench_row_at(pos: Vector2, count: int) -> int:
+	for i in count:
+		if bench_row_rect(i, count).has_point(pos):
+			return i
+	return -1
+
+
+static func bench_tray_at(pos: Vector2) -> int:
+	for i in BENCH_TRAY_OPTIONS:
+		if bench_tray_rect(i).has_point(pos):
+			return i
+	return -1
 
 
 static func offer_option_rect(index: int) -> Rect2:

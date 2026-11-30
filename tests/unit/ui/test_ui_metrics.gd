@@ -92,16 +92,10 @@ func test_three_backpack_bubbles_live_in_the_hud():
 	assert_eq(UiMetrics.loot_at(Vector2(200, 20)), -1)
 
 
-func test_reward_cards_stack_on_the_intermission_screen():
-	for i in 3:
-		var rect := UiMetrics.reward_rect(i)
-		assert_true(CANVAS.encloses(rect))
-		assert_eq(UiMetrics.reward_at(rect.get_center()), i)
-		if i < 2:
-			assert_false(rect.intersects(UiMetrics.reward_rect(i + 1)))
-	assert_false(UiMetrics.reward_rect(2).intersects(UiMetrics.continue_rect()))
+func test_continue_fits_the_canvas_and_answers_a_tap():
+	assert_true(CANVAS.encloses(UiMetrics.continue_rect()))
 	assert_true(UiMetrics.continue_hit(UiMetrics.continue_rect().get_center()))
-	assert_eq(UiMetrics.reward_at(Vector2(2, 2)), -1)
+	assert_false(UiMetrics.continue_hit(Vector2(2, 2)))
 
 
 func test_result_and_offer_controls_fit_the_canvas():
@@ -192,3 +186,60 @@ func test_the_cancel_button_sits_beside_confirm_without_overlapping_it():
 	assert_true(UiMetrics.cancel_hit(cancel.get_center()))
 	assert_false(UiMetrics.cancel_hit(UiMetrics.confirm_rect().get_center()))
 	assert_true(cancel.size.x >= 24.0 and cancel.size.y >= 16.0, "big enough for a thumb")
+
+
+# --- salvage press and end-of-level buttons -------------------------------------------
+
+func test_bench_rows_fit_above_the_tray_for_every_relic_count():
+	for count in range(1, WorkbenchModel.MAX_ROWS + 1):
+		var last := UiMetrics.bench_row_rect(count - 1, count)
+		assert_lte(last.end.y, UiMetrics.BENCH_TRAY_TOP - 4.0, "%d relics" % count)
+		assert_true(CANVAS.encloses(last))
+
+
+func test_bench_rows_are_never_shorter_than_a_finger_target_allows_and_shrink_with_count():
+	assert_eq(UiMetrics.bench_row_height(1), UiMetrics.BENCH_MAX_ROW)
+	assert_eq(UiMetrics.bench_row_height(WorkbenchModel.MAX_ROWS), UiMetrics.BENCH_MIN_ROW)
+	assert_gte(UiMetrics.bench_row_height(9), UiMetrics.bench_row_height(10))
+
+
+func test_bank_and_melt_buttons_sit_side_by_side_inside_each_row_without_overlap():
+	for count in [1, 3, 8, 14]:
+		for i in count:
+			var row := UiMetrics.bench_row_rect(i, count)
+			var bank := UiMetrics.bench_bank_rect(i, count)
+			var melt := UiMetrics.bench_melt_rect(i, count)
+			assert_true(row.encloses(bank) and row.encloses(melt))
+			assert_false(bank.intersects(melt))
+			assert_eq(UiMetrics.bench_bank_at(bank.get_center(), count), i)
+			assert_eq(UiMetrics.bench_melt_at(melt.get_center(), count), i)
+			assert_eq(UiMetrics.bench_row_at(row.position + Vector2(4, 4), count), i)
+
+
+func test_bench_tray_options_stack_without_overlap_between_the_rows_and_confirm():
+	for k in 3:
+		var rect := UiMetrics.bench_tray_rect(k)
+		assert_true(CANVAS.encloses(rect))
+		assert_eq(UiMetrics.bench_tray_at(rect.get_center()), k)
+		assert_false(rect.intersects(UiMetrics.bench_confirm_rect()))
+		if k < 2:
+			assert_false(rect.intersects(UiMetrics.bench_tray_rect(k + 1)))
+	assert_eq(UiMetrics.bench_tray_at(Vector2(2, 2)), -1)
+
+
+func test_bank_all_sits_clear_of_the_rows():
+	var rect := UiMetrics.bench_bank_all_rect()
+	assert_lt(rect.end.y, UiMetrics.BENCH_ROWS_TOP)
+	assert_true(CANVAS.encloses(rect))
+
+
+func test_two_result_buttons_stack_and_one_stays_where_it_was():
+	assert_eq(UiMetrics.result_button_rect(), Rect2(55, 380, 160, 34))
+	var retry := UiMetrics.result_button_rect(0, 2)
+	var next := UiMetrics.result_button_rect(1, 2)
+	assert_false(retry.intersects(next))
+	assert_true(CANVAS.encloses(next))
+	assert_eq(UiMetrics.result_button_at(retry.get_center(), 2), 0)
+	assert_eq(UiMetrics.result_button_at(next.get_center(), 2), 1)
+	assert_eq(UiMetrics.result_button_at(Vector2(2, 2), 2), -1)
+	assert_true(UiMetrics.result_button_hit(UiMetrics.result_button_rect().get_center()))

@@ -199,15 +199,15 @@ func test_leaving_a_dive_clears_whatever_prompt_was_up():
 	assert_eq(_step(s), TutorialCoach.Step.LOW_AIR)
 	s.resolver().depth = 1
 	_retreat_one_tile(s)
-	assert_eq(s.screen, GameSession.SCREEN_INTERMISSION)
-	assert_eq(_step(s), TutorialCoach.Step.NONE)
+	assert_eq(s.screen, GameSession.SCREEN_WORKBENCH)
+	assert_eq(_step(s), TutorialCoach.Step.WORKBENCH, "leaving the dive swaps the prompt for the press lesson")
 
 
 func test_starting_dive_two_teaches_the_collapse_and_hands_over_the_animation():
 	var s := _tutorial()
 	_surface_with_relic(s)
-	assert_eq(s.screen, GameSession.SCREEN_INTERMISSION)
-	s.choose_reward(0)
+	assert_eq(s.screen, GameSession.SCREEN_WORKBENCH)
+	BenchHelper.proceed(s)
 	assert_eq(s.screen, GameSession.SCREEN_DIVING)
 	var prompt := s.tutorial.prompt()
 	assert_eq(prompt.step, TutorialCoach.Step.COLLAPSE)
@@ -224,7 +224,7 @@ func test_starting_dive_two_teaches_the_collapse_and_hands_over_the_animation():
 func test_dismissing_the_collapse_step_leaves_the_coach_watching_for_later_lessons():
 	var s := _tutorial()
 	_surface_with_relic(s)
-	s.choose_reward(0)
+	BenchHelper.proceed(s)
 	s.tutorial.dismiss()
 	assert_true(s.tutorial.is_active())
 	assert_eq(_step(s), TutorialCoach.Step.NONE)
@@ -284,7 +284,7 @@ func test_winning_the_lesson_marks_it_done():
 	s.resolver().set_carried([Treasure.of_dots(2, 5)] as Array[Treasure])
 	s.resolver().extracted = true
 	s.finish_dive_if_over()
-	s.choose_reward(0)
+	BenchHelper.proceed(s)
 	assert_eq(s.screen, GameSession.SCREEN_RESULT)
 	assert_eq(_progress.levels_done(), 1)
 
@@ -319,3 +319,47 @@ func test_the_coach_announces_changes_so_views_can_redraw():
 	_dive_three(s)
 	s.tutorial.dismiss()
 	assert_gt(count[0], 1)
+
+
+# --- the Salvage Press lesson ------------------------------------------------------------------------
+
+func test_the_first_surfaced_backpack_teaches_bank_versus_melt_in_one_prompt():
+	var s := _tutorial()
+	_surface_with_relic(s)
+	assert_eq(s.screen, GameSession.SCREEN_WORKBENCH)
+	var prompt := s.tutorial.prompt()
+	assert_eq(prompt.step, TutorialCoach.Step.WORKBENCH)
+	assert_string_contains(prompt.text, "BANK")
+	assert_string_contains(prompt.text, "MELT")
+	assert_false(prompt.dim)
+	assert_false(s.tutorial.is_locked(), "the press is never locked to one tap")
+
+
+func test_the_press_prompt_is_dismissed_by_a_tap_and_not_shown_again():
+	var s := _tutorial()
+	_surface_with_relic(s)
+	assert_true(s.tutorial.handle_panel_tap(Vector2(60, 230)))
+	assert_eq(_step(s), TutorialCoach.Step.NONE)
+	s.tutorial.on_screen(GameSession.SCREEN_WORKBENCH)
+	assert_eq(_step(s), TutorialCoach.Step.NONE, "each lesson is taught once")
+
+
+func test_the_press_prompt_goes_away_when_the_dive_resumes():
+	var s := _tutorial()
+	_surface_with_relic(s)
+	BenchHelper.proceed(s)
+	assert_ne(_step(s), TutorialCoach.Step.WORKBENCH)
+
+
+func test_no_press_prompt_after_skipping_or_outside_the_first_lesson():
+	var skipped := _tutorial()
+	skipped.tutorial.skip()
+	_surface_with_relic(skipped)
+	assert_eq(_step(skipped), TutorialCoach.Step.NONE)
+	var normal := GameSession.new(5, _progress)
+	normal.start_free_level(5, 0)
+	normal.resolver().set_carried([Treasure.of_dots(1, 2)] as Array[Treasure])
+	normal.resolver().extracted = true
+	normal.finish_dive_if_over()
+	assert_eq(normal.screen, GameSession.SCREEN_WORKBENCH)
+	assert_null(normal.tutorial.prompt())

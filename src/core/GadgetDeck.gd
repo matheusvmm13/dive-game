@@ -2,7 +2,7 @@ class_name GadgetDeck
 extends RefCounted
 
 ## Random gadget luck, seeded so a run is reproducible: turns "draw N, keep K"
-## announcements into offers on the run's hand, and draws Reward Draft gadgets.
+## announcements into offers on the run's hand, and draws Salvage Press trays.
 
 var _rng := RandomNumberGenerator.new()
 

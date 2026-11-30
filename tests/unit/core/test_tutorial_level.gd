@@ -98,8 +98,9 @@ func test_the_whole_tutorial_level_can_be_won_with_the_three_card_belt_then_the_
 		guard += 1
 	assert_true(loop.resolver.extracted, "the relic comes home")
 	loop.end_dive()
-	assert_eq(loop.state.research_points, 3)
+	assert_eq(loop.state.research_points, 0, "the points wait for the press")
 	assert_eq(loop.trench.length(), 3, "sand and the emptied tile collapsed; three richer tiles remain")
-	loop.choose_reward(0)
+	BenchHelper.bank_all_loop(loop)
+	assert_eq(loop.state.research_points, 3)
 	loop.begin_dive()
 	assert_eq(loop.resolver.conveyor.slot_names(), ConveyorState.DEFAULT_ORDER, "later dives use the full five-card belt")

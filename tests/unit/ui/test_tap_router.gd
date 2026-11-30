@@ -194,28 +194,70 @@ func test_taps_outside_every_control_do_nothing():
 	assert_false(s.planner.has_selection())
 
 
-# --- intermission, result, offers ---------------------------------------------------
+# --- workbench, intermission, result, offers -----------------------------------------
 
-func _surfaced() -> GameSession:
+func _at_bench(loot: Array = [2, 4]) -> GameSession:
 	var s := _session()
 	s.run.state.level = LevelConfig.new(3, 99)
+	var relics: Array[Treasure] = []
+	for dots in loot:
+		relics.append(Treasure.of_dots(dots, Treasure.POINT_RANGES[dots].x))
+	s.resolver().set_carried(relics)
 	s.resolver().extracted = true
 	s.finish_dive_if_over()
 	return s
 
 
-func test_tapping_a_reward_card_picks_it_and_dives_on():
-	var s := _surfaced()
-	assert_true(TapRouter.intermission_tap(s, _centre(UiMetrics.reward_rect(1))))
+func test_tapping_bank_and_melt_assigns_a_relic():
+	var s := _at_bench()
+	assert_true(TapRouter.workbench_tap(s, _centre(UiMetrics.bench_bank_rect(0, 2))))
+	assert_eq(s.workbench().choice_of(0), Workbench.Choice.BANK)
+	assert_true(TapRouter.workbench_tap(s, _centre(UiMetrics.bench_melt_rect(1, 2))))
+	assert_eq(s.workbench().choice_of(1), Workbench.Choice.MELT)
+	assert_eq(s.bench_focus, 1)
+
+
+func test_tapping_a_tray_option_picks_it_for_the_focused_relic():
+	var s := _at_bench()
+	TapRouter.workbench_tap(s, _centre(UiMetrics.bench_melt_rect(1, 2)))
+	assert_true(TapRouter.workbench_tap(s, _centre(UiMetrics.bench_tray_rect(2))))
+	assert_not_null(s.workbench().picked(1))
+	assert_eq(s.workbench().picked(1).key(), s.workbench().tray(1)[2].key())
+
+
+func test_a_tray_tap_with_nothing_melted_does_nothing():
+	var s := _at_bench()
+	assert_false(TapRouter.workbench_tap(s, _centre(UiMetrics.bench_tray_rect(0))))
+
+
+func test_tapping_a_melted_relics_row_reopens_its_tray():
+	var s := _at_bench()
+	TapRouter.workbench_tap(s, _centre(UiMetrics.bench_melt_rect(0, 2)))
+	TapRouter.workbench_tap(s, _centre(UiMetrics.bench_melt_rect(1, 2)))
+	assert_eq(s.bench_focus, 1)
+	assert_true(TapRouter.workbench_tap(s, Vector2(UiMetrics.bench_row_rect(0, 2).position.x + 6, UiMetrics.bench_row_rect(0, 2).get_center().y)))
+	assert_eq(s.bench_focus, 0)
+
+
+func test_bank_all_assigns_everything_still_undecided():
+	var s := _at_bench([1, 2, 3])
+	assert_true(TapRouter.workbench_tap(s, _centre(UiMetrics.bench_bank_all_rect())))
+	assert_true(s.workbench().is_complete())
+
+
+func test_confirm_waits_until_the_bench_is_complete():
+	var s := _at_bench()
+	assert_false(TapRouter.workbench_tap(s, _centre(UiMetrics.bench_confirm_rect())))
+	assert_eq(s.screen, GameSession.SCREEN_WORKBENCH)
+	TapRouter.workbench_tap(s, _centre(UiMetrics.bench_bank_all_rect()))
+	assert_true(TapRouter.workbench_tap(s, _centre(UiMetrics.bench_confirm_rect())))
 	assert_eq(s.screen, GameSession.SCREEN_DIVING)
 	assert_eq(s.run.state.dive_number, 2)
 
 
-func test_tapping_between_reward_cards_does_nothing():
-	var s := _surfaced()
-	assert_false(TapRouter.intermission_tap(s, Vector2(2, 2)))
-	assert_false(TapRouter.intermission_tap(s, _centre(UiMetrics.continue_rect())), "continue is not offered while a draft is open")
-	assert_eq(s.screen, GameSession.SCREEN_INTERMISSION)
+func test_taps_in_empty_space_on_the_bench_do_nothing():
+	var s := _at_bench()
+	assert_false(TapRouter.workbench_tap(s, Vector2(2, 2)))
 
 
 func test_after_a_blackout_the_continue_button_starts_the_next_dive():
@@ -223,7 +265,7 @@ func test_after_a_blackout_the_continue_button_starts_the_next_dive():
 	s.run.state.level = LevelConfig.new(3, 99)
 	s.resolver().blacked_out = true
 	s.finish_dive_if_over()
-	assert_false(TapRouter.intermission_tap(s, _centre(UiMetrics.reward_rect(0))))
+	assert_false(TapRouter.intermission_tap(s, Vector2(2, 2)))
 	assert_true(TapRouter.intermission_tap(s, _centre(UiMetrics.continue_rect())))
 	assert_eq(s.screen, GameSession.SCREEN_DIVING)
 
@@ -233,8 +275,31 @@ func test_the_result_button_starts_a_new_level():
 	s.run.state.level = LevelConfig.new(1, 99)
 	s.resolver().blacked_out = true
 	s.finish_dive_if_over()
-	TapRouter.result_tap(s, _centre(UiMetrics.result_button_rect()))
+	TapRouter.result_tap(s, _centre(UiMetrics.result_button_rect(1, 2)))
 	assert_eq(s.screen, GameSession.SCREEN_DIVING)
+	assert_eq(s.seed_value, 4)
+
+
+func test_the_retry_button_replays_the_same_level_and_seed():
+	var s := _session()
+	s.run.state.level = LevelConfig.new(1, 99)
+	s.resolver().blacked_out = true
+	s.finish_dive_if_over()
+	TapRouter.result_tap(s, _centre(UiMetrics.result_button_rect(0, 2)))
+	assert_eq(s.screen, GameSession.SCREEN_DIVING)
+	assert_eq(s.seed_value, 3)
+
+
+func test_a_won_level_has_one_button_in_the_old_place():
+	var s := _session()
+	s.run.state.level = LevelConfig.new(1, 5)
+	var loot: Array[Treasure] = [Treasure.of_dots(3, 9)]
+	s.resolver().set_carried(loot)
+	s.resolver().extracted = true
+	s.finish_dive_if_over()
+	s.bank_undecided()
+	s.confirm_workbench()
+	TapRouter.result_tap(s, _centre(UiMetrics.result_button_rect()))
 	assert_eq(s.seed_value, 4)
 
 

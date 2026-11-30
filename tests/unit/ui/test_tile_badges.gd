@@ -132,3 +132,10 @@ func test_a_revealed_tile_keeps_its_badge_and_gains_nothing_that_changes_the_sil
 	dive.trench.tile_at(1).revealed = true
 	var shown := TileBadges.for_cell(TrenchLayout.cells(dive)[0])
 	assert_eq([shown.shape, shown.numeral, shown.pips], [hidden.shape, hidden.numeral, hidden.pips])
+
+
+func test_a_relic_badge_by_dots_matches_the_mystery_tile_badge():
+	for dots in range(1, 6):
+		var by_dots := TileBadges.for_dots(dots)
+		var by_cell := _badge(str(dots))
+		assert_eq([by_dots.shape, by_dots.colour, by_dots.numeral, by_dots.pips], [by_cell.shape, by_cell.colour, by_cell.numeral, by_cell.pips])

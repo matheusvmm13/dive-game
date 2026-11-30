@@ -39,7 +39,7 @@ func _win(s: GameSession) -> void:
 	s.resolver().set_carried([Treasure.of_dots(2, 5)] as Array[Treasure])
 	s.resolver().extracted = true
 	s.finish_dive_if_over()
-	s.choose_reward(0)
+	BenchHelper.proceed(s)
 
 
 func _lose(s: GameSession) -> void:
@@ -218,12 +218,16 @@ func test_normal_play_and_skipped_tutorials_never_show_the_gadget_lesson():
 	assert_null(skipped.tutorial.prompt())
 
 
-func test_the_reward_after_dive_one_of_level_one_delivers_the_gadget_lesson_after_the_collapse():
+func test_melting_the_relic_after_dive_one_of_level_one_delivers_the_gadget_lesson_after_the_collapse():
 	var s := _lesson(1)
 	s.resolver().set_carried([Treasure.of_dots(1, 3)] as Array[Treasure])
 	s.resolver().extracted = true
 	s.finish_dive_if_over()
-	s.choose_reward(0)
+	assert_eq(_step(s), TutorialCoach.Step.WORKBENCH)
+	s.tutorial.dismiss()
+	s.melt_relic(0)
+	s.pick_melt(0, 0)
+	s.confirm_workbench()
 	assert_eq(_step(s), TutorialCoach.Step.COLLAPSE)
 	s.choose_offer([0] as Array[int])
 	assert_eq(_step(s), TutorialCoach.Step.COLLAPSE, "still on the collapse")

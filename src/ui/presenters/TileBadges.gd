@@ -67,11 +67,18 @@ static func for_cell(cell: TrenchLayout.Cell) -> Badge:
 		badge.chevrons = 2 if cell.current_strength > 1 else 1
 		badge.colour = CURRENT_STRONG if cell.current_strength > 1 else CURRENT
 	elif cell.dots > 0:
-		badge.shape = MYSTERY_SHAPES[cell.dots]
-		badge.colour = UiKit.DOT_COLOURS[cell.dots]
-		badge.numeral = roman(cell.dots)
-		badge.pips = cell.dots
+		return for_dots(cell.dots)
 	else:
 		badge.shape = Shape.DUNE
 		badge.colour = SAND
+	return badge
+
+
+## The badge of a relic of `dots` (1-5), as on a mystery tile or a workbench token.
+static func for_dots(dots: int) -> Badge:
+	var badge := Badge.new()
+	badge.shape = MYSTERY_SHAPES[dots]
+	badge.colour = UiKit.DOT_COLOURS[dots]
+	badge.numeral = roman(dots)
+	badge.pips = dots
 	return badge

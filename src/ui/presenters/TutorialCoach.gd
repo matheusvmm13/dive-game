@@ -8,7 +8,8 @@ extends RefCounted
 ##
 ## Lessons, each shown at most once for the whole campaign:
 ##   level 1: the belt (Propellers, Slot 3), the slide, the pickup (Salvage, with the
-##            oxygen cost of relics), low air, and the between-dive collapse
+##            oxygen cost of relics), low air, the between-dive collapse, and the
+##            Salvage Press (Bank scores a relic, Melt trades it for a tool)
 ##   level 2: Sonar clicks onto Slot 4
 ##   level 3: the first two-lane fork
 ##   any:     the first gadget gained (spotlight the gadget tray)
@@ -18,7 +19,7 @@ extends RefCounted
 
 signal changed
 
-enum Step { NONE, BELT, SLIDE, PICKUP, LOW_AIR, COLLAPSE, SONAR, FORK, GADGET }
+enum Step { NONE, BELT, SLIDE, PICKUP, LOW_AIR, COLLAPSE, SONAR, FORK, GADGET, WORKBENCH }
 
 const TEXT := {
 	Step.BELT: "Slot position = Action Power. Tap Propellers (3) to dive 3 tiles down.",
@@ -29,11 +30,12 @@ const TEXT := {
 	Step.SONAR: "Sonar reveals the exact point values of hidden relics ahead.",
 	Step.FORK: "The trench splits! Choose the safe fast lane or the risky relic lane.",
 	Step.GADGET: "Gadgets are free single-use tools. Play them anytime without shifting your belt.",
+	Step.WORKBENCH: "BANK a relic to score its points toward the quota. MELT it instead to trade it for a new tool. Choose one for every relic.",
 }
 
 ## Which lessons each scripted level can teach (the gadget lesson is open to all).
 const LESSONS := {
-	1: [Step.BELT, Step.SLIDE, Step.PICKUP, Step.LOW_AIR, Step.COLLAPSE],
+	1: [Step.BELT, Step.SLIDE, Step.PICKUP, Step.LOW_AIR, Step.COLLAPSE, Step.WORKBENCH],
 	2: [Step.SONAR],
 	3: [Step.FORK],
 	4: [],
@@ -217,6 +219,13 @@ func on_screen(screen: int) -> void:
 	match screen:
 		GameSession.SCREEN_DIVING:
 			_on_dive_screen()
+		GameSession.SCREEN_WORKBENCH:
+			_current = null
+			_queue.clear()
+			if _teaches(Step.WORKBENCH) and not _shown.has(Step.WORKBENCH):
+				_present(Step.WORKBENCH)
+			else:
+				changed.emit()
 		GameSession.SCREEN_INTERMISSION, GameSession.SCREEN_RESULT:
 			_current = null
 			_queue.clear()

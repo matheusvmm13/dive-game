@@ -11,13 +11,20 @@ signal screen_changed(screen: int)
 const SCREEN_DIVING := 0
 const SCREEN_INTERMISSION := 1
 const SCREEN_RESULT := 2
+const SCREEN_WORKBENCH := 3
 
 
 ## How the last dive ended, for the banner on the intermission screen.
 class DiveSummary:
 	var outcome: String
+	## Research Points the dive's relics were worth when it surfaced.
+	var points_hauled: int
+	## Points actually banked once the Salvage Press was confirmed.
 	var points_banked: int
+	var relics_melted: int
+	## Points and relics left in the Ruin Stack by a blackout.
 	var points_lost: int
+	var relics_lost: int
 
 
 var seed_value: int = 0
@@ -34,6 +41,11 @@ var run: RunLoop
 var planner: TurnPlanner
 var screen: int = SCREEN_DIVING
 var last_dive: DiveSummary = null
+## Which melted relic's tray the workbench shows (-1: none).
+var bench_focus: int = -1
+## Totals for the end-of-level screen.
+var level_melted: int = 0
+var level_lost_points: int = 0
 
 
 func _init(initial_seed: int = 0, store: TutorialProgress = null) -> void:
@@ -73,6 +85,9 @@ func _begin(new_seed: int, graph: TrenchGraph, level: LevelConfig, belt: Array[S
 	else:
 		planner.bind(run.resolver)
 	last_dive = null
+	bench_focus = -1
+	level_melted = 0
+	level_lost_points = 0
 	run.begin_dive()
 	_show(SCREEN_DIVING, false)
 	tutorial.begin_level()
@@ -91,6 +106,15 @@ func new_run() -> void:
 		restart(seed_value + 1)
 		return
 	start_free_level(seed_value + 1, 0 if is_tutorial else level_index + 1)
+
+
+## The same level again from the start (same seed, same lesson). Only offered after
+## a loss.
+func retry_level() -> void:
+	if is_tutorial:
+		start_tutorial(tutorial_level)
+	else:
+		start_free_level(seed_value, level_index)
 
 
 ## Text for the result screen's button.
@@ -129,46 +153,89 @@ func confirm() -> TurnReport:
 	return _committed(planner.confirm())
 
 
-## Ends the dive (banking or dropping the loot, collapsing the trench) once the
-## diver has surfaced or blacked out. Called after every committed turn.
+## Ends the dive once the diver has surfaced or blacked out; called after every
+## committed turn. A safe return with relics opens the Salvage Press, a blackout
+## drops them in the Ruin Stack, and the collapse follows either way.
 func finish_dive_if_over() -> void:
 	if screen != SCREEN_DIVING or not run.resolver.is_over():
 		return
 	var carried_points := run.resolver.carried_points()
-	var banked_before := run.state.research_points
+	var carried_count := run.resolver.carried.size()
 	run.end_dive()
 	var summary := DiveSummary.new()
 	summary.outcome = run.last_outcome
-	summary.points_banked = run.state.research_points - banked_before
-	summary.points_lost = carried_points if run.last_outcome == TurnResolver.OUTCOME_BLACKOUT else 0
+	summary.points_hauled = run.last_dive_points
+	summary.points_banked = run.last_banked_points
+	summary.relics_melted = run.last_melted_count
+	if run.last_outcome == TurnResolver.OUTCOME_BLACKOUT:
+		summary.points_lost = carried_points
+		summary.relics_lost = carried_count
+		level_lost_points += carried_points
 	last_dive = summary
 	planner.clear()
 	_show_after_dive()
 
 
-# --- intermission -----------------------------------------------------------------
+# --- salvage press ------------------------------------------------------------------
 
-func has_draft() -> bool:
-	return run.phase == RunLoop.Phase.DRAFT
+func has_workbench() -> bool:
+	return run.phase == RunLoop.Phase.WORKBENCH
 
 
-## Picks one of the three Reward Cards; the next dive (or the result) follows.
-func choose_reward(index: int) -> bool:
-	if screen != SCREEN_INTERMISSION or not run.choose_reward(index):
+func workbench() -> Workbench:
+	return run.workbench
+
+
+func bank_relic(index: int) -> bool:
+	if not has_workbench() or not run.workbench.bank(index):
 		return false
+	if bench_focus == index:
+		bench_focus = -1
+	return true
+
+
+func melt_relic(index: int) -> bool:
+	if not has_workbench() or not run.workbench.melt(index):
+		return false
+	bench_focus = index
+	return true
+
+
+## Banks every relic that has no choice yet (a convenience for big piles).
+func bank_undecided() -> void:
+	if not has_workbench():
+		return
+	for i in run.workbench.relic_count():
+		if run.workbench.choice_of(i) == Workbench.Choice.UNDECIDED:
+			run.workbench.bank(i)
+
+
+func pick_melt(index: int, option: int) -> bool:
+	return has_workbench() and run.workbench.pick(index, option)
+
+
+## Confirms the press: banked relics score, melted ones become their picks, then the
+## next dive starts (or the level ends).
+func confirm_workbench() -> bool:
+	if not has_workbench() or not run.confirm_workbench():
+		return false
+	last_dive.points_banked = run.last_banked_points
+	last_dive.relics_melted = run.last_melted_count
+	level_melted += run.last_melted_count
+	bench_focus = -1
 	if run.phase == RunLoop.Phase.BETWEEN:
-		return continue_from_intermission()
+		return _start_next_dive()
 	_show_after_dive()
 	return true
 
 
-## After a blackout there is no draft: just start the next dive.
+# --- intermission -----------------------------------------------------------------
+
+## After a blackout (or an empty-handed surfacing): just start the next dive.
 func continue_from_intermission() -> bool:
-	if screen != SCREEN_INTERMISSION or has_draft() or not run.begin_dive():
+	if screen != SCREEN_INTERMISSION:
 		return false
-	planner.clear()
-	_show(SCREEN_DIVING)
-	return true
+	return _start_next_dive()
 
 
 # --- gadget offers ------------------------------------------------------------------
@@ -187,8 +254,19 @@ func choose_offer(keep: Array[int], discard_from_hand: Array[int] = []) -> bool:
 
 # --- internals ------------------------------------------------------------------------
 
+func _start_next_dive() -> bool:
+	if not run.begin_dive():
+		return false
+	planner.clear()
+	_show(SCREEN_DIVING)
+	return true
+
+
 func _show_after_dive() -> void:
 	match run.phase:
+		RunLoop.Phase.WORKBENCH:
+			_show(SCREEN_WORKBENCH)
+			return
 		RunLoop.Phase.WON, RunLoop.Phase.LOST:
 			if run.phase == RunLoop.Phase.WON and is_tutorial and progress != null:
 				progress.mark_level_done(tutorial_level)

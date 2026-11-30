@@ -1,7 +1,7 @@
 extends GutTest
 
 ## A whole level driven through the real turn machine on a hand-built trench:
-## surface with loot, take a reward, black out, recover the Ruin Stack, win.
+## surface with loot, bank it at the press, black out, recover the Ruin Stack, win.
 
 const Factory := preload("res://tests/support/trench_factory.gd")
 
@@ -32,10 +32,11 @@ func test_a_level_from_first_descent_to_quota():
 	_play(loop, TurnAction.tow_cable(_slot_of(loop, TOW), 0, 2), "winch")
 	assert_true(loop.resolver.extracted)
 	loop.end_dive()
-	assert_eq(loop.state.research_points, Treasure.POINT_RANGES[3].x)
-	assert_eq(loop.phase, RunLoop.Phase.DRAFT)
+	assert_eq(loop.phase, RunLoop.Phase.WORKBENCH)
+	assert_eq(loop.state.research_points, 0, "points wait for the press")
 	assert_eq(loop.trench.length(), 2, "the emptied tile and the sand collapsed away")
-	assert_true(loop.choose_reward(0))
+	assert_true(BenchHelper.bank_all_loop(loop))
+	assert_eq(loop.state.research_points, Treasure.POINT_RANGES[3].x)
 	assert_eq(loop.phase, RunLoop.Phase.BETWEEN)
 
 	# Dive 2: grab the 4-dot with a battery, then black out carrying it.
@@ -50,7 +51,7 @@ func test_a_level_from_first_descent_to_quota():
 	assert_eq(report.outcome, TurnResolver.OUTCOME_BLACKOUT)
 	loop.end_dive()
 	assert_eq(loop.state.research_points, Treasure.POINT_RANGES[3].x, "a blackout banks nothing")
-	assert_eq(loop.phase, RunLoop.Phase.BETWEEN, "and offers no draft")
+	assert_eq(loop.phase, RunLoop.Phase.BETWEEN, "and opens no workbench")
 	assert_true(loop.trench.tile_at(loop.trench.length()).is_ruin_stack)
 
 	# Dive 3: recover the Ruin Stack and winch it home to meet the quota.
@@ -64,7 +65,7 @@ func test_a_level_from_first_descent_to_quota():
 	_play(loop, TurnAction.tow_cable(_slot_of(loop, TOW), 0, stack_depth), "winch")
 	assert_true(loop.resolver.extracted)
 	loop.end_dive()
+	assert_true(BenchHelper.bank_all_loop(loop))
 	assert_gte(loop.state.research_points, 18)
-	assert_true(loop.choose_reward(0))
 	assert_eq(loop.phase, RunLoop.Phase.WON)
 	assert_false(loop.begin_dive())

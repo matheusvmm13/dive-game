@@ -1,12 +1,11 @@
 class_name IntermissionScreen
 extends Control
 
-## Submarine intermission: how the dive ended and the Reward Draft (one of three
-## cards, chosen by the points banked on the dive). After a blackout there is no
-## draft, only the way back down. The title slams in and the cards rise one by one.
-
-const CARD_STAGGER := 0.12
-const CARD_RISE := 0.3
+## The pause between dives when there is nothing to press: a blackout (the relics
+## wait in the Ruin Stack) or a safe return with an empty backpack. Shows what
+## happened, the Research Point gauge, the dives left, and CONTINUE. A surfaced
+## backpack goes to the Salvage Press instead, and a blackout on the last dive is the
+## end-of-run result screen.
 
 var session: GameSession
 
@@ -47,31 +46,24 @@ func _draw() -> void:
 	AtmospherePainter.paint(self, Rect2(0, 0, 270, 480), DepthPalette.background(surfaced as int * 2 + 6), 4.0, _time)
 	var tone := UiKit.GOOD if surfaced else UiKit.BAD
 	var slam := clampf(_age / 0.25, 0.0, 1.0)
-	var title := "SURFACED!" if surfaced else "BLACKOUT!"
-	UiKit.text(self, Vector2(0, 38 - (1.0 - slam) * 14.0), title, UiKit.LARGE, Color(tone, slam), 270.0, HORIZONTAL_ALIGNMENT_CENTER)
-	var caption := "+%d RESEARCH POINTS BANKED" % summary.points_banked if surfaced else "%d PTS DROPPED IN THE RUIN STACK" % summary.points_lost
+	UiKit.text(self, Vector2(0, 38 - (1.0 - slam) * 14.0), "SURFACED!" if surfaced else "BLACKOUT!", UiKit.LARGE, Color(tone, slam), 270.0, HORIZONTAL_ALIGNMENT_CENTER)
+	var caption := "EMPTY-HANDED: NOTHING TO PRESS" if surfaced else _lost_line(summary)
 	UiKit.text(self, Vector2(0, 54), caption, 8, UiKit.INK, 270.0, HORIZONTAL_ALIGNMENT_CENTER)
 	if not surfaced:
 		UiKit.text(self, Vector2(0, 66), "IT WAITS ON THE BOTTOM TILE", 8, UiKit.DIM, 270.0, HORIZONTAL_ALIGNMENT_CENTER)
-	_progress(state)
-	if session.has_draft():
-		_draft(summary)
-	else:
-		_ruin_note(surfaced)
-		UiKit.button(self, UiMetrics.continue_rect(), "NEXT DIVE >>", true, false, 12)
+	QuotaBar.paint(self, Rect2(10, 76, 250, 16), state.research_points, 0, state.level.quota)
+	_dives(state)
+	if not surfaced:
+		_ruin_note()
+	UiKit.button(self, UiMetrics.continue_rect(), "CONTINUE >>", true, false, 12)
 
 
-func _progress(state: RunState) -> void:
-	var bar := Rect2(10, 76, 250, 16)
-	UiKit.brass_frame(self, bar)
-	var share := clampf(float(state.research_points) / maxf(state.level.quota, 1.0), 0.0, 1.0)
-	draw_rect(Rect2(bar.position + Vector2(3, 3), Vector2((bar.size.x - 6.0) * share, bar.size.y - 6.0)), UiKit.GOLD)
-	var figure := "%d/%d" % [state.research_points, state.level.quota]
-	var tag := UiKit.text_width("RP", 8) + 3.0
-	var plate := Rect2(bar.position + Vector2(3, 3), Vector2(tag + UiKit.number_width(figure, 10) + 7, bar.size.y - 6))
-	draw_rect(plate, Color(UiKit.GLASS, 0.85))
-	UiKit.text(self, plate.position + Vector2(2, 8), "RP", 8, UiKit.DIM)
-	UiKit.number(self, plate.position + Vector2(2 + tag, 8), figure, 10, UiKit.INK)
+static func _lost_line(summary: GameSession.DiveSummary) -> String:
+	var relics := "%d RELIC%s" % [summary.relics_lost, "" if summary.relics_lost == 1 else "S"]
+	return "%s, %d PTS DROPPED IN THE RUIN STACK" % [relics, summary.points_lost]
+
+
+func _dives(state: RunState) -> void:
 	var left := session.run.dives_left()
 	UiKit.number(self, Vector2(10, 105), "%d" % left, 11, UiKit.INK)
 	UiKit.text(self, Vector2(10 + UiKit.number_width("%d" % left, 11) + 4, 104), "DIVE%s LEFT" % ("" if left == 1 else "S"), 8, UiKit.DIM)
@@ -80,27 +72,7 @@ func _progress(state: RunState) -> void:
 		draw_circle(Vector2(256 - i * 10, 101), 2.5, UiKit.GOOD if i < left else UiKit.BRASS_DARK)
 
 
-func _draft(summary: GameSession.DiveSummary) -> void:
-	UiKit.text(self, Vector2(0, 124), "REWARD DRAFT: PICK ONE", 8, UiKit.INK, 270.0, HORIZONTAL_ALIGNMENT_CENTER)
-	UiKit.text(self, Vector2(0, 135), RewardModel.band_label(summary.points_banked).to_upper(), 8, UiKit.DIM, 270.0, HORIZONTAL_ALIGNMENT_CENTER)
-	var rows := RewardModel.rows(session.run.draft)
-	for i in rows.size():
-		var rise := clampf((_age - i * CARD_STAGGER - 0.1) / CARD_RISE, 0.0, 1.0)
-		var eased := 1.0 - pow(1.0 - rise, 3.0)
-		var rect := UiMetrics.reward_rect(i)
-		rect.position.y += (1.0 - eased) * 24.0
-		var alpha := eased
-		UiKit.brass_frame(self, rect, UiKit.BRASS_SHADOW)
-		if alpha < 1.0:
-			draw_rect(rect, Color(0, 0, 0, 1.0 - alpha))
-		RewardArt.paint(self, session.run.draft[i], rect.position + Vector2(24, rect.size.y / 2.0), _time)
-		UiKit.text(self, rect.position + Vector2(46, 22), rows[i].title.to_upper(), 8, Color(UiKit.INK, alpha))
-		UiKit.paragraph(self, rect.position + Vector2(46, 35), rows[i].detail.to_upper(), 8, Color(UiKit.DIM, alpha), rect.size.x - 54.0)
-
-
-func _ruin_note(surfaced: bool) -> void:
-	if surfaced:
-		return
+func _ruin_note() -> void:
 	var lines := UiKit.wrap_lines("YOUR RELICS SIT IN ONE RUIN STACK ON THE BOTTOM TILE. SALVAGE IT NEXT DIVE (STRENGTH FOR ITS HIGHEST DOT, ONE BACKPACK SLOT).", 8, 230.0)
 	var y := 170.0
 	for line in lines:

@@ -1,7 +1,9 @@
 class_name ResultScreen
 extends Control
 
-## End of the level: quota met or missed, and a button for the next one.
+## End of the level: QUOTA MET, QUOTA FAILED, or BLACKOUT on the last dive, the
+## Research Point gauge, a short haul summary, and the buttons (RETRY LEVEL and NEW
+## LEVEL after a loss, one button after a win or a lesson).
 
 var session: GameSession
 
@@ -36,30 +38,39 @@ func _gui_input(event: InputEvent) -> void:
 func _draw() -> void:
 	if session == null or session.screen != GameSession.SCREEN_RESULT:
 		return
+	var model := ResultModel.from(session)
 	var state := session.run.state
-	var won := session.won()
-	AtmospherePainter.paint(self, Rect2(0, 0, 270, 480), DepthPalette.background(8 if won else 12), 6.0 if won else 12.0, _time)
-	UiKit.text(self, Vector2(0, 80), "LEVEL COMPLETE", 8, UiKit.DIM, 270.0, HORIZONTAL_ALIGNMENT_CENTER)
+	var tone := UiKit.GOOD if model.good else UiKit.BAD
+	var blackout := model.kind == ResultModel.Kind.BLACKOUT
+	AtmospherePainter.paint(self, Rect2(0, 0, 270, 480), DepthPalette.background(8 if model.good else 12), 6.0 if model.good else 12.0, _time)
+	UiKit.text(self, Vector2(0, 62), "LEVEL COMPLETE" if model.good else "END OF RUN", 8, UiKit.DIM, 270.0, HORIZONTAL_ALIGNMENT_CENTER)
 	var slam := clampf(_age / 0.3, 0.0, 1.0)
-	var tone := UiKit.GOOD if won else UiKit.BAD
-	UiKit.text(self, Vector2(0, 130 - (1.0 - slam) * 16.0), DisplayNames.level_result(won), UiKit.LARGE, Color(tone, slam), 270.0, HORIZONTAL_ALIGNMENT_CENTER)
-	var bar := Rect2(30, 160, 210, 16)
-	UiKit.brass_frame(self, bar, UiKit.GLASS)
-	var share := clampf(float(state.research_points) / maxf(state.level.quota, 1.0), 0.0, 1.0) * clampf(_age / 0.8, 0.0, 1.0)
-	draw_rect(Rect2(bar.position + Vector2(3, 3), Vector2((bar.size.x - 6.0) * share, bar.size.y - 6.0)), tone)
-	var score := "%d / %d" % [state.research_points, state.level.quota]
-	var score_width := UiKit.number_width(score, 11) + UiKit.text_width("RP", 8) + 8.0
-	var plate := Rect2(bar.get_center().x - score_width / 2.0, bar.position.y + 3, score_width, bar.size.y - 6)
-	draw_rect(plate, Color(UiKit.GLASS, 0.85))
-	UiKit.number(self, plate.position + Vector2(3, 9), score, 11, UiKit.INK)
-	UiKit.text(self, plate.position + Vector2(3 + UiKit.number_width(score, 11) + 3, 8), "RP", 8, UiKit.DIM)
-	var dives := "%d OF %d" % [state.dive_number, state.level.dives]
-	var dives_width := UiKit.number_width(dives, 11) + UiKit.text_width(" DIVES USED", 8)
-	var dives_left := (270.0 - dives_width) / 2.0
-	UiKit.number(self, Vector2(dives_left, 197), dives, 11, UiKit.INK)
-	UiKit.text(self, Vector2(dives_left + UiKit.number_width(dives, 11), 196), " DIVES USED", 8, UiKit.DIM)
+	UiKit.text(self, Vector2(0, 100 - (1.0 - slam) * 16.0), model.title, UiKit.LARGE, Color(tone, slam), 270.0, HORIZONTAL_ALIGNMENT_CENTER)
+	UiKit.text(self, Vector2(0, 118), model.subtitle, 8, UiKit.INK, 270.0, HORIZONTAL_ALIGNMENT_CENTER)
+	var shown := int(state.research_points * clampf(_age / 0.8, 0.0, 1.0))
+	QuotaBar.paint(self, Rect2(30, 134, 210, 16), shown, 0, state.level.quota, tone)
+	if blackout:
+		_wreck()
+	_lines(model)
+	var count := model.buttons.size()
+	for i in count:
+		UiKit.button(self, UiMetrics.result_button_rect(i, count), model.buttons[i].label, true, false, 12)
+
+
+func _lines(model: ResultModel) -> void:
+	var y := 176.0
+	for line in model.lines:
+		UiKit.text(self, Vector2(0, y), line, 8, UiKit.INK, 270.0, HORIZONTAL_ALIGNMENT_CENTER)
+		y += 12.0
 	var caption := "TRENCH SEED %d" % session.seed_value
 	if session.is_tutorial:
 		caption = "LESSON %d OF %d: %s" % [session.tutorial_level, TutorialCampaign.LEVEL_COUNT, TutorialCampaign.title(session.tutorial_level).to_upper()]
-	UiKit.text(self, Vector2(0, 212), caption, 8, UiKit.DIM, 270.0, HORIZONTAL_ALIGNMENT_CENTER)
-	UiKit.button(self, UiMetrics.result_button_rect(), session.result_label(), true, false, 12)
+	UiKit.text(self, Vector2(0, y + 6), caption, 8, UiKit.DIM, 270.0, HORIZONTAL_ALIGNMENT_CENTER)
+
+
+## The Ruin Stack the run ends beside.
+func _wreck() -> void:
+	var base := Vector2(135, 330)
+	for i in 3:
+		draw_rect(Rect2(base.x - 16 + i * 4, base.y - i * 8, 32 - i * 8, 8), Color("#B45309").lightened(i * 0.1))
+		draw_rect(Rect2(base.x - 16 + i * 4, base.y - i * 8, 32 - i * 8, 2), UiKit.GOLD)

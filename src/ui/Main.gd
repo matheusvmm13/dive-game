@@ -11,6 +11,7 @@ var session: GameSession
 
 var game: GameScreen
 var intermission: IntermissionScreen
+var workbench: WorkbenchScreen
 var result: ResultScreen
 var offers: OfferOverlay
 
@@ -23,9 +24,10 @@ func _ready() -> void:
 		session.start_tutorial(lesson)
 	game = GameScreen.new()
 	intermission = IntermissionScreen.new()
+	workbench = WorkbenchScreen.new()
 	result = ResultScreen.new()
 	offers = OfferOverlay.new()
-	for screen in [game, intermission, result, offers]:
+	for screen in [game, intermission, workbench, result, offers]:
 		add_child(screen)
 		screen.setup(session)
 	var feedback := Feedback.new()
@@ -54,6 +56,7 @@ func _ready() -> void:
 func _show_screen(screen: int) -> void:
 	game.visible = screen == GameSession.SCREEN_DIVING
 	intermission.visible = screen == GameSession.SCREEN_INTERMISSION
+	workbench.visible = screen == GameSession.SCREEN_WORKBENCH
 	result.visible = screen == GameSession.SCREEN_RESULT
 
 

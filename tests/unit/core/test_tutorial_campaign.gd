@@ -74,7 +74,7 @@ func test_level_two_hands_the_full_belt_from_dive_two():
 	loop.begin_dive()
 	loop.resolver.extracted = true
 	loop.end_dive()
-	loop.choose_reward(0)
+	BenchHelper.bank_all_loop(loop)
 	loop.begin_dive()
 	assert_eq(loop.resolver.conveyor.slots.size(), 5)
 

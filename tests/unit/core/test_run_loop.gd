@@ -14,6 +14,12 @@ func _surface_with(loop: RunLoop, loot: Array[Treasure]) -> void:
 	loop.end_dive()
 
 
+func _bank_everything(loop: RunLoop) -> void:
+	for i in loop.workbench.relic_count():
+		loop.workbench.bank(i)
+	assert_true(loop.confirm_workbench())
+
+
 func test_a_new_run_waits_between_dives_with_nothing_banked():
 	var loop := _loop("....")
 	assert_eq(loop.phase, RunLoop.Phase.BETWEEN)
@@ -33,43 +39,62 @@ func test_a_dive_cannot_begin_while_one_is_running():
 	assert_false(loop.begin_dive())
 
 
-func test_surfacing_banks_the_carried_points_and_opens_a_reward_draft():
+func test_surfacing_with_relics_opens_the_salvage_press_and_banks_nothing_yet():
 	var loop := _loop("....")
 	loop.begin_dive()
 	var loot: Array[Treasure] = [Treasure.of_dots(2, 5), Treasure.of_dots(1, 3)]
 	_surface_with(loop, loot)
-	assert_eq(loop.state.research_points, 8)
+	assert_eq(loop.phase, RunLoop.Phase.WORKBENCH)
+	assert_eq(loop.state.research_points, 0, "points wait for Bank")
 	assert_eq(loop.last_dive_points, 8)
-	assert_eq(loop.phase, RunLoop.Phase.DRAFT)
-	assert_eq(loop.draft.size(), 3)
-	assert_eq(RewardDraft.band_for(loop.last_dive_points), RewardDraft.Band.RARE)
+	assert_eq(loop.workbench.relic_count(), 2)
+	assert_true(loop.resolver.carried.is_empty(), "the backpack is on the bench")
 
 
-func test_choosing_a_reward_applies_it_and_returns_to_between_dives():
-	var loop := _loop("....")
-	loop.begin_dive()
-	var loot: Array[Treasure] = [Treasure.of_dots(1, 2)]
-	_surface_with(loop, loot)
-	var card := loop.draft[1]
-	assert_false(loop.choose_reward(3))
-	assert_eq(loop.phase, RunLoop.Phase.DRAFT, "a bad index changes nothing")
-	assert_true(loop.choose_reward(1))
-	assert_eq(loop.phase, RunLoop.Phase.BETWEEN)
-	assert_true(loop.draft.is_empty())
-	assert_eq(loop.state.hand.current_offer(), [card.id] as Array[String])
-
-
-func test_the_next_dive_waits_for_the_reward_pick():
+func test_surfacing_empty_handed_skips_the_workbench():
 	var loop := _loop("....")
 	loop.begin_dive()
 	_surface_with(loop, [] as Array[Treasure])
+	assert_eq(loop.phase, RunLoop.Phase.BETWEEN)
+	assert_null(loop.workbench)
+
+
+func test_confirming_banks_the_banked_relics_and_returns_to_between_dives():
+	var loop := _loop("....")
+	loop.begin_dive()
+	var loot: Array[Treasure] = [Treasure.of_dots(2, 5), Treasure.of_dots(1, 3)]
+	_surface_with(loop, loot)
+	assert_false(loop.confirm_workbench(), "every relic needs a choice first")
+	assert_eq(loop.phase, RunLoop.Phase.WORKBENCH)
+	loop.workbench.bank(0)
+	loop.workbench.melt(1)
+	loop.workbench.pick(1, 1)
+	var card := loop.workbench.picked(1)
+	assert_true(loop.confirm_workbench())
+	assert_eq(loop.phase, RunLoop.Phase.BETWEEN)
+	assert_null(loop.workbench)
+	assert_eq([loop.state.research_points, loop.last_banked_points, loop.last_melted_count], [5, 5, 1])
+	assert_eq(loop.state.hand.current_offer(), [card.id] as Array[String])
+
+
+func test_confirm_does_nothing_outside_the_workbench():
+	var loop := _loop("....")
+	assert_false(loop.confirm_workbench())
+	loop.begin_dive()
+	assert_false(loop.confirm_workbench())
+
+
+func test_the_next_dive_waits_for_the_workbench():
+	var loop := _loop("....")
+	loop.begin_dive()
+	_surface_with(loop, [Treasure.of_dots(1, 2)] as Array[Treasure])
 	assert_false(loop.begin_dive())
-	loop.choose_reward(0)
+	_bank_everything(loop)
 	assert_true(loop.begin_dive())
 	assert_eq(loop.state.dive_number, 2)
 
 
-func test_a_blackout_banks_nothing_and_skips_the_draft():
+func test_a_blackout_banks_nothing_and_skips_the_workbench():
 	var loop := _loop("....")
 	loop.begin_dive()
 	loop.resolver.set_carried([Treasure.of_dots(3, 8)] as Array[Treasure])
@@ -77,7 +102,7 @@ func test_a_blackout_banks_nothing_and_skips_the_draft():
 	loop.end_dive()
 	assert_eq(loop.state.research_points, 0)
 	assert_eq(loop.phase, RunLoop.Phase.BETWEEN)
-	assert_true(loop.draft.is_empty())
+	assert_null(loop.workbench)
 
 
 func test_blackout_loot_waits_in_a_ruin_stack_on_the_bottom_tile():
@@ -116,7 +141,6 @@ func test_batteries_the_hand_and_upgrades_carry_to_the_next_dive():
 	loop.state.card_levels[ConveyorState.ID_TOW] = 2
 	loop.state.hand.add(Gadgets.REVERSE_GEAR)
 	_surface_with(loop, [] as Array[Treasure])
-	loop.choose_reward(0)
 	loop.begin_dive()
 	assert_eq(loop.resolver.conveyor.batteries, 2)
 	assert_eq(loop.state.level_of(ConveyorState.ID_TOW), 2)
@@ -142,8 +166,8 @@ func test_reaching_the_quota_wins_the_level_even_with_dives_to_spare():
 	var loop := _loop("....", 3, 10)
 	loop.begin_dive()
 	_surface_with(loop, [Treasure.of_dots(5, 20)] as Array[Treasure])
-	assert_eq(loop.phase, RunLoop.Phase.DRAFT, "the draft still happens")
-	loop.choose_reward(0)
+	assert_eq(loop.phase, RunLoop.Phase.WORKBENCH, "the workbench still opens")
+	_bank_everything(loop)
 	assert_eq(loop.phase, RunLoop.Phase.WON)
 	assert_false(loop.begin_dive())
 
@@ -152,7 +176,7 @@ func test_running_out_of_dives_below_the_quota_loses_the_level():
 	var loop := _loop("....", 2, 50)
 	loop.begin_dive()
 	_surface_with(loop, [Treasure.of_dots(1, 2)] as Array[Treasure])
-	loop.choose_reward(0)
+	_bank_everything(loop)
 	assert_eq(loop.phase, RunLoop.Phase.BETWEEN)
 	loop.begin_dive()
 	loop.resolver.blacked_out = true
@@ -164,10 +188,10 @@ func test_points_accumulate_across_dives_toward_the_quota():
 	var loop := _loop("....", 3, 10)
 	loop.begin_dive()
 	_surface_with(loop, [Treasure.of_dots(2, 4)] as Array[Treasure])
-	loop.choose_reward(0)
+	_bank_everything(loop)
 	loop.begin_dive()
 	_surface_with(loop, [Treasure.of_dots(2, 6)] as Array[Treasure])
-	loop.choose_reward(0)
+	_bank_everything(loop)
 	assert_eq(loop.state.research_points, 10)
 	assert_eq(loop.phase, RunLoop.Phase.WON)
 
@@ -204,7 +228,6 @@ func test_a_special_starting_belt_applies_to_the_first_dive_only():
 	loop.begin_dive()
 	assert_eq(loop.resolver.conveyor.slots.size(), 3)
 	_surface_with(loop, [] as Array[Treasure])
-	loop.choose_reward(0)
 	loop.begin_dive()
 	assert_eq(loop.resolver.conveyor.slot_names(), ConveyorState.DEFAULT_ORDER)
 
@@ -215,7 +238,7 @@ func _surface_with_points(level: LevelConfig, points: int) -> RunLoop:
 	var loop := RunLoop.new(Factory.trench("...."), level, 1)
 	loop.begin_dive()
 	_surface_with(loop, [Treasure.of_dots(5, points)] as Array[Treasure])
-	loop.choose_reward(0)
+	_bank_everything(loop)
 	return loop
 
 
@@ -233,9 +256,53 @@ func test_the_last_dive_short_of_the_quota_loses_and_exactly_at_it_wins():
 	var loop := RunLoop.new(Factory.trench("...."), level, 1)
 	loop.begin_dive()
 	_surface_with(loop, [Treasure.of_dots(5, 10)] as Array[Treasure])
-	loop.choose_reward(0)
+	_bank_everything(loop)
 	loop.begin_dive()
 	_surface_with(loop, [Treasure.of_dots(5, 9)] as Array[Treasure])
-	loop.choose_reward(0)
+	_bank_everything(loop)
 	assert_eq(loop.state.research_points, 19)
 	assert_eq(loop.phase, RunLoop.Phase.LOST, "19 of 20 on the last dive")
+
+
+# --- the press changes how points arrive, not the quota rule ----------------------------
+
+func test_melting_the_only_relic_on_the_last_dive_can_lose_the_level():
+	var loop := _loop("....", 1, 5)
+	loop.begin_dive()
+	_surface_with(loop, [Treasure.of_dots(3, 8)] as Array[Treasure])
+	loop.workbench.melt(0)
+	loop.workbench.pick(0, 0)
+	assert_true(loop.confirm_workbench())
+	assert_eq(loop.state.research_points, 0)
+	assert_eq(loop.phase, RunLoop.Phase.LOST)
+
+
+func test_banking_just_enough_and_melting_the_rest_still_wins():
+	var loop := _loop("....", 1, 8)
+	loop.begin_dive()
+	_surface_with(loop, [Treasure.of_dots(3, 8), Treasure.of_dots(2, 4)] as Array[Treasure])
+	loop.workbench.bank(0)
+	loop.workbench.melt(1)
+	loop.workbench.pick(1, 0)
+	loop.confirm_workbench()
+	assert_eq(loop.phase, RunLoop.Phase.WON)
+
+
+func test_a_blackout_on_the_last_dive_below_the_quota_loses_without_a_workbench():
+	var loop := _loop("....", 1, 5)
+	loop.begin_dive()
+	loop.resolver.set_carried([Treasure.of_dots(3, 8)] as Array[Treasure])
+	loop.resolver.blacked_out = true
+	loop.end_dive()
+	assert_eq(loop.phase, RunLoop.Phase.LOST)
+	assert_null(loop.workbench)
+	assert_eq(loop.last_outcome, TurnResolver.OUTCOME_BLACKOUT)
+
+
+func test_a_mid_level_blackout_continues_to_the_next_dive():
+	var loop := _loop("....", 3, 20)
+	loop.begin_dive()
+	loop.resolver.blacked_out = true
+	loop.end_dive()
+	assert_eq(loop.phase, RunLoop.Phase.BETWEEN)
+	assert_true(loop.begin_dive())

@@ -2,20 +2,25 @@ class_name RunLoop
 extends RefCounted
 
 ## One level: X dives to reach the Research Point quota. Owns the persistent
-## RunState, the trench that changes between dives, and the Reward Draft.
+## RunState, the trench that changes between dives, and the Salvage Press.
 ##
-## BETWEEN -> DIVING -> (surfaced) DRAFT -> BETWEEN, or (blackout) -> BETWEEN,
-## ending in WON once the quota is met or LOST when the dives run out.
+## BETWEEN -> DIVING -> (surfaced with relics) WORKBENCH -> BETWEEN, or (surfaced
+## empty-handed, or blackout) -> BETWEEN, ending in WON once the quota is met or LOST
+## when the dives run out. A blackout never opens the workbench.
 
-enum Phase { BETWEEN, DIVING, DRAFT, WON, LOST }
+enum Phase { BETWEEN, DIVING, WORKBENCH, WON, LOST }
 
 var state := RunState.new()
 var trench: TrenchGraph
 var resolver := TurnResolver.new()
 var deck: GadgetDeck
 var phase: Phase = Phase.BETWEEN
-var draft: Array[RewardCard] = []
+## The Salvage Press while a surfaced backpack waits to be banked or melted.
+var workbench: Workbench = null
+## Points the last surfacing carried (before banking or melting).
 var last_dive_points: int = 0
+var last_banked_points: int = 0
+var last_melted_count: int = 0
 var last_outcome: String = ""
 ## How the trench changed when the last dive ended (null before the first dive ends).
 var last_collapse: CollapsePlan = null
@@ -45,8 +50,9 @@ func begin_dive() -> bool:
 	return true
 
 
-## Settles a finished dive: bank and draft on a safe return, or leave the loot in
-## a Ruin Stack after a blackout. Does nothing while the dive is still running.
+## Settles a finished dive: a safe return opens the Salvage Press for the backpack
+## (or goes straight on when it is empty); a blackout leaves the loot in a Ruin Stack.
+## Does nothing while the dive is still running.
 func end_dive() -> void:
 	if phase != Phase.DIVING or not resolver.is_over():
 		return
@@ -54,12 +60,17 @@ func end_dive() -> void:
 	last_outcome = resolver.outcome()
 	state.starting_belt = []
 	last_collapse = trench.collapse()
+	last_banked_points = 0
+	last_melted_count = 0
 	if resolver.extracted:
 		last_dive_points = resolver.carried_points()
-		state.research_points += last_dive_points
+		var haul: Array[Treasure] = resolver.carried.duplicate()
 		resolver.set_carried([] as Array[Treasure])
-		draft = RewardDraft.offer(last_dive_points, state, deck)
-		phase = Phase.DRAFT
+		if haul.is_empty():
+			phase = _phase_after_dive()
+			return
+		workbench = Workbench.new(haul, state, deck)
+		phase = Phase.WORKBENCH
 		return
 	last_dive_points = 0
 	trench.deposit_ruin_stack(resolver.carried)
@@ -67,12 +78,13 @@ func end_dive() -> void:
 	phase = _phase_after_dive()
 
 
-func choose_reward(index: int) -> bool:
-	if phase != Phase.DRAFT or index < 0 or index >= draft.size():
+## Confirms the Salvage Press once every relic is banked or melted.
+func confirm_workbench() -> bool:
+	if phase != Phase.WORKBENCH or not workbench.confirm():
 		return false
-	if not RewardDraft.apply(draft[index], state):
-		return false
-	draft = []
+	last_banked_points = workbench.banked_points()
+	last_melted_count = workbench.melt_count()
+	workbench = null
 	phase = _phase_after_dive()
 	return true
 

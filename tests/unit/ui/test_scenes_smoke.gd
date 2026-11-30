@@ -64,14 +64,19 @@ func test_every_screen_draws_without_errors():
 	main.session.resolver().extracted = true
 	main.session.finish_dive_if_over()
 	await wait_process_frames(3)
-	assert_true(main.intermission.visible)
-	_click(main.intermission, _centre(UiMetrics.reward_rect(0)))
+	assert_true(main.workbench.visible, "a surfaced backpack opens the press")
+	main.session.melt_relic(0)
+	main.session.bank_relic(1)
+	await wait_process_frames(2)
+	_click(main.workbench, _centre(UiMetrics.bench_tray_rect(1)))
+	await wait_process_frames(2)
+	_click(main.workbench, _centre(UiMetrics.bench_confirm_rect()))
 	await wait_process_frames(2)
 	assert_true(main.game.visible)
 	main.session.resolver().blacked_out = true
 	main.session.finish_dive_if_over()
 	await wait_process_frames(3)
-	assert_true(main.intermission.visible, "a blackout intermission draws without a draft")
+	assert_true(main.intermission.visible, "a blackout intermission draws with CONTINUE")
 	_click(main.intermission, _centre(UiMetrics.continue_rect()))
 	await wait_process_frames(2)
 	assert_true(main.game.visible)
@@ -148,7 +153,7 @@ func test_the_demo_driver_plays_a_run_to_the_result_screen_one_tick_at_a_time():
 
 func test_every_screen_fills_the_canvas_so_the_gui_can_hit_it():
 	var main := await _main()
-	for screen in [main.game, main.intermission, main.result, main.offers]:
+	for screen in [main.game, main.intermission, main.workbench, main.result, main.offers]:
 		assert_eq(screen.size, Vector2(UiMetrics.SIZE), "%s covers the portrait canvas" % screen.get_class())
 
 
@@ -179,10 +184,17 @@ func test_the_intermission_result_and_offer_screens_take_the_clicks_when_they_ar
 	await wait_process_frames(2)
 	assert_eq(_topmost_at(main, _centre(UiMetrics.offer_done_rect())), main.offers)
 	main.session.choose_offer([0] as Array[int])
+	main.session.resolver().set_carried([Treasure.of_dots(1, 2)] as Array[Treasure])
 	main.session.resolver().extracted = true
 	main.session.finish_dive_if_over()
 	await wait_process_frames(2)
-	assert_eq(_topmost_at(main, _centre(UiMetrics.reward_rect(1))), main.intermission)
+	assert_eq(_topmost_at(main, _centre(UiMetrics.bench_bank_rect(0, 1))), main.workbench)
+	main.session.bank_relic(0)
+	main.session.confirm_workbench()
+	main.session.resolver().blacked_out = true
+	main.session.finish_dive_if_over()
+	await wait_process_frames(2)
+	assert_eq(_topmost_at(main, _centre(UiMetrics.continue_rect())), main.intermission)
 
 
 # --- tutorial overlay ---------------------------------------------------------------
@@ -225,9 +237,12 @@ func test_the_tutorial_overlay_draws_and_takes_real_taps_through_every_step():
 func test_the_collapse_animation_runs_on_dive_two_and_finishes():
 	var main := await _tutorial_main()
 	var s: GameSession = main.session
+	s.resolver().set_carried([Treasure.of_dots(1, 3)] as Array[Treasure])
 	s.resolver().extracted = true
 	s.finish_dive_if_over()
-	s.choose_reward(0)
+	s.melt_relic(0)
+	s.pick_melt(0, 0)
+	s.confirm_workbench()
 	await wait_process_frames(3)
 	assert_eq(s.tutorial.prompt().step, TutorialCoach.Step.COLLAPSE)
 	assert_not_null(main.game._collapse_plan, "the screen picked the animation up")
@@ -363,7 +378,7 @@ func test_a_fork_lesson_draws_the_second_dive_after_the_lane_collapse():
 	s.tutorial.skip()
 	s.resolver().extracted = true
 	s.finish_dive_if_over()
-	s.choose_reward(0)
+	BenchHelper.proceed(s)
 	s.choose_offer([0] as Array[int])
 	await wait_process_frames(3)
 	assert_eq(s.run.trench.forks().size(), 0, "the sand-only lane vanished and the fork unwrapped")
@@ -378,7 +393,7 @@ func test_a_normal_dive_after_the_first_opens_with_the_collapse_animation():
 	s.run.state.level = LevelConfig.new(3, 99)
 	s.resolver().extracted = true
 	s.finish_dive_if_over()
-	s.choose_reward(0)
+	BenchHelper.proceed(s)
 	await wait_process_frames(3)
 	assert_eq(s.screen, GameSession.SCREEN_DIVING)
 	assert_not_null(main.game._collapse_plan, "every dive after the first settles the trench in view")
@@ -444,16 +459,40 @@ func test_the_air_warning_draws_in_every_state():
 	assert_eq(s.screen, GameSession.SCREEN_DIVING)
 
 
-func test_the_reward_cards_answer_to_the_rectangles_they_are_drawn_in():
+func test_the_workbench_answers_to_the_rectangles_it_is_drawn_in():
 	var main := await _main()
 	var s: GameSession = main.session
 	s.run.state.level = LevelConfig.new(3, 99)
+	s.resolver().set_carried([Treasure.of_dots(2, 5), Treasure.of_dots(4, 13)] as Array[Treasure])
 	s.resolver().extracted = true
 	s.finish_dive_if_over()
 	await wait_process_frames(30)
-	_click(main.intermission, _centre(UiMetrics.reward_rect(2)))
+	_click(main.workbench, _centre(UiMetrics.bench_bank_rect(0, 2)))
+	await wait_process_frames(2)
+	_click(main.workbench, _centre(UiMetrics.bench_melt_rect(1, 2)))
+	await wait_process_frames(2)
+	_click(main.workbench, _centre(UiMetrics.bench_tray_rect(2)))
+	await wait_process_frames(2)
+	_click(main.workbench, _centre(UiMetrics.bench_confirm_rect()))
 	await wait_process_frames(3)
 	assert_eq(s.screen, GameSession.SCREEN_DIVING)
+	assert_eq(s.run.state.research_points, 5)
+
+
+func test_the_end_screens_draw_and_their_buttons_take_real_clicks():
+	var main := await _main()
+	var s: GameSession = main.session
+	var seed_before := s.seed_value
+	s.run.state.level = LevelConfig.new(1, 99)
+	s.resolver().set_carried([Treasure.of_dots(3, 8)] as Array[Treasure])
+	s.resolver().blacked_out = true
+	s.finish_dive_if_over()
+	await wait_process_frames(30)
+	assert_true(main.result.visible)
+	_click(main.result, _centre(UiMetrics.result_button_rect(0, 2)))
+	await wait_process_frames(3)
+	assert_true(main.game.visible, "RETRY LEVEL starts the same level again")
+	assert_eq(s.seed_value, seed_before)
 
 
 # --- soft-cycle flush ------------------------------------------------------------------------

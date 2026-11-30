@@ -1,7 +1,7 @@
 class_name RewardCard
 extends RefCounted
 
-## One card of the between-dive Reward Draft.
+## One option on a Salvage Press melt tray.
 
 enum Kind { GADGET, SUIT_O2, SUIT_BATTERY, UPGRADE, MODULE }
 
