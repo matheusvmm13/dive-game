@@ -49,7 +49,7 @@ func test_a_generated_dive_can_be_played_end_to_end():
 
 func test_free_levels_get_a_chunk_trench_from_the_session():
 	var session := GameSession.new(5)
-	assert_eq(session.run.trench.length(), TrenchGenerator.LENGTH)
+	assert_eq(session.run.trench.length(), 10, "the first free level is the ten-tile ramp step")
 	assert_eq(session.run.trench.forks().size(), 1)
 
 
@@ -62,3 +62,10 @@ func test_tutorial_lessons_stay_scripted_whatever_the_seed():
 		assert_eq(_signature(first.run.trench), _signature(second.run.trench), "lesson %d" % lesson)
 		assert_eq(first.run.trench.all_tiles().size(), TutorialCampaign.trench(lesson).all_tiles().size())
 		assert_ne(first.run.trench.length(), TrenchGenerator.LENGTH, "lesson %d is not a generated trench" % lesson)
+
+
+func test_the_facade_passes_the_depth_through_and_defaults_to_full():
+	assert_eq(TrenchGenerator.generate(4).length(), 18)
+	for length in [10, 14, 18]:
+		assert_eq(_signature(TrenchGenerator.generate(4, length)), _signature(ChunkAssembler.assemble(4, length)))
+		assert_eq(TrenchGenerator.generate(4, length).length(), length)

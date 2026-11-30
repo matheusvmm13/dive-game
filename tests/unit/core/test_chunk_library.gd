@@ -28,8 +28,8 @@ func _has_hazard(chunk: ChunkTemplate) -> bool:
 	return false
 
 
-func test_the_starter_pool_has_eight_to_ten_hand_authored_chunks():
-	assert_between(ChunkLibrary.all().size(), 8, 10)
+func test_the_pool_has_twelve_hand_authored_chunks():
+	assert_eq(ChunkLibrary.all().size(), 12)
 
 
 func test_every_chunk_is_valid_and_has_a_unique_id_and_a_title():
@@ -45,7 +45,7 @@ func test_every_chunk_is_valid_and_has_a_unique_id_and_a_title():
 
 func test_each_zone_has_chunks_of_exactly_its_picked_height():
 	for chunk in ChunkLibrary.all():
-		assert_eq(chunk.height(), ChunkAssembler.CHUNK_HEIGHTS[chunk.zone], chunk.id)
+		assert_eq(chunk.height(), ChunkAssembler.height_for(chunk.zone, chunk.tag), chunk.id)
 
 
 func test_the_pools_the_assembler_draws_from_are_deep_enough():
@@ -114,3 +114,21 @@ func test_no_chunk_uses_anything_the_locked_rules_do_not_have():
 	for chunk in ChunkLibrary.all():
 		for symbol in _symbols(chunk):
 			assert_true(ChunkTemplate.is_symbol(symbol), "%s uses %s" % [chunk.id, symbol])
+
+
+func test_the_trimmed_deep_chunks_are_four_tall_with_a_vent_and_three_or_four_dot_loot():
+	var lite := ChunkLibrary.pool(ChunkTemplate.Zone.C, ChunkTemplate.TAG_RISK_LITE)
+	assert_gte(lite.size(), 2)
+	for chunk in lite:
+		assert_eq(chunk.height(), 4, chunk.id)
+		assert_true(_symbols(chunk).contains("v"), chunk.id)
+		assert_false(chunk.is_fork(), chunk.id)
+		var rich := _dots(chunk).filter(func(d: int) -> bool: return d >= 3 and d <= 4)
+		assert_gt(rich.size(), 0, chunk.id)
+		for dots in _dots(chunk):
+			assert_lte(dots, 4, "%s has no 5-dot hoard: that stays on the abyss floor" % chunk.id)
+
+
+func test_the_full_deep_pool_is_untouched_by_the_trimmed_chunks():
+	assert_eq(ChunkLibrary.pool(ChunkTemplate.Zone.C, ChunkTemplate.TAG_RISK).size(), 2)
+	assert_eq(ChunkLibrary.pool(ChunkTemplate.Zone.D, ChunkTemplate.TAG_JACKPOT).size(), 2)

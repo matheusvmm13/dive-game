@@ -36,12 +36,12 @@ func test_every_level_uses_two_to_four_dives_and_the_matching_quota():
 	for index in 12:
 		var level := LevelConfig.for_level(index)
 		assert_true(level.dives >= LevelConfig.MIN_DIVES and level.dives <= LevelConfig.MAX_DIVES, "level %d" % index)
-		assert_eq(level.quota, LevelConfig.quota_for_dives(level.dives), "level %d" % index)
+		assert_eq(level.quota, LevelConfig.quota_for_level(level.dives, level.depth), "level %d" % index)
 
 
-func test_the_first_free_level_is_the_friendly_three_dive_one():
+func test_the_first_free_level_is_the_friendly_three_dive_ten_tile_one():
 	var first := LevelConfig.for_level(0)
-	assert_eq([first.dives, first.quota], [3, 32])
+	assert_eq([first.dives, first.quota, first.depth], [3, 27, 10])
 
 
 func test_a_negative_level_index_wraps_instead_of_failing():
@@ -111,3 +111,50 @@ func test_a_dive_starts_with_the_runs_belt():
 	tr.run.starting_belt = ConveyorState.TUTORIAL_ORDER.duplicate()
 	tr.start_dive()
 	assert_eq(tr.conveyor.slot_names(), ConveyorState.TUTORIAL_ORDER)
+
+
+# --- early depth ramp -------------------------------------------------------------------------
+
+func test_free_levels_ramp_the_trench_depth_ten_fourteen_then_eighteen():
+	var depths: Array[int] = []
+	for index in 6:
+		depths.append(LevelConfig.for_level(index).depth)
+	assert_eq(depths, [10, 14, 18, 18, 18, 18] as Array[int])
+	assert_eq(LevelConfig.DEPTH_RAMP, [10, 14, 18] as Array[int])
+
+
+func test_the_depth_follows_the_same_level_index_as_the_dive_cycle_but_does_not_cycle():
+	assert_eq([LevelConfig.for_level(0).dives, LevelConfig.for_level(0).depth], [3, 10])
+	assert_eq([LevelConfig.for_level(1).dives, LevelConfig.for_level(1).depth], [4, 14])
+	assert_eq([LevelConfig.for_level(2).dives, LevelConfig.for_level(2).depth], [2, 18])
+	assert_eq([LevelConfig.for_level(3).dives, LevelConfig.for_level(3).depth], [3, 18], "dive cycle repeats, depth stays full")
+
+
+func test_the_ramp_leaves_the_quota_formula_alone_except_where_the_trench_cannot_pay_it():
+	for index in range(1, 8):
+		var level := LevelConfig.for_level(index)
+		assert_eq(level.quota, 12 * level.dives - 4, "level %d" % index)
+	assert_eq(LevelConfig.for_level(0).quota, 27, "the ten-tile level holds too little loot for 32")
+
+
+func test_the_quota_never_exceeds_the_cap_for_its_depth():
+	assert_eq(LevelConfig.DEPTH_QUOTA_CAP, {10: 27, 14: 44, 18: 74})
+	assert_eq(LevelConfig.quota_for_level(3, 10), 27)
+	assert_eq(LevelConfig.quota_for_level(3, 14), 32, "the cap only bites when the formula asks for more")
+	assert_eq(LevelConfig.quota_for_level(4, 14), 44)
+	assert_eq(LevelConfig.quota_for_level(4, 18), 44)
+	assert_eq(LevelConfig.quota_for_level(4, 10), 27)
+	assert_eq(LevelConfig.quota_for_level(3, 99), 32, "a depth off the ramp is uncapped")
+
+
+func test_the_capped_quota_is_still_a_real_target_not_a_giveaway():
+	assert_gt(LevelConfig.for_level(0).quota, LevelConfig.BEST_MODELED_DIVE, "no level is won on dive 1")
+
+
+func test_a_hand_built_level_defaults_to_the_full_depth():
+	assert_eq(LevelConfig.new(3, 32).depth, ChunkAssembler.LENGTH)
+	assert_eq(LevelConfig.new(3, 32, 10).depth, 10)
+
+
+func test_a_negative_level_index_uses_the_first_ramp_step():
+	assert_eq(LevelConfig.depth_for_level(-3), 10)

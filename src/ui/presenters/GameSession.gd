@@ -44,13 +44,16 @@ func _init(initial_seed: int = 0, store: TutorialProgress = null) -> void:
 
 ## A fresh first free level on `new_seed`.
 func restart(new_seed: int) -> void:
-	_begin_free_level(new_seed, 0)
+	start_free_level(new_seed, 0)
 
 
-func _begin_free_level(new_seed: int, index: int) -> void:
+## Free level number `index` (0 is the first) on `new_seed`: its dive count, quota and
+## trench depth come from the level index.
+func start_free_level(new_seed: int, index: int) -> void:
 	tutorial_level = 0
 	level_index = index
-	_begin(new_seed, TrenchGenerator.generate(new_seed), LevelConfig.for_level(index), [] as Array[String])
+	var level := LevelConfig.for_level(index)
+	_begin(new_seed, TrenchGenerator.generate(new_seed, level.depth), level, [] as Array[String])
 
 
 ## One of the scripted lessons: a hand-placed trench, maybe a short first belt, and
@@ -87,7 +90,7 @@ func new_run() -> void:
 			return
 		restart(seed_value + 1)
 		return
-	_begin_free_level(seed_value + 1, 0 if is_tutorial else level_index + 1)
+	start_free_level(seed_value + 1, 0 if is_tutorial else level_index + 1)
 
 
 ## Text for the result screen's button.

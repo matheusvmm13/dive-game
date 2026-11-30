@@ -16,6 +16,8 @@ const TAG_ENTRY := "entry"
 const TAG_FORK := "fork"
 const TAG_OBSTACLE := "obstacle"
 const TAG_RISK := "risk"
+## The trimmed deep chunk of the 14-tile level: four tall, no hoard.
+const TAG_RISK_LITE := "risk_lite"
 const TAG_JACKPOT := "jackpot"
 
 const SYMBOLS := ".12345cv<>"

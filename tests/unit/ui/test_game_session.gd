@@ -31,7 +31,7 @@ func test_a_session_starts_diving_with_the_first_turns_drain_paid():
 	var s := _session()
 	assert_eq(s.screen, GameSession.SCREEN_DIVING)
 	assert_eq([s.resolver().depth, s.resolver().o2, s.run.state.dive_number], [0, 24, 1])
-	assert_eq([s.level_index, s.run.state.level.dives, s.run.state.level.quota], [0, 3, 32])
+	assert_eq([s.level_index, s.run.state.level.dives, s.run.state.level.quota], [0, 3, 27])
 
 
 func test_the_same_seed_gives_the_same_level_and_trench():
@@ -218,7 +218,7 @@ func test_new_runs_step_through_three_four_and_two_dives():
 	for _i in 3:
 		s.new_run()
 		seen.append([s.level_index, s.run.state.level.dives, s.run.state.level.quota])
-	assert_eq(seen, [[0, 3, 32], [1, 4, 44], [2, 2, 20], [3, 3, 32]])
+	assert_eq(seen, [[0, 3, 27], [1, 4, 44], [2, 2, 20], [3, 3, 32]])
 
 
 func test_restarting_a_seed_goes_back_to_the_first_level():
@@ -229,13 +229,60 @@ func test_restarting_a_seed_goes_back_to_the_first_level():
 	assert_eq([s.level_index, s.run.state.level.dives, s.seed_value], [0, 3, 9])
 
 
-func test_the_seed_only_picks_the_trench_not_the_dive_count():
+func test_the_seed_only_picks_the_trench_contents_not_the_dive_count():
 	var fresh := GameSession.new(6)
 	var later := GameSession.new(5)
 	later.new_run()
 	assert_eq(later.seed_value, 6)
-	assert_eq(_signature(later.run.trench), _signature(fresh.run.trench), "same seed, same trench at any level")
 	assert_ne(later.run.state.level.dives, fresh.run.state.level.dives)
+	assert_eq(_signature(TrenchGenerator.generate(6, 10)), _signature(fresh.run.trench), "the first level is the ten-tile cut of seed 6")
+
+
+func test_free_levels_ramp_the_trench_depth_with_the_level_index():
+	var s := GameSession.new(5)
+	var depths: Array[int] = []
+	for _i in 5:
+		depths.append(s.run.trench.length())
+		s.new_run()
+	assert_eq(depths, [10, 14, 18, 18, 18] as Array[int])
+
+
+func test_the_level_config_and_the_trench_agree_on_the_depth():
+	var s := GameSession.new(5)
+	for _i in 4:
+		assert_eq(s.run.state.level.depth, s.run.trench.length())
+		s.new_run()
+
+
+func test_restarting_returns_to_the_ten_tile_level():
+	var s := GameSession.new(5)
+	s.new_run()
+	s.new_run()
+	s.restart(9)
+	assert_eq(s.run.trench.length(), 10)
+
+
+func test_the_same_seed_keeps_its_top_tiles_as_the_depth_grows():
+	var first := GameSession.new(7)
+	var top := _signature(TrenchGenerator.generate(7, 10))
+	assert_eq(_signature(first.run.trench), top)
+	var deeper := TrenchGenerator.generate(7, 18)
+	var kept: Array[String] = []
+	for placed in deeper.placements():
+		if placed.depth <= 10:
+			kept.append("%d:%d" % [placed.depth, placed.tile.highest_dots()])
+	var base: Array[String] = []
+	for placed in first.run.trench.placements():
+		base.append("%d:%d" % [placed.depth, placed.tile.highest_dots()])
+	assert_eq(kept, base)
+
+
+func test_lessons_stay_scripted_and_off_the_ramp():
+	var s := GameSession.new(5)
+	for lesson in range(1, TutorialCampaign.LEVEL_COUNT + 1):
+		s.start_tutorial(lesson)
+		assert_eq(s.run.trench.all_tiles().size(), TutorialCampaign.trench(lesson).all_tiles().size())
+		assert_eq(s.run.state.level.depth, ChunkAssembler.LENGTH, "a lesson level never reads the ramp")
 
 
 func test_the_first_free_level_after_the_lessons_is_level_zero():
@@ -279,3 +326,11 @@ func test_skipping_the_lessons_also_starts_free_play_at_level_zero():
 	s.finish_dive_if_over()
 	s.new_run()
 	assert_eq([s.tutorial_level, s.level_index, s.run.state.level.dives], [0, 0, 3])
+
+
+func test_a_session_can_start_any_free_level_directly():
+	var s := GameSession.new(1)
+	s.start_free_level(8, 1)
+	assert_eq([s.level_index, s.seed_value, s.run.state.level.dives, s.run.state.level.quota, s.run.trench.length()], [1, 8, 4, 44, 14])
+	s.start_free_level(8, 5)
+	assert_eq([s.level_index, s.run.state.level.dives, s.run.trench.length()], [5, 2, 18])

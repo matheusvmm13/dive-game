@@ -3,7 +3,9 @@ extends SceneTree
 ## Balance sweep: the demo bot plays whole levels with an unreachable quota and four
 ## dives, recording what it banks (and how each dive ends). The cumulative haul after
 ## dive k is what a k-dive level asks for, so the win rate of any quota follows from it.
-## Run: godot --headless -s scripts/balance_sweep.gd -- --seeds=300 [--out=/tmp/sweep.json]
+## `--level=N` plays free level N (its real trench depth, so the ramp is included); the
+## report ends with the win rate at that level's real dive count and quota.
+## Run: godot --headless -s scripts/balance_sweep.gd -- --seeds=300 [--level=0] [--out=/tmp/sweep.json]
 
 const MAX_STEPS := 3000
 
@@ -22,7 +24,8 @@ func _initialize() -> void:
 
 func _play(seed_value: int) -> Dictionary:
 	var session := GameSession.new(seed_value)
-	session.run.state.level = LevelConfig.new(4, 999999)
+	session.start_free_level(seed_value, int(_arg("--level", "0")))
+	session.run.state.level = LevelConfig.new(4, 999999, session.run.trench.length())
 	var bot := DemoBot.new(session)
 	bot.depth_cap_base = int(_arg("--cap-base", str(bot.depth_cap_base)))
 	bot.depth_cap_step = int(_arg("--cap-step", str(bot.depth_cap_step)))
@@ -45,6 +48,19 @@ func _play(seed_value: int) -> Dictionary:
 
 func _report(rows: Array[Dictionary]) -> void:
 	print("seeds: ", rows.size())
+	var level := LevelConfig.for_level(int(_arg("--level", "0")))
+	var level_wins := 0
+	var best_first := 0
+	var hauls: Array[int] = []
+	for row in rows:
+		if row.cumulative.size() >= level.dives:
+			hauls.append(row.cumulative[level.dives - 1])
+			if row.cumulative[level.dives - 1] >= level.quota:
+				level_wins += 1
+		if not row.cumulative.is_empty():
+			best_first = maxi(best_first, row.cumulative[0])
+	hauls.sort()
+	print("level %s: depth %d, %d dives, quota %d: win rate %d%%, haul mean %.1f p10 %d p50 %d p90 %d, best first dive %d" % [_arg("--level", "0"), level.depth, level.dives, level.quota, roundi(100.0 * level_wins / rows.size()), _mean(hauls), _pct(hauls, 0.1), _pct(hauls, 0.5), _pct(hauls, 0.9), best_first])
 	for dive in range(1, 5):
 		var haul: Array[int] = []
 		var blackouts := 0
