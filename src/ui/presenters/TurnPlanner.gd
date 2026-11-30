@@ -127,14 +127,17 @@ func adjust_drop(delta: int) -> void:
 	drop_count = clampi(drop_count + delta, 1, maxi(1, dive.carried.size()))
 
 
+func quick_hook_available() -> bool:
+	if selected_card_id() != ConveyorState.ID_TOW:
+		return false
+	var strength := dive.conveyor.effective_strength(slot, batteries)
+	return ActionCards.quick_hook_available(strength, dive.run.level_of(ConveyorState.ID_TOW))
+
+
 ## None -> grab the treasure underfoot -> gain a battery. Only Power Winch at S >= 4.
 func cycle_quick_hook() -> void:
-	if selected_card_id() != ConveyorState.ID_TOW:
-		return
-	var strength := dive.conveyor.effective_strength(slot, batteries)
-	if not ActionCards.quick_hook_available(strength, dive.run.level_of(ConveyorState.ID_TOW)):
-		return
-	quick_hook = (quick_hook + 1) % 3
+	if quick_hook_available():
+		quick_hook = (quick_hook + 1) % 3
 
 
 # --- gadgets --------------------------------------------------------------------------

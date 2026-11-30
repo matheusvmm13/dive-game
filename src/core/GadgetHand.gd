@@ -57,6 +57,10 @@ func current_offer() -> Array[String]:
 	return _offers[0].options if not _offers.is_empty() else ([] as Array[String])
 
 
+func current_keep_count() -> int:
+	return _offers[0].keep_count if not _offers.is_empty() else 0
+
+
 ## Resolves the oldest offer. A refused choice leaves it open.
 func choose(keep: Array[int], discard_from_hand: Array[int] = []) -> bool:
 	if _offers.is_empty():
