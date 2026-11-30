@@ -272,3 +272,12 @@ func test_an_idle_snap_never_overrides_the_banked_gold():
 	assert_eq(model.snap_flash, 0.0)
 	model = LedgerModel.for_dive(s).with_snap(s.ledger_snap.frame(0.0))
 	assert_eq(model.gold_points(), 6.0)
+
+
+func test_the_warning_clears_exactly_when_the_certain_total_meets_the_quota():
+	var s := _session(1, 27)
+	s.run.state.research_points = 10
+	_carry(s, [Vector3i(5, 17, 1)])
+	assert_false(LedgerModel.for_dive(s).last_dive_warning, "10 + 17 is exactly 27")
+	_carry(s, [Vector3i(5, 16, 1)])
+	assert_true(LedgerModel.for_dive(s).last_dive_warning, "one point short still warns")

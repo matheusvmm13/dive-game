@@ -79,3 +79,15 @@ func test_the_dive_hud_layout_leaves_a_clear_row_for_the_tube():
 	assert_lt(HudPainter.TUBE.end.y, HudPainter.FRAME.position.y, "the tube sits above the oxygen gauge")
 	assert_true(UiMetrics.HUD.encloses(HudPainter.FRAME))
 	assert_gte(HudPainter.TUBE.size.y, 12.0)
+
+
+func test_hatching_runs_right_up_to_the_end_of_its_span():
+	var lines := LedgerPainter.hatch_lines(INNER, 80.0, 130.0, 4.0)
+	var last_start := 0.0
+	var reaches_end := false
+	for line in lines:
+		last_start = maxf(last_start, line[0].x)
+		if absf(line[1].x - 130.0) < 0.001:
+			reaches_end = true
+	assert_gte(last_start, 130.0 - 4.0, "the last stripe starts within one gap of the end")
+	assert_true(reaches_end)
