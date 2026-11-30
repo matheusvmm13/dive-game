@@ -27,7 +27,7 @@ static func paint_tube(ci: CanvasItem, rect: Rect2, model: LedgerModel, time: fl
 	if model.last_dive_warning:
 		var pulse := 0.5 + 0.5 * sin(time * 6.0)
 		var stretch_x := certain_x
-		ci.draw_rect(Rect2(stretch_x, inner.position.y, inner.end.x - stretch_x, inner.size.y), Color(UiKit.WARN.lerp(UiKit.BAD, pulse), 0.14 + 0.26 * pulse))
+		ci.draw_rect(Rect2(stretch_x, inner.position.y, inner.end.x - stretch_x, inner.size.y), Color(UiKit.WARN.lerp(UiKit.BAD, pulse), 0.22 + 0.38 * pulse))
 	for x in tick_positions(inner, model.pace_ticks, model.quota):
 		ci.draw_rect(Rect2(x - 0.5, inner.position.y, 1, inner.size.y), Color(UiKit.BRASS_LIGHT, 0.95))
 		ci.draw_rect(Rect2(x - 1.5, rect.position.y, 3, 2), UiKit.BRASS_LIGHT)

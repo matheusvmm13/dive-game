@@ -137,3 +137,19 @@ func test_a_new_level_resets_the_snap():
 	s.new_run()
 	assert_false(s.ledger_snap.crossed)
 	assert_eq(s.ledger_snap.frame(0.0).points, 0.0)
+
+
+func test_a_frame_is_active_only_while_a_moving_snap_plays():
+	var snap := _snap(6, 19)
+	assert_true(snap.frame(0.0).active)
+	assert_true(snap.frame(0.2).active)
+	assert_false(snap.frame(LedgerSnap.ACTIVE_TIME).active)
+	assert_false(_snap(8, 8).frame(0.0).active, "banking nothing never plays")
+	var reset := LedgerSnap.new()
+	reset.reset(0)
+	assert_false(reset.frame(0.0).active)
+
+
+func test_the_active_time_covers_the_flash_and_the_stamp():
+	assert_gte(LedgerSnap.ACTIVE_TIME, LedgerSnap.FLASH_TIME)
+	assert_gte(LedgerSnap.ACTIVE_TIME, LedgerSnap.SLAM_TIME + LedgerSnap.STAMP_TIME)

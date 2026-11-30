@@ -101,6 +101,7 @@ func _endings() -> void:
 	await _shot("result-quota-met-stamped")
 	await _fresh(2, 40)
 	_session.run.state.research_points = 12
+	_carry([Vector3i(3, 8, 1), Vector3i(2, 5, 0)])
 	_session.resolver().blacked_out = true
 	_session.finish_dive_if_over()
 	await _wait(0.6)
