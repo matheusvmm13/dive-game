@@ -45,3 +45,15 @@ static func rebreather_o2_gain(strength: int) -> int:
 ## turns (play from S, then S-1 other turns), each costing drain_per_turn.
 static func rebreather_cycle_net_o2(slot_strength: int, drain_per_turn: int) -> int:
 	return rebreather_o2_gain(slot_strength) - slot_strength * drain_per_turn
+
+
+## Closed-Circuit Scrubber (Level II): this turn's drain drops by floor(S / 2).
+static func rebreather_drain_reduction(strength: int, level: int) -> int:
+	return floori(strength / 2.0) if level >= RunState.LEVEL_II else 0
+
+
+## Every 2 O2 that would overflow the tank becomes a battery, up to 1 per turn
+## (Level I) or 2 (Level II).
+static func rebreather_overcharge_batteries(excess_o2: int, level: int) -> int:
+	var cap := 2 if level >= RunState.LEVEL_II else 1
+	return mini(floori(excess_o2 / 2.0), cap)

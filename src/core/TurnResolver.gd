@@ -104,6 +104,10 @@ func play_tow_cable(slot_index: int, batteries_spent: int, spaces: int, quick_ho
 	return TowCableCard.play(self, slot_index, batteries_spent, spaces, quick_hook)
 
 
+func play_rebreather(slot_index: int, batteries_spent: int) -> bool:
+	return RebreatherCard.play(self, slot_index, batteries_spent)
+
+
 func play_salvage(slot_index: int, batteries_spent: int, grab: bool, drop: Array[Treasure] = []) -> bool:
 	return SalvageCard.play(self, slot_index, batteries_spent, grab, drop)
 
@@ -138,6 +142,7 @@ func apply_oxygen_drain() -> String:
 	if extracted:
 		return OUTCOME_EXTRACTED
 	var drain := maxi(1, turn_o2_drain() - scrubber_reduction)
+	scrubber_reduction = 0
 	o2 -= drain
 	if o2 <= 0:
 		o2 = 0
