@@ -35,3 +35,13 @@ static func quick_hook_available(strength: int, level: int) -> bool:
 static func salvage_max_tier(strength: int, level: int = 1) -> int:
 	var bonus := 1 if level >= RunState.LEVEL_II else 0
 	return mini(4, strength + bonus)
+
+
+static func rebreather_o2_gain(strength: int) -> int:
+	return strength
+
+
+## Net O2 over one full Rebreather cycle: it returns to the same slot after S
+## turns (play from S, then S-1 other turns), each costing drain_per_turn.
+static func rebreather_cycle_net_o2(slot_strength: int, drain_per_turn: int) -> int:
+	return rebreather_o2_gain(slot_strength) - slot_strength * drain_per_turn

@@ -97,32 +97,15 @@ func trench_end() -> int:
 
 
 func play_propellers(slot_index: int, batteries_spent: int, direction: int, spaces: int) -> bool:
-	if direction != Direction.DOWN and direction != Direction.UP:
-		return false
-	return _play_move_card(ConveyorState.ID_PROPELLERS, slot_index, batteries_spent, direction, spaces)
+	return PropellersCard.play(self, slot_index, batteries_spent, direction, spaces)
 
 
-## `quick_hook` (Power Winch, S >= 4) grabs the treasure underfoot or gains a
-## battery before the ascent.
 func play_tow_cable(slot_index: int, batteries_spent: int, spaces: int, quick_hook: int = ActionCards.QUICK_HOOK_NONE) -> bool:
-	var before_move := Callable()
-	if quick_hook != ActionCards.QUICK_HOOK_NONE:
-		if not _can_play_card(ConveyorState.ID_TOW, slot_index, batteries_spent):
-			return false
-		var strength := conveyor.effective_strength(slot_index, batteries_spent)
-		if not ActionCards.quick_hook_available(strength, run.level_of(ConveyorState.ID_TOW)):
-			return false
-		if quick_hook == ActionCards.QUICK_HOOK_GRAB:
-			var tile := trench.tile_at(depth, lane_choices)
-			var target: Treasure = tile.top_treasure() if tile != null else null
-			if target == null:
-				return false
-			before_move = func(): _pick_up(tile, target)
-		elif quick_hook == ActionCards.QUICK_HOOK_BATTERY:
-			before_move = conveyor.gain_battery
-		else:
-			return false
-	return _play_move_card(ConveyorState.ID_TOW, slot_index, batteries_spent, Direction.UP, spaces, before_move)
+	return TowCableCard.play(self, slot_index, batteries_spent, spaces, quick_hook)
+
+
+func play_salvage(slot_index: int, batteries_spent: int, grab: bool, drop: Array[Treasure] = []) -> bool:
+	return SalvageCard.play(self, slot_index, batteries_spent, grab, drop)
 
 
 ## Phase 3. Applies the terrain feature of the tile the action ended on. The
@@ -131,50 +114,17 @@ func play_tow_cable(slot_index: int, batteries_spent: int, spaces: int, quick_ho
 func resolve_environment() -> void:
 	if extracted:
 		return
-	var tile := trench.tile_at(depth, lane_choices)
+	var tile := current_tile()
 	if tile != null:
 		if tile.has_vent and not tile.vent_dormant:
 			o2 = mini(max_o2(), o2 + VENT_O2_GAIN)
 			next_turn_temp_weight = VENT_TEMP_WEIGHT
 			tile.vent_dormant = true
 		elif tile.has_current() and not _current_is_blocked(tile):
-			_move(tile.current_dir, tile.current_strength)
+			move(tile.current_dir, tile.current_strength)
 	temp_weight = next_turn_temp_weight
 	next_turn_temp_weight = 0
 	_current_immunity = IMMUNE_NONE
-
-
-## Grab the top treasure on the current tile (up to the tier limit) and/or drop
-## carried treasures onto it. Level II may do both as a one-for-one Hot-Swap.
-## Everything is validated before state changes.
-func play_salvage(slot_index: int, batteries_spent: int, grab: bool, drop: Array[Treasure] = []) -> bool:
-	if not _can_play_card(ConveyorState.ID_SALVAGE, slot_index, batteries_spent):
-		return false
-	var tile := trench.tile_at(depth, lane_choices)
-	if tile == null or (not grab and drop.is_empty()):
-		return false
-	var strength := conveyor.effective_strength(slot_index, batteries_spent)
-	var level := run.level_of(ConveyorState.ID_SALVAGE)
-	if grab and not drop.is_empty() and (level < RunState.LEVEL_II or drop.size() != 1):
-		return false
-	var target: Treasure = null
-	if grab:
-		target = tile.top_treasure()
-		if target == null or target.tier > ActionCards.salvage_max_tier(strength, level):
-			return false
-	if not drop.is_empty():
-		if drop.size() > strength or not _carries_all(drop):
-			return false
-		if not grab and not tile.can_accept_drop(drop.size()):
-			return false
-	_commit_card(slot_index, batteries_spent)
-	# Drop first so a swap on a Ruin Stack never empties (and converts) the stack.
-	for treasure in drop:
-		carried.erase(treasure)
-		tile.put(treasure)
-	if grab:
-		_pick_up(tile, target)
-	return true
 
 
 func turn_o2_drain() -> int:
@@ -203,64 +153,38 @@ func resolve_arrival_at_sub() -> String:
 	return OUTCOME_EXTRACTED
 
 
-func rebreather_o2_gain(effective_strength: int) -> int:
-	return effective_strength
+## --- Services for card plays (src/core/cards/) ---
 
 
-func rebreather_cycle_net_o2(slot_s: int, drain_per_turn: int) -> int:
-	# Cycle length = S (play from S, then S-1 other turns to return). Gain = S.
-	return rebreather_o2_gain(slot_s) - (slot_s * drain_per_turn)
+func current_tile() -> TrenchTile:
+	return trench.tile_at(depth, lane_choices)
 
 
-## Validates everything before touching state so an illegal play is a no-op.
-func _play_move_card(card_id: String, slot_index: int, batteries_spent: int, direction: int, spaces: int, before_move: Callable = Callable()) -> bool:
-	if not _can_play_card(card_id, slot_index, batteries_spent):
-		return false
-	var strength := conveyor.effective_strength(slot_index, batteries_spent)
-	if spaces < 0 or spaces > _max_move_spaces(card_id, strength):
-		return false
-	_commit_card(slot_index, batteries_spent)
-	_grant_current_immunity(card_id, strength)
-	if before_move.is_valid():
-		before_move.call()
-	_move(direction, spaces)
-	return true
-
-
-func _grant_current_immunity(card_id: String, strength: int) -> void:
-	var level := run.level_of(card_id)
-	if card_id == ConveyorState.ID_PROPELLERS and ActionCards.propellers_cuts_currents(strength, level):
-		_current_immunity = IMMUNE_ALL
-	elif card_id == ConveyorState.ID_TOW and level >= RunState.LEVEL_II:
-		_current_immunity = IMMUNE_DOWN
-
-
-func _pick_up(tile: TrenchTile, treasure: Treasure) -> void:
-	tile.take(treasure)
-	carried.append(treasure)
-	if run.has_gear(PassiveGear.SALVAGE_MAGNET) and not _magnet_spent:
-		_weightless = treasure
-		_magnet_spent = true
-
-
-func _o2_penalty_of(treasure: Treasure) -> int:
-	if run.has_gear(PassiveGear.PRESSURE_EXOSUIT) and treasure.tier >= 3:
-		return 1
-	return treasure.o2_penalty
-
-
-func _can_play_card(card_id: String, slot_index: int, batteries_spent: int) -> bool:
-	return slot_index >= 1 and slot_index <= conveyor.slots.size() \
+## Effective strength for a play, or -1 when the slot does not hold that card
+## or the battery spend is not allowed.
+func card_strength(card_id: String, slot_index: int, batteries_spent: int) -> int:
+	var playable := slot_index >= 1 and slot_index <= conveyor.slots.size() \
 		and conveyor.slots[slot_index - 1] == card_id \
 		and conveyor.can_spend_batteries(batteries_spent)
+	return conveyor.effective_strength(slot_index, batteries_spent) if playable else -1
 
 
-func _commit_card(slot_index: int, batteries_spent: int) -> void:
+func commit_card(slot_index: int, batteries_spent: int) -> void:
 	conveyor.try_spend_batteries(batteries_spent)
 	conveyor.play_card(slot_index)
 
 
-func _carries_all(items: Array[Treasure]) -> bool:
+## Carried weight as Propellers feels it (Titanium Fins shave one, never below 0).
+func propellers_weight() -> int:
+	var fins := 1 if run.has_gear(PassiveGear.TITANIUM_FINS) else 0
+	return maxi(0, total_weight() - fins)
+
+
+func grant_current_immunity(mode: int) -> void:
+	_current_immunity = mode
+
+
+func carries_all(items: Array[Treasure]) -> bool:
 	var remaining := carried.duplicate()
 	for item in items:
 		var index := remaining.find(item)
@@ -268,6 +192,28 @@ func _carries_all(items: Array[Treasure]) -> bool:
 			return false
 		remaining.remove_at(index)
 	return true
+
+
+func pick_up(tile: TrenchTile, treasure: Treasure) -> void:
+	tile.take(treasure)
+	carried.append(treasure)
+	if run.has_gear(PassiveGear.SALVAGE_MAGNET) and not _magnet_spent:
+		_weightless = treasure
+		_magnet_spent = true
+
+
+## Moves along the route, stopping at the submarine or TrenchEnd. Reaching
+## depth 0 extracts immediately, before any Phase 4 drain.
+func move(direction: int, spaces: int) -> void:
+	depth = clampi(depth + direction * spaces, 0, trench_end())
+	if depth == 0:
+		extracted = true
+
+
+func _o2_penalty_of(treasure: Treasure) -> int:
+	if run.has_gear(PassiveGear.PRESSURE_EXOSUIT) and treasure.tier >= 3:
+		return 1
+	return treasure.o2_penalty
 
 
 func _current_is_blocked(tile: TrenchTile) -> bool:
@@ -279,19 +225,3 @@ func _reset_lane_choices() -> void:
 	lane_choices = []
 	for _i in trench.fork_count():
 		lane_choices.append(ForkBlock.LEFT)
-
-
-func _max_move_spaces(card_id: String, strength: int) -> int:
-	var level := run.level_of(card_id)
-	if card_id == ConveyorState.ID_TOW:
-		return ActionCards.tow_cable_ascend_spaces(strength, level)
-	var fins := 1 if run.has_gear(PassiveGear.TITANIUM_FINS) else 0
-	return ActionCards.propellers_move_spaces(strength, maxi(0, total_weight() - fins), level)
-
-
-## Moves along the route, stopping at the submarine or TrenchEnd. Reaching
-## depth 0 extracts immediately, before any Phase 4 drain.
-func _move(direction: int, spaces: int) -> void:
-	depth = clampi(depth + direction * spaces, 0, trench_end())
-	if depth == 0:
-		extracted = true

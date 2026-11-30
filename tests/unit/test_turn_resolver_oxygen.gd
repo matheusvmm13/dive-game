@@ -47,7 +47,7 @@ func test_rebreather_cycle_net_o2_never_positive_at_min_drain():
 	# GDD: gain = S, cycle length = S, drain ≥ 1/turn → net ≤ 0
 	var tr := _resolver()
 	for slot_s in range(1, 6):
-		assert_eq(tr.rebreather_o2_gain(slot_s), slot_s)
-		var net := tr.rebreather_cycle_net_o2(slot_s, 1)
+		assert_eq(ActionCards.rebreather_o2_gain(slot_s), slot_s)
+		var net := ActionCards.rebreather_cycle_net_o2(slot_s, 1)
 		assert_true(net <= 0, "slot %s cycle must not farm O2" % slot_s)
 		assert_eq(net, 0, "at drain=1, net exactly 0 for slot %s" % slot_s)
