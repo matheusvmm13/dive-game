@@ -262,3 +262,13 @@ func test_the_stamp_alpha_follows_the_slam_and_needs_the_crossing():
 	assert_eq(late.stamp_alpha(), 1.0)
 	var plain := _session(3, 20)
 	assert_eq(LedgerModel.for_dive(plain).with_snap(plain.ledger_snap.frame(2.0)).stamp_alpha(), 0.0)
+
+
+func test_an_idle_snap_never_overrides_the_banked_gold():
+	var s := _session(3, 27)
+	s.run.state.research_points = 6
+	var model := LedgerModel.for_dive(s).with_snap(s.ledger_snap.frame(10.0))
+	assert_eq(model.gold_points(), 6.0, "a fresh level's still snap holds 0 but 6 are banked")
+	assert_eq(model.snap_flash, 0.0)
+	model = LedgerModel.for_dive(s).with_snap(s.ledger_snap.frame(0.0))
+	assert_eq(model.gold_points(), 6.0)

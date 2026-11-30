@@ -44,8 +44,9 @@ func _draw() -> void:
 	UiKit.text(self, Vector2(0, 32 - (1.0 - slam) * 12.0), "SALVAGE PRESS", UiKit.LARGE, Color(UiKit.GOLD, slam), 270.0, HORIZONTAL_ALIGNMENT_CENTER)
 	var ledger := LedgerModel.for_press(session)
 	LedgerPainter.paint_tube(self, Rect2(10, 44, 250, 16), ledger, _time)
-	LedgerPainter.paint_bells(self, ledger, 260.0, 86.0, _time)
-	_quota_line(model)
+	var bells_right := 10.0 + ledger.pips.size() * LedgerPainter.BELL_PITCH
+	LedgerPainter.paint_bells(self, ledger, bells_right, 84.0, _time)
+	_quota_line(model, ledger.pips.size())
 	UiKit.text(self, Vector2(0, 74), "BANK = SCORE    MELT = NEW TOOL", 8, UiKit.INK, 270.0, HORIZONTAL_ALIGNMENT_CENTER)
 	_bank_all(model)
 	var count := model.rows.size()
@@ -61,9 +62,9 @@ func _draw() -> void:
 
 
 ## "NEEDS 13 MORE" or "QUOTA REACHED" under the gauge: the preview in words.
-func _quota_line(model: WorkbenchModel) -> void:
+func _quota_line(model: WorkbenchModel, ledger_pips: int) -> void:
 	var text := "QUOTA REACHED WITH THIS BANK" if model.reaches_quota else "%d MORE RP TO THE QUOTA" % (model.quota - model.projected)
-	UiKit.text(self, Vector2(10, 86), text, 8, UiKit.GOOD if model.reaches_quota else UiKit.DIM)
+	UiKit.text(self, Vector2(10 + ledger_pips * LedgerPainter.BELL_PITCH + 6.0, 86), text, 8, UiKit.GOOD if model.reaches_quota else UiKit.DIM)
 
 
 func _bank_all(model: WorkbenchModel) -> void:

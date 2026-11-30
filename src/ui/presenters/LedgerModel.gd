@@ -98,6 +98,8 @@ static func label_for(banked_points: int, known_points: int, unknown: int, quota
 
 ## Draws this model through a frame of the Confirm slam.
 func with_snap(frame: LedgerSnap.Frame) -> LedgerModel:
+	if not frame.active:
+		return self
 	shown_banked = frame.points
 	snap_flash = frame.flash
 	snap_stamp = frame.stamp

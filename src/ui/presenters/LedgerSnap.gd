@@ -12,6 +12,8 @@ const FLASH_TIME := 0.45
 const SHAKE_TIME := 0.3
 const STAMP_TIME := 0.2
 const SHAKE_PIXELS := 2.0
+## After this long a snap is over and the screen just shows the banked gold.
+const ACTIVE_TIME := maxf(FLASH_TIME, SLAM_TIME + STAMP_TIME)
 
 
 class Frame:
@@ -21,6 +23,8 @@ class Frame:
 	var shake: Vector2
 	## 0 to 1: how far the QUOTA MET stamp has landed.
 	var stamp: float
+	## True while the slam is still playing; an idle frame must not override the gold.
+	var active: bool
 
 
 var from_points: int = 0
@@ -50,6 +54,7 @@ func frame(age: float) -> Frame:
 	result.flash = (1.0 - clampf(age / FLASH_TIME, 0.0, 1.0)) * 0.8 if moving else 0.0
 	result.shake = _shake(age) if moving else Vector2.ZERO
 	result.stamp = clampf((age - SLAM_TIME) / STAMP_TIME, 0.0, 1.0) if crossed else 0.0
+	result.active = moving and age < ACTIVE_TIME
 	return result
 
 
