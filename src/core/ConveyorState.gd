@@ -51,8 +51,12 @@ func effective_strength(slot_index: int, batteries_spent: int) -> int:
 	return slot_index + clampi(batteries_spent, 0, MAX_SPEND_PER_TURN)
 
 
+func can_spend_batteries(amount: int) -> bool:
+	return amount >= 0 and amount <= MAX_SPEND_PER_TURN and amount <= batteries
+
+
 func try_spend_batteries(amount: int) -> bool:
-	if amount < 0 or amount > MAX_SPEND_PER_TURN or amount > batteries:
+	if not can_spend_batteries(amount):
 		return false
 	batteries -= amount
 	return true
