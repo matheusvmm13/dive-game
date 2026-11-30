@@ -10,6 +10,8 @@ func _main() -> Control:
 	var main: Control = load("res://src/ui/Main.tscn").instantiate()
 	add_child_autofree(main)
 	await wait_process_frames(2)
+	main.session.brief.enabled = false
+	main.session.brief.dismiss()
 	main.session.restart(5)
 	await wait_process_frames(2)
 	return main
@@ -153,7 +155,7 @@ func test_the_demo_driver_plays_a_run_to_the_result_screen_one_tick_at_a_time():
 
 func test_every_screen_fills_the_canvas_so_the_gui_can_hit_it():
 	var main := await _main()
-	for screen in [main.game, main.intermission, main.workbench, main.result, main.offers]:
+	for screen in [main.game, main.intermission, main.workbench, main.result, main.offers, main.brief]:
 		assert_eq(screen.size, Vector2(UiMetrics.SIZE), "%s covers the portrait canvas" % screen.get_class())
 
 
@@ -528,3 +530,55 @@ func test_every_flush_state_draws_without_errors():
 	s.resolver().conveyor.batteries = 3
 	await wait_process_frames(2)
 	assert_eq(s.screen, GameSession.SCREEN_DIVING)
+
+
+# --- the level brief ----------------------------------------------------------------------
+
+func _main_with_brief() -> Control:
+	var main: Control = load("res://src/ui/Main.tscn").instantiate()
+	add_child_autofree(main)
+	await wait_process_frames(2)
+	main.session.restart(5)
+	await wait_process_frames(2)
+	return main
+
+
+func test_a_new_level_opens_the_brief_over_the_diving_screen_and_it_takes_the_taps():
+	var main := await _main_with_brief()
+	assert_true(main.session.brief.visible)
+	assert_true(main.brief.visible)
+	assert_eq(_topmost_at(main, _centre(UiMetrics.slot_rect(3))), main.brief, "the slip is on top of the dive controls")
+
+
+func test_a_tap_on_the_brief_slides_it_away_and_the_dive_is_playable():
+	var main := await _main_with_brief()
+	_click(main.brief, Vector2(135, 240))
+	await get_tree().create_timer(LevelBrief.SLIDE_TIME + 0.3).timeout
+	assert_false(main.brief.visible)
+	assert_eq(_topmost_at(main, _centre(UiMetrics.slot_rect(3))), main.game)
+
+
+func test_the_brief_leaves_by_itself_after_about_a_second():
+	var main := await _main_with_brief()
+	await get_tree().create_timer(LevelBrief.READ_TIME + LevelBrief.SLIDE_TIME + 0.4).timeout
+	assert_false(main.session.brief.visible)
+	assert_false(main.brief.visible)
+
+
+func test_the_gauge_slams_when_the_press_banks_and_the_result_stamps_a_win():
+	var main := await _main()
+	var s: GameSession = main.session
+	s.run.state.level = LevelConfig.new(1, 5)
+	s.resolver().set_carried([Treasure.of_dots(3, 8)] as Array[Treasure])
+	s.resolver().extracted = true
+	s.finish_dive_if_over()
+	await wait_process_frames(3)
+	s.bank_relic(0)
+	s.confirm_workbench()
+	await wait_process_frames(3)
+	assert_true(main.result.visible)
+	assert_true(s.ledger_snap.crossed)
+	await get_tree().create_timer(0.2).timeout
+	assert_ne(main.result.position, Vector2.ZERO, "the result screen is shaking")
+	await get_tree().create_timer(LedgerSnap.SHAKE_TIME + 0.2).timeout
+	assert_eq(main.result.position, Vector2.ZERO, "and settles")

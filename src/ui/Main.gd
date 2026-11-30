@@ -14,11 +14,15 @@ var intermission: IntermissionScreen
 var workbench: WorkbenchScreen
 var result: ResultScreen
 var offers: OfferOverlay
+var brief: BriefOverlay
 
 
 func _ready() -> void:
 	var progress := TutorialProgress.new()
 	session = GameSession.new(_seed_from_args(), progress)
+	if _skips_brief():
+		session.brief.enabled = false
+		session.brief.dismiss()
 	var lesson := _tutorial_lesson(progress)
 	if lesson > 0:
 		session.start_tutorial(lesson)
@@ -27,7 +31,8 @@ func _ready() -> void:
 	workbench = WorkbenchScreen.new()
 	result = ResultScreen.new()
 	offers = OfferOverlay.new()
-	for screen in [game, intermission, workbench, result, offers]:
+	brief = BriefOverlay.new()
+	for screen in [game, intermission, workbench, result, offers, brief]:
 		add_child(screen)
 		screen.setup(session)
 	var feedback := Feedback.new()
@@ -39,6 +44,10 @@ func _ready() -> void:
 		var polish := PolishDriver.new()
 		add_child(polish)
 		polish.setup(session, str(_arg("--polish-shots")))
+	if _arg("--ledger-shots") != null:
+		var ledger := LedgerDriver.new()
+		add_child(ledger)
+		ledger.setup(session, str(_arg("--ledger-shots")))
 	if _arg("--salvage-shots") != null:
 		var salvage := SalvageDriver.new()
 		add_child(salvage)
@@ -57,6 +66,14 @@ func _ready() -> void:
 		driver.setup(session, str(_arg("--shots", "")), true)
 
 
+## Demos and screenshot tours skip the level brief (a tour can force one still).
+func _skips_brief() -> bool:
+	for flag in ["--demo", "--shots", "--polish-shots", "--salvage-shots", "--ledger-shots", "--tutorial-shots", "--lessons-shots"]:
+		if _arg(flag) != null:
+			return true
+	return false
+
+
 func _show_screen(screen: int) -> void:
 	game.visible = screen == GameSession.SCREEN_DIVING
 	intermission.visible = screen == GameSession.SCREEN_INTERMISSION
@@ -73,7 +90,7 @@ func _tutorial_lesson(progress: TutorialProgress) -> int:
 		return clampi(int(forced), 1, TutorialCampaign.LEVEL_COUNT)
 	if _arg("--tutorial") != null or _arg("--tutorial-shots") != null or _arg("--lessons-shots") != null:
 		return 1
-	if _arg("--no-tutorial") != null or _arg("--seed") != null or _arg("--demo") != null or _arg("--polish-shots") != null or _arg("--salvage-shots") != null:
+	if _arg("--no-tutorial") != null or _arg("--seed") != null or _arg("--demo") != null or _arg("--polish-shots") != null or _arg("--salvage-shots") != null or _arg("--ledger-shots") != null:
 		return 0
 	return 0 if progress.is_completed() else progress.next_level()
 
