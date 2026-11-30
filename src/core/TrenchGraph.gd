@@ -1,23 +1,40 @@
 class_name TrenchGraph
 extends RefCounted
 
-## Trench layout as an ordered list of segments. Depth is the 1-based index
-## along the route; depth 0 is the submarine and has no tile.
+## Trench layout as an ordered list of segments, each a TrenchTile (single
+## file) or a ForkBlock. Depth is the 1-based index along the route a player
+## takes; depth 0 is the submarine and has no tile. Lane choices are indexed by
+## fork order and default to the left lane.
 
-var segments: Array[TrenchTile] = []
+var segments: Array = []
 
 
 func add_row(tile: TrenchTile) -> void:
 	segments.append(tile)
 
 
-func reactivate_vents() -> void:
-	for tile in segments:
-		tile.vent_dormant = false
+func add_fork(left: Array[TrenchTile], right: Array[TrenchTile]) -> void:
+	segments.append(ForkBlock.new(left, right))
 
 
-func route(_lane_choices: Array[int]) -> Array[TrenchTile]:
-	return segments.duplicate()
+func fork_count() -> int:
+	var count := 0
+	for segment in segments:
+		if segment is ForkBlock:
+			count += 1
+	return count
+
+
+func route(lane_choices: Array[int]) -> Array[TrenchTile]:
+	var tiles: Array[TrenchTile] = []
+	var fork_index := 0
+	for segment in segments:
+		if segment is ForkBlock:
+			tiles.append_array(segment.lane(_lane_for(lane_choices, fork_index)))
+			fork_index += 1
+		else:
+			tiles.append(segment)
+	return tiles
 
 
 func length(lane_choices: Array[int]) -> int:
@@ -29,3 +46,60 @@ func tile_at(depth: int, lane_choices: Array[int]) -> TrenchTile:
 	if depth < 1 or depth > tiles.size():
 		return null
 	return tiles[depth - 1]
+
+
+## Depth of the first row inside the fork, or -1 if there is no such fork.
+func fork_entry_depth(fork_index: int, lane_choices: Array[int]) -> int:
+	var depth := 0
+	var index := 0
+	for segment in segments:
+		if segment is ForkBlock:
+			if index == fork_index:
+				return depth + 1
+			depth += segment.lane(_lane_for(lane_choices, index)).size()
+			index += 1
+		else:
+			depth += 1
+	return -1
+
+
+func reactivate_vents() -> void:
+	for segment in segments:
+		if segment is ForkBlock:
+			for tile in segment.left + segment.right:
+				tile.vent_dormant = false
+		else:
+			segment.vent_dormant = false
+
+
+## Between dives: Empty Sand vanishes lane by lane. A fork with one lane left
+## unwraps into single file; with none left it disappears.
+func collapse() -> void:
+	var next: Array = []
+	for segment in segments:
+		if segment is ForkBlock:
+			var left := _survivors(segment.left)
+			var right := _survivors(segment.right)
+			if left.is_empty() and right.is_empty():
+				continue
+			if left.is_empty():
+				next.append_array(right)
+			elif right.is_empty():
+				next.append_array(left)
+			else:
+				next.append(ForkBlock.new(left, right))
+		elif not segment.vanishes_on_collapse():
+			next.append(segment)
+	segments = next
+
+
+func _lane_for(lane_choices: Array[int], fork_index: int) -> int:
+	return lane_choices[fork_index] if fork_index < lane_choices.size() else ForkBlock.LEFT
+
+
+func _survivors(lane: Array[TrenchTile]) -> Array[TrenchTile]:
+	var kept: Array[TrenchTile] = []
+	for tile in lane:
+		if not tile.vanishes_on_collapse():
+			kept.append(tile)
+	return kept

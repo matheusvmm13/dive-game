@@ -36,6 +36,8 @@ trench-shift/
 ├── src/core/          # Pure GDScript — TDD here first
 ├── src/ui/            # Scenes, input, juice — after core is green
 ├── tests/unit/        # GUT scripts (test_*.gd)
+├── tests/support/     # test-only builders (not collected)
+├── scripts/           # run_tests.sh (strict headless runner)
 ├── addons/gut/        # Vendor GUT after first local install
 └── docs/              # This plan + GDD snapshot
 ```
@@ -62,17 +64,26 @@ trench-shift/
 
 **Impl:** `src/core/ConveyorState.gd`, `src/core/TurnResolver.gd`. **Runner:** Godot **4.7.2** + GUT **9.7.1**.
 
-### Wave B — Movement & environment (Week 1–2)
+### Wave B — Movement & environment (Week 1–2) ✅
 
-| Order | Behavior under test | First assertion idea |
+| Order | Behavior under test | Status |
 | :---: | :--- | :--- |
-| B1 | Propellers L1 `MoveSpaces = max(0, S - W)` | S=5, W=2 → 3 tiles |
-| B2 | Tow Cable ignores weight; ascend `ceil(S/2)` | S=5, W=4 → 3 up |
-| B3 | TrenchEnd clamp; no negative depth | Cannot step past last open tile |
-| B4 | Ocean Current: +1/+2, ignore weight, once/turn, stop at TrenchEnd | Land on ↑1 → depth -1 free |
-| B5 | Thermal Vent +2 O2, +1 TempWeight next turn, then dormant | Second land same dive does nothing |
-| B6 | Mini-Fork: choose lane; independent collapse | Empty Sand vanishes; shortcut / prune rules |
-| B7 | Zero-move Propellers still legal (conveyor shifts) | MoveSpaces 0 → card still to Slot 1 |
+| B1 | Propellers L1 `MoveSpaces = max(0, S - W)` (GDD table, via resolver too) | ✅ |
+| B2 | Tow Cable ignores weight; ascend `ceil(S/2)` | ✅ |
+| B3 | TrenchEnd clamp; no negative depth; reaching Depth 0 extracts | ✅ |
+| B4 | Ocean Current: 1–2 tiles, ignores weight, no chaining, stops at TrenchEnd, extracts at sub | ✅ |
+| B5 | Thermal Vent +2 O2 (cap 25), +1 TempWeight next turn only, then dormant; reactivates next dive | ✅ |
+| B6 | Mini-Fork: lane choice (locked once inside), independent lane collapse, shortcut, unwrap/prune | ✅ |
+| B7 | Zero-move Propellers legal, conveyor still shifts | ✅ (passed on first run: locks existing behavior) |
+
+**Impl:** `ActionCards`, `Direction`, `TrenchTile`, `ForkBlock`, `TrenchGraph`, and movement/Phase 3/lane methods on `TurnResolver`. **Tooling:** `scripts/run_tests.sh` fails on parse errors and ignored scripts (GUT exits 0 on both).
+
+**Rules settled while building Wave B** (GDD was silent or ambiguous):
+- Depth is the 1-based index along the route the player takes, so a collapsed shortcut lane is genuinely shorter.
+- A lane can only be chosen while the player is above the fork's first row; that keeps depth stable above the player.
+- Collapse removes only plain Empty Sand. Tiles carrying a vent (GDD) or a current (interpretation: it is terrain, not Empty Sand) stay.
+- Phase 3 applies the feature of the tile the action ended on; a current push that lands on a vent does not trigger it.
+- Level II card variants are not built yet (they arrive with the Wave C upgrades).
 
 ### Wave C — Economy & 3-dive loop (Week 2)
 

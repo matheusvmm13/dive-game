@@ -23,8 +23,10 @@ You do **not** need Visual Studio, Xcode, or a separate language runtime for GDS
 3. Run tests:
 
 ```bash
-godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests/unit -gexit
+./scripts/run_tests.sh
 ```
+
+The script wraps GUT and also fails on script parse errors or ignored test files (GUT itself exits 0 in those cases).
 
 ## TDD workflow
 
@@ -34,11 +36,11 @@ Short version: write a failing GUT test in `tests/unit/` → implement the small
 
 ## Status
 
-**Wave A complete** (conveyor + O2 math): `ConveyorState.gd`, `TurnResolver.gd`, 10 GUT tests green under Godot **4.7.2** + GUT **9.7.1**.
+**Waves A + B complete** (conveyor, oxygen, movement, currents, vents, mini-forks): 60 GUT tests green under Godot **4.7.2** + GUT **9.7.1**.
 
 ```bash
 export PATH="$HOME/.local/bin:$PATH"   # if godot installed there
-godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests/unit -gexit
+./scripts/run_tests.sh
 ```
 
-Next: **Wave B** (Propellers / Tow movement, Currents, Vents, Mini-Forks).
+Next: **Wave C** (Salvage/Drop, blackout and Ruin Stack, shop, quotas).

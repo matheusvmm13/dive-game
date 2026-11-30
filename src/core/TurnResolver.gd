@@ -30,6 +30,20 @@ var next_turn_temp_weight: int = 0
 
 func set_trench(graph: TrenchGraph) -> void:
 	trench = graph
+	_reset_lane_choices()
+
+
+## Lanes can only change while the player is above the fork's first row, so the
+## route (and therefore depth) above the player never shifts under them.
+func choose_lane(fork_index: int, lane: int) -> bool:
+	if fork_index < 0 or fork_index >= lane_choices.size():
+		return false
+	if lane != ForkBlock.LEFT and lane != ForkBlock.RIGHT:
+		return false
+	if depth >= trench.fork_entry_depth(fork_index, lane_choices):
+		return false
+	lane_choices[fork_index] = lane
+	return true
 
 
 func start_dive() -> void:
@@ -43,6 +57,7 @@ func start_dive() -> void:
 	next_turn_temp_weight = 0
 	conveyor.reset_to_dive_default()
 	trench.reactivate_vents()
+	_reset_lane_choices()
 
 
 func set_carried(items: Array[Dictionary]) -> void:
@@ -138,6 +153,12 @@ func _play_move_card(card_id: String, slot_index: int, batteries_spent: int, dir
 	conveyor.play_card(slot_index)
 	_move(direction, spaces)
 	return true
+
+
+func _reset_lane_choices() -> void:
+	lane_choices = []
+	for _i in trench.fork_count():
+		lane_choices.append(ForkBlock.LEFT)
 
 
 func _max_move_spaces(card_id: String, strength: int) -> int:

@@ -24,5 +24,4 @@ jobs:
           include-templates: false
 
       - name: Run GUT (headless)
-        run: |
-          godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests/unit -gexit
+        run: ./scripts/run_tests.sh

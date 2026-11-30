@@ -12,9 +12,18 @@ var has_vent: bool = false
 ## A vent triggers once per dive; TrenchGraph.reactivate_vents() resets it.
 var vent_dormant: bool = false
 
+## Treasure already taken. Plain empty tiles vanish in the next collapse.
+var empty_sand: bool = false
+
 
 static func plain() -> TrenchTile:
 	return TrenchTile.new()
+
+
+static func empty() -> TrenchTile:
+	var tile := TrenchTile.new()
+	tile.empty_sand = true
+	return tile
 
 
 static func vent() -> TrenchTile:
@@ -32,3 +41,8 @@ static func with_current(direction: int, strength: int) -> TrenchTile:
 
 func has_current() -> bool:
 	return current_dir != 0
+
+
+## Vents never collapse; a current tile is terrain, not Empty Sand.
+func vanishes_on_collapse() -> bool:
+	return empty_sand and not has_vent and not has_current()
