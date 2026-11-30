@@ -9,6 +9,7 @@ var resolver := TurnResolver.new()
 
 
 func _init(trench: TrenchGraph) -> void:
+	resolver.run = state
 	resolver.set_trench(trench)
 
 

@@ -43,8 +43,12 @@ func recycle(slot_index: int, depth: int) -> bool:
 	if depth == 0 or slot_index < 2 or slot_index > slots.size():
 		return false
 	play_card(slot_index)
-	batteries = mini(batteries + 1, MAX_BATTERIES)
+	gain_battery()
 	return true
+
+
+func gain_battery() -> void:
+	batteries = mini(batteries + 1, MAX_BATTERIES)
 
 
 func effective_strength(slot_index: int, batteries_spent: int) -> int:
