@@ -36,7 +36,7 @@ func _draw() -> void:
 		UiKit.text(self, Vector2(0, 44), "Extracted: +%d pts banked" % summary.points_banked, 11, UiKit.GOOD, 270.0, HORIZONTAL_ALIGNMENT_CENTER)
 	else:
 		UiKit.text(self, Vector2(0, 44), "Blackout: %d pts of loot left on the Ruin Stack" % summary.points_lost, 10, UiKit.BAD, 270.0, HORIZONTAL_ALIGNMENT_CENTER)
-	UiKit.text(self, Vector2(0, 62), "★ %d / %d pts" % [state.banked_points, Quota.BRONZE_MIN], 12, UiKit.GOLD, 270.0, HORIZONTAL_ALIGNMENT_CENTER)
+	UiKit.star_label_centred(self, 135.0, 62.0, "%d / %d pts" % [state.banked_points, Quota.BRONZE_MIN], 12, UiKit.GOLD)
 	UiKit.text(self, Vector2(10, 79), "UPGRADES", 9, UiKit.DIM)
 	var rows := ShopModel.upgrades(state)
 	for i in rows.size():
@@ -45,11 +45,11 @@ func _draw() -> void:
 	var gear := ShopModel.gear(state, session.shop_offers)
 	for i in gear.size():
 		_gear_row(gear[i], UiMetrics.shop_gear_rect(i))
-	UiKit.button(self, UiMetrics.shop_next_rect(), "NEXT DIVE ▶", true, true, 12)
+	UiKit.button(self, UiMetrics.shop_next_rect(), "NEXT DIVE >>", true, true, 12)
 
 
 func _upgrade_row(row: ShopModel.UpgradeRow, rect: Rect2) -> void:
-	var label := "%s  →  %s" % [DisplayNames.card(row.card_id), DisplayNames.card_upgrade(row.card_id)]
+	var label := "%s  >  %s" % [DisplayNames.card(row.card_id), DisplayNames.card_upgrade(row.card_id)]
 	UiKit.box(self, rect, Color("#16294A") if row.affordable else Color("#0F1C33"), UiKit.PANEL_EDGE)
 	UiKit.text(self, rect.position + Vector2(6, 16), label, 9, UiKit.INK if row.affordable or row.upgraded else UiKit.DIM)
 	var tag := "LEVEL II" if row.upgraded else ("%d pts" % row.cost if row.cost != -1 else "MAX")

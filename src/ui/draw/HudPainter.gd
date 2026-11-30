@@ -8,7 +8,7 @@ static func paint(ci: CanvasItem, hud: HudModel, bar: O2BarModel, time: float) -
 	UiKit.box(ci, UiMetrics.HUD, UiKit.PANEL)
 	UiKit.text(ci, Vector2(8, 15), hud.depth_label(), 11, UiKit.INK)
 	UiKit.text(ci, Vector2(0, 15), hud.dive_label(), 11, UiKit.DIM, 270.0, HORIZONTAL_ALIGNMENT_CENTER)
-	UiKit.text(ci, Vector2(0, 15), hud.score_label(), 11, UiKit.GOLD, 262.0, HORIZONTAL_ALIGNMENT_RIGHT)
+	UiKit.star_label_right(ci, 262.0, 15.0, hud.score_label(), 11, UiKit.GOLD)
 	_oxygen_bar(ci, hud, bar, time)
 	for i in hud.carried_tiers.size():
 		var rect := UiMetrics.loot_rect(i)
@@ -37,5 +37,5 @@ static func _oxygen_bar(ci: CanvasItem, hud: HudModel, bar: O2BarModel, time: fl
 		ci.draw_rect(frame.grow(1), UiKit.BAD, false, 1.5)
 	var label := hud.o2_label()
 	if bar.current != bar.after:
-		label = "%d → %d O2" % [bar.current, bar.after]
+		label = "%d -> %d O2" % [bar.current, bar.after]
 	UiKit.text_in(ci, frame, label, 9, UiKit.INK)

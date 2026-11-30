@@ -124,7 +124,7 @@ func test_the_mode_button_cycles_the_quick_hook_when_available():
 	TapRouter.tray_tap(s, UiMetrics.BTN_MODE, 0)
 	assert_eq(TapRouter.mode_label(s), "HOOK GRAB")
 	TapRouter.tray_tap(s, UiMetrics.BTN_MODE, 0)
-	assert_eq(TapRouter.mode_label(s), "HOOK ⚡")
+	assert_eq(TapRouter.mode_label(s), "HOOK BATT")
 
 
 func test_tapping_carried_loot_names_a_treasure_for_the_ballast_balloon():

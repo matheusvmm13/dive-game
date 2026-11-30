@@ -24,7 +24,7 @@ static func paint(ci: CanvasItem, session: GameSession, slots: Array[String], of
 		if slot >= 2:
 			_recycle_tab(ci, planner, slot)
 	if planner.has_selection() and not shifting.is_empty():
-		UiKit.text(ci, Vector2(4, UiMetrics.CONVEYOR.position.y + 5), "»".repeat(shifting.size()), 10, UiKit.GOLD)
+		UiKit.text(ci, Vector2(4, UiMetrics.CONVEYOR.position.y + 5), ">".repeat(shifting.size()), 10, UiKit.GOLD)
 
 
 static func _card(ci: CanvasItem, session: GameSession, card_id: String, rect: Rect2, selected: bool, slot: int, will_shift: bool) -> void:
@@ -44,4 +44,4 @@ static func _card(ci: CanvasItem, session: GameSession, card_id: String, rect: R
 
 static func _recycle_tab(ci: CanvasItem, planner: TurnPlanner, slot: int) -> void:
 	var active := planner.recycling and planner.slot == slot
-	UiKit.button(ci, UiMetrics.recycle_tab_rect(slot), "↻ +1⚡", true, active, 8)
+	UiKit.bolt_button(ci, UiMetrics.recycle_tab_rect(slot), "R +1", true, active, 8)

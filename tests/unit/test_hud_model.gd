@@ -16,7 +16,7 @@ func test_the_hud_reads_the_dive_and_run():
 	var hud := HudModel.from(session)
 	assert_eq(hud.depth_label(), "D:14")
 	assert_eq(hud.dive_label(), "DIVE 1/3")
-	assert_eq(hud.score_label(), "★ 24/45")
+	assert_eq(hud.score_label(), "24/45")
 	assert_eq(hud.o2_label(), "18 O2 (-3/t)")
 
 
@@ -26,7 +26,6 @@ func test_batteries_and_gadgets_are_listed_for_the_tray():
 	session.run.state.hand.add(Gadgets.REVERSE_GEAR)
 	var hud := HudModel.from(session)
 	assert_eq(hud.batteries, 3)
-	assert_eq(hud.battery_label(), "⚡⚡⚡○○")
 	assert_eq(hud.gadgets, [Gadgets.REVERSE_GEAR] as Array[String])
 
 

@@ -119,7 +119,7 @@ static func mode_label(session: GameSession) -> String:
 					ActionCards.QUICK_HOOK_GRAB:
 						return "HOOK GRAB"
 					ActionCards.QUICK_HOOK_BATTERY:
-						return "HOOK ⚡"
+						return "HOOK BATT"
 				return "HOOK -"
 	return ""
 

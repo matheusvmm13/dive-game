@@ -49,12 +49,8 @@ func dive_label() -> String:
 
 
 func score_label() -> String:
-	return "★ %d/%d" % [banked, quota]
+	return "%d/%d" % [banked, quota]
 
 
 func o2_label() -> String:
 	return "%d O2 (-%d/t)" % [o2, drain]
-
-
-func battery_label() -> String:
-	return "⚡".repeat(batteries) + "○".repeat(ConveyorState.MAX_BATTERIES - batteries)

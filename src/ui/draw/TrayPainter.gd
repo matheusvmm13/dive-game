@@ -45,4 +45,4 @@ static func _batteries(ci: CanvasItem, hud: HudModel, planner: TurnPlanner) -> v
 		var strength := planner.slot + planner.batteries
 		UiKit.text(ci, Vector2(112, UiMetrics.TRAY.position.y + 36), "S=%d" % strength, 11, UiKit.INK)
 	for spend in [1, 2]:
-		UiKit.button(ci, UiMetrics.battery_button_rect(spend), "+%d⚡" % spend, true, planner.batteries == spend, 9)
+		UiKit.bolt_button(ci, UiMetrics.battery_button_rect(spend), "+%d" % spend, true, planner.batteries == spend, 9)
