@@ -299,3 +299,25 @@ func test_the_preview_matches_the_real_turn_exactly():
 			[preview.depth, preview.o2, preview.outcome, preview.batteries, preview.pushed_by_current],
 			[real.depth, real.o2, real.outcome, real.batteries, real.pushed_by_current])
 		assert_eq(_fingerprint(preview.after), _fingerprint(tr))
+
+
+# --- a three-card belt (tutorial) ----------------------------------------------------
+
+func test_a_belt_shorter_than_five_slots_has_no_slot_five_to_flush():
+	var tr := _turn()
+	tr.conveyor.reset_to_dive_default(ConveyorState.TUTORIAL_ORDER)
+	var before := _fingerprint(tr)
+	for slot in [1, 2, 3]:
+		var report := TurnMachine.execute(tr, TurnAction.flush(slot))
+		assert_false(report.legal, "slot %d" % slot)
+		assert_eq(report.reason, TurnReport.REASON_FLUSH)
+	assert_eq(_fingerprint(tr), before)
+
+
+func test_a_three_card_belt_plays_and_shifts_normally():
+	var tr := _turn()
+	tr.conveyor.reset_to_dive_default(ConveyorState.TUTORIAL_ORDER)
+	var report := TurnMachine.execute(tr, TurnAction.propellers(3, 0, Direction.DOWN, 3))
+	assert_true(report.legal, report.reason)
+	assert_eq(tr.depth, 3)
+	assert_eq(tr.conveyor.slot_names(), [PROPS, REB, SALV])

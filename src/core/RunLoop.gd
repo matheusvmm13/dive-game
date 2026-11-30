@@ -17,6 +17,8 @@ var phase: Phase = Phase.BETWEEN
 var draft: Array[RewardCard] = []
 var last_dive_points: int = 0
 var last_outcome: String = ""
+## How the trench changed when the last dive ended (null before the first dive ends).
+var last_collapse: CollapsePlan = null
 
 
 func _init(graph: TrenchGraph, level: LevelConfig = LevelConfig.new(), seed_value: int = 0) -> void:
@@ -50,7 +52,8 @@ func end_dive() -> void:
 		return
 	state.dive_active = false
 	last_outcome = resolver.outcome()
-	trench.collapse()
+	state.starting_belt = []
+	last_collapse = trench.collapse()
 	if resolver.extracted:
 		last_dive_points = resolver.carried_points()
 		state.research_points += last_dive_points

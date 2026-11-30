@@ -16,13 +16,20 @@ const DEFAULT_ORDER: Array[String] = [
 	ID_TOW, ID_REBREATHER, ID_SALVAGE, ID_SONAR, ID_PROPELLERS,
 ]
 
+## First tutorial dive only: three cards, with Propellers in Slot 3. Normal play
+## always starts from DEFAULT_ORDER.
+const TUTORIAL_ORDER: Array[String] = [ID_REBREATHER, ID_SALVAGE, ID_PROPELLERS]
+
+## Only the card in Slot 5 can be flushed; a shorter belt has nothing to flush.
+const FLUSH_SLOT := 5
+
 var slots: Array[String] = []
 var batteries: int = 0
 var max_batteries: int = BASE_MAX_BATTERIES
 
 
-func reset_to_dive_default() -> void:
-	slots = DEFAULT_ORDER.duplicate()
+func reset_to_dive_default(order: Array[String] = DEFAULT_ORDER) -> void:
+	slots = order.duplicate()
 
 
 func slot_names() -> Array[String]:

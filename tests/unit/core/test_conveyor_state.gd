@@ -84,3 +84,24 @@ func test_clone_is_independent():
 	assert_eq(c.batteries, 2)
 	assert_eq(c.slot_names()[0], ConveyorState.ID_TOW)
 	assert_eq(d.max_batteries, c.max_batteries)
+
+
+func test_a_dive_can_start_with_a_shorter_belt():
+	var c := ConveyorState.new()
+	c.reset_to_dive_default(ConveyorState.TUTORIAL_ORDER)
+	assert_eq(c.slot_names(), [ConveyorState.ID_REBREATHER, ConveyorState.ID_SALVAGE, ConveyorState.ID_PROPELLERS])
+	assert_eq(c.effective_strength(3, 0), 3)
+
+
+func test_a_short_belt_shifts_like_the_full_one():
+	var c := ConveyorState.new()
+	c.reset_to_dive_default(ConveyorState.TUTORIAL_ORDER)
+	assert_eq(c.play_card(3), ConveyorState.ID_PROPELLERS)
+	assert_eq(c.slot_names(), [ConveyorState.ID_PROPELLERS, ConveyorState.ID_REBREATHER, ConveyorState.ID_SALVAGE])
+
+
+func test_the_default_belt_is_still_the_five_card_order():
+	var c := ConveyorState.new()
+	c.reset_to_dive_default()
+	assert_eq(c.slot_names(), ConveyorState.DEFAULT_ORDER)
+	assert_eq(ConveyorState.FLUSH_SLOT, 5)

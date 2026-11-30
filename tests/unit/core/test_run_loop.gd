@@ -187,3 +187,23 @@ func test_gadgets_drawn_during_a_dive_reach_the_hand_through_the_runs_deck():
 	loop.resolver.depth = 3
 	SalvageCard.play_pickup(loop.resolver, 2)
 	assert_eq(loop.state.hand.current_offer().size(), 1)
+
+
+func test_the_collapse_between_dives_is_remembered_for_the_ui():
+	var loop := _loop("..1.>.")
+	assert_null(loop.last_collapse)
+	loop.begin_dive()
+	_surface_with(loop, [] as Array[Treasure])
+	assert_eq(loop.last_collapse.survivors().size(), 2)
+	assert_eq(loop.last_collapse.vanished().size(), 4)
+
+
+func test_a_special_starting_belt_applies_to_the_first_dive_only():
+	var loop := _loop("....1", 3, 99)
+	loop.state.starting_belt = ConveyorState.TUTORIAL_ORDER.duplicate()
+	loop.begin_dive()
+	assert_eq(loop.resolver.conveyor.slots.size(), 3)
+	_surface_with(loop, [] as Array[Treasure])
+	loop.choose_reward(0)
+	loop.begin_dive()
+	assert_eq(loop.resolver.conveyor.slot_names(), ConveyorState.DEFAULT_ORDER)

@@ -59,3 +59,25 @@ func test_clone_is_independent():
 	assert_eq(state.research_points, 9)
 	assert_true(state.has_module(SuitModules.TITANIUM_FINS))
 	assert_true(state.hand.has(Gadgets.REVERSE_GEAR))
+
+
+func test_a_run_uses_the_full_belt_unless_it_starts_with_a_special_one():
+	var run := RunState.new()
+	assert_eq(run.belt_order(), ConveyorState.DEFAULT_ORDER)
+	run.starting_belt = ConveyorState.TUTORIAL_ORDER.duplicate()
+	assert_eq(run.belt_order(), ConveyorState.TUTORIAL_ORDER)
+
+
+func test_the_starting_belt_is_cloned():
+	var run := RunState.new()
+	run.starting_belt = ConveyorState.TUTORIAL_ORDER.duplicate()
+	var copy := run.clone()
+	copy.starting_belt.clear()
+	assert_eq(run.starting_belt.size(), 3)
+
+
+func test_a_dive_starts_with_the_runs_belt():
+	var tr := TurnResolver.new()
+	tr.run.starting_belt = ConveyorState.TUTORIAL_ORDER.duplicate()
+	tr.start_dive()
+	assert_eq(tr.conveyor.slot_names(), ConveyorState.TUTORIAL_ORDER)

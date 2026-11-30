@@ -115,3 +115,27 @@ func test_a_hazard_on_the_bottom_tile_is_kept_and_the_stack_goes_one_tile_deeper
 		assert_eq(g.length(), 3)
 		assert_true(g.tile_at(3).is_ruin_stack)
 		assert_eq(g.tile_at(2), hazard)
+
+
+func test_collapse_reports_where_every_tile_goes():
+	var g := TrenchGraph.new()
+	var kept_a := TrenchTile.mystery(Treasure.of_dots(2, 5))
+	var kept_b := TrenchTile.vent()
+	var gone_a := TrenchTile.sand()
+	var gone_b := TrenchTile.sand()
+	for tile in [gone_a, kept_a, gone_b, kept_b]:
+		g.add(tile)
+	var plan := g.collapse()
+	assert_eq(plan.entries.size(), 4)
+	assert_eq(plan.vanished().size(), 2)
+	var survivors := plan.survivors()
+	assert_eq([survivors[0].tile, survivors[0].from_depth, survivors[0].to_depth], [kept_a, 2, 1])
+	assert_eq([survivors[1].tile, survivors[1].from_depth, survivors[1].to_depth], [kept_b, 4, 2])
+	assert_eq(plan.vanished()[0].tile, gone_a)
+	assert_eq(plan.vanished()[0].from_depth, 1)
+	assert_eq(plan.vanished()[0].to_depth, 0)
+	assert_eq(g.length(), 2)
+
+
+func test_collapsing_an_empty_trench_reports_nothing():
+	assert_eq(TrenchGraph.new().collapse().entries.size(), 0)

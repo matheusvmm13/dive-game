@@ -45,13 +45,20 @@ func tiles_below(depth: int) -> Array[TileAt]:
 	return below
 
 
-## Between dives Empty Sand vanishes and deeper tiles slide up.
-func collapse() -> void:
+## Between dives Empty Sand vanishes and deeper tiles slide up. Returns where each
+## tile went so a view can animate it.
+func collapse() -> CollapsePlan:
+	var plan := CollapsePlan.new()
 	var kept: Array[TrenchTile] = []
-	for tile in tiles:
-		if not tile.vanishes_on_collapse():
+	for index in tiles.size():
+		var tile := tiles[index]
+		if tile.vanishes_on_collapse():
+			plan.entries.append(CollapsePlan.Entry.new(tile, index + 1, 0))
+		else:
 			kept.append(tile)
+			plan.entries.append(CollapsePlan.Entry.new(tile, index + 1, kept.size()))
 	tiles = kept
+	return plan
 
 
 ## Blackout loot lands in a single Abyssal Ruin Stack on the very bottom tile. An

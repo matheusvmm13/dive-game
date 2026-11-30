@@ -19,6 +19,9 @@ var modules: Array[String] = []
 var max_o2_bonus: int = 0
 var battery_slot_bonus: int = 0
 var hand := GadgetHand.new()
+## Belt for the next dive when it is not the full five cards (tutorial); empty for
+## normal play. RunLoop clears it after the first dive.
+var starting_belt: Array[String] = []
 
 
 func max_o2() -> int:
@@ -27,6 +30,10 @@ func max_o2() -> int:
 
 func max_batteries() -> int:
 	return ConveyorState.BASE_MAX_BATTERIES + battery_slot_bonus
+
+
+func belt_order() -> Array[String]:
+	return starting_belt if not starting_belt.is_empty() else ConveyorState.DEFAULT_ORDER
 
 
 func level_of(card_id: String) -> int:
@@ -52,4 +59,5 @@ func clone() -> RunState:
 	copy.max_o2_bonus = max_o2_bonus
 	copy.battery_slot_bonus = battery_slot_bonus
 	copy.hand = hand.clone()
+	copy.starting_belt = starting_belt.duplicate()
 	return copy
