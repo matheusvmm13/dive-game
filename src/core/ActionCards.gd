@@ -91,3 +91,29 @@ static func sonar_nudge_available(strength: int, level: int) -> bool:
 ## Level I reaches down to Depth + 2S; Level II ("Deep-Array Ping") has no limit.
 static func sonar_in_range(tile_depth: int, player_depth: int, strength: int, level: int) -> bool:
 	return level >= RunState.LEVEL_II or tile_depth <= player_depth + 2 * strength
+
+
+## Reach Claw (Level II, S >= 3): grab from an adjacent tile without moving.
+static func salvage_reach_available(strength: int, level: int) -> bool:
+	return level >= RunState.LEVEL_II and strength >= 3
+
+
+## A second item: Level I only at exactly S5 (from the Ruin Stack underfoot),
+## Level II from S5 up.
+static func salvage_second_grab_available(strength: int, level: int) -> bool:
+	if level >= RunState.LEVEL_II:
+		return strength >= 5
+	return strength == 5
+
+
+## Level I at S5 chooses between the second item and the battery.
+static func salvage_battery_bonus(strength: int, level: int, took_second_item: bool) -> int:
+	if level >= RunState.LEVEL_II:
+		return 1 if strength >= 5 else 0
+	if strength == 5:
+		return 0 if took_second_item else 1
+	return 1 if strength >= 6 else 0
+
+
+static func salvage_ignores_drain(strength: int) -> bool:
+	return strength >= 6

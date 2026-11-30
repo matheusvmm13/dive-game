@@ -118,8 +118,8 @@ func play_sonar(slot_index: int, batteries_spent: int, targets: Array[TrenchTile
 	return SonarCard.play(self, slot_index, batteries_spent, targets, nudge_slot)
 
 
-func play_salvage(slot_index: int, batteries_spent: int, grab: bool, drop: Array[Treasure] = []) -> bool:
-	return SalvageCard.play(self, slot_index, batteries_spent, grab, drop)
+func play_salvage(slot_index: int, batteries_spent: int, grab: bool, drop: Array[Treasure] = [], from_tile: TrenchTile = null, second_from: TrenchTile = null) -> bool:
+	return SalvageCard.play(self, slot_index, batteries_spent, grab, drop, from_tile, second_from)
 
 
 ## Phase 3. Applies the terrain feature of the tile the action ended on. The
@@ -153,6 +153,8 @@ func apply_oxygen_drain() -> String:
 		return OUTCOME_EXTRACTED
 	var drain := maxi(1, turn_o2_drain() - scrubber_reduction)
 	scrubber_reduction = 0
+	for treasure in carried:
+		treasure.drain_exempt_this_turn = false
 	o2 -= drain
 	if o2 <= 0:
 		o2 = 0
@@ -173,6 +175,10 @@ func resolve_arrival_at_sub() -> String:
 
 func current_tile() -> TrenchTile:
 	return trench.tile_at(depth, lane_choices)
+
+
+func adjacent_tiles() -> Array[TrenchTile]:
+	return trench.adjacent_tiles(depth, lane_choices)
 
 
 ## Effective strength for a play, or -1 when the slot does not hold that card
@@ -226,6 +232,8 @@ func move(direction: int, spaces: int) -> void:
 
 
 func _o2_penalty_of(treasure: Treasure) -> int:
+	if treasure.drain_exempt_this_turn:
+		return 0
 	if run.has_gear(PassiveGear.PRESSURE_EXOSUIT) and treasure.tier >= 3:
 		return 1
 	return treasure.o2_penalty

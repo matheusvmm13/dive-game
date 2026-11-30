@@ -81,6 +81,28 @@ func all_tiles(lane_choices: Array[int]) -> Array[TileAt]:
 	return found
 
 
+## Tiles one row above or below `depth` on the route, plus the parallel tile in
+## the other lane when `depth` is inside a fork. Depth 0 (the submarine) touches row 1.
+func adjacent_tiles(depth: int, lane_choices: Array[int]) -> Array[TrenchTile]:
+	var tiles := route(lane_choices)
+	var found: Array[TrenchTile] = []
+	if depth - 1 >= 1 and depth - 1 <= tiles.size():
+		found.append(tiles[depth - 2])
+	if depth + 1 >= 1 and depth + 1 <= tiles.size():
+		found.append(tiles[depth])
+	var here := tile_at(depth, lane_choices)
+	if here != null:
+		for segment in segments:
+			if segment is ForkBlock:
+				var index: int = segment.left.find(here)
+				if index != -1 and index < segment.right.size():
+					found.append(segment.right[index])
+				index = segment.right.find(here)
+				if index != -1 and index < segment.left.size():
+					found.append(segment.left[index])
+	return found
+
+
 func length(lane_choices: Array[int]) -> int:
 	return route(lane_choices).size()
 

@@ -25,6 +25,9 @@ var points: int
 var weight: int
 var o2_penalty: int
 
+## Salvage at S >= 6 grabs loot whose drain is ignored for the turn it was taken.
+var drain_exempt_this_turn: bool = false
+
 
 static func of_tier(tier_value: int, point_value: int) -> Treasure:
 	assert(TIER_STATS.has(tier_value))
