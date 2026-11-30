@@ -75,6 +75,10 @@ func _endings() -> void:
 	await _wait(0.9)
 	await _shot("blackout-intermission")
 	_session.continue_from_intermission()
+	for depth in [1, 3, 5, 7]:
+		var emptied := _session.run.trench.tile_at(depth)
+		if emptied != null and emptied.is_mystery():
+			emptied.take(emptied.treasures[0])
 	_session.resolver().set_carried([Treasure.of_dots(2, 5)] as Array[Treasure])
 	_session.resolver().extracted = true
 	_session.finish_dive_if_over()
@@ -84,8 +88,10 @@ func _endings() -> void:
 	await _wait(0.6)
 	await _shot("offer-keep-gadget")
 	_session.choose_offer([0] as Array[int])
+	await _wait(0.35)
+	await _shot("collapse-between-dives-sand-fades")
 	await _wait(0.9)
-	await _shot("collapse-between-dives")
+	await _shot("collapse-between-dives-tiles-slide-up")
 	await _wait(2.0)
 	_session.run.state.level = LevelConfig.new(1, 1)
 	_session.resolver().set_carried([Treasure.of_dots(2, 5)] as Array[Treasure])
