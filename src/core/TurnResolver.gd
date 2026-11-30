@@ -1,11 +1,17 @@
 class_name TurnResolver
 extends RefCounted
 
+## Dive turn helpers for Wave A oxygen rules. Still Node-free RefCounted.
+
 const MAX_O2 := 25
+
+const OUTCOME_OK := "ok"
+const OUTCOME_BLACKOUT := "blackout"
+const OUTCOME_EXTRACTED := "extracted"
 
 var depth: int = 0
 var o2: int = MAX_O2
-var carried: Array = []
+var carried: Array[Dictionary] = []
 var scrubber_reduction: int = 0
 var extracted: bool = false
 var blacked_out: bool = false
@@ -20,7 +26,7 @@ func start_dive() -> void:
 	blacked_out = false
 
 
-func set_carried(items: Array) -> void:
+func set_carried(items: Array[Dictionary]) -> void:
 	carried = items.duplicate(true)
 
 
@@ -33,21 +39,21 @@ func turn_o2_drain() -> int:
 
 func apply_oxygen_drain() -> String:
 	if extracted:
-		return "extracted"
+		return OUTCOME_EXTRACTED
 	var drain := maxi(1, turn_o2_drain() - scrubber_reduction)
 	o2 -= drain
 	if o2 <= 0:
 		o2 = 0
 		blacked_out = true
-		return "blackout"
-	return "ok"
+		return OUTCOME_BLACKOUT
+	return OUTCOME_OK
 
 
 func resolve_arrival_at_sub() -> String:
-	# Immediate extraction check (Phase 2/3) jumps to DIVE_EXTRACT before Phase 4.
+	# Phase 2/3 extract check jumps to DIVE_EXTRACT before Phase 4 drain.
 	depth = 0
 	extracted = true
-	return "extracted"
+	return OUTCOME_EXTRACTED
 
 
 func rebreather_o2_gain(effective_strength: int) -> int:
@@ -55,8 +61,5 @@ func rebreather_o2_gain(effective_strength: int) -> int:
 
 
 func rebreather_cycle_net_o2(slot_s: int, drain_per_turn: int) -> int:
-	# Playing from slot S moves card to slot 1; returning needs S-1 other turns.
-	# Cycle length = S. Gain once = S. Min spend = S * drain_per_turn.
-	var gain := rebreather_o2_gain(slot_s)
-	var spent := slot_s * drain_per_turn
-	return gain - spent
+	# Cycle length = S (play from S, then S-1 other turns to return). Gain = S.
+	return rebreather_o2_gain(slot_s) - (slot_s * drain_per_turn)

@@ -1,39 +1,46 @@
 class_name ConveyorState
 extends RefCounted
 
+## Pure conveyor + battery wallet. Slot indices are 1-based (GDD).
+
 const MAX_BATTERIES := 5
 const MAX_SPEND_PER_TURN := 2
+
+const ID_TOW := "TowCable"
+const ID_REBREATHER := "Rebreather"
+const ID_SALVAGE := "Salvage"
+const ID_SONAR := "Sonar"
+const ID_PROPELLERS := "Propellers"
+
+const DEFAULT_ORDER: Array[String] = [
+	ID_TOW, ID_REBREATHER, ID_SALVAGE, ID_SONAR, ID_PROPELLERS,
+]
 
 var slots: Array[String] = []
 var batteries: int = 0
 
 
 func reset_to_dive_default() -> void:
-	slots = ["TowCable", "Rebreather", "Salvage", "Sonar", "Propellers"] as Array[String]
+	slots = DEFAULT_ORDER.duplicate()
 
 
-func slot_names() -> Array:
+func slot_names() -> Array[String]:
 	return slots.duplicate()
 
 
 func play_card(slot_index: int) -> String:
-	# Slot indices are 1-based per GDD.
 	assert(slot_index >= 1 and slot_index <= slots.size())
 	var idx := slot_index - 1
 	var played: String = slots[idx]
-	var next: Array[String] = [played]
-	for i in range(0, idx):
-		next.append(slots[i])
-	for i in range(idx + 1, slots.size()):
-		next.append(slots[i])
+	var next := slots.duplicate()
+	next.remove_at(idx)
+	next.insert(0, played)
 	slots = next
 	return played
 
 
 func recycle(slot_index: int, depth: int) -> bool:
-	if depth == 0:
-		return false
-	if slot_index < 2 or slot_index > slots.size():
+	if depth == 0 or slot_index < 2 or slot_index > slots.size():
 		return false
 	play_card(slot_index)
 	batteries = mini(batteries + 1, MAX_BATTERIES)
@@ -41,14 +48,11 @@ func recycle(slot_index: int, depth: int) -> bool:
 
 
 func effective_strength(slot_index: int, batteries_spent: int) -> int:
-	var spend := clampi(batteries_spent, 0, MAX_SPEND_PER_TURN)
-	return slot_index + spend
+	return slot_index + clampi(batteries_spent, 0, MAX_SPEND_PER_TURN)
 
 
 func try_spend_batteries(amount: int) -> bool:
-	if amount < 0 or amount > MAX_SPEND_PER_TURN:
-		return false
-	if amount > batteries:
+	if amount < 0 or amount > MAX_SPEND_PER_TURN or amount > batteries:
 		return false
 	batteries -= amount
 	return true
