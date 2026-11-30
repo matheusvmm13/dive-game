@@ -64,7 +64,9 @@ static func _highlights(ci: CanvasItem, planner: TurnPlanner, destinations: Arra
 		var fill := PreviewHighlights.fill(destination.highlight)
 		ci.draw_rect(rect, Color(fill, minf(fill.a + (0.25 if focused else 0.0), 0.9)))
 		if destination.smash_only:
-			UiKit.text_in(ci, rect, "SMASH", 8, UiKit.INK)
+			var plate := Rect2(rect.end.x - 40, rect.position.y + 1, 38, rect.size.y - 2)
+			ci.draw_rect(plate, Color(0, 0, 0, 0.6))
+			UiKit.text_in(ci, plate, "SMASH", 8, UiKit.INK)
 		if destination.highlight == PreviewHighlights.FATAL:
 			ci.draw_line(rect.position + Vector2(4, 3), rect.end - Vector2(4, 3), UiKit.INK, 1.5)
 			ci.draw_line(Vector2(rect.position.x + 4, rect.end.y - 3), Vector2(rect.end.x - 4, rect.position.y + 3), UiKit.INK, 1.5)
