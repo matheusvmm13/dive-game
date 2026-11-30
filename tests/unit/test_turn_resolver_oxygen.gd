@@ -1,23 +1,13 @@
 extends GutTest
 
+const Factory := preload("res://tests/support/trench_factory.gd")
+
 func _resolver() -> TurnResolver:
 	return TurnResolver.new()
 
 
-func _treasure(tier: int, o2_penalty: int, points: int, weight: int = 1) -> Dictionary:
-	return {
-		"tier": tier,
-		"weight": weight,
-		"o2_penalty": o2_penalty,
-		"points": points,
-	}
-
-
-func _carried_tier2_and_3() -> Array[Dictionary]:
-	return [
-		_treasure(2, 1, 8),
-		_treasure(3, 2, 13),
-	] as Array[Dictionary]
+func _carried_tier2_and_3() -> Array[Treasure]:
+	return [Treasure.of_tier(2, 8), Treasure.of_tier(3, 13)] as Array[Treasure]
 
 
 func test_turn_o2_drain_is_one_plus_sum_of_carried_penalties():
@@ -43,10 +33,8 @@ func test_extract_at_depth_0_skips_phase_4_drain():
 	tr.start_dive()
 	tr.depth = 1
 	tr.o2 = 1
-	var haul: Array[Dictionary] = []
-	for _i in 4:
-		haul.append(_treasure(1, 1, 3))
-	haul.append(_treasure(2, 1, 8))
+	var haul: Array[Treasure] = Factory.weighted(4)
+	haul.append(Treasure.of_tier(2, 8))
 	tr.set_carried(haul)
 	assert_eq(tr.turn_o2_drain(), 6)
 	var result := tr.resolve_arrival_at_sub()

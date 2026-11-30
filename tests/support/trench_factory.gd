@@ -18,10 +18,10 @@ static func resolver_on(graph: TrenchGraph, depth: int = 0) -> TurnResolver:
 	return tr
 
 
-static func weighted(count: int) -> Array[Dictionary]:
-	var items: Array[Dictionary] = []
+static func weighted(count: int) -> Array[Treasure]:
+	var items: Array[Treasure] = []
 	for _i in count:
-		items.append({"tier": 1, "weight": 1, "o2_penalty": 1, "points": 3})
+		items.append(Treasure.of_tier(1, 3))
 	return items
 
 

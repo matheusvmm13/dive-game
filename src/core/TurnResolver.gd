@@ -14,7 +14,7 @@ const OUTCOME_EXTRACTED := "extracted"
 
 var depth: int = 0
 var o2: int = MAX_O2
-var carried: Array[Dictionary] = []
+var carried: Array[Treasure] = []
 var scrubber_reduction: int = 0
 var extracted: bool = false
 var blacked_out: bool = false
@@ -60,14 +60,14 @@ func start_dive() -> void:
 	_reset_lane_choices()
 
 
-func set_carried(items: Array[Dictionary]) -> void:
-	carried = items.duplicate(true)
+func set_carried(items: Array[Treasure]) -> void:
+	carried = items.duplicate()
 
 
 func total_weight() -> int:
 	var weight := 0
 	for t in carried:
-		weight += int(t.get("weight", 0))
+		weight += t.weight
 	return weight + temp_weight
 
 
@@ -106,7 +106,7 @@ func resolve_environment() -> void:
 func turn_o2_drain() -> int:
 	var penalty_sum := 0
 	for t in carried:
-		penalty_sum += int(t.get("o2_penalty", 0))
+		penalty_sum += t.o2_penalty
 	return 1 + penalty_sum
 
 

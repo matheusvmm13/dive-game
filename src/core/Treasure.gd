@@ -1,0 +1,36 @@
+class_name Treasure
+extends RefCounted
+
+## A treasure instance. Tier fixes weight and oxygen penalty; points are rolled
+## within the tier's range by the trench generator.
+
+## Per-tier weight and per-turn O2 penalty (GDD §3).
+const TIER_STATS := {
+	1: {"weight": 1, "o2_penalty": 1},
+	2: {"weight": 1, "o2_penalty": 1},
+	3: {"weight": 1, "o2_penalty": 2},
+	4: {"weight": 2, "o2_penalty": 2},
+}
+
+## Inclusive point range per tier (x = min, y = max).
+const POINT_RANGES := {
+	1: Vector2i(2, 5),
+	2: Vector2i(6, 10),
+	3: Vector2i(11, 16),
+	4: Vector2i(18, 26),
+}
+
+var tier: int
+var points: int
+var weight: int
+var o2_penalty: int
+
+
+static func of_tier(tier_value: int, point_value: int) -> Treasure:
+	assert(TIER_STATS.has(tier_value))
+	var treasure := Treasure.new()
+	treasure.tier = tier_value
+	treasure.points = point_value
+	treasure.weight = TIER_STATS[tier_value].weight
+	treasure.o2_penalty = TIER_STATS[tier_value].o2_penalty
+	return treasure
