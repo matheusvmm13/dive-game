@@ -18,11 +18,12 @@ Zero `Node` dependencies. Game rules live here so GUT can unit-test them headles
 | `TurnAction.gd`, `TurnMachine.gd`, `TurnReport.gd` | One turn as data, the step 2-5 machine with `simulate` / `execute`, and its result |
 | `DiveClone.gd` | Independent copy of a dive, used to preview turns |
 | `Gadgets.gd`, `GadgetTarget.gd` | The 8 gadget effects (Common / Rare lists) and what they act on |
-| `GadgetHand.gd`, `GadgetDeck.gd` | 3-gadget hand with keep offers; seeded gadget luck and draft sampling |
+| `GadgetHand.gd`, `GadgetDeck.gd` | 3-gadget hand with keep offers; seeded gadget luck and melt-tray sampling |
 | `LevelConfig.gd` | X dives (2-4, cycling 3, 4, 2 by level index), trench depth (10, 14, then 18) and the quota (`12 x dives - 4`, capped by depth) |
 | `RunState.gd`, `SuitModules.gd` | Research Points, card levels, suit stats, passive modules |
-| `RewardCard.gd`, `RewardDraft.gd` | Between-dive Reward Draft: bands, offers, applying a pick |
-| `RunLoop.gd` | One level: dives, banking, collapse, blackout stack, draft, win / loss |
+| `RewardCard.gd`, `MeltTray.gd` | The options a melted relic offers (3 Commons for 1-2 dots, 3 better for 3-5) and applying a pick |
+| `Workbench.gd` | The Salvage Press: Bank or Melt for every surfaced relic, live point preview, confirm |
+| `RunLoop.gd` | One level: dives, the workbench phase after a safe surface, collapse, blackout stack, win / loss |
 | `TutorialCampaign.gd` | The four scripted teaching levels: trench, config, first belt |
 | `TutorialLevel.gd` | The scripted first level: trench, 3 dives, quota, three-card first belt |
 | `CollapsePlan.gd` | Where each tile went when the trench collapsed (for animation) |

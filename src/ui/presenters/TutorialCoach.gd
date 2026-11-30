@@ -30,7 +30,7 @@ const TEXT := {
 	Step.SONAR: "Sonar reveals the exact point values of hidden relics ahead.",
 	Step.FORK: "The trench splits! Choose the safe fast lane or the risky relic lane.",
 	Step.GADGET: "Gadgets are free single-use tools. Play them anytime without shifting your belt.",
-	Step.WORKBENCH: "BANK a relic to score its points toward the quota. MELT it instead to trade it for a new tool. Choose one for every relic.",
+	Step.WORKBENCH: "BANK scores a relic toward the quota. MELT trades it for a new tool. Choose one for every relic.",
 }
 
 ## Which lessons each scripted level can teach (the gadget lesson is open to all).

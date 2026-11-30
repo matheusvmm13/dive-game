@@ -23,7 +23,7 @@ func _play(seed_value: int, index: int) -> Dictionary:
 	while session.screen != GameSession.SCREEN_RESULT and steps < MAX_STEPS:
 		if bot.step() == DemoBot.STUCK:
 			break
-		if first_dive < 0 and session.last_dive != null:
+		if first_dive < 0 and session.last_dive != null and not session.has_workbench():
 			first_dive = session.run.state.research_points
 		steps += 1
 	return {"won": session.won(), "dives_used": session.run.state.dive_number, "first_dive": maxi(first_dive, 0)}

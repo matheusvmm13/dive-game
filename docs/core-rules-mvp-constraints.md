@@ -14,8 +14,8 @@ Locked 2026-11-30. Sole foundation for design, balancing, UI, and code. Do not a
   4. **Belt Shift:** Used/flushed card slides to Slot 1; cards to its left shift one space right.
   5. **Tile Trigger:** Resolve end-of-turn tile effects (Ocean Current, Thermal Vent, etc.).
 - **Surfacing vs. Blackout:**
-  - **Safe Return:** Reach the submarine with Oxygen > 0 → bank carried treasures as Research Points → between-dive Reward Draft.
-  - **Blackout (0 Oxygen):** Dive ends immediately. Carried treasures drop into a single Abyssal Ruin Stack on the very bottom trench tile for the next dive (no reward draft).
+  - **Safe Return:** Reach the submarine with Oxygen > 0 → the **Salvage Press** (amended 2026-11-30): each carried relic is Banked (its points count toward the quota) or Melted into a new tool; confirm once every relic is assigned.
+  - **Blackout (0 Oxygen):** Dive ends immediately. Carried treasures drop into a single Abyssal Ruin Stack on the very bottom trench tile for the next dive (no Salvage Press). A blackout with dives left continues; a blackout on the last dive ends the run (END RUN screen with RETRY LEVEL / NEW LEVEL).
 
 ## 2. The 5 Action Cards (Level I / Level II at Strength X)
 
@@ -50,7 +50,4 @@ Locked 2026-11-30. Sole foundation for design, balancing, UI, and code. Do not a
 
 - **No shop currency.** Research Points are the sole progression metric.
 - **Treasure Tiers:** 1-Dot 2–3 pts; 2-Dot 4–6; 3-Dot 7–10; 4-Dot 12–15; 5-Dot 18–24. Every carried treasure: −1 Move and −1 O2/turn.
-- **Between-Dive Reward Draft:** On surfacing, offer 1 of 3 Reward Cards scaled to Research Points banked that dive:
-  - 1–7 pts: Common Gadget Card.
-  - 8–15 pts: Rare Gadget Card OR Suit Stat Boost (+3 Max O2 / +1 Battery Slot).
-  - 16+ pts: Permanent Action Card Upgrade (I → II) OR Passive Suit Module.
+- **Salvage Press (replaces the Between-Dive Reward Draft; amended 2026-11-30):** After a safe surface every backpack relic is Banked or Melted. **Bank:** its points count toward the level quota (Research Points). **Melt:** it scores nothing and becomes one pick from a tray of 3: 1–2 dot relic → 3 Common Gadget Cards; 3–5 dot relic → 3 better options (Rare Gadget Cards, +3 Max O2, +1 Battery Slot, a Permanent Action Card Upgrade I → II, or a Passive Suit Module). Confirm when every relic is assigned; reaching the quota after confirm ends the level, running out of dives below it loses. Blackout never opens the Salvage Press.

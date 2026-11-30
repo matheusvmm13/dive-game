@@ -38,7 +38,7 @@ func _play(seed_value: int) -> Dictionary:
 	while session.screen != GameSession.SCREEN_RESULT and steps < MAX_STEPS:
 		if bot.step() == DemoBot.STUCK:
 			break
-		if session.last_dive != null and session.last_dive != last:
+		if session.last_dive != null and session.last_dive != last and not session.has_workbench():
 			last = session.last_dive
 			outcomes.append(last.outcome)
 			cumulative.append(session.run.state.research_points)

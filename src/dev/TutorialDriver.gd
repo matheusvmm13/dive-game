@@ -35,8 +35,11 @@ func _play() -> void:
 	var home: TurnPlanner.Destination = _session.planner.destinations().filter(func(d): return d.is_submarine)[0]
 	_session.tap_destination(home)
 	await _settle(4)
-	await _shot("intermission-reward-draft")
-	_session.choose_reward(0)
+	await _shot("salvage-press-lesson")
+	_session.tutorial.dismiss()
+	_session.melt_relic(0)
+	_session.pick_melt(0, 0)
+	_session.confirm_workbench()
 	await _settle(4)
 	_session.choose_offer([0] as Array[int])
 	await get_tree().create_timer(1.0).timeout

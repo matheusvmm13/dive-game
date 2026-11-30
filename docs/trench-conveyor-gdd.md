@@ -8,8 +8,8 @@ Single-player, turn-based tactical roguelite for mobile portrait (9:16, 270x480 
 
 - A **level** gives the player **X dives (2-4)** to bank a **Target Research Point Quota**.
 - Each dive: **25 Max Oxygen**, **3 Backpack Slots**, a 5-slot Action Conveyor, a trench of face-down tiles.
-- Surface with Oxygen > 0: carried treasure banks as Research Points, then the **Reward Draft**.
-- Blackout (0 Oxygen): the dive ends at once, carried treasure drops into **one Abyssal Ruin Stack on the very bottom tile**, and there is no Reward Draft.
+- Surface with Oxygen > 0: the carried relics go to the **Salvage Press** (Bank for Research Points, or Melt for a new tool). Nothing banks automatically.
+- Blackout (0 Oxygen): the dive ends at once, carried treasure drops into **one Abyssal Ruin Stack on the very bottom tile**, and there is no Salvage Press. A blackout with dives left continues to the next dive; a blackout on the last dive ends the run.
 
 ### Turn sequence
 
@@ -46,19 +46,22 @@ Batteries: **max 3 held** (a Battery Slot boost raises it). Earned by flushing S
 
 - Points by tier: 1-dot 2-3, 2-dot 4-6, 3-dot 7-10, 4-dot 12-15, 5-dot 18-24.
 - Every carried treasure costs -1 movement and -1 Oxygen per turn.
-- **Reward Draft** (one of three cards), by Research Points banked on that dive:
-  - 1-7: Common Gadget Card.
-  - 8-15: Rare Gadget Card **or** Suit Stat Boost (+3 Max O2 / +1 Battery Slot).
-  - 16+: permanent Action Card upgrade (I to II) **or** Passive Suit Module.
+- **Salvage Press** (replaces the Reward Draft; amended 2026-11-30). After a safe surface the backpack's relics go on the workbench. Each relic is **Banked** (its points count toward the level quota) or **Melted**:
+  - Melt a 1-2 dot relic: pick 1 of **3 Common Gadgets**.
+  - Melt a 3-5 dot relic: pick 1 of **3 better options**: Rare Gadgets, +3 Max O2, +1 Battery Slot, a Level II flip of a card still at I, or a Passive Suit Module. At least one of the three is a lasting option when any is left; options already owned or already picked for another relic on the same bench are not offered.
+  - Confirm is allowed once every relic is assigned (and every melt has a pick). Only banked relics add Research Points; a melted relic scores nothing.
+  - An empty backpack skips the press. A blackout never opens it.
 
 ## 5. Presentation
 
-Portrait 9:16 at 270x480, integer-scaled. One loop, readable at a glance: **pick a slot, preview, confirm, the belt slides, oxygen drains, you move or smash, loot, surface or black out, the trench collapses, the Reward Draft.**
+Portrait 9:16 at 270x480, integer-scaled. One loop, readable at a glance: **pick a slot, preview, confirm, the belt slides, oxygen drains, you move or smash, loot, surface or black out, the trench collapses; after a safe return, the Salvage Press.**
 
 - **Preview, then commit.** Selecting a card highlights the reachable tiles from the same `TurnMachine.simulate()` the real turn uses (cyan: 6+ O2 left, amber: 1-5, red: blackout). For Propellers and Tow Cable, the first tap on a tile **previews** it (ringed, with a chip strip such as `DEPTH 0>3`, `O2 24>23`, `RELIC +1`, `BATTERY +1`); a second tap on the same tile, or **CONFIRM**, commits. **CONFIRM** and the red **X** (cancel) sit on the conveyor rail over Slots 1-2, in the thumb zone, so they never cover the trench's bottom rows. Tapping empty water or another card also drops a preview.
 - **Conveyor.** Each card shows its name, a drawn icon and its power (its slot) as the big number. The selected card lifts, and the cards that will slide right show the strength they grow into (`3>4`). Tabs hang over Slots 3-5: `CYCLE` on 3 and 4 and `+1 BAT` on 5 (the only flush that earns a battery). Used cards slide to Slot 1 with an eased animation; a card that unlocks clicks in from the right.
 - **Tiles name themselves, twice over.** Every tile has a badge well on its left holding a silhouette that is distinct in shape and in colour (so colour is never the only cue): **sand** a tan dune, **Brittle Coral** pink branches, **Ocean Current** blue chevrons pointing the way it pushes (a second chevron and a deeper blue for the teaching level's strong current), **Thermal Vent** an orange cone with a rising puff, **Ruin Stack** a gold chest. **Mystery relics** take a shape and colour per Dot Level, with a Roman numeral cartouche and one pip per dot: I mint circle, II yellow diamond, III orange triangle, IV magenta square, V red star. The numeral and pips are the same face-up or face-down; Sonar only changes the caption (`HIDDEN RELIC` becomes `RELIC 8 PTS`). Captions stay (`CORAL +1 MOVE`, `VENT +2 O2`, `CURRENT`, `RUIN STACK x3 37 PTS`), and fork lanes use the short form. The mapping is the scene-free `TileBadges` presenter; `BadgePainter` only draws what it returns.
 - **HUD.** Depth, dive and Research Points on the first row (caps label, sans-serif figure); the oxygen gauge as one cell per breath in a brass-framed glass (the previewed drain flashes); then the 3-slot backpack (a Ruin Stack is one gold slot with `xN`), the next turn's drain (`-2 O2/TURN`) and the battery tokens.
+- **Salvage Press screen.** One parchment row per relic: its tier badge (shape, colour, Roman numeral), its points and **BANK** / **MELT** brass buttons (green when chosen). The Research Point gauge up top shows banked points plus what the current Banks would add against the quota, with a line saying how far from (or that you reach) the quota. Melting a relic opens its three-option tray under the rows (a gold "better tray" title for 3-5 dots); tap an option to assign it, tap a melted relic's row to look at its tray again. CONFIRM stays dim until every relic is assigned and a status line says what is left. The first lesson shows one prompt: BANK scores a relic toward the quota, MELT trades it for a new tool.
+- **Blackout screens.** A blackout with dives left shows `BLACKOUT!`, how many relics and points dropped in the Ruin Stack, the quota gauge, the dive pips and one **CONTINUE >>** button. A blackout on the last dive, or a quota missed after a safe surface, is an end-of-run screen: `BLACKOUT` or `QUOTA FAILED`, a short haul summary (dives used, points banked, relics melted, points lost) and **RETRY LEVEL** (same seed and depth) above **NEW LEVEL >>**. A lost lesson keeps its single `RETRY LESSON >>`; a win shows `QUOTA MET` with one button.
 - **O2 warning.** With a relic in the pack and half the oxygen gone the gauge frame pulses amber, the banner says `LOW O2 - HEAD HOME` and the submarine pulses (the same half-way mark the tutorial teaches). When the next drain would take every last breath: red `BLACKOUT NEXT TURN`.
 - **Feedback.** Floating `O2 -1` / `+1 RELIC` numbers after each turn, the collapse animation opening every dive after the first, a title slam on `SURFACED!` / `BLACKOUT!`, cards rising into the Reward Draft one by one. Three ambient motions only: light shafts and kelp sway, marine snow, the rippling surface.
 - **Look.** Atmospheric water: a depth gradient, light shafts that fade with depth, parallax rock and kelp down both edges. The instruments are **weathered brass and parchment**: the HUD, gadget tray and conveyor are dark brass plates with a bright rim and rivets, gauges and slots are brass-rimmed glass wells, the five action cards and the tutorial and hazard panels are aged parchment with ink text, and buttons are brass (green when active). Type is **Silkscreen** (8 px grid, small caps labels), **Press Start 2P** (titles) and, for every figure that has to be read quickly (depth, dive, RP, O2, card power, battery spend, preview chips), **Atkinson Hyperlegible Bold** with tabular digits so a counting gauge does not jitter. All are SIL Open Font License. The pixel faces are drawn unsmoothed at exact pixel sizes; the sans face is greyscale-smoothed at 9-20 px. Every text and background pair the UI draws is listed in `UiKit.TEXT_PAIRS` and held to WCAG AA (4.5:1) by test, and the tier colours read against the numeral ink at 3:1. All icons are drawn shapes (no emoji or star glyphs), so the Web export is safe. Oxygen is "O2" everywhere in the UI.
@@ -89,7 +92,7 @@ After lesson 1 (section 5b) the first launch continues through three more script
 | :---: | :--- | :--- | :--- | :--- |
 | 2 Sonar | Four-card belt: Rebreather, Salvage, Propellers, **Sonar in Slot 4** (it clicks onto the belt). Dive 2 onward: full five-card belt | Level start | Sonar Slot 4 and the nearest 2-dot tile ahead (screen dimmed; only Sonar accepts taps) | "Sonar reveals the exact point values of hidden relics ahead." |
 | 3 Fork | Full belt. Right below the submarine the trench splits: a short **safe fast lane** (two Empty Sand) and a longer **risky relic lane** (2-, 2-, 3-dot relics) | Standing on the tile right before the split (the submarine, at dive start) | Both lanes pulse (no dimming, no lock) | "The trench splits! Choose the safe fast lane or the risky relic lane." |
-| any | - | The first gadget gained (a Reward Draft pick or a Salvage draw) | Gadget tray (dimmed) | "Gadgets are free single-use tools. Play them anytime without shifting your belt." |
+| any | - | The first gadget gained (a melt pick or a Salvage draw) | Gadget tray (dimmed) | "Gadgets are free single-use tools. Play them anytime without shifting your belt." |
 | 4 Hazards | Full belt; Brittle Coral at depth 3, a **strength-2** Ocean Current at depth 6 | Tooltips, no prompts | Tile outline plus a panel under the trench | Coral: "Brittle Coral: Costs +1 Movement to smash through, clearing the path permanently." (Propellers selected with coral in reach). Current: "Ocean Current: Pushes you 1-2 tiles in the arrow's direction at turn end." (a move onto a current is previewed or hovered) |
 
 ### Mini-forks (teaching extension)
@@ -113,20 +116,22 @@ The locked rules are silent on these. They are implemented as stated here and ar
 | Area | Call made |
 | :--- | :--- |
 | Level numbers | Set by the balance pass (section 6c) and the depth ramp (6d): quota `12 x dives - 4` (20 / 32 / 44) except 27 on the ten-tile level, dive count by level index in the cycle 3, 4, 2, trench depth 10 / 14 / 18. No longer placeholders, but still tunable constants in `LevelConfig` |
-| Early win | Reaching the quota ends the level immediately after that dive's Reward Draft, even with dives left. Running out of dives below quota loses |
+| Early win | Reaching the quota ends the level as soon as the Salvage Press is confirmed, even with dives left. Running out of dives below quota loses |
 | Special treasures | "Battery from special treasures" is named in the rules but no such treasure exists yet; batteries come from flushing, gadgets and Level II Sonar |
 | Tutorial belt and level | The 3-card first belt, the 8-tile trench, quota 8 and 3 dives are tutorial-only placeholders; the five prompts are quoted from the tutorial brief |
 | Sonar prompt wording | Fixed in the polish pass: the lesson-2 prompt now says what the locked rules give (`Sonar reveals the exact point values of hidden relics ahead.`) instead of claiming gadget draws. Hazard tooltip "1-2 tiles" stays: lesson 4 is the only place a strength-2 current exists |
-| Turbo Fin | Not added. The first-gadget lesson fires for whichever gadget is gained first (a Common one from the Reward Draft, in practice) |
+| Turbo Fin | Not added. The first-gadget lesson fires for whichever gadget is gained first (a Common one from a melt, in practice) |
 | Fork scope | Forks exist in the core and UI but only the scripted lessons use them; generated trenches are unchanged |
 | Current strength | Strength 2 exists only in lesson 4; normal play pushes 1 as locked |
 | Lesson numbers | Lessons 2-4: 3 dives each, quotas 12 / 14 / 10, trenches as above; scripted placeholders, not part of the balance pass |
 | Tutorial gating | Steps 1 and 3 lock input to the spotlighted action (not in the brief); tapping a prompt or SKIP releases it |
 | Multi-level campaign | Not built. A finished level offers a new level on the next seed |
-| Reward Draft at 0 points | Treated as the lowest band (Common Gadget) |
-| Reward Draft pool | Cards in an offer are distinct. 16+ never offers an upgrade or module already owned; a maxed build falls back to Rare Gadgets |
+| Melt tray pool | Three distinct options. The better tray (3-5 dots) is the same for 3, 4 and 5 dots; the rules give no further split. A maxed build still gets O2 and Battery boosts and Rare Gadgets |
+| Press choices | Banking and melting are changeable until CONFIRM. The same flip or module cannot be picked for two relics. A tray is made once per relic, so toggling Bank and Melt does not reroll it |
+| Bank All | A convenience button that banks every relic with no choice yet; it also covers rows beyond the 14 the screen fits |
+| Press and the bot | The demo bot banks the biggest relics until its Research Points are on pace for the dive (all of the quota on the last) and melts the surplus |
 | Gadget catalogue | The eight earlier gadgets are kept (Conveyor Clutch, Reverse Gear, Ballast Balloon, Hydro-Anchor, Thermal Siphon, Spare O2 Canister, Magnetic Grapple, Emergency Overclock). Common: Spare O2 Canister, Reverse Gear, Emergency Overclock, Thermal Siphon. Rare: the other four |
-| Gadget limits | Hand of 3 and at most 1 gadget per turn are kept from the earlier design (not in the locked rules). A gadget reward or Salvage draw is a "keep 1" offer, so a full hand can swap |
+| Gadget limits | Hand of 3 and at most 1 gadget per turn are kept from the earlier design (not in the locked rules). A melt pick or Salvage draw is a "keep 1" offer, so a full hand can swap |
 | Passive Suit Modules | Placeholders: Titanium Fins (-1 Propellers weight), Capacitor Harness (start dives with 2 Batteries), Salvage Magnet (first pickup each dive is weightless) |
 | "Ahead" for Sonar | Deeper than the diver |
 | Tow Cable cost | Charged per tile actually moved (a coral smash costs a pull point but no Oxygen); Level II rounds up. A pull may never take the last Oxygen |

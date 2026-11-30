@@ -2,7 +2,7 @@
 
 Single-player turn-based push-your-luck roguelike (Godot **4.7.2**). Working title; project codename **No Oxigen Included**.
 
-Rules are locked in [`docs/core-rules-mvp-constraints.md`](docs/core-rules-mvp-constraints.md): no AI opponents, no shop currency (Research Points only). Core loop = a level of X dives (2-4) against a quota, 25 O2 and a 3-slot backpack per dive, oxygen drained at the start of every turn, a 5-slot action conveyor with a soft-cycle flush (Slot 5 earns a battery), batteries (max 3), Ocean Currents, Brittle Coral, Thermal Vents, the Abyssal Ruin Stack, and a Reward Draft after each safe return.
+Rules are locked in [`docs/core-rules-mvp-constraints.md`](docs/core-rules-mvp-constraints.md): no AI opponents, no shop currency (Research Points only). Core loop = a level of X dives (2-4) against a quota, 25 O2 and a 3-slot backpack per dive, oxygen drained at the start of every turn, a 5-slot action conveyor with a soft-cycle flush (Slot 5 earns a battery), batteries (max 3), Ocean Currents, Brittle Coral, Thermal Vents, the Abyssal Ruin Stack, and the Salvage Press after each safe return (Bank a relic for Research Points or Melt it for a gadget or boost).
 
 ## Do I need to download Godot?
 
@@ -75,7 +75,7 @@ godot --path . res://src/ui/Main.tscn -- --tutorial-level=3       # jump to one 
 godot --path . res://src/ui/Main.tscn -- --no-tutorial            # a normal level (so do --seed=N and --demo)
 godot --path . res://src/ui/Main.tscn -- --tutorial-shots=DIR     # lesson 1's five beats, one screenshot each
 godot --path . res://src/ui/Main.tscn -- --lessons-shots=DIR      # lessons 2-4, one screenshot per beat
-godot --path . res://src/ui/Main.tscn -- --polish-shots=DIR       # a normal level: every tile kind, preview/confirm, warnings, draft, result
+godot --path . res://src/ui/Main.tscn -- --polish-shots=DIR       # a normal level: every tile kind, preview/confirm, warnings, Salvage Press, result
 ```
 
 ## Layout

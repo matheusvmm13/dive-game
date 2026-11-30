@@ -39,6 +39,10 @@ func _ready() -> void:
 		var polish := PolishDriver.new()
 		add_child(polish)
 		polish.setup(session, str(_arg("--polish-shots")))
+	if _arg("--salvage-shots") != null:
+		var salvage := SalvageDriver.new()
+		add_child(salvage)
+		salvage.setup(session, str(_arg("--salvage-shots")))
 	if _arg("--lessons-shots") != null:
 		var lessons := LessonsDriver.new()
 		add_child(lessons)
@@ -69,7 +73,7 @@ func _tutorial_lesson(progress: TutorialProgress) -> int:
 		return clampi(int(forced), 1, TutorialCampaign.LEVEL_COUNT)
 	if _arg("--tutorial") != null or _arg("--tutorial-shots") != null or _arg("--lessons-shots") != null:
 		return 1
-	if _arg("--no-tutorial") != null or _arg("--seed") != null or _arg("--demo") != null or _arg("--polish-shots") != null:
+	if _arg("--no-tutorial") != null or _arg("--seed") != null or _arg("--demo") != null or _arg("--polish-shots") != null or _arg("--salvage-shots") != null:
 		return 0
 	return 0 if progress.is_completed() else progress.next_level()
 

@@ -7,6 +7,8 @@ extends Node
 var _session: GameSession
 var _dir: String
 var _count: int = 0
+## Prefix file names with the running shot number (off when the names are fixed).
+var _numbered: bool = true
 
 
 func _prepare(game: GameSession, shots_dir: String) -> void:
@@ -37,4 +39,4 @@ func _shot(label: String) -> void:
 		return
 	image.resize(540, 960, Image.INTERPOLATE_NEAREST)
 	_count += 1
-	image.save_png("%s/%02d-%s.png" % [_dir, _count, label])
+	image.save_png("%s/%02d-%s.png" % [_dir, _count, label] if _numbered else "%s/%s.png" % [_dir, label])

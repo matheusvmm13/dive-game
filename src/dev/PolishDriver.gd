@@ -3,7 +3,7 @@ extends ShotDriver
 
 ## Dev tool: stages the moments a playtester cares about in a normal level (every
 ## tile kind on screen, selecting, previewing, confirming, the belt slide, the air
-## warnings, flush and gadgets, blackout, the draft, the result) and saves a screenshot
+## warnings, flush and gadgets, blackout, the Salvage Press, the result) and saves a screenshot
 ## of each. Start with: godot res://src/ui/Main.tscn -- --polish-shots=/some/dir
 
 
@@ -106,8 +106,10 @@ func _endings() -> void:
 	_session.resolver().extracted = true
 	_session.finish_dive_if_over()
 	await _wait(1.0)
-	await _shot("surfaced-reward-draft")
-	_session.choose_reward(0)
+	await _shot("surfaced-salvage-press")
+	_session.melt_relic(0)
+	_session.pick_melt(0, 0)
+	_session.confirm_workbench()
 	await _wait(0.6)
 	await _shot("offer-keep-gadget")
 	_session.choose_offer([0] as Array[int])
@@ -120,6 +122,7 @@ func _endings() -> void:
 	_session.resolver().set_carried([Treasure.of_dots(2, 5)] as Array[Treasure])
 	_session.resolver().extracted = true
 	_session.finish_dive_if_over()
-	_session.choose_reward(0)
+	_session.bank_undecided()
+	_session.confirm_workbench()
 	await _wait(1.0)
 	await _shot("result-quota-met")
