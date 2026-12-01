@@ -84,24 +84,20 @@ static func _card(ci: CanvasItem, session: GameSession, card_id: String, rect: R
 	var level := session.run.state.level_of(card_id)
 	var accent: Color = PackPalette.CARD_ACCENTS[card_id]
 	if selected:
-		ci.draw_rect(rect.grow(3), Color(PackPalette.FOAM, 0.35))
-	ci.draw_rect(rect.grow(1), PackPalette.ABYSS)
+		ci.draw_rect(rect.grow(3), Color(PackPalette.FOAM, 0.3))
+	ci.draw_rect(rect.grow(1), PackPalette.ROCK_DARK)
 	ci.draw_rect(rect, PackPalette.DEEP)
-	ci.draw_rect(Rect2(rect.position + Vector2(1, 1), Vector2(rect.size.x - 2, 1)), Color(PackPalette.SHINE, 0.35))
-	ci.draw_rect(rect, PackPalette.GOLD if level >= RunState.LEVEL_II else (PackPalette.FOAM if selected else accent), false, 1.0)
-	var header := Rect2(rect.position + Vector2(1, 1), Vector2(rect.size.x - 2, 12))
-	ci.draw_rect(header, band_colour(card_id))
-	UiKit.text_in(ci, header, DisplayNames.card_label(card_id), 8, PackPalette.WHITE)
-	var art := Rect2(rect.position + Vector2(3, 15), Vector2(rect.size.x - 6, 38))
+	ci.draw_rect(rect, PackPalette.WHITE if selected else PackPalette.WATER, false, 1.0)
+	ci.draw_rect(Rect2(rect.position + Vector2(1, 1), Vector2(rect.size.x - 2, 4)), band_colour(card_id).lerp(accent, 0.5))
+	var art := Rect2(rect.position + Vector2(3, 7), Vector2(rect.size.x - 6, 46))
 	ci.draw_rect(art, PackPalette.ABYSS)
-	ci.draw_rect(art, Color(accent, 0.6), false, 1.0)
 	CardArt.paint(ci, card_id, art, accent.lightened(0.3), time, selected)
 	if keycaps:
 		ChromeKit.keycap(ci, Rect2(art.position + Vector2(2, 2), Vector2(11, 11)), "%d" % slot)
 	var strength := slot + (session.planner.batteries if selected else 0)
 	UiKit.number_outlined(ci, Vector2(rect.position.x + (rect.size.x - UiKit.number_width("%d" % strength, 22)) / 2.0, rect.position.y + 76.0), "%d" % strength, 22, PackPalette.WHITE, PackPalette.ABYSS)
 	if level >= RunState.LEVEL_II:
-		var tag := Rect2(rect.end.x - 15, rect.position.y + 2, 13, 10)
+		var tag := Rect2(art.end.x - 14, art.position.y + 2, 12, 10)
 		ci.draw_rect(tag, PackPalette.GOLD)
 		UiKit.number_in(ci, tag, "II", 8, PackPalette.ABYSS)
 	if grows_to > 0:
@@ -112,13 +108,24 @@ static func _card(ci: CanvasItem, session: GameSession, card_id: String, rect: R
 		UiKit.number(ci, Vector2(chip.end.x - 17, chip.end.y - 1), "%d" % grows_to, 8, PackPalette.GOLD)
 
 
-## One flush tab: gold for the Slot 5 battery flush, blue for the 3 and 4 cycles.
+## One flush tab, as a glyph: a gold bolt for the Slot 5 battery flush, a looping arrow for
+## the Slot 3 and 4 cycles.
 static func _flush_tab(ci: CanvasItem, planner: TurnPlanner, conveyor: ConveyorState, slot: int) -> void:
 	var rect := UiMetrics.flush_tab_rect(slot)
 	var active := planner.flushing and planner.slot == slot
 	var battery := ConveyorState.earns_battery(slot)
 	ChromeKit.button(ci, rect, true, active)
-	ci.draw_rect(rect, PackPalette.GOLD if battery else PackPalette.ACCENT, false, 1.0)
-	UiKit.text_in(ci, rect, FlushLabels.for_slot(slot), 8, PackPalette.GOLD if battery and not active else PackPalette.WHITE)
+	ci.draw_rect(rect, PackPalette.GOLD if battery else PackPalette.WATER, false, 1.0)
+	if battery:
+		UiKit.bolt(ci, rect.get_center(), 7.0, PackPalette.GOLD_HOT)
+	else:
+		_cycle_glyph(ci, rect.get_center(), PackPalette.WHITE)
 	if FlushLabels.battery_wasted(slot, conveyor):
 		ci.draw_line(rect.position + Vector2(2, rect.size.y - 2), rect.end - Vector2(2, 2), Color(PackPalette.DANGER, 0.9), 1.0)
+
+
+## A three-quarter ring with an arrowhead: the belt cycling.
+static func _cycle_glyph(ci: CanvasItem, centre: Vector2, colour: Color) -> void:
+	ci.draw_arc(centre, 5.0, -PI * 0.15, PI * 1.55, 14, colour, 2.0)
+	var tip := centre + Vector2(cos(-PI * 0.15), sin(-PI * 0.15)) * 5.0
+	ci.draw_colored_polygon(PackedVector2Array([tip + Vector2(-3, -3), tip + Vector2(3, -3), tip + Vector2(2, 3)]), colour)

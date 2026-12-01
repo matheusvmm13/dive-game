@@ -40,8 +40,7 @@ static func paint_buttons(ci: CanvasItem, session: GameSession, time: float) -> 
 		var rect := UiMetrics.confirm_rect()
 		ChromeKit.button(ci, rect, true, true)
 		ci.draw_rect(rect.grow(-1), Color(PackPalette.KELP_LIGHT, pulse * 0.55))
-		_check(ci, Vector2(rect.position.x + 11.0, rect.get_center().y))
-		UiKit.text_in(ci, Rect2(rect.position + Vector2(16, 0), rect.size - Vector2(16, 0)), "CONFIRM", 8, PackPalette.WHITE)
+		_check(ci, rect.get_center())
 	if planner.has_selection():
 		var cancel := UiMetrics.cancel_rect()
 		ChromeKit.button(ci, cancel, true, false)
@@ -50,7 +49,7 @@ static func paint_buttons(ci: CanvasItem, session: GameSession, time: float) -> 
 
 
 static func _check(ci: CanvasItem, centre: Vector2) -> void:
-	ci.draw_polyline(PackedVector2Array([centre + Vector2(-4, 0), centre + Vector2(-1, 3), centre + Vector2(4, -3)]), PackPalette.WHITE, 2.0)
+	ci.draw_polyline(PackedVector2Array([centre + Vector2(-6, 0), centre + Vector2(-2, 4), centre + Vector2(6, -4)]), PackPalette.WHITE, 2.0)
 
 
 static func _chips(ci: CanvasItem, strip: Rect2, chips: Array[PreviewSummary.Chip]) -> void:

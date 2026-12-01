@@ -93,6 +93,6 @@ godot --path . res://src/ui/StageShell.tscn -- --stage-shots=DIR        # the wh
 - **Pixel art (Luis Zuno, @ansimuz):** three of his packs, all free to use, modify and redistribute (credit appreciated, not required):
   - *Underwater Diving* (public domain; `public-license.txt`): the diver, bubbles, cave background and midground, tileset and props. Its music is **not** used.
   - *Super Grotto Escape* (CC0; `public-license.pdf`): the purple crystal caverns and broken temple layers for the deep water, the carved blue temple stone on ruin stack plates, and the pick sparkle and big blast FX. Its music is **not** used.
-  - *Underwater Fantasy* (CC0; `public-license.pdf`): the seabed (statue, kelp and rocks) on the trench floor.
+  - *Underwater Fantasy* (CC0; `public-license.pdf`): the seabed (statue, kelp and rocks) on the trench floor and its rippled sand layer as the sand tile texture.
   - Found at [pixelgameart.org](http://www.pixelgameart.org) / [ansimuz.itch.io](https://ansimuz.itch.io/). Only the PNGs the game loads are tracked as imports; the rest of each pack is source material.
 - **Fonts:** Silkscreen, Press Start 2P and Atkinson Hyperlegible, all SIL Open Font License (see `assets/fonts/`).

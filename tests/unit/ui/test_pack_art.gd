@@ -235,3 +235,43 @@ func test_a_missing_second_pack_leaves_the_first_working():
 	assert_false(PackArt.has("grotto_back"))
 	assert_false(PackArt.has("seabed"))
 	PackArt.root = saved_root
+
+
+# --- recolouring and cropping for tile textures ---------------------------------------------
+
+func _gradient() -> Image:
+	var image := Image.create(4, 1, false, Image.FORMAT_RGBA8)
+	for x in 4:
+		var v := x / 3.0
+		image.set_pixel(x, 0, Color(v, v, v, 1.0))
+	return image
+
+
+func test_recolour_maps_dark_to_light_onto_the_ramp_and_keeps_alpha():
+	var ramp: Array[Color] = [Color.RED, Color.GREEN, Color.BLUE]
+	var source := _gradient()
+	source.set_pixel(1, 0, Color(0.5, 0.5, 0.5, 0.5))
+	var result := PackArt.recolour(source, ramp)
+	assert_eq(result.get_pixel(0, 0), Color.RED)
+	assert_eq(result.get_pixel(3, 0), Color.BLUE)
+	assert_almost_eq(result.get_pixel(1, 0).a, 0.5, 0.01, "alpha survives the swap")
+	assert_eq(result.get_pixel(1, 0).to_html(false), "00ff00")
+
+
+func test_recolour_leaves_clear_pixels_clear_and_does_not_touch_the_source():
+	var source := Image.create(2, 1, false, Image.FORMAT_RGBA8)
+	source.set_pixel(0, 0, Color(0.2, 0.2, 0.2, 1.0))
+	var before := source.get_pixel(0, 0)
+	var ramp: Array[Color] = [Color.RED]
+	var result := PackArt.recolour(source, ramp)
+	assert_eq(result.get_pixel(1, 0).a, 0.0)
+	assert_eq(source.get_pixel(0, 0), before)
+	assert_eq(PackArt.recolour(source, [] as Array[Color]).get_pixel(0, 0), before)
+
+
+func test_crop_returns_a_region_of_a_sheet_and_null_outside_or_missing():
+	var crop := PackArt.crop("tiles", Rect2i(0, 0, 16, 16))
+	assert_not_null(crop)
+	assert_eq(crop.get_size(), Vector2i(16, 16))
+	assert_null(PackArt.crop("tiles", Rect2i(470, 0, 16, 16)), "partly outside the sheet")
+	assert_null(PackArt.crop("kraken", Rect2i(0, 0, 4, 4)))

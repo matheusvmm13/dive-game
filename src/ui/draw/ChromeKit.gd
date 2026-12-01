@@ -5,13 +5,9 @@ extends RefCounted
 ## recessed wells, a glass tube, chunky pixel buttons and keycaps. The brass UiKit stays
 ## for the screens between dives; the diving screen is pack-tinted and high-contrast.
 
-const RAIL_ALPHA := 0.78
-
-
-## A rail or plate over the water: dark and translucent so the parallax shows through,
-## with a one-pixel lit edge on the side that faces the well (`lit_right` for the left rail).
+## A rail beside the well: flat abyss, with a one-pixel lit edge on the side that faces the well (`lit_right` for the left rail).
 static func rail(ci: CanvasItem, rect: Rect2, lit_right: bool) -> void:
-	ci.draw_rect(rect, Color(PackPalette.ABYSS, RAIL_ALPHA))
+	ci.draw_rect(rect, PackPalette.ABYSS)
 	var edge_x := rect.end.x - 1.0 if lit_right else rect.position.x
 	ci.draw_rect(Rect2(edge_x, rect.position.y, 1, rect.size.y), PackPalette.WATER)
 	var shade_x := rect.end.x - 2.0 if lit_right else rect.position.x + 1.0

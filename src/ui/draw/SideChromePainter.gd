@@ -73,7 +73,9 @@ static func _backpack(ci: CanvasItem, hud: HudModel) -> void:
 		ChromeKit.well(ci, rect)
 		if i < hud.bubbles.size():
 			var bubble := hud.bubbles[i]
-			UiKit.gem(ci, rect.get_center(), 6.5, UiKit.DOT_COLOURS[bubble.dots])
+			UiKit.gem(ci, rect.get_center() + Vector2(0, -2), 5.5, PackPalette.GOLD)
+			for dot in bubble.dots:
+				ci.draw_rect(Rect2(rect.position.x + 3.0 + dot * 4.0, rect.end.y - 5.0, 2, 2), PackPalette.WHITE)
 			if bubble.is_stack:
 				ci.draw_rect(rect, PackPalette.GOLD, false, 1.0)
 				UiKit.number_outlined(ci, Vector2(rect.end.x - 8.0, rect.end.y - 3.0), "%d" % bubble.count, 8, PackPalette.WHITE, PackPalette.ABYSS)

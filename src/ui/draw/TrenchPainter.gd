@@ -22,7 +22,6 @@ static func paint(ci: CanvasItem, session: GameSession, hud: HudModel, first_row
 					ci.draw_rect(rect.grow(1), Color(background, 0.5))
 	else:
 		_collapsing(ci, collapse, first_row, background, time)
-	AtmospherePainter.spotlight(ci, UiMetrics.STAGE, _diver_centre(first_row, diver_row), diver_row)
 	_highlights(ci, session.planner, destinations, first_row, time)
 	_diver(ci, hud, first_row, diver_row, time, pose)
 
@@ -48,8 +47,7 @@ static func _pillars(ci: CanvasItem, cells: Array[TrenchLayout.Cell], first_row:
 		var left := UiMetrics.tile_rect(row, first_row, TrenchLayout.LEFT)
 		var right := UiMetrics.tile_rect(row, first_row, TrenchLayout.RIGHT)
 		var pillar := Rect2(left.end.x, left.position.y, right.position.x - left.end.x, left.size.y)
-		ci.draw_rect(pillar, PackPalette.ROCK)
-		TilePainter._grain(ci, pillar, "tiles", 2, 2, 0.6)
+		ci.draw_texture(TileTextures.texture(TileTextures.Kind.WALL, row), pillar.position)
 		ci.draw_rect(pillar, PackPalette.ROCK_DARK, false, 1.0)
 
 
@@ -73,17 +71,17 @@ static func _highlights(ci: CanvasItem, planner: TurnPlanner, destinations: Arra
 		var rect := UiMetrics.tile_rect(destination.row, first_row, destination.column)
 		var focused := planner.is_focus(destination)
 		var fill := PreviewHighlights.fill(destination.highlight)
-		ci.draw_rect(rect, Color(fill, minf(fill.a + (0.25 if focused else 0.0), 0.9)))
+		ci.draw_rect(rect, Color(fill, minf(fill.a * 0.55 + (0.2 if focused else 0.0), 0.8)))
+		ci.draw_rect(rect, Color(fill, 0.9), false, 1.0)
 		if destination.smash_only:
-			var plate := Rect2(rect.end.x - 40, rect.position.y + 1, 38, rect.size.y - 2)
-			ci.draw_rect(plate, Color(0, 0, 0, 0.6))
-			UiKit.text_in(ci, plate, "SMASH", 8, UiKit.INK)
+			var width := UiKit.number_width("+1", 10)
+			UiKit.number_outlined(ci, Vector2(rect.end.x - width - 4.0, rect.get_center().y + 3.6), "+1", 10, PackPalette.GOLD_HOT, PackPalette.ABYSS)
 		if destination.highlight == PreviewHighlights.FATAL:
-			ci.draw_line(rect.position + Vector2(4, 3), rect.end - Vector2(4, 3), UiKit.INK, 1.5)
-			ci.draw_line(Vector2(rect.position.x + 4, rect.end.y - 3), Vector2(rect.end.x - 4, rect.position.y + 3), UiKit.INK, 1.5)
+			ci.draw_line(rect.position + Vector2(4, 3), rect.end - Vector2(4, 3), PackPalette.WHITE, 1.5)
+			ci.draw_line(Vector2(rect.position.x + 4, rect.end.y - 3), Vector2(rect.end.x - 4, rect.position.y + 3), PackPalette.WHITE, 1.5)
 		if focused:
 			ci.draw_rect(rect.grow(1), Color(1, 1, 1, 0.7 + 0.3 * pulse), false, 2.0)
-			UiKit.chevron(ci, Vector2(rect.position.x - 7, rect.get_center().y), 3.0, false, UiKit.INK)
+			UiKit.chevron(ci, Vector2(rect.position.x - 7, rect.get_center().y), 3.0, false, PackPalette.WHITE)
 			if destination.report.pushed_by_current != 0:
 				_ghost_arrow(ci, rect, UiMetrics.tile_rect(destination.report.after.trench.row_of(destination.report.depth), first_row, destination.column))
 
@@ -106,13 +104,8 @@ static func _diver(ci: CanvasItem, hud: HudModel, first_row: int, diver_row: flo
 	var y := UiMetrics.TRENCH.position.y + (diver_row - first_row) * UiMetrics.ROW_HEIGHT + UiMetrics.ROW_HEIGHT / 2.0
 	var x := UiMetrics.DIVER_X
 	var bob := sin(time * 3.0) * 1.0
-	ci.draw_colored_polygon(PackedVector2Array([Vector2(x + 3, y - 5 + bob), Vector2(x + 26, y - 9 + bob), Vector2(x + 26, y + 3 + bob)]), Color(1, 0.95, 0.7, 0.1))
 	for i in hud.bubbles.size():
 		var loot := Vector2(x + 10 + i * 6, y - 8 + sin(time * 2.0 + i) * 2.0)
 		ci.draw_line(Vector2(x, y + bob), loot, Color(1, 1, 1, 0.25), 1.0)
-		UiKit.gem(ci, loot, 2.6, UiKit.DOT_COLOURS[hud.bubbles[i].dots])
+		UiKit.gem(ci, loot, 2.6, PackPalette.GOLD)
 	PackArt.draw_diver(ci, Vector2(x + 4.0, y + bob), pose, time)
-
-
-static func _diver_centre(first_row: int, diver_row: float) -> Vector2:
-	return Vector2(UiMetrics.DIVER_X, UiMetrics.TRENCH.position.y + (diver_row - first_row) * UiMetrics.ROW_HEIGHT + UiMetrics.ROW_HEIGHT / 2.0)

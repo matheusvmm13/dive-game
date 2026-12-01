@@ -33,6 +33,7 @@ const SHEETS := {
 	"grotto_tiles": [GROTTO + "Environment/Layers/tileset.png", Vector2i.ZERO],
 	"pick_feedback": [GROTTO + "Fx/Spritesheets/pick-feedback.png", Vector2i(16, 24)],
 	"big_explosion": [GROTTO + "Fx/Spritesheets/big-explosion.png", Vector2i(64, 64)],
+	"sand": ["sprites/fantasy/Assets/PNG/layers/sand.png", Vector2i.ZERO],
 	"seabed": ["sprites/fantasy/Assets/PNG/layers/foregound-merged.png", Vector2i.ZERO],
 }
 
@@ -73,6 +74,32 @@ static func names() -> Array[String]:
 
 
 # --- pure image helpers (tested on synthetic images) ----------------------------------
+
+## `image` with every opaque pixel swapped for a step of `ramp` (dark to light) by how bright
+## it is within the image: the pack's own shading and texture, in another palette. Alpha stays.
+static func recolour(image: Image, ramp: Array[Color]) -> Image:
+	var result := image.duplicate() as Image
+	if ramp.is_empty():
+		return result
+	var low := 1.0
+	var high := 0.0
+	for y in image.get_height():
+		for x in image.get_width():
+			var pixel := image.get_pixel(x, y)
+			if pixel.a > 0.0:
+				low = minf(low, pixel.get_luminance())
+				high = maxf(high, pixel.get_luminance())
+	var span := maxf(high - low, 0.0001)
+	for y in image.get_height():
+		for x in image.get_width():
+			var pixel := image.get_pixel(x, y)
+			if pixel.a <= 0.0:
+				continue
+			var step := mini(int((pixel.get_luminance() - low) / span * ramp.size()), ramp.size() - 1)
+			var swapped := ramp[step]
+			swapped.a = pixel.a
+			result.set_pixel(x, y, swapped)
+	return result
 
 ## Cuts `image` into `cell`-sized frames, left to right then top to bottom; a ragged
 ## edge that does not fill a whole cell is ignored.
@@ -125,6 +152,19 @@ static func frame(name: String, index: int) -> Texture2D:
 	if strip.is_empty():
 		return null
 	return strip[posmod(index, strip.size())]
+
+
+## The decoded sheet image (tile art is cut and recoloured from it), or null if missing.
+static func image(name: String) -> Image:
+	return _image(name)
+
+
+## `region` of a sheet as its own image; empty when the sheet is missing or the region is outside it.
+static func crop(name: String, region: Rect2i) -> Image:
+	var sheet := _image(name)
+	if sheet == null or not Rect2i(Vector2i.ZERO, sheet.get_size()).encloses(region):
+		return null
+	return sheet.get_region(region)
 
 
 ## A whole-image sheet (background, midground, tiles, props), or null.

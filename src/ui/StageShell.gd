@@ -1,7 +1,7 @@
 class_name StageShell
 extends Control
 
-## The outer stage: a full-window abyssal backdrop (BackdropPainter) and the 270x480 game
+## The outer stage: a flat full-window abyssal backdrop (BackdropPainter) and the 270x480 game
 ## running in a SubViewport that is scaled (nearest, whole pixels where it can) into a
 ## centred 9:16 play column. There are no side panels: the meters live inside the column
 ## (GameScreen's side chrome), so the same screen plays on a phone, a laptop and an itch.io
@@ -50,15 +50,11 @@ func _ready() -> void:
 		stills.setup(self, str(options.arg("--stage-shots")))
 
 
-func _process(_delta: float) -> void:
-	queue_redraw()
-
-
 func _draw() -> void:
 	if layout == null:
 		draw_rect(Rect2(Vector2.ZERO, size), BACKDROP)
 		return
-	BackdropPainter.paint(self, layout.backdrop, layout.scale, _depth_row())
+	BackdropPainter.paint(self, layout.backdrop)
 
 
 func _on_resized() -> void:
@@ -73,8 +69,3 @@ func relayout(window: Vector2) -> void:
 	container.scale = Vector2.ONE * layout.scale
 	container.position = layout.playfield.position
 	queue_redraw()
-
-
-func _depth_row() -> float:
-	var game: GameScreen = main.game if main != null else null
-	return game.diver_row if game != null else 0.0
