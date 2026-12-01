@@ -38,16 +38,18 @@ var _last_step: int = TutorialCoach.Step.NONE
 
 func _ready() -> void:
 	var options := launch_options if launch_options != null else LaunchOptions.from_os()
-	if not options.is_automated() and progress_path != "":
+	var preview := _preview_path(options)
+	if not options.is_automated() and progress_path != "" and preview == "":
 		_progress = TutorialProgress.new(progress_path)
 	if session == null:
-		if options.tutorial_lesson(_progress) != 1:
+		if preview == "" and options.tutorial_lesson(_progress) != 1:
 			_handoff_to_main()
 			return
 		session = GameSession.new(TutorialLevel.SEED, _progress)
 		session.brief.enabled = false
 		session.brief.dismiss()
-		session.start_tutorial(1)
+		_start_session(preview)
+	backdrop.apply_level(session.level_data)
 	var feedback := Feedback.new()
 	add_child(feedback)
 	feedback.setup(session)
@@ -59,6 +61,28 @@ func _ready() -> void:
 	conveyor_strip.bind(session)
 	resized.connect(func() -> void: _sync_coach.call_deferred())
 	_sync_all()
+
+
+## A painted level to try out: set by running a level scene (F6) or `--level=`.
+func _preview_path(options: LaunchOptions) -> String:
+	var path := LevelCatalog.take_preview()
+	return path if path != "" else options.level_path()
+
+
+## Lesson 1 itself, or a painted level scene played without the coach.
+func _start_session(preview: String) -> void:
+	var data := LevelReader.read_scene_path(preview) if preview != "" and preview != LevelCatalog.LESSON_1_PATH else null
+	if data == null:
+		session.start_tutorial(1)
+		return
+	if data.path_kinds.is_empty():
+		push_error("Level %s has no path tiles; playing Lesson 1 instead." % preview)
+		session.start_tutorial(1)
+		return
+	var problems := data.problems()
+	if not problems.is_empty():
+		push_warning("Level %s has problems: %s" % [preview, "; ".join(problems)])
+	session.start_authored(data)
 
 
 func _wire_children() -> void:

@@ -47,6 +47,12 @@ func tutorial_lesson(progress: TutorialProgress) -> int:
 	return 0 if progress.is_completed() else progress.next_level()
 
 
+## `--level=res://path/to/level.tscn`: play that painted level scene in the Lesson 1 shell.
+func level_path() -> String:
+	var value: Variant = arg("--level")
+	return str(value) if value != null and value is String else ""
+
+
 func seed_value(default_seed: int) -> int:
 	var seed_arg: Variant = arg("--seed")
 	return int(seed_arg) if seed_arg != null else default_seed

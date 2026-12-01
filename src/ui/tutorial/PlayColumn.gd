@@ -412,7 +412,11 @@ func _badge_text(cell: TrenchLayout.Cell) -> String:
 ## shimmer while scrolling) and the floor row closes the shaft under the last tile.
 func _build_terrain() -> void:
 	_terrain_map.clear()
+	var authored: LevelData = _session.level_data if _session != null else null
 	for row in range(0, _layout_rows):
+		if authored != null and authored.row_has_walls(row):
+			_place_authored_walls(authored, row)
+			continue
 		for side in [-1, 1]:
 			var inner := _wall_inner_edge(row, side)
 			for step in range(inner, TERRAIN_COLS + 1):
@@ -424,6 +428,15 @@ func _build_terrain() -> void:
 			if depth == 0 and UiKit.noise(col * 23 + 4) < 0.25:
 				kind = TrenchTileset.Kind.WALL_SAND
 			_terrain_map.set_cell(Vector2i(col, _layout_rows + depth), TrenchTileset.SOURCE_ID, TrenchTileset.atlas_coords(kind))
+
+
+## Walls painted on the level's Walls layer win over the noise on their row; rows with
+## nothing painted keep the noise fallback.
+func _place_authored_walls(authored: LevelData, row: int) -> void:
+	for col in range(-TERRAIN_COLS, TERRAIN_COLS + 1):
+		var kind := authored.wall_at(Vector2i(col, row))
+		if kind >= 0:
+			_terrain_map.set_cell(Vector2i(col, row), TrenchTileset.SOURCE_ID, TrenchTileset.atlas_coords(kind))
 
 
 ## First terrain column from the path: 1 hugs the swim tile, 2 leaves a water gap.

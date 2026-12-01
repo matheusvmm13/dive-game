@@ -1,0 +1,28 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://src/ui/LevelScene.gd" id="1_ab1mg"]
+[ext_resource type="Resource" path="res://assets/levels/sample_level.tres" id="2_qkj06"]
+[ext_resource type="TileSet" path="res://assets/tiles/trench_tileset.tres" id="3_g7iea"]
+
+[node name="LevelPaint" type="Node2D" unique_id=84147186]
+script = ExtResource("1_ab1mg")
+data = ExtResource("2_qkj06")
+
+[node name="Walls" type="TileMapLayer" parent="." unique_id=1620566412]
+texture_filter = 1
+tile_set = ExtResource("3_g7iea")
+
+[node name="Path" type="TileMapLayer" parent="." unique_id=960441353]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAAAAAAAAADAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAEAAAAAAAQAAAAAAAAAAAAAAAUAAAAAAAIAAAAAAAYAAAABAAEAAAAAAAcAAAAAAAAAAAAAAAgAAAACAAIAAAAAAAkAAAABAAEAAAAAAAoAAAACAAEAAAA=")
+tile_set = ExtResource("3_g7iea")
+
+[node name="HowTo" type="Label" parent="." unique_id=1601145196]
+offset_left = -200.0
+offset_top = -130.0
+offset_right = -200.0
+offset_bottom = -130.0
+text = "PATH layer: paint down column 0 (row 0 = submarine).
+WALLS layer: paint wall tiles beside it (optional).
+Select the root node > Data to set dives, quota, belt, backdrop.
+Save, then press F6 to play it."
