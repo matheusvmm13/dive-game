@@ -16,12 +16,16 @@ const DIVER_IDLE_FRAMES := 6
 const DIVER_SWIM_FRAMES := 7
 const DIVER_FRAME_SIZE := Vector2(80, 80)
 
-## The diver art fills ~60% of its 80px frame, so a frame ~0.9x the tile edge puts
-## the visible body at ~55% of the tile edge (swimming is drawn a little larger
+## The diver art fills ~60% of its 80px frame, so a frame ~1.3x the tile edge puts
+## the visible body at ~78% of the tile edge (swimming is drawn a little larger
 ## because the body is stretched out horizontally).
-const DIVER_LAND_SCALE := 0.92
-const DIVER_SWIM_SCALE := 1.0
-const DIVER_HALO_SHARE := 0.8
+## Only this many tile rows are visible at once; the column scrolls to follow the
+## diver, which keeps tiles big instead of shrinking the whole trench to fit.
+const VISIBLE_ROWS := 6
+const DIVER_ROWS_ABOVE := 2
+const DIVER_LAND_SCALE := 1.3
+const DIVER_SWIM_SCALE := 1.4
+const DIVER_HALO_SHARE := 1.0
 const MAX_EDGE_SHARE_OF_WIDTH := 0.4
 
 @onready var _shaft_panel: PanelContainer = $ShaftPanel
@@ -41,8 +45,7 @@ var _hit_buttons: Dictionary = {}
 var _highlights: Dictionary = {}
 var _labels: Dictionary = {}
 var _layout_rows: int = 1
-## Tallest trench seen since bind; keeps tile size and the Submarine row fixed after a collapse.
-var _peak_rows: int = 1
+var _scroll: float = 0.0
 var _edge: float = 0.0
 var _collapse_nodes: Array[TextureRect] = []
 var _collapse_plan: CollapsePlan = null
@@ -70,7 +73,6 @@ func _ready() -> void:
 func bind(session: GameSession) -> void:
 	_session = session
 	_diver_row = float(_current_row())
-	_peak_rows = 1
 	_collapse_plan = null
 	_animated_plan = null
 	refresh()
@@ -130,7 +132,9 @@ func is_collapsing() -> bool:
 
 func get_row_global_rect(row: int) -> Rect2:
 	if _edge > 0.0 and row >= 0 and row < _layout_rows:
-		return _cell_global_rect(row)
+		var rect := _cell_global_rect(row)
+		if get_column_global_rect().grow(1.0).encloses(rect):
+			return rect
 	return get_column_global_rect()
 
 
@@ -213,11 +217,21 @@ func _layout() -> void:
 	var host := _tile_host.size
 	if host.x <= 0.0 or host.y <= 0.0:
 		return
-	var rows := maxi(_peak_rows, 1)
-	_edge = maxf(floorf(minf(host.y / float(rows), host.x * MAX_EDGE_SHARE_OF_WIDTH)), 16.0)
-	var px := float(TrenchTileset.TILE_PX)
-	_tile_map.scale = Vector2.ONE * (_edge / px)
-	_tile_map.position = Vector2(floorf((host.x - _edge) * 0.5), floorf((host.y - _edge * float(rows)) * 0.5))
+	_edge = maxf(floorf(minf(host.y / float(VISIBLE_ROWS), host.x * MAX_EDGE_SHARE_OF_WIDTH)), 16.0)
+	_tile_map.scale = Vector2.ONE * (_edge / float(TrenchTileset.TILE_PX))
+	_place_diver(_diver_row)
+	if _collapse_plan != null:
+		_update_collapse_overlay()
+
+
+## Rows scrolled off the top, following the diver so it stays ~2 rows below the top.
+func _scroll_rows(diver_row: float) -> float:
+	var span := maxi(_layout_rows - VISIBLE_ROWS, 0)
+	return clampf(diver_row - float(DIVER_ROWS_ABOVE), 0.0, float(span))
+
+
+func _position_rows(host: Vector2) -> void:
+	_tile_map.position = Vector2(floorf((host.x - _edge) * 0.5), -_scroll * _edge)
 	for row in _hit_buttons:
 		var rect := _cell_local_rect(row)
 		var btn: Button = _hit_buttons[row]
@@ -232,15 +246,14 @@ func _layout() -> void:
 			var x := rect.end.x + 8.0
 			lbl.position = Vector2(x, rect.position.y)
 			lbl.size = Vector2(maxf(host.x - x, 0.0), _edge)
-	_place_diver(_diver_row)
-	if _collapse_plan != null:
-		_update_collapse_overlay()
 
 
 func _place_diver(row: float) -> void:
 	_diver_row = row
 	if _edge <= 0.0:
 		return
+	_scroll = _scroll_rows(row)
+	_position_rows(_tile_host.size)
 	var edge := _edge * (DIVER_SWIM_SCALE if _swimming else DIVER_LAND_SCALE)
 	_diver_sprite.size = Vector2(edge, edge)
 	_diver_sprite.pivot_offset = _diver_sprite.size * 0.5
@@ -262,7 +275,7 @@ func _style_halo() -> void:
 
 func _style_shaft() -> void:
 	var box := StyleBoxFlat.new()
-	box.bg_color = Color(0.02, 0.06, 0.10, 0.45)
+	box.bg_color = Color(0.02, 0.06, 0.10, 0.22)
 	box.border_color = UiKit.BRASS_DARK
 	box.set_border_width_all(2)
 	box.set_corner_radius_all(6)
@@ -285,7 +298,6 @@ func _rebuild_rows() -> void:
 	_layout_rows = TrenchLayout.total_rows(dive)
 	if _collapse_plan != null:
 		_layout_rows = maxi(_layout_rows, _collapse_plan.entries.size() + 1)
-	_peak_rows = maxi(_peak_rows, _layout_rows)
 	var dest_by_row := {}
 	for d in _destinations:
 		dest_by_row[d.row] = d

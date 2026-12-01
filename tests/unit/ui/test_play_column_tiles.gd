@@ -59,9 +59,9 @@ func test_row_rects_are_square_stacked_cells_of_the_tile_layer():
 	var root := await _spawn()
 	var column := root.play_column
 	var edge := column.get_cell_edge()
-	assert_gt(edge, 30.0)
+	assert_gt(edge, 70.0, "tiles are big at 1280x720")
 	var first := column.get_row_global_rect(0)
-	for row in range(0, TutorialLevel.LAYOUT.size() + 1):
+	for row in range(0, PlayColumn.VISIBLE_ROWS):
 		var rect := column.get_row_global_rect(row)
 		assert_almost_eq(rect.size.x, edge, 0.01)
 		assert_almost_eq(rect.size.y, edge, 0.01)
@@ -81,8 +81,19 @@ func test_diver_is_centred_on_its_cell_and_about_half_a_tile():
 	var cell := column.get_row_global_rect(3)
 	assert_almost_eq(column.get_diver_global_center().x, cell.get_center().x, 1.0)
 	assert_almost_eq(column.get_diver_global_center().y, cell.get_center().y, 1.0, "diver lands on the chosen tile")
-	var body := column.get_cell_edge() * PlayColumn.DIVER_LAND_SCALE * 0.6
-	assert_between(body / column.get_cell_edge(), 0.4, 0.6, "diver body is 40-60% of the tile edge")
+	var body_share := PlayColumn.DIVER_LAND_SCALE * 0.6
+	assert_gte(body_share, 0.7, "diver body is the clear focus of the tile")
+	assert_lte(body_share, 0.9)
+
+
+func test_column_scrolls_to_keep_the_diver_on_a_visible_cell():
+	var root := await _spawn()
+	var column := root.play_column
+	root.session.resolver().depth = 7
+	column.snap_diver_to_current()
+	var cell := column.get_row_global_rect(7)
+	assert_true(column.get_column_global_rect().encloses(cell), "deep row scrolled into the column")
+	assert_almost_eq(column.get_diver_global_center().y, cell.get_center().y, 1.0)
 
 
 func test_diver_snaps_to_current_cell_without_animation():

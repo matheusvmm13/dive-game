@@ -5,8 +5,8 @@ extends Control
 ## silhouettes, seabed), darkened by a Darken layer so the bright tile path stays the
 ## focus. Reacts subtly to depth and the critical-oxygen vignette.
 
-const DARKEN_BASE := 0.52
-const DARKEN_PER_DEPTH := 0.03
+const DARKEN_BASE := 0.14
+const DARKEN_PER_DEPTH := 0.015
 
 const TEX_FAR := preload("res://assets/sprites/fantasy/Assets/PNG/layers/far.png")
 const TEX_WATER := preload("res://assets/sprites/diving/PNG/environment/background.png")
@@ -67,13 +67,13 @@ func _process(delta: float) -> void:
 
 
 func _apply_palette() -> void:
-	_base_fill.color = DepthPalette.background(roundi(_depth)).darkened(0.62)
-	var depth_fade := clampf(1.0 - _depth * 0.05, 0.5, 1.0)
-	_far_layer.modulate = Color(0.78 * depth_fade, 0.88 * depth_fade, 1.0 * depth_fade, 1.0)
-	_water_layer.modulate = Color(0.55, 0.75, 0.95, 0.22)
-	_mid_layer.modulate = Color(0.55, 0.78, 0.85, 0.55)
-	_sand_layer.modulate = Color(0.75, 0.85, 1.0, 0.85)
-	_darken_rect.color = Color(0.01, 0.04, 0.09, clampf(DARKEN_BASE + _depth * DARKEN_PER_DEPTH, 0.0, 0.8))
+	_base_fill.color = DepthPalette.background(roundi(_depth)).darkened(0.4)
+	var depth_fade := clampf(1.0 - _depth * 0.03, 0.6, 1.0)
+	_far_layer.modulate = Color(depth_fade, depth_fade, 1.0, 1.0)
+	_water_layer.modulate = Color(0.7, 0.9, 1.0, 0.35)
+	_mid_layer.modulate = Color(0.6, 0.9, 1.0, 0.20)
+	_sand_layer.modulate = Color(0.9, 0.95, 1.0, 0.95)
+	_darken_rect.color = Color(0.02, 0.07, 0.14, clampf(DARKEN_BASE + _depth * DARKEN_PER_DEPTH, 0.0, 0.7))
 
 
 func _spawn_bubbles() -> void:

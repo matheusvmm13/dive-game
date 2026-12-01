@@ -140,30 +140,31 @@ def tile_sub(seed=4):
     return img
 
 
-GEM = {1: "#4CC9E8", 2: "#F2C14E", 3: "#E060B8"}
+GEM = {1: "#2FE0F5", 2: "#FFD23F", 3: "#FF5CC8"}
 
 
 def gem(img, cx, cy, size, colour):
     base = rgb(colour)
-    fill(img, diamond(cx, cy + 1.5, size + 1.5, size + 1.5), rgb("#10161C"), 0.65)
-    fill(img, diamond(cx, cy, size, size * 1.15), base * 0.72, 1.0)
-    fill(img, diamond(cx, cy, size * 0.62, size * 0.75), base, 1.0)
-    fill(img, diamond(cx - size * 0.2, cy - size * 0.28, size * 0.22, size * 0.28), np.array([255.0, 255.0, 255.0]), 0.85)
+    fill(img, disc(cx, cy, size * 1.5), base, 0.28)
+    fill(img, diamond(cx, cy + 1.5, size + 1.5, size + 1.5), rgb("#10161C"), 0.55)
+    fill(img, diamond(cx, cy, size, size * 1.15), base * 0.8, 1.0)
+    fill(img, diamond(cx, cy, size * 0.62, size * 0.75), np.minimum(base * 1.18, 255.0), 1.0)
+    fill(img, diamond(cx - size * 0.2, cy - size * 0.28, size * 0.24, size * 0.3), np.array([255.0, 255.0, 255.0]), 0.95)
 
 
 def tile_relic(level, seed):
-    img = new_canvas("#2A3B4D", seed, grain=10.0, blotch=14.0)
-    fill(img, disc(32, 32, 24), rgb("#344A5E"), 0.55)
+    img = new_canvas("#5C84A6", seed, grain=10.0, blotch=14.0)
+    fill(img, disc(32, 32, 26), rgb("#86B0D0"), 0.55)
     colour = GEM[level]
     if level == 1:
-        gem(img, 32, 33, 12, colour)
+        gem(img, 32, 33, 14, colour)
     elif level == 2:
-        gem(img, 21, 33, 9.5, colour)
-        gem(img, 43, 33, 9.5, colour)
+        gem(img, 20, 33, 11, colour)
+        gem(img, 44, 33, 11, colour)
     else:
-        gem(img, 32, 21, 8.5, colour)
-        gem(img, 21, 42, 8.5, colour)
-        gem(img, 43, 42, 8.5, colour)
+        gem(img, 32, 20, 10, colour)
+        gem(img, 20, 43, 10, colour)
+        gem(img, 44, 43, 10, colour)
     return img
 
 
