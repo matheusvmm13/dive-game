@@ -8,7 +8,7 @@ extends Control
 signal dismiss_pressed
 signal skip_pressed
 
-const DIM_COLOUR := Color(0.0, 0.0, 0.04, 0.62)
+const DIM_COLOUR := Color(0.0, 0.0, 0.04, 0.36)
 
 const STEP_TAGS := {
 	TutorialCoach.Step.BELT: "STEP 1 / 5  -  SLOT POWER",
