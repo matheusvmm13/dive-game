@@ -114,6 +114,7 @@ func _window(size: Vector2i) -> void:
 	await _settle(6)
 	_shell.relayout(Vector2(size))
 	await _settle(3)
+	_shell.main.game.pointer.touch = size != DESKTOP
 
 
 func _settle(frames: int) -> void:
