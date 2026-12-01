@@ -61,3 +61,20 @@ func test_ambient_fish_stay_inside_the_trench_and_cross_it_over_time():
 			assert_between(pos.x, UiMetrics.TRENCH.position.x - 60.0, UiMetrics.TRENCH.end.x + 60.0)
 			seen[int(pos.x / 40.0)] = true
 		assert_gt(seen.size(), 3, "fish %d crosses the water" % i)
+
+
+func test_the_abyss_takes_over_from_the_shallow_cave_layers_with_depth():
+	assert_eq(AtmospherePainter.abyss_weight(0.0), 0.0)
+	assert_eq(AtmospherePainter.abyss_weight(6.0), 0.0)
+	assert_between(AtmospherePainter.abyss_weight(10.0), 0.01, 0.99)
+	assert_eq(AtmospherePainter.abyss_weight(14.0), 1.0)
+	assert_eq(AtmospherePainter.abyss_weight(40.0), 1.0)
+
+
+func test_the_seabed_sits_on_the_trench_floor_and_is_hidden_when_the_floor_is_far_below():
+	var floor_y := 220.0
+	var seabed := AtmospherePainter.seabed_origin(floor_y)
+	assert_eq(seabed.y, floor_y - (192.0 - AtmospherePainter.SEABED_GROUND))
+	assert_true(AtmospherePainter.seabed_visible(floor_y, UiMetrics.TRENCH))
+	assert_false(AtmospherePainter.seabed_visible(900.0, UiMetrics.TRENCH))
+	assert_false(AtmospherePainter.seabed_visible(INF, UiMetrics.TRENCH))

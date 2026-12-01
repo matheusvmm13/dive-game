@@ -1,33 +1,43 @@
 class_name PackArt
 extends RefCounted
 
-## Loads real pixel art from the Ansimuz "underwater diving" pack (public domain, see the
-## README credits) and hands it to the painters: the diver's swim / fast / hurt strips,
-## ambient fish, bubble and puff FX, and the cave background, midground, tileset and props.
+## Loads real pixel art from the Ansimuz packs (public domain, see the README credits):
+## "Underwater Diving" for the diver's swim / fast / hurt strips, ambient fish, bubbles, the
+## cave background, midground, tileset and props; "Super Grotto Escape" for the deep ruin
+## caverns, carved stone tiles and pick / blast FX; "Underwater Fantasy" for the seabed.
 ## Strips are cut into frames and trimmed to one shared box per strip so a loop never
 ## jitters. Everything is optional: when a sheet is missing, `has()` is false and the
 ## painters keep their procedural PixelAtlas look. Presentation only, nearest filtering.
 
-## Where the pack's PNG folder lives. Tests point it elsewhere to check the fallback.
-static var root: String = "res://assets/underwater-diving-files/PNG/"
+## Where the packs live. Tests point it elsewhere to check the fallback.
+static var root: String = "res://assets/"
+
+const GROTTO := "sprites/Super Grotto Escape Files/Assets/"
 
 ## name -> [path under root, frame cell (Vector2i.ZERO = a whole image)]
 const SHEETS := {
-	"player_idle": ["player/player-idle.png", Vector2i(80, 80)],
-	"player_swim": ["player/player-swiming.png", Vector2i(80, 80)],
-	"player_fast": ["player/player-fast.png", Vector2i(80, 80)],
-	"player_rush": ["player/player-rush.png", Vector2i(80, 80)],
-	"player_hurt": ["player/player-hurt.png", Vector2i(80, 80)],
-	"fish": ["enemies/fish.png", Vector2i(32, 32)],
-	"fish_big": ["enemies/fish-big.png", Vector2i(54, 49)],
-	"fish_dart": ["enemies/fish-dart.png", Vector2i(39, 20)],
-	"bubbles": ["FX/bubbles.png", Vector2i(23, 40)],
-	"enemy_death": ["FX/enemy-death.png", Vector2i(52, 53)],
-	"explosion_small": ["FX/explosion-small.png", Vector2i(44, 53)],
-	"background": ["environment/background.png", Vector2i.ZERO],
-	"midground": ["environment/midground.png", Vector2i.ZERO],
-	"tiles": ["environment/tiles.png", Vector2i.ZERO],
-	"props": ["environment/props.png", Vector2i.ZERO],
+	"player_idle": ["underwater-diving-files/PNG/player/player-idle.png", Vector2i(80, 80)],
+	"player_swim": ["underwater-diving-files/PNG/player/player-swiming.png", Vector2i(80, 80)],
+	"player_fast": ["underwater-diving-files/PNG/player/player-fast.png", Vector2i(80, 80)],
+	"player_rush": ["underwater-diving-files/PNG/player/player-rush.png", Vector2i(80, 80)],
+	"player_hurt": ["underwater-diving-files/PNG/player/player-hurt.png", Vector2i(80, 80)],
+	"fish": ["underwater-diving-files/PNG/enemies/fish.png", Vector2i(32, 32)],
+	"fish_big": ["underwater-diving-files/PNG/enemies/fish-big.png", Vector2i(54, 49)],
+	"fish_dart": ["underwater-diving-files/PNG/enemies/fish-dart.png", Vector2i(39, 20)],
+	"bubbles": ["underwater-diving-files/PNG/FX/bubbles.png", Vector2i(23, 40)],
+	"enemy_death": ["underwater-diving-files/PNG/FX/enemy-death.png", Vector2i(52, 53)],
+	"explosion_small": ["underwater-diving-files/PNG/FX/explosion-small.png", Vector2i(44, 53)],
+	"background": ["underwater-diving-files/PNG/environment/background.png", Vector2i.ZERO],
+	"midground": ["underwater-diving-files/PNG/environment/midground.png", Vector2i.ZERO],
+	"tiles": ["underwater-diving-files/PNG/environment/tiles.png", Vector2i.ZERO],
+	"props": ["underwater-diving-files/PNG/environment/props.png", Vector2i.ZERO],
+	"grotto_back": [GROTTO + "Environment/Layers/back.png", Vector2i.ZERO],
+	"grotto_far": [GROTTO + "Environment/Layers/far.png", Vector2i.ZERO],
+	"grotto_middle": [GROTTO + "Environment/Layers/middle.png", Vector2i.ZERO],
+	"grotto_tiles": [GROTTO + "Environment/Layers/tileset.png", Vector2i.ZERO],
+	"pick_feedback": [GROTTO + "Fx/Spritesheets/pick-feedback.png", Vector2i(16, 24)],
+	"big_explosion": [GROTTO + "Fx/Spritesheets/big-explosion.png", Vector2i(64, 64)],
+	"seabed": ["sprites/underwater-fantasy-files/Assets/PNG/layers/foregound-merged.png", Vector2i.ZERO],
 }
 
 const CELL := 16
@@ -213,18 +223,21 @@ static func fx_duration(name: String) -> float:
 
 ## A one-shot FX (`bubbles`, `enemy_death`, `explosion_small`) `age` seconds into its
 ## strip; draws nothing past the end or without the pack.
-static func draw_fx(ci: CanvasItem, name: String, centre: Vector2, age: float, tint: Color = Color.WHITE) -> void:
+static func draw_fx(ci: CanvasItem, name: String, centre: Vector2, age: float, tint: Color = Color.WHITE, zoom: int = 1) -> void:
 	var count := frame_count(name)
 	var index := int(age * FX_FPS)
 	if count == 0 or age < 0.0 or index >= count:
 		return
-	_blit(ci, frame(name, index), centre, false, tint)
+	_blit(ci, frame(name, index), centre, false, tint, zoom)
 
 
-static func _blit(ci: CanvasItem, tex: Texture2D, centre: Vector2, flip: bool, tint: Color = Color.WHITE) -> void:
-	var size := tex.get_size()
+static func _blit(ci: CanvasItem, tex: Texture2D, centre: Vector2, flip: bool, tint: Color = Color.WHITE, zoom: int = 1) -> void:
+	var size := tex.get_size() * zoom
 	var origin := (centre - size / 2.0).round()
-	if not flip:
+	if not flip and zoom == 1:
 		ci.draw_texture(tex, origin, tint)
+		return
+	if not flip:
+		ci.draw_texture_rect(tex, Rect2(origin, size), false, tint)
 		return
 	ci.draw_texture_rect(tex, Rect2(origin + Vector2(size.x, 0), Vector2(-size.x, size.y)), false, tint)

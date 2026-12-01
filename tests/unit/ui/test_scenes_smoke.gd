@@ -663,7 +663,7 @@ func test_the_gauge_slams_when_the_press_banks_and_the_result_stamps_a_win():
 func test_a_grab_cue_spawns_golden_bubbles_that_play_out():
 	var main := await _main()
 	main.game._cue_visuals(FeedbackCues.GRAB)
-	assert_eq(main.game._fx.size(), 1)
+	assert_gte(main.game._fx.size(), 1)
 	await get_tree().create_timer(PackArt.fx_duration("bubbles") + 0.3).timeout
 	assert_eq(main.game._fx.size(), 0)
 
@@ -678,13 +678,21 @@ func test_moving_spawns_bubbles_and_a_denied_move_hurts_the_diver_briefly():
 	assert_eq(DiverPose.pick(float(roundi(main.game.diver_row)), main.game._hurt_left), DiverPose.SWIM)
 
 
-func test_a_blackout_cue_blows_a_small_puff_at_the_diver():
+func test_a_blackout_cue_blows_a_big_blast_at_the_diver():
 	var main := await _main()
 	main.game._cue_visuals(FeedbackCues.BLACKOUT)
-	assert_eq(main.game._fx[0].name, "explosion_small")
+	assert_eq(main.game._fx[0].name, "big_explosion")
+
+
+func test_a_grab_also_pops_a_pick_sparkle():
+	var main := await _main()
+	main.game._cue_visuals(FeedbackCues.GRAB)
+	var names: Array = main.game._fx.map(func(fx: Dictionary) -> String: return fx.name)
+	assert_has(names, "pick_feedback")
 
 
 func test_without_the_pack_cues_still_work_and_spawn_no_fx():
+	var saved_root := PackArt.root
 	PackArt.root = "res://assets/does-not-exist/"
 	PackArt.reset()
 	var main := await _main()
@@ -692,5 +700,5 @@ func test_without_the_pack_cues_still_work_and_spawn_no_fx():
 	main.game._cue_visuals(FeedbackCues.MOVE)
 	await wait_process_frames(3)
 	assert_eq(main.game._fx.size(), 0)
-	PackArt.root = "res://assets/underwater-diving-files/PNG/"
+	PackArt.root = saved_root
 	PackArt.reset()

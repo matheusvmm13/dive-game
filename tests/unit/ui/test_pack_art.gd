@@ -201,3 +201,44 @@ func test_clipped_drawing_never_leaves_the_clip_rect():
 	assert_eq(inter[0], Rect2(0, 100, 40, 30))
 	assert_eq(inter[1], Rect2(310, 210, 40, 30))
 	assert_eq(AtmospherePainter.clip_region(Rect2(400, 0, 10, 10), Rect2(0, 100, 270, 260), Rect2(0, 0, 10, 10)).size(), 0)
+
+
+# --- the Super Grotto Escape and Underwater Fantasy sheets ---------------------------------
+
+func test_the_grotto_layers_and_tileset_load_whole():
+	assert_eq(PackArt.texture("grotto_back").get_size(), Vector2(304, 240))
+	assert_eq(PackArt.texture("grotto_far").get_size(), Vector2(352, 240))
+	assert_eq(PackArt.texture("grotto_middle").get_size(), Vector2(368, 240))
+	assert_eq(PackArt.texture("grotto_tiles").get_size(), Vector2(368, 240))
+	assert_eq(PackArt.cell("grotto_tiles", 1, 4).region, Rect2(16, 64, 16, 16))
+
+
+func test_the_seabed_is_the_fantasy_packs_merged_layer():
+	assert_eq(PackArt.texture("seabed").get_size(), Vector2(512, 192))
+
+
+func test_the_grotto_fx_strips_slice_to_their_cells():
+	assert_eq(PackArt.frame_count("pick_feedback"), 7)
+	assert_eq(PackArt.frame_count("big_explosion"), 9)
+
+
+func test_fx_can_be_drawn_at_a_whole_number_zoom():
+	var holder := Control.new()
+	add_child_autofree(holder)
+	holder.draw.connect(func() -> void:
+		PackArt.draw_fx(holder, "pick_feedback", Vector2(40, 40), 0.1, Color.WHITE, 2)
+		PackArt.draw_fx(holder, "big_explosion", Vector2(80, 80), 0.2, Color.WHITE, 1))
+	holder.queue_redraw()
+	await wait_process_frames(2)
+	assert_true(holder.is_inside_tree())
+
+
+func test_a_missing_second_pack_leaves_the_first_working():
+	var saved_root := PackArt.root
+	assert_true(PackArt.has("player_swim"))
+	assert_true(PackArt.has("grotto_back"))
+	PackArt.root = "res://assets/does-not-exist/"
+	PackArt.reset()
+	assert_false(PackArt.has("grotto_back"))
+	assert_false(PackArt.has("seabed"))
+	PackArt.root = saved_root

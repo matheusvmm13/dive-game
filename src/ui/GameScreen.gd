@@ -226,6 +226,7 @@ func _cue_visuals(cue: int) -> void:
 		FeedbackCues.GRAB:
 			_burst(Vector2(UiMetrics.DIVER_X, _diver_y()), 10, UiKit.GOLD)
 			_spawn_fx("bubbles", Vector2(UiMetrics.DIVER_X + 14.0, _diver_y() - 8.0), Color(1, 0.95, 0.6, 0.95))
+			_spawn_fx("pick_feedback", Vector2(UiMetrics.DIVER_X + 18.0, _diver_y() - 4.0), Color.WHITE, 2)
 			_hitstop()
 		FeedbackCues.DENIED:
 			_hurt_left = DiverPose.HURT_TIME
@@ -237,7 +238,7 @@ func _cue_visuals(cue: int) -> void:
 			create_tween().tween_property(self, "_flash:a", 0.0, 0.45)
 		FeedbackCues.BLACKOUT:
 			_hurt_left = DiverPose.HURT_TIME * 2.0
-			_spawn_fx("explosion_small", Vector2(UiMetrics.DIVER_X + 4.0, _diver_y()))
+			_spawn_fx("big_explosion" if PackArt.frame_count("big_explosion") > 0 else "explosion_small", Vector2(UiMetrics.DIVER_X + 4.0, _diver_y()))
 			_shake = 4.0
 			create_tween().tween_property(self, "_dim", 0.85, 0.35)
 
@@ -297,9 +298,9 @@ func _draw_floaters() -> void:
 		UiKit.text(self, floater.pos, floater.text, 8, colour)
 
 
-func _spawn_fx(name: String, at: Vector2, tint: Color = Color.WHITE) -> void:
+func _spawn_fx(name: String, at: Vector2, tint: Color = Color.WHITE, zoom: int = 1) -> void:
 	if PackArt.frame_count(name) > 0:
-		_fx.append({"name": name, "pos": at, "age": 0.0, "tint": tint})
+		_fx.append({"name": name, "pos": at, "age": 0.0, "tint": tint, "zoom": zoom})
 
 
 func _update_fx(delta: float) -> void:
@@ -311,7 +312,7 @@ func _update_fx(delta: float) -> void:
 
 func _draw_fx() -> void:
 	for fx in _fx:
-		PackArt.draw_fx(self, fx.name, fx.pos, fx.age, fx.tint)
+		PackArt.draw_fx(self, fx.name, fx.pos, fx.age, fx.tint, fx.zoom)
 
 
 func _draw_bubbles() -> void:

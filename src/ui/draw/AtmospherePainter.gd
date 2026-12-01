@@ -16,6 +16,9 @@ const WATER_ABYSS := Color("#040b14")
 ## Rows over which the water goes cerulean to deep (half way) to abyss (full).
 const DEEPEN_ROWS := 16.0
 const SPOT_RADIUS := 46.0
+## Height of the seabed art and how much of its bottom is solid ground.
+const SEABED_HEIGHT := 192.0
+const SEABED_GROUND := 60.0
 
 
 ## The water colour at a row: cerulean at the surface, `#0a2e46` half way, `#040b14` below.
@@ -34,6 +37,21 @@ static func spot_strength(row: float) -> float:
 ## How strongly the pack's cave layers show: faint in the sunlit shallows, solid deep down.
 static func backdrop_alpha(row: float) -> float:
 	return lerpf(0.3, 0.85, clampf(row / DEEPEN_ROWS, 0.0, 1.0))
+
+
+## 0 in the sunlit and twilight water, 1 from row 14 down: how far the purple ruin caverns
+## of Super Grotto Escape have taken over from the green caves of the shallows.
+static func abyss_weight(row: float) -> float:
+	return clampf((row - 6.0) / 8.0, 0.0, 1.0)
+
+
+## Top-left of the seabed art so its solid ground starts at the trench floor.
+static func seabed_origin(floor_y: float) -> Vector2:
+	return Vector2(0.0, floor_y - (SEABED_HEIGHT - SEABED_GROUND))
+
+
+static func seabed_visible(floor_y: float, rect: Rect2) -> bool:
+	return is_finite(floor_y) and seabed_origin(floor_y).y < rect.end.y and floor_y > rect.position.y
 
 
 ## Ancient ruins only loom out of the dark below the shallows.
@@ -63,7 +81,7 @@ static func fish_position(index: int, time: float, rect: Rect2) -> Vector2:
 	return Vector2(x, y)
 
 
-static func paint(ci: CanvasItem, rect: Rect2, base: Color, depth_row: float, time: float) -> void:
+static func paint(ci: CanvasItem, rect: Rect2, base: Color, depth_row: float, time: float, floor_y: float = INF) -> void:
 	var top := base.lerp(deep_tint(depth_row), 0.5).lightened(0.1)
 	var bottom := base.lerp(deep_tint(depth_row + 8.0), 0.6).darkened(0.25)
 	ci.draw_polygon(
@@ -73,6 +91,8 @@ static func paint(ci: CanvasItem, rect: Rect2, base: Color, depth_row: float, ti
 	_shafts(ci, rect, depth_row, time)
 	if PackArt.has("midground"):
 		_midground(ci, rect, depth_row)
+		_grotto(ci, rect, depth_row)
+		_seabed(ci, rect, depth_row, floor_y)
 		_ruins(ci, rect, depth_row)
 		_plants(ci, rect, base, depth_row, time)
 		_fish(ci, rect, base, time)
@@ -181,7 +201,7 @@ static func _backdrop(ci: CanvasItem, rect: Rect2, depth_row: float) -> void:
 	if tex == null:
 		return
 	var scroll := fposmod(depth_row * UiMetrics.ROW_HEIGHT * 0.12, tex.get_height())
-	var tint := Color(0.75, 0.9, 1.0, 0.16 * backdrop_alpha(depth_row))
+	var tint := Color(0.75, 0.9, 1.0, 0.16 * backdrop_alpha(depth_row) * (1.0 - abyss_weight(depth_row)))
 	for tile in 2:
 		blit_region(ci, tex, Rect2(Vector2.ZERO, tex.get_size()), Vector2(rect.position.x - 9.0, rect.position.y - scroll + tile * tex.get_height()), rect, tint)
 
@@ -191,7 +211,7 @@ static func _midground(ci: CanvasItem, rect: Rect2, depth_row: float) -> void:
 	var tex := PackArt.texture("midground")
 	var scroll := clampf(depth_row * UiMetrics.ROW_HEIGHT * PARALLAX, 0.0, tex.get_height() - rect.size.y)
 	var shade := clampf(depth_row / DEEPEN_ROWS, 0.0, 1.0)
-	var tint := Color(lerpf(0.8, 0.55, shade), lerpf(0.95, 0.75, shade), lerpf(1.0, 0.85, shade), backdrop_alpha(depth_row) * 0.75)
+	var tint := Color(lerpf(0.8, 0.55, shade), lerpf(0.95, 0.75, shade), lerpf(1.0, 0.85, shade), backdrop_alpha(depth_row) * 0.75 * (1.0 - 0.7 * abyss_weight(depth_row)))
 	blit_region(ci, tex, Rect2(Vector2.ZERO, tex.get_size()), Vector2(rect.position.x, rect.position.y - scroll), rect, tint)
 
 
@@ -241,3 +261,30 @@ static func _fish(ci: CanvasItem, rect: Rect2, base: Color, time: float) -> void
 		var here := fish_position(i, time, rect)
 		var ahead := fish_position(i, time + 0.2, rect)
 		PackArt.draw_fish(ci, kinds[i], here, ahead.x > here.x, time + i, tint)
+
+
+## The purple crystal caverns and broken temple of Super Grotto Escape, fading in below the
+## twilight: a far crystal wall, rock arms on a slower layer and a ruined skyline on the floor.
+static func _grotto(ci: CanvasItem, rect: Rect2, depth_row: float) -> void:
+	var weight := abyss_weight(depth_row)
+	if weight <= 0.0 or not PackArt.has("grotto_back"):
+		return
+	var back := PackArt.texture("grotto_back")
+	var scroll := fposmod(depth_row * UiMetrics.ROW_HEIGHT * 0.2, back.get_height())
+	for tile in 2:
+		blit_region(ci, back, Rect2(Vector2.ZERO, back.get_size()), Vector2(rect.position.x - 17.0, rect.position.y - scroll + tile * back.get_height()), rect, Color(1, 1, 1, 0.6 * weight))
+	var middle := PackArt.texture("grotto_middle")
+	var arm_scroll := clampf(depth_row * UiMetrics.ROW_HEIGHT * PARALLAX, 0.0, 40.0)
+	blit_region(ci, middle, Rect2(Vector2.ZERO, middle.get_size()), Vector2(rect.position.x - 50.0, rect.position.y - arm_scroll), rect, Color(0.85, 0.8, 1.0, 0.8 * weight))
+	var far := PackArt.texture("grotto_far")
+	blit_region(ci, far, Rect2(Vector2.ZERO, far.get_size()), Vector2(rect.position.x - 40.0, rect.end.y - far.get_height()), rect, Color(0.8, 0.75, 1.0, 0.85 * weight))
+
+
+## The Underwater Fantasy seabed (statue, kelp, rocks and sand) resting on the trench floor.
+static func _seabed(ci: CanvasItem, rect: Rect2, depth_row: float, floor_y: float) -> void:
+	var tex := PackArt.texture("seabed")
+	if tex == null or not seabed_visible(floor_y, rect):
+		return
+	var shade := lerpf(1.0, 0.55, clampf(depth_row / DEEPEN_ROWS, 0.0, 1.0))
+	var origin := seabed_origin(floor_y)
+	blit_region(ci, tex, Rect2(Vector2(120, 0), Vector2(rect.size.x, tex.get_height())), Vector2(rect.position.x, origin.y), rect, Color(shade, shade, shade, 0.95))
