@@ -38,6 +38,8 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if not visible:
+		return
 	_time += delta
 	_shake = maxf(0.0, _shake - delta * 14.0)
 	position = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * _shake

@@ -84,7 +84,7 @@ godot --path . res://scenes/main.tscn -- --polish-shots=DIR       # a normal lev
 ```text
 scenes/main.tscn          # entry (F5)
 scenes/ui/                # screen scenes (game, workbench, …)
-scenes/levels/            # optional authored level scenes (e.g. tutorial shaft mock)
+scenes/levels/            # authored level mocks (tutorial_shaft: MVP O2/belt chrome)
 scripts/core/             # pure rules (Node-free, TDD first)
 scripts/presenters/       # scene-free view-models + tap router
 scripts/ui/               # screen scripts + draw/ painters

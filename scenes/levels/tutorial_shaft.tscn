@@ -14,22 +14,18 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/tutorial/ui_bar_hp_fill.png" id="12_hpfill"]
 [ext_resource type="Texture2D" path="res://assets/sprites/tutorial/ui_bar_energy_bg.png" id="13_enbg"]
 [ext_resource type="Texture2D" path="res://assets/sprites/tutorial/ui_bar_energy_fill.png" id="14_enfill"]
-[ext_resource type="Texture2D" path="res://assets/sprites/tutorial/ui_button.png" id="15_btn"]
-[ext_resource type="Texture2D" path="res://assets/sprites/tutorial/ui_button_pressed.png" id="16_btnp"]
 [ext_resource type="Texture2D" path="res://assets/sprites/tutorial/card_step.png" id="17_step"]
 [ext_resource type="Texture2D" path="res://assets/sprites/tutorial/card_dash.png" id="18_dash"]
 [ext_resource type="Texture2D" path="res://assets/sprites/tutorial/card_blast.png" id="19_blast"]
 [ext_resource type="Texture2D" path="res://assets/sprites/tutorial/icon_heart.png" id="20_heart"]
 [ext_resource type="Texture2D" path="res://assets/sprites/tutorial/icon_bolt.png" id="21_bolt"]
 [ext_resource type="Texture2D" path="res://assets/sprites/tutorial/icon_depth.png" id="22_depth"]
-[ext_resource type="Texture2D" path="res://assets/sprites/tutorial/icon_deck.png" id="23_deck"]
-[ext_resource type="Texture2D" path="res://assets/sprites/tutorial/icon_discard.png" id="24_disc"]
 [ext_resource type="Texture2D" path="res://assets/sprites/tutorial/icon_relic.png" id="25_relic"]
 [ext_resource type="FontFile" uid="uid://dxb3l5fykwmja" path="res://assets/fonts/Silkscreen-Regular.ttf" id="26_silk"]
 [ext_resource type="FontFile" uid="uid://dv40n643witft" path="res://assets/fonts/PressStart2P-Regular.ttf" id="27_ps2"]
 [ext_resource type="FontFile" uid="uid://skksyo7y228" path="res://assets/fonts/AtkinsonHyperlegible-Bold.ttf" id="28_atk"]
 
-[node name="TutorialLevel" type="Node2D"]
+[node name="TutorialShaft" type="Node2D"]
 
 [node name="Atmosphere" type="Sprite2D" parent="."]
 z_index = -20
@@ -165,7 +161,7 @@ size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.803922, 0.72549, 0.541176, 1)
 theme_override_fonts/font = ExtResource("26_silk")
 theme_override_font_sizes/font_size = 8
-text = "HP"
+text = "O2"
 vertical_alignment = 1
 
 [node name="Value" type="Label" parent="HUD/Root/LeftRail/Stats/HpBlock/HpHeader"]
@@ -173,14 +169,15 @@ layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.956863, 0.815686, 1)
 theme_override_fonts/font = ExtResource("28_atk")
 theme_override_font_sizes/font_size = 10
-text = "80"
+text = "25/25"
 horizontal_alignment = 2
 
 [node name="HpBar" type="TextureProgressBar" parent="HUD/Root/LeftRail/Stats/HpBlock"]
 custom_minimum_size = Vector2(52, 10)
 layout_mode = 2
 size_flags_horizontal = 4
-value = 80.0
+max_value = 25.0
+value = 25.0
 nine_patch_stretch = true
 texture_under = ExtResource("11_hpbg")
 texture_progress = ExtResource("12_hpfill")
@@ -206,7 +203,7 @@ size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.803922, 0.72549, 0.541176, 1)
 theme_override_fonts/font = ExtResource("26_silk")
 theme_override_font_sizes/font_size = 8
-text = "EN"
+text = "BAT"
 vertical_alignment = 1
 
 [node name="Value" type="Label" parent="HUD/Root/LeftRail/Stats/EnergyBlock/EnergyHeader"]
@@ -214,14 +211,15 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.309804, 0.878431, 0.752941, 1)
 theme_override_fonts/font = ExtResource("28_atk")
 theme_override_font_sizes/font_size = 10
-text = "55"
+text = "0/3"
 horizontal_alignment = 2
 
 [node name="EnergyBar" type="TextureProgressBar" parent="HUD/Root/LeftRail/Stats/EnergyBlock"]
 custom_minimum_size = Vector2(52, 10)
 layout_mode = 2
 size_flags_horizontal = 4
-value = 55.0
+max_value = 3.0
+value = 0.0
 nine_patch_stretch = true
 texture_under = ExtResource("13_enbg")
 texture_progress = ExtResource("14_enfill")
@@ -261,26 +259,6 @@ theme_override_fonts/font = ExtResource("28_atk")
 theme_override_font_sizes/font_size = 12
 text = "12"
 
-[node name="FloorRow" type="VBoxContainer" parent="HUD/Root/LeftRail/Stats"]
-layout_mode = 2
-theme_override_constants/separation = 0
-
-[node name="Label" type="Label" parent="HUD/Root/LeftRail/Stats/FloorRow"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.803922, 0.72549, 0.541176, 1)
-theme_override_fonts/font = ExtResource("26_silk")
-theme_override_font_sizes/font_size = 8
-text = "FLOOR"
-horizontal_alignment = 1
-
-[node name="Value" type="Label" parent="HUD/Root/LeftRail/Stats/FloorRow"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.827451, 0.301961, 1)
-theme_override_fonts/font = ExtResource("28_atk")
-theme_override_font_sizes/font_size = 14
-text = "1"
-horizontal_alignment = 1
-
 [node name="RightRail" type="NinePatchRect" parent="HUD/Root"]
 layout_mode = 1
 anchors_preset = 1
@@ -309,66 +287,6 @@ offset_right = -5.0
 offset_bottom = -8.0
 theme_override_constants/separation = 8
 
-[node name="DrawRow" type="HBoxContainer" parent="HUD/Root/RightRail/Info"]
-layout_mode = 2
-theme_override_constants/separation = 3
-
-[node name="Icon" type="TextureRect" parent="HUD/Root/RightRail/Info/DrawRow"]
-custom_minimum_size = Vector2(14, 14)
-layout_mode = 2
-texture = ExtResource("23_deck")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Meta" type="VBoxContainer" parent="HUD/Root/RightRail/Info/DrawRow"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 0
-
-[node name="Label" type="Label" parent="HUD/Root/RightRail/Info/DrawRow/Meta"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.803922, 0.72549, 0.541176, 1)
-theme_override_fonts/font = ExtResource("26_silk")
-theme_override_font_sizes/font_size = 8
-text = "DRAW"
-
-[node name="Value" type="Label" parent="HUD/Root/RightRail/Info/DrawRow/Meta"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.956863, 0.815686, 1)
-theme_override_fonts/font = ExtResource("28_atk")
-theme_override_font_sizes/font_size = 12
-text = "12"
-
-[node name="DiscardRow" type="HBoxContainer" parent="HUD/Root/RightRail/Info"]
-layout_mode = 2
-theme_override_constants/separation = 3
-
-[node name="Icon" type="TextureRect" parent="HUD/Root/RightRail/Info/DiscardRow"]
-custom_minimum_size = Vector2(14, 14)
-layout_mode = 2
-texture = ExtResource("24_disc")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Meta" type="VBoxContainer" parent="HUD/Root/RightRail/Info/DiscardRow"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 0
-
-[node name="Label" type="Label" parent="HUD/Root/RightRail/Info/DiscardRow/Meta"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.803922, 0.72549, 0.541176, 1)
-theme_override_fonts/font = ExtResource("26_silk")
-theme_override_font_sizes/font_size = 8
-text = "DISCARD"
-
-[node name="Value" type="Label" parent="HUD/Root/RightRail/Info/DiscardRow/Meta"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.956863, 0.815686, 1)
-theme_override_fonts/font = ExtResource("28_atk")
-theme_override_font_sizes/font_size = 12
-text = "3"
-
 [node name="RelicRow" type="HBoxContainer" parent="HUD/Root/RightRail/Info"]
 layout_mode = 2
 theme_override_constants/separation = 3
@@ -390,41 +308,18 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.803922, 0.72549, 0.541176, 1)
 theme_override_fonts/font = ExtResource("26_silk")
 theme_override_font_sizes/font_size = 8
-text = "RELICS"
+text = "LOOT"
 
 [node name="Value" type="Label" parent="HUD/Root/RightRail/Info/RelicRow/Meta"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.803922, 0.72549, 0.541176, 1)
 theme_override_fonts/font = ExtResource("28_atk")
 theme_override_font_sizes/font_size = 12
-text = "—"
+text = "0/3"
 
 [node name="Spacer" type="Control" parent="HUD/Root/RightRail/Info"]
 layout_mode = 2
 size_flags_vertical = 3
-
-[node name="EndTurnButton" type="TextureButton" parent="HUD/Root/RightRail/Info"]
-custom_minimum_size = Vector2(52, 22)
-layout_mode = 2
-size_flags_horizontal = 4
-focus_mode = 2
-texture_normal = ExtResource("15_btn")
-texture_pressed = ExtResource("16_btnp")
-ignore_texture_size = true
-stretch_mode = 0
-
-[node name="EndTurnText" type="Label" parent="HUD/Root/RightRail/Info/EndTurnButton"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-theme_override_colors/font_color = Color(1, 0.956863, 0.815686, 1)
-theme_override_fonts/font = ExtResource("26_silk")
-theme_override_font_sizes/font_size = 8
-text = "END TURN"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="CardTray" type="NinePatchRect" parent="HUD/Root"]
 layout_mode = 1
@@ -455,7 +350,7 @@ offset_bottom = 16.0
 theme_override_colors/font_color = Color(0.803922, 0.72549, 0.541176, 1)
 theme_override_fonts/font = ExtResource("26_silk")
 theme_override_font_sizes/font_size = 8
-text = "HAND"
+text = "BELT"
 
 [node name="EnergyHint" type="Label" parent="HUD/Root/CardTray"]
 layout_mode = 0
@@ -466,7 +361,7 @@ offset_bottom = 16.0
 theme_override_colors/font_color = Color(0.309804, 0.878431, 0.752941, 1)
 theme_override_fonts/font = ExtResource("26_silk")
 theme_override_font_sizes/font_size = 8
-text = "EN COST"
+text = "STR"
 horizontal_alignment = 2
 
 [node name="CardHand" type="HBoxContainer" parent="HUD/Root"]
@@ -512,7 +407,7 @@ offset_bottom = 74.0
 theme_override_colors/font_color = Color(1, 0.956863, 0.815686, 1)
 theme_override_fonts/font = ExtResource("26_silk")
 theme_override_font_sizes/font_size = 8
-text = "STEP"
+text = "BREATHE"
 horizontal_alignment = 1
 
 [node name="CardDash" type="TextureRect" parent="HUD/Root/CardHand"]
@@ -532,7 +427,7 @@ offset_bottom = 74.0
 theme_override_colors/font_color = Color(1, 0.956863, 0.815686, 1)
 theme_override_fonts/font = ExtResource("26_silk")
 theme_override_font_sizes/font_size = 8
-text = "DASH"
+text = "SALVAGE"
 horizontal_alignment = 1
 
 [node name="CardBlast" type="TextureRect" parent="HUD/Root/CardHand"]
@@ -552,7 +447,7 @@ offset_bottom = 74.0
 theme_override_colors/font_color = Color(1, 0.956863, 0.815686, 1)
 theme_override_fonts/font = ExtResource("26_silk")
 theme_override_font_sizes/font_size = 8
-text = "BLAST"
+text = "PROPS"
 horizontal_alignment = 1
 
 [node name="Coach" type="Label" parent="HUD/Root"]
@@ -568,6 +463,6 @@ grow_horizontal = 2
 theme_override_colors/font_color = Color(1, 0.827451, 0.301961, 1)
 theme_override_fonts/font = ExtResource("26_silk")
 theme_override_font_sizes/font_size = 8
-text = "PLAY STEP → TARGET"
+text = "PLAY BREATHE → TILE"
 horizontal_alignment = 1
 vertical_alignment = 1
