@@ -76,7 +76,6 @@ func test_the_textures_are_cut_from_the_pack_sheets_by_key():
 		var spec := TileTextures.source(kind)
 		assert_true(PackArt.SHEETS.has(spec.sheet), "kind %d uses PackArt sheet %s" % [kind, spec.sheet])
 		assert_eq(spec.rects.size(), TileTextures.VARIANTS)
-	assert_true(PackArt.SHEETS.has("sand"))
 
 
 func test_without_the_pack_a_grain_square_in_palette_colours_stands_in():

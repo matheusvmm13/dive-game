@@ -2,9 +2,8 @@ class_name TileTextures
 extends RefCounted
 
 ## The 16x16 material squares the trench tiles are built from. Each is cut out of the pack
-## sheets through PackArt (rippled sand from Underwater Fantasy's seabed, carved blue stone
-## from Super Grotto Escape's tileset, mossy rock and the coral and pillar props from
-## Underwater Diving) and recoloured through a PackPalette ramp, so the surface texture is
+## Underwater Diving sheets through PackArt (the pebbled ground and mossy rock of its
+## tileset, the carved pillar and arch stone and the coral of its props) and recoloured through a PackPalette ramp, so the surface texture is
 ## the pack's own and every kind reads by material first. A few variants per kind keep a
 ## long tile from tiling visibly. Without the pack a plain palette-and-grain square stands in.
 
@@ -26,7 +25,7 @@ static func reset() -> void:
 static func ramp(kind: int) -> Array[Color]:
 	match kind:
 		Kind.SAND:
-			return [PackPalette.SAND_DARK, PackPalette.SAND, PackPalette.SAND_LIGHT]
+			return [PackPalette.SAND_DARK, PackPalette.SAND, PackPalette.SAND, PackPalette.SAND, PackPalette.SAND_LIGHT]
 		Kind.RELIC:
 			return [PackPalette.ABYSS, PackPalette.DEEP, PackPalette.WATER]
 		Kind.CORAL:
@@ -36,7 +35,7 @@ static func ramp(kind: int) -> Array[Color]:
 		Kind.CURRENT:
 			return [PackPalette.ABYSS, PackPalette.TWILIGHT, PackPalette.TWILIGHT, PackPalette.WATER]
 		Kind.STACK:
-			return [PackPalette.ROCK_DARK, PackPalette.DEEP, PackPalette.SAND_DARK, PackPalette.SAND]
+			return [PackPalette.ROCK_DARK, PackPalette.DEEP, PackPalette.DEEP, PackPalette.DEEP, PackPalette.SAND_DARK]
 	return [PackPalette.ROCK_DARK, PackPalette.ROCK_DARK, PackPalette.ROCK, PackPalette.ROCK]
 
 
@@ -44,11 +43,11 @@ static func ramp(kind: int) -> Array[Color]:
 static func source(kind: int) -> Dictionary:
 	match kind:
 		Kind.SAND:
-			return {"sheet": "sand", "rects": _row(Vector2i(8, 132), 4, 48, 12)}
+			return {"sheet": "tiles", "rects": [Rect2i(16, 136, 16, 16), Rect2i(48, 140, 16, 16), Rect2i(96, 138, 16, 16), Rect2i(136, 142, 16, 16)]}
 		Kind.RELIC:
-			return {"sheet": "grotto_tiles", "rects": [Rect2i(16, 64, 16, 16), Rect2i(32, 64, 16, 16), Rect2i(16, 80, 16, 16), Rect2i(32, 80, 16, 16)]}
+			return {"sheet": "props", "rects": [Rect2i(444, 168, 16, 16), Rect2i(460, 184, 16, 16), Rect2i(476, 168, 16, 16), Rect2i(492, 200, 16, 16)]}
 		Kind.STACK:
-			return {"sheet": "props", "rects": _row(Vector2i(438, 196), 4, 20, 0)}
+			return {"sheet": "props", "rects": [Rect2i(764, 120, 16, 16), Rect2i(768, 152, 16, 16), Rect2i(764, 184, 16, 16), Rect2i(768, 216, 16, 16)]}
 		Kind.CORAL:
 			return {"sheet": "tiles", "rects": _row(Vector2i(24, 140), 4, 32, 0)}
 		Kind.VENT:

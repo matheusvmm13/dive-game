@@ -33,7 +33,6 @@ const SHEETS := {
 	"grotto_tiles": [GROTTO + "Environment/Layers/tileset.png", Vector2i.ZERO],
 	"pick_feedback": [GROTTO + "Fx/Spritesheets/pick-feedback.png", Vector2i(16, 24)],
 	"big_explosion": [GROTTO + "Fx/Spritesheets/big-explosion.png", Vector2i(64, 64)],
-	"sand": ["sprites/fantasy/Assets/PNG/layers/sand.png", Vector2i.ZERO],
 	"seabed": ["sprites/fantasy/Assets/PNG/layers/foregound-merged.png", Vector2i.ZERO],
 }
 

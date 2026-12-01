@@ -7,7 +7,7 @@ Everything under `assets/` is third-party art, audio or fonts. Pack art is loade
 | `fonts/` | Silkscreen, Press Start 2P, Atkinson Hyperlegible | SIL OFL (`OFL-*.txt`) | `UiKit.gd` |
 | `sprites/diving/` | Ansimuz *Underwater Diving* | public domain (`public-license.txt`) | `PackArt` (`PNG/` only) |
 | `sprites/grotto/` | Ansimuz *Super Grotto Escape* | CC0 (`public-license.pdf`) | `PackArt` (`Assets/Environment/Layers`, `Assets/Fx/Spritesheets`) |
-| `sprites/fantasy/` | Ansimuz *Underwater Fantasy* | public domain (`public-license.pdf`) | `PackArt` (`seabed`, `sand` tile texture) |
+| `sprites/fantasy/` | Ansimuz *Underwater Fantasy* | public domain (`public-license.pdf`) | `PackArt` (`seabed`) |
 | `music/grotto/` | Super Grotto Escape soundtrack | see `public-license.txt` | not wired; the game has no music playback |
 
 Notes:
