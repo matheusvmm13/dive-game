@@ -1,0 +1,245 @@
+[gd_scene format=4 uid="uid://dyj3prdycoer1"]
+
+[ext_resource type="Texture2D" uid="uid://sf2388rfcm2u" path="res://assets/sprites/tutorial/shaft_background.png" id="1_jjf0l"]
+[ext_resource type="TileSet" uid="uid://dmesnl1mril55" path="res://assets/tactical_tileset.tres" id="2_vj1s7"]
+[ext_resource type="Texture2D" uid="uid://di76vlcv2gvb7" path="res://assets/sprites/tutorial/player_idle_frame.png" id="3_471vg"]
+[ext_resource type="Texture2D" uid="uid://ceocsow74wfqh" path="res://assets/sprites/tutorial/ui_back_panels.png" id="4_q0em4"]
+[ext_resource type="Texture2D" uid="uid://coq2e436nlg3d" path="res://assets/sprites/tutorial/ui_bar_hp_bg.png" id="5_0phbf"]
+[ext_resource type="Texture2D" uid="uid://mkacl1kaqdj" path="res://assets/sprites/tutorial/ui_bar_hp_fill.png" id="6_gnurf"]
+[ext_resource type="Texture2D" uid="uid://dewsl668aku8w" path="res://assets/sprites/tutorial/ui_bar_energy_bg.png" id="7_lhmm1"]
+[ext_resource type="Texture2D" uid="uid://bg5d56icaqx6k" path="res://assets/sprites/tutorial/ui_bar_energy_fill.png" id="8_6lba3"]
+[ext_resource type="Texture2D" uid="uid://crv3gp2b6rsl4" path="res://assets/sprites/tutorial/ui_button.png" id="9_2h3h0"]
+[ext_resource type="Texture2D" uid="uid://b3w53njxiyj21" path="res://assets/sprites/tutorial/card_step.png" id="10_6jlns"]
+[ext_resource type="Texture2D" uid="uid://ctikvhyea7bru" path="res://assets/sprites/tutorial/card_dash.png" id="11_qhnon"]
+[ext_resource type="Texture2D" uid="uid://bfnauyn1i54dy" path="res://assets/sprites/tutorial/card_blast.png" id="12_qvjt5"]
+
+[node name="TutorialLevel" type="Node2D" unique_id=753385719]
+
+[node name="WellShaft" type="Node2D" parent="." unique_id=1498579883]
+position = Vector2(71, 36)
+
+[node name="Background" type="Sprite2D" parent="WellShaft" unique_id=2036449103]
+modulate = Color(0.55, 0.7, 0.85, 1)
+z_index = -2
+scale = Vector2(0.44444445, 0.875)
+texture = ExtResource("1_jjf0l")
+centered = false
+
+[node name="TacticalGrid" type="TileMapLayer" parent="WellShaft" unique_id=2062066378]
+tile_map_data = PackedByteArray("AAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAABAAEAAAAAAAAAAAACAAEAAAAAAAAAAAADAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAGAAEAAAAAAAAAAAABAAIAAAAAAAAAAAACAAIAAAAAAAAAAAADAAIAAAAAAAAAAAAEAAIAAAAAAAAAAAAFAAIAAAAAAAAAAAAGAAIAAAAAAAAAAAABAAMAAAAAAAAAAAACAAMAAAAAAAAAAAADAAMAAAAAAAAAAAAEAAMAAAAAAAAAAAAFAAMAAAAAAAAAAAAGAAMAAAAAAAAAAAABAAQAAAAAAAAAAAACAAQAAAAAAAAAAAADAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAFAAQAAAAAAAAAAAAGAAQAAAAAAAAAAAABAAUAAAAAAAAAAAACAAUAAAAAAAAAAAADAAUAAAAAAAAAAAAEAAUAAAAAAAAAAAAFAAUAAAAAAAAAAAAGAAUAAAAAAAAAAAABAAYAAAAAAAAAAAACAAYAAAAAAAAAAAADAAYAAAAAAAAAAAAEAAYAAAAAAAAAAAAFAAYAAAAAAAAAAAAGAAYAAAAAAAAAAAABAAcAAAAAAAAAAAACAAcAAAAAAAAAAAADAAcAAAAAAAAAAAAEAAcAAAAAAAAAAAAFAAcAAAAAAAAAAAAGAAcAAAAAAAAAAAABAAgAAAAAAAAAAAACAAgAAAAAAAAAAAADAAgAAAAAAAAAAAAEAAgAAAAAAAAAAAAFAAgAAAAAAAAAAAAGAAgAAAAAAAAAAAABAAkAAAAAAAAAAAACAAkAAAAAAAAAAAADAAkAAAAAAAAAAAAEAAkAAAAAAAAAAAAFAAkAAAAAAAAAAAAGAAkAAAAAAAAAAAABAAoAAAAAAAAAAAACAAoAAAAAAAAAAAADAAoAAAAAAAAAAAAEAAoAAAAAAAAAAAAFAAoAAAAAAAAAAAAGAAoAAAAAAAAAAAABAAsAAAAAAAAAAAACAAsAAAAAAAAAAAADAAsAAAAAAAAAAAAEAAsAAAAAAAAAAAAFAAsAAAAAAAAAAAAGAAsAAAAAAAAAAAABAAwAAAAAAAAAAAACAAwAAAAAAAAAAAADAAwAAAAAAAAAAAAEAAwAAAAAAAAAAAAFAAwAAAAAAAAAAAAGAAwAAAAAAAAAAAAAAAAAAAABAAAAAQAHAAAAAAABAAAAAQAAAAEAAAABAAAAAQAHAAEAAAABAAAAAQAAAAIAAAABAAAAAQAHAAIAAAABAAAAAQAAAAMAAAABAAAAAQAHAAMAAAABAAAAAQAAAAQAAAABAAAAAQAHAAQAAAABAAAAAQAAAAUAAAABAAAAAQAHAAUAAAABAAAAAQAAAAYAAAABAAAAAQAHAAYAAAABAAAAAQAAAAcAAAABAAAAAQAHAAcAAAABAAAAAQAAAAgAAAABAAAAAQAHAAgAAAABAAAAAQAAAAkAAAABAAAAAQAHAAkAAAABAAAAAQAAAAoAAAABAAAAAQAHAAoAAAABAAAAAQAAAAsAAAABAAAAAQAHAAsAAAABAAAAAQAAAAwAAAABAAAAAQAHAAwAAAABAAAAAQAAAA0AAAABAAAAAQABAA0AAAABAAAAAQACAA0AAAABAAAAAQADAA0AAAABAAAAAQAEAA0AAAABAAAAAQAFAA0AAAABAAAAAQAGAA0AAAABAAAAAQAHAA0AAAABAAAAAQA=")
+tile_set = ExtResource("2_vj1s7")
+
+[node name="Player" type="Node2D" parent="WellShaft" unique_id=1346567580]
+z_index = 2
+position = Vector2(56, 40)
+
+[node name="Sprite" type="Sprite2D" parent="WellShaft/Player" unique_id=1206890901]
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("3_471vg")
+
+[node name="TargetCell" type="Marker2D" parent="WellShaft" unique_id=1171737558]
+position = Vector2(56, 88)
+
+[node name="Hint" type="Polygon2D" parent="WellShaft/TargetCell" unique_id=1890944902]
+z_index = 1
+color = Color(0.89, 0.76, 0.42, 0.45)
+polygon = PackedVector2Array(-7, -7, 7, -7, 7, 7, -7, 7)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1585923849]
+position = Vector2(135, 240)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1027546961]
+
+[node name="Root" type="Control" parent="HUD" unique_id=1250058779]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LeftSidebar" type="NinePatchRect" parent="HUD/Root" unique_id=448453243]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 28.0
+offset_right = 68.0
+offset_bottom = 256.0
+texture = ExtResource("4_q0em4")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Stats" type="VBoxContainer" parent="HUD/Root/LeftSidebar" unique_id=521146135]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 8.0
+offset_right = 62.0
+offset_bottom = 228.0
+
+[node name="HpLabel" type="Label" parent="HUD/Root/LeftSidebar/Stats" unique_id=2138206513]
+layout_mode = 2
+text = "HP"
+horizontal_alignment = 1
+
+[node name="HpBar" type="TextureProgressBar" parent="HUD/Root/LeftSidebar/Stats" unique_id=1003764598]
+custom_minimum_size = Vector2(52, 8)
+layout_mode = 2
+value = 80.0
+nine_patch_stretch = true
+texture_under = ExtResource("5_0phbf")
+texture_progress = ExtResource("6_gnurf")
+
+[node name="EnergyLabel" type="Label" parent="HUD/Root/LeftSidebar/Stats" unique_id=1906973254]
+layout_mode = 2
+text = "ENERGY"
+horizontal_alignment = 1
+
+[node name="EnergyBar" type="TextureProgressBar" parent="HUD/Root/LeftSidebar/Stats" unique_id=223699081]
+custom_minimum_size = Vector2(52, 8)
+layout_mode = 2
+value = 55.0
+nine_patch_stretch = true
+texture_under = ExtResource("7_lhmm1")
+texture_progress = ExtResource("8_6lba3")
+
+[node name="DepthLabel" type="Label" parent="HUD/Root/LeftSidebar/Stats" unique_id=828892101]
+layout_mode = 2
+text = "DEPTH
+12"
+horizontal_alignment = 1
+
+[node name="FloorLabel" type="Label" parent="HUD/Root/LeftSidebar/Stats" unique_id=1946625860]
+layout_mode = 2
+text = "FLOOR
+1"
+horizontal_alignment = 1
+
+[node name="RightSidebar" type="NinePatchRect" parent="HUD/Root" unique_id=1613965545]
+layout_mode = 0
+offset_left = 202.0
+offset_top = 28.0
+offset_right = 268.0
+offset_bottom = 256.0
+texture = ExtResource("4_q0em4")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Info" type="VBoxContainer" parent="HUD/Root/RightSidebar" unique_id=1372390669]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 8.0
+offset_right = 62.0
+offset_bottom = 228.0
+
+[node name="DrawLabel" type="Label" parent="HUD/Root/RightSidebar/Info" unique_id=2003871276]
+layout_mode = 2
+text = "DRAW
+12"
+horizontal_alignment = 1
+
+[node name="DiscardLabel" type="Label" parent="HUD/Root/RightSidebar/Info" unique_id=1832952972]
+layout_mode = 2
+text = "DISCARD
+3"
+horizontal_alignment = 1
+
+[node name="RelicsLabel" type="Label" parent="HUD/Root/RightSidebar/Info" unique_id=1967475128]
+layout_mode = 2
+text = "RELICS
+—"
+horizontal_alignment = 1
+
+[node name="EndTurnButton" type="TextureButton" parent="HUD/Root/RightSidebar/Info" unique_id=1587945284]
+custom_minimum_size = Vector2(58, 22)
+layout_mode = 2
+texture_normal = ExtResource("9_2h3h0")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="EndTurnText" type="Label" parent="HUD/Root/RightSidebar/Info/EndTurnButton" unique_id=1274497142]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+text = "END"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CardHand" type="HBoxContainer" parent="HUD/Root" unique_id=132934715]
+z_index = 1
+layout_mode = 0
+offset_left = 39.0
+offset_top = 278.0
+offset_right = 231.0
+offset_bottom = 378.0
+alignment = 1
+
+[node name="CardStep" type="TextureRect" parent="HUD/Root/CardHand" unique_id=574280172]
+custom_minimum_size = Vector2(48, 72)
+layout_mode = 2
+texture = ExtResource("10_6jlns")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="HUD/Root/CardHand/CardStep" unique_id=419301860]
+layout_mode = 0
+offset_top = 2.0
+offset_right = 48.0
+offset_bottom = 25.0
+text = "STEP"
+horizontal_alignment = 1
+
+[node name="CardDash" type="TextureRect" parent="HUD/Root/CardHand" unique_id=531372805]
+custom_minimum_size = Vector2(48, 72)
+layout_mode = 2
+texture = ExtResource("11_qhnon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="HUD/Root/CardHand/CardDash" unique_id=1143713399]
+layout_mode = 0
+offset_top = 2.0
+offset_right = 48.0
+offset_bottom = 25.0
+text = "DASH"
+horizontal_alignment = 1
+
+[node name="CardBlast" type="TextureRect" parent="HUD/Root/CardHand" unique_id=1462956537]
+custom_minimum_size = Vector2(48, 72)
+layout_mode = 2
+texture = ExtResource("12_qvjt5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="HUD/Root/CardHand/CardBlast" unique_id=1130488029]
+layout_mode = 0
+offset_top = 2.0
+offset_right = 48.0
+offset_bottom = 25.0
+text = "BLAST"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="HUD/Root" unique_id=68033691]
+layout_mode = 0
+offset_left = 71.0
+offset_top = 8.0
+offset_right = 202.0
+offset_bottom = 31.0
+text = "TUTORIAL SHAFT"
+horizontal_alignment = 1
+
+[node name="CardTray" type="NinePatchRect" parent="HUD/Root" unique_id=1180035098]
+z_index = -1
+layout_mode = 0
+offset_left = 30.0
+offset_top = 270.0
+offset_right = 240.0
+offset_bottom = 366.0
+texture = ExtResource("4_q0em4")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4

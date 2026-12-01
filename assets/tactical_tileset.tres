@@ -1,0 +1,23 @@
+[gd_resource type="TileSet" format=3 uid="uid://dmesnl1mril55"]
+
+[ext_resource type="Texture2D" uid="uid://cgtlvqe0jw7kh" path="res://assets/sprites/tutorial/tactical_floor_wall_16.png" id="1_iyfeg"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iyfeg"]
+texture = ExtResource("1_iyfeg")
+0:0/0 = 0
+0:0/0/custom_data_0 = "floor"
+0:0/0/custom_data_1 = true
+1:0/next_alternative_id = 2
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0/custom_data_0 = "wall"
+1:0/1 = 1
+1:0/1/modulate = Color(0.55, 0.6, 0.75, 1)
+
+[resource]
+physics_layer_0/collision_layer = 1
+custom_data_layer_0/name = "kind"
+custom_data_layer_0/type = 4
+custom_data_layer_1/name = "walkable"
+custom_data_layer_1/type = 1
+sources/0 = SubResource("TileSetAtlasSource_iyfeg")
