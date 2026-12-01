@@ -1,0 +1,266 @@
+#!/usr/bin/env python3
+"""Generates the placeholder trench tile atlas (assets/tiles/trench_tiles.png).
+
+Layout and IDs are fixed (see assets/tiles/README.md), so hand-authored art can
+replace the PNG without touching code. Needs only numpy.
+
+    python3 scripts/gen_trench_tiles.py
+"""
+import os
+import struct
+import zlib
+
+import numpy as np
+
+TILE = 64
+COLS = 4
+ROWS = 3
+INSET = 2.0
+RADIUS = 12.0
+
+YY, XX = np.mgrid[0:TILE, 0:TILE].astype(np.float64)
+CX = CY = (TILE - 1) / 2.0
+
+
+def rgb(hex_str):
+    h = hex_str.lstrip("#")
+    return np.array([int(h[i:i + 2], 16) for i in (0, 2, 4)], dtype=np.float64)
+
+
+def inside_depth():
+    half = TILE / 2.0 - INSET
+    qx = np.abs(XX - CX) - (half - RADIUS)
+    qy = np.abs(YY - CY) - (half - RADIUS)
+    outside = np.hypot(np.maximum(qx, 0.0), np.maximum(qy, 0.0))
+    inner = np.minimum(np.maximum(qx, qy), 0.0)
+    return RADIUS - (outside + inner)
+
+
+DEPTH = inside_depth()
+MASK = DEPTH > 0.0
+
+
+def value_noise(rng, cell, amp):
+    grid = rng.rand(TILE // cell + 2, TILE // cell + 2)
+    big = np.kron(grid, np.ones((cell, cell)))[:TILE, :TILE]
+    return (big - 0.5) * amp
+
+
+def textured(base, seed, grain=14.0, blotch=18.0):
+    rng = np.random.RandomState(seed)
+    n = value_noise(rng, 8, blotch) + value_noise(rng, 4, blotch * 0.5)
+    n += (rng.rand(TILE, TILE) - 0.5) * grain
+    img = np.zeros((TILE, TILE, 3))
+    for c in range(3):
+        img[:, :, c] = base[c] + n
+    return img
+
+
+def new_canvas(base, seed, **kw):
+    return textured(rgb(base), seed, **kw)
+
+
+def fill(img, mask, colour, strength=1.0):
+    m = (mask & MASK)[:, :, None]
+    c = np.asarray(colour, dtype=np.float64)
+    img[:] = np.where(m, img * (1.0 - strength) + c * strength, img)
+
+
+def disc(cx, cy, r):
+    return (XX - cx) ** 2 + (YY - cy) ** 2 <= r * r
+
+
+def line(x0, y0, x1, y1, width=1.5):
+    dx, dy = x1 - x0, y1 - y0
+    ln = max(dx * dx + dy * dy, 1e-9)
+    t = np.clip(((XX - x0) * dx + (YY - y0) * dy) / ln, 0.0, 1.0)
+    px, py = x0 + t * dx, y0 + t * dy
+    return np.hypot(XX - px, YY - py) <= width / 2.0
+
+
+def diamond(cx, cy, rx, ry):
+    return (np.abs(XX - cx) / rx + np.abs(YY - cy) / ry) <= 1.0
+
+
+def finish(img):
+    out = np.zeros((TILE, TILE, 4), dtype=np.uint8)
+    d = DEPTH
+    shade = np.ones_like(d)
+    shade = np.where(d < 2.0, 0.42, shade)
+    top_left = (XX + YY) < (TILE - 1)
+    rim = (d >= 2.0) & (d < 4.0)
+    shade = np.where(rim & top_left, 1.22, shade)
+    shade = np.where(rim & ~top_left, 0.80, shade)
+    lit = img * shade[:, :, None]
+    out[:, :, :3] = np.clip(lit, 0, 255).astype(np.uint8)
+    out[:, :, 3] = np.where(MASK, 255, 0).astype(np.uint8)
+    return out
+
+
+def tile_sand(seed=1):
+    img = new_canvas("#C8A96A", seed)
+    rng = np.random.RandomState(seed + 50)
+    for _ in range(26):
+        x, y = rng.randint(6, 58), rng.randint(6, 58)
+        fill(img, disc(x, y, 1.0), rgb("#8E7342"), 0.9)
+    for _ in range(14):
+        x, y = rng.randint(6, 58), rng.randint(6, 58)
+        fill(img, disc(x, y, 1.0), rgb("#EAD8A4"), 0.9)
+    for y in (22, 40):
+        fill(img, line(10, y, 54, y + 3, 1.2), rgb("#A88A52"), 0.55)
+    return img
+
+
+def tile_water(seed=2):
+    img = new_canvas("#1D5F86", seed, grain=8.0, blotch=14.0)
+    for y in (16, 30, 44):
+        fill(img, line(8, y, 56, y, 1.4), rgb("#4FA6CE"), 0.45)
+    return img
+
+
+def tile_stone(seed=3):
+    img = new_canvas("#6B7480", seed, grain=18.0, blotch=26.0)
+    fill(img, line(14, 12, 28, 30, 1.4), rgb("#2E3540"), 0.9)
+    fill(img, line(28, 30, 22, 46, 1.4), rgb("#2E3540"), 0.9)
+    fill(img, line(28, 30, 46, 38, 1.4), rgb("#2E3540"), 0.9)
+    fill(img, line(44, 10, 52, 22, 1.2), rgb("#2E3540"), 0.8)
+    return img
+
+
+def tile_sub(seed=4):
+    img = new_canvas("#B58B3A", seed, grain=10.0, blotch=14.0)
+    fill(img, disc(32, 32, 15), rgb("#6E4E1C"), 1.0)
+    fill(img, disc(32, 32, 12), rgb("#2B4A5E"), 1.0)
+    fill(img, disc(28, 28, 4), rgb("#8CC8E0"), 0.7)
+    for x, y in ((12, 12), (51, 12), (12, 51), (51, 51)):
+        fill(img, disc(x, y, 2.6), rgb("#3A2810"), 1.0)
+        fill(img, disc(x - 0.6, y - 0.6, 1.2), rgb("#E2C36B"), 1.0)
+    fill(img, line(8, 32, 15, 32, 3), rgb("#6E4E1C"), 1.0)
+    fill(img, line(49, 32, 56, 32, 3), rgb("#6E4E1C"), 1.0)
+    return img
+
+
+GEM = {1: "#4CC9E8", 2: "#F2C14E", 3: "#E060B8"}
+
+
+def gem(img, cx, cy, size, colour):
+    base = rgb(colour)
+    fill(img, diamond(cx, cy + 1.5, size + 1.5, size + 1.5), rgb("#10161C"), 0.65)
+    fill(img, diamond(cx, cy, size, size * 1.15), base * 0.72, 1.0)
+    fill(img, diamond(cx, cy, size * 0.62, size * 0.75), base, 1.0)
+    fill(img, diamond(cx - size * 0.2, cy - size * 0.28, size * 0.22, size * 0.28), np.array([255.0, 255.0, 255.0]), 0.85)
+
+
+def tile_relic(level, seed):
+    img = new_canvas("#2A3B4D", seed, grain=10.0, blotch=14.0)
+    fill(img, disc(32, 32, 24), rgb("#344A5E"), 0.55)
+    colour = GEM[level]
+    if level == 1:
+        gem(img, 32, 33, 12, colour)
+    elif level == 2:
+        gem(img, 21, 33, 9.5, colour)
+        gem(img, 43, 33, 9.5, colour)
+    else:
+        gem(img, 32, 21, 8.5, colour)
+        gem(img, 21, 42, 8.5, colour)
+        gem(img, 43, 42, 8.5, colour)
+    return img
+
+
+def tile_stack(seed=8):
+    img = new_canvas("#7A5E22", seed, grain=12.0, blotch=16.0)
+    for cx, cy in ((22, 40), (36, 42), (28, 30), (42, 30), (32, 20)):
+        fill(img, disc(cx, cy + 1.5, 9.5), rgb("#3A2810"), 0.8)
+        fill(img, disc(cx, cy, 9), rgb("#C79A2B"), 1.0)
+        fill(img, disc(cx, cy, 6.5), rgb("#F2C14E"), 1.0)
+        fill(img, disc(cx - 2, cy - 2, 2), rgb("#FFF1B0"), 0.9)
+    return img
+
+
+def tile_coral(seed=9):
+    img = new_canvas("#1B4A66", seed, grain=8.0, blotch=12.0)
+
+    def branch(x, y, dx, dy, depth, w):
+        if depth == 0:
+            return
+        nx, ny = x + dx * 11, y + dy * 11
+        fill(img, line(x, y, nx, ny, w), rgb("#E0527A"), 1.0)
+        fill(img, disc(nx, ny, w * 0.9), rgb("#FF9AB4"), 1.0)
+        branch(nx, ny, dx * 0.82 - dy * 0.55, dy * 0.82 + dx * 0.55 - 0.2, depth - 1, w * 0.8)
+        branch(nx, ny, dx * 0.82 + dy * 0.55, dy * 0.82 - dx * 0.55 - 0.2, depth - 1, w * 0.8)
+
+    branch(32, 54, 0.0, -1.0, 3, 4.0)
+    return img
+
+
+def tile_vent(seed=10):
+    img = new_canvas("#3A2A2A", seed, grain=14.0, blotch=18.0)
+    fill(img, disc(32, 36, 17), rgb("#7A2E14"), 1.0)
+    fill(img, disc(32, 36, 12), rgb("#E8642A"), 1.0)
+    fill(img, disc(32, 36, 7), rgb("#FFC25A"), 1.0)
+    for x, y, r in ((24, 16, 2.5), (36, 11, 3.2), (42, 20, 2.0)):
+        fill(img, disc(x, y, r), rgb("#9FD2E8"), 0.7)
+    return img
+
+
+def chevrons(img, down):
+    col = rgb("#A8E6F8")
+    sign = 1 if down else -1
+    for off in (-14, 0, 14):
+        y = 32 + off * sign
+        tip = y + 7 * sign
+        fill(img, line(18, y - 7 * sign, 32, tip, 3.2), col, 0.95)
+        fill(img, line(46, y - 7 * sign, 32, tip, 3.2), col, 0.95)
+
+
+def tile_current(down, seed):
+    img = new_canvas("#164F78", seed, grain=8.0, blotch=12.0)
+    chevrons(img, down)
+    return img
+
+
+# (column, row) -> painter. Keep in sync with src/ui/presenters/TrenchTileset.gd.
+LAYOUT = {
+    (0, 0): lambda: tile_sand(),
+    (1, 0): lambda: tile_water(),
+    (2, 0): lambda: tile_stone(),
+    (3, 0): lambda: tile_sub(),
+    (0, 1): lambda: tile_relic(1, 5),
+    (1, 1): lambda: tile_relic(2, 6),
+    (2, 1): lambda: tile_relic(3, 7),
+    (3, 1): lambda: tile_stack(),
+    (0, 2): lambda: tile_coral(),
+    (1, 2): lambda: tile_vent(),
+    (2, 2): lambda: tile_current(True, 11),
+    (3, 2): lambda: tile_current(False, 12),
+}
+
+
+def write_png(path, rgba):
+    h, w, _ = rgba.shape
+    raw = b"".join(b"\x00" + rgba[y].tobytes() for y in range(h))
+
+    def chunk(tag, data):
+        body = tag + data
+        return struct.pack(">I", len(data)) + body + struct.pack(">I", zlib.crc32(body) & 0xFFFFFFFF)
+
+    png = b"\x89PNG\r\n\x1a\n"
+    png += chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0))
+    png += chunk(b"IDAT", zlib.compress(raw, 9))
+    png += chunk(b"IEND", b"")
+    with open(path, "wb") as f:
+        f.write(png)
+
+
+def main():
+    atlas = np.zeros((TILE * ROWS, TILE * COLS, 4), dtype=np.uint8)
+    for (col, row), painter in LAYOUT.items():
+        atlas[row * TILE:(row + 1) * TILE, col * TILE:(col + 1) * TILE] = finish(painter())
+    out = os.path.join(os.path.dirname(__file__), "..", "assets", "tiles", "trench_tiles.png")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    write_png(out, atlas)
+    print("wrote", os.path.normpath(out))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://src/ui/tutorial/PlayColumn.gd" id="1_column"]
+[ext_resource type="TileSet" path="res://assets/tiles/trench_tileset.tres" id="2_tileset"]
 
 [node name="PlayColumn" type="Control"]
 custom_minimum_size = Vector2(440, 0)
@@ -23,42 +24,55 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="BodyHBox" type="HBoxContainer" parent="ShaftPanel/InnerMargin"]
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="DiverLane" type="Control" parent="ShaftPanel/InnerMargin/BodyHBox"]
-custom_minimum_size = Vector2(52, 0)
-layout_mode = 2
-size_flags_vertical = 3
-mouse_filter = 2
-
-[node name="DiverSprite" type="TextureRect" parent="ShaftPanel/InnerMargin/BodyHBox/DiverLane"]
-texture_filter = 1
-layout_mode = 0
-offset_left = 4.0
-offset_top = 4.0
-offset_right = 48.0
-offset_bottom = 48.0
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="RowsHost" type="Control" parent="ShaftPanel/InnerMargin/BodyHBox"]
+[node name="TileHost" type="Control" parent="ShaftPanel/InnerMargin"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+mouse_filter = 2
 
-[node name="RowsVBox" type="VBoxContainer" parent="ShaftPanel/InnerMargin/BodyHBox/RowsHost"]
+[node name="TileMap" type="TileMapLayer" parent="ShaftPanel/InnerMargin/TileHost"]
+texture_filter = 1
+tile_set = ExtResource("2_tileset")
+
+[node name="HighlightLayer" type="Control" parent="ShaftPanel/InnerMargin/TileHost"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 4
+mouse_filter = 2
 
-[node name="CollapseLayer" type="Control" parent="ShaftPanel/InnerMargin/BodyHBox/RowsHost"]
+[node name="LabelLayer" type="Control" parent="ShaftPanel/InnerMargin/TileHost"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CollapseLayer" type="Control" parent="ShaftPanel/InnerMargin/TileHost"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DiverHalo" type="Panel" parent="ShaftPanel/InnerMargin/TileHost"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="DiverSprite" type="TextureRect" parent="ShaftPanel/InnerMargin/TileHost"]
+texture_filter = 1
+layout_mode = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HitLayer" type="Control" parent="ShaftPanel/InnerMargin/TileHost"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

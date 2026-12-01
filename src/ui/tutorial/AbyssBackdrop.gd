@@ -1,8 +1,12 @@
 class_name AbyssBackdrop
 extends Control
 
-## Full-bleed Downwell-ish dark abyssal backdrop built from repo underwater assets.
-## Reacts subtly to depth and critical oxygen vignette without competing with the play column.
+## Full-bleed underwater backdrop built from repo `assets/` images (open water, reef
+## silhouettes, seabed), darkened by a Darken layer so the bright tile path stays the
+## focus. Reacts subtly to depth and the critical-oxygen vignette.
+
+const DARKEN_BASE := 0.52
+const DARKEN_PER_DEPTH := 0.03
 
 const TEX_FAR := preload("res://assets/sprites/fantasy/Assets/PNG/layers/far.png")
 const TEX_WATER := preload("res://assets/sprites/diving/PNG/environment/background.png")
@@ -18,6 +22,7 @@ const BUBBLE_COUNT := 10
 @onready var _mid_layer: TextureRect = $MidgroundLayer
 @onready var _sand_layer: TextureRect = $SeabedLayer
 @onready var _bubbles_root: Control = $Bubbles
+@onready var _darken_rect: ColorRect = $Darken
 @onready var _vignette_rect: ColorRect = $Vignette
 
 var _depth: float = 0.0
@@ -62,13 +67,13 @@ func _process(delta: float) -> void:
 
 
 func _apply_palette() -> void:
-	var abyss := DepthPalette.background(roundi(_depth)).darkened(0.62)
-	_base_fill.color = abyss
-	var depth_fade := clampf(1.0 - _depth * 0.05, 0.45, 1.0)
-	_far_layer.modulate = Color(0.16 * depth_fade, 0.28 * depth_fade, 0.40 * depth_fade, 0.48)
-	_water_layer.modulate = Color(0.12 * depth_fade, 0.22 * depth_fade, 0.34 * depth_fade, 0.36)
-	_mid_layer.modulate = Color(0.07, 0.14, 0.22, 0.38)
-	_sand_layer.modulate = Color(0.14, 0.20, 0.26, 0.40)
+	_base_fill.color = DepthPalette.background(roundi(_depth)).darkened(0.62)
+	var depth_fade := clampf(1.0 - _depth * 0.05, 0.5, 1.0)
+	_far_layer.modulate = Color(0.78 * depth_fade, 0.88 * depth_fade, 1.0 * depth_fade, 1.0)
+	_water_layer.modulate = Color(0.55, 0.75, 0.95, 0.22)
+	_mid_layer.modulate = Color(0.55, 0.78, 0.85, 0.55)
+	_sand_layer.modulate = Color(0.75, 0.85, 1.0, 0.85)
+	_darken_rect.color = Color(0.01, 0.04, 0.09, clampf(DARKEN_BASE + _depth * DARKEN_PER_DEPTH, 0.0, 0.8))
 
 
 func _spawn_bubbles() -> void:
