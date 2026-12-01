@@ -24,6 +24,8 @@ const DIVER_FRAME_SIZE := Vector2(80, 80)
 ## Decorative terrain columns drawn each side of the swim column (clipped by the shaft).
 const TERRAIN_COLS := 6
 ## How much of the floor row shows once the diver reaches the bottom of a long trench.
+## Open water above row 0 where the submarine sits; it scrolls off as the diver descends.
+const HEAD_ROWS := 0.8
 const FLOOR_PEEK_ROWS := 0.6
 ## Solid rows under the last tile, so a short trench still ends on ground.
 const FLOOR_ROWS := 4
@@ -41,6 +43,7 @@ const MAX_EDGE_SHARE_OF_WIDTH := 0.4
 @onready var _tile_host: Control = $ShaftPanel/InnerMargin/TileHost
 @onready var _terrain_map: TileMapLayer = $ShaftPanel/InnerMargin/TileHost/TerrainMap
 @onready var _terrain_rim: TerrainRim = $ShaftPanel/InnerMargin/TileHost/TerrainRim
+@onready var _sub_art: SubmarineArt = $ShaftPanel/InnerMargin/TileHost/SubmarineArt
 @onready var _tile_map: TileMapLayer = $ShaftPanel/InnerMargin/TileHost/TileMap
 @onready var _highlight_layer: Control = $ShaftPanel/InnerMargin/TileHost/HighlightLayer
 @onready var _label_layer: Control = $ShaftPanel/InnerMargin/TileHost/LabelLayer
@@ -242,18 +245,22 @@ func _layout() -> void:
 
 ## Rows scrolled off the top, following the diver so it stays ~2 rows below the top.
 func _scroll_rows(diver_row: float) -> float:
-	var span := maxf(float(_layout_rows - VISIBLE_ROWS) + FLOOR_PEEK_ROWS, 0.0)
+	var span := maxf(float(_layout_rows - VISIBLE_ROWS) + FLOOR_PEEK_ROWS + HEAD_ROWS, 0.0)
 	return clampf(diver_row - float(DIVER_ROWS_ABOVE), 0.0, span)
 
 
 func _position_rows(host: Vector2) -> void:
-	_tile_map.position = Vector2(floorf((host.x - _edge) * 0.5), -_scroll * _edge)
+	_tile_map.position = Vector2(floorf((host.x - _edge) * 0.5), (HEAD_ROWS - _scroll) * _edge)
 	_terrain_map.position = _tile_map.position
 	_terrain_rim.terrain = _terrain_map
 	_terrain_rim.edge = _edge
 	_terrain_rim.skip_cols = TERRAIN_COLS
 	_terrain_rim.path_col = 0
 	_terrain_rim.position = Vector2.ZERO
+	_sub_art.edge = _edge
+	_sub_art.centre_x = _tile_map.position.x + _edge * 0.5
+	_sub_art.berth_top = _tile_map.position.y
+	_sub_art.queue_redraw()
 	_terrain_rim.queue_redraw()
 	for row in _hit_buttons:
 		var rect := _cell_local_rect(row)

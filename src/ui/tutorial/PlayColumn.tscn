@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://src/ui/tutorial/PlayColumn.gd" id="1_column"]
 [ext_resource type="Script" path="res://src/ui/tutorial/ShaftAtmosphere.gd" id="3_atmos"]
 [ext_resource type="Script" path="res://src/ui/tutorial/TerrainRim.gd" id="4_rim"]
+[ext_resource type="Script" path="res://src/ui/tutorial/SubmarineArt.gd" id="5_sub"]
 [ext_resource type="TileSet" path="res://assets/tiles/trench_tileset.tres" id="2_tileset"]
 
 [node name="PlayColumn" type="Control"]
@@ -57,6 +58,16 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("4_rim")
+
+[node name="SubmarineArt" type="Control" parent="ShaftPanel/InnerMargin/TileHost"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_sub")
 
 [node name="TileMap" type="TileMapLayer" parent="ShaftPanel/InnerMargin/TileHost"]
 texture_filter = 1

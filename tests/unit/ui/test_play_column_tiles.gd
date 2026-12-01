@@ -61,7 +61,7 @@ func test_row_rects_are_square_stacked_cells_of_the_tile_layer():
 	var edge := column.get_cell_edge()
 	assert_gt(edge, 70.0, "tiles are big at 1280x720")
 	var first := column.get_row_global_rect(0)
-	for row in range(0, PlayColumn.VISIBLE_ROWS):
+	for row in range(0, PlayColumn.VISIBLE_ROWS - 1):
 		var rect := column.get_row_global_rect(row)
 		assert_almost_eq(rect.size.x, edge, 0.01)
 		assert_almost_eq(rect.size.y, edge, 0.01)
@@ -146,3 +146,17 @@ func test_terrain_is_not_a_tap_target():
 		var b := btn as Button
 		assert_lte(b.size.x, column.get_cell_edge() * PlayColumn.HIT_WIDTH_SHARE + 0.5, "hit area stays near the path")
 	assert_gt(rect.size.x, 0.0)
+
+
+func test_submarine_docks_above_the_first_tile_and_scrolls_away():
+	var root := await _spawn()
+	var column := root.play_column
+	var sub := column.get_node("ShaftPanel/InnerMargin/TileHost/SubmarineArt") as SubmarineArt
+	var host_rect: Rect2 = (column.get_node("ShaftPanel/InnerMargin/TileHost") as Control).get_global_rect()
+	var berth := column.get_row_global_rect(0)
+	assert_gt(berth.position.y - host_rect.position.y, column.get_cell_edge() * 0.7, "headroom for the submarine above row 0")
+	assert_almost_eq(sub.berth_top, berth.position.y - host_rect.position.y, 1.0, "sub is docked on the berth tile")
+	assert_almost_eq(sub.centre_x, berth.get_center().x - host_rect.position.x, 1.0, "sub is centred on the path")
+	root.session.resolver().depth = 7
+	column.snap_diver_to_current()
+	assert_lt(sub.berth_top, 0.0, "sub has scrolled out of view when deep")

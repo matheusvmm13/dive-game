@@ -37,8 +37,6 @@ func _draw() -> void:
 			continue
 		for d in DIRS.size():
 			var dir := DIRS[d]
-			if dir.y == -1 and cell.y == 0:
-				continue
 			if terrain.get_cell_source_id(cell + dir) == -1:
 				edges.append([cell, dir])
 	for entry in edges:
