@@ -12,32 +12,32 @@ extends RefCounted
 ## Where the packs live. Tests point it elsewhere to check the fallback.
 static var root: String = "res://assets/"
 
-const GROTTO := "sprites/Super Grotto Escape Files/Assets/"
+const GROTTO := "sprites/grotto/Assets/"
 
 ## name -> [path under root, frame cell (Vector2i.ZERO = a whole image)]
 const SHEETS := {
-	"player_idle": ["underwater-diving-files/PNG/player/player-idle.png", Vector2i(80, 80)],
-	"player_swim": ["underwater-diving-files/PNG/player/player-swiming.png", Vector2i(80, 80)],
-	"player_fast": ["underwater-diving-files/PNG/player/player-fast.png", Vector2i(80, 80)],
-	"player_rush": ["underwater-diving-files/PNG/player/player-rush.png", Vector2i(80, 80)],
-	"player_hurt": ["underwater-diving-files/PNG/player/player-hurt.png", Vector2i(80, 80)],
-	"fish": ["underwater-diving-files/PNG/enemies/fish.png", Vector2i(32, 32)],
-	"fish_big": ["underwater-diving-files/PNG/enemies/fish-big.png", Vector2i(54, 49)],
-	"fish_dart": ["underwater-diving-files/PNG/enemies/fish-dart.png", Vector2i(39, 20)],
-	"bubbles": ["underwater-diving-files/PNG/FX/bubbles.png", Vector2i(23, 40)],
-	"enemy_death": ["underwater-diving-files/PNG/FX/enemy-death.png", Vector2i(52, 53)],
-	"explosion_small": ["underwater-diving-files/PNG/FX/explosion-small.png", Vector2i(44, 53)],
-	"background": ["underwater-diving-files/PNG/environment/background.png", Vector2i.ZERO],
-	"midground": ["underwater-diving-files/PNG/environment/midground.png", Vector2i.ZERO],
-	"tiles": ["underwater-diving-files/PNG/environment/tiles.png", Vector2i.ZERO],
-	"props": ["underwater-diving-files/PNG/environment/props.png", Vector2i.ZERO],
+	"player_idle": ["sprites/diving/PNG/player/player-idle.png", Vector2i(80, 80)],
+	"player_swim": ["sprites/diving/PNG/player/player-swiming.png", Vector2i(80, 80)],
+	"player_fast": ["sprites/diving/PNG/player/player-fast.png", Vector2i(80, 80)],
+	"player_rush": ["sprites/diving/PNG/player/player-rush.png", Vector2i(80, 80)],
+	"player_hurt": ["sprites/diving/PNG/player/player-hurt.png", Vector2i(80, 80)],
+	"fish": ["sprites/diving/PNG/enemies/fish.png", Vector2i(32, 32)],
+	"fish_big": ["sprites/diving/PNG/enemies/fish-big.png", Vector2i(54, 49)],
+	"fish_dart": ["sprites/diving/PNG/enemies/fish-dart.png", Vector2i(39, 20)],
+	"bubbles": ["sprites/diving/PNG/FX/bubbles.png", Vector2i(23, 40)],
+	"enemy_death": ["sprites/diving/PNG/FX/enemy-death.png", Vector2i(52, 53)],
+	"explosion_small": ["sprites/diving/PNG/FX/explosion-small.png", Vector2i(44, 53)],
+	"background": ["sprites/diving/PNG/environment/background.png", Vector2i.ZERO],
+	"midground": ["sprites/diving/PNG/environment/midground.png", Vector2i.ZERO],
+	"tiles": ["sprites/diving/PNG/environment/tiles.png", Vector2i.ZERO],
+	"props": ["sprites/diving/PNG/environment/props.png", Vector2i.ZERO],
 	"grotto_back": [GROTTO + "Environment/Layers/back.png", Vector2i.ZERO],
 	"grotto_far": [GROTTO + "Environment/Layers/far.png", Vector2i.ZERO],
 	"grotto_middle": [GROTTO + "Environment/Layers/middle.png", Vector2i.ZERO],
 	"grotto_tiles": [GROTTO + "Environment/Layers/tileset.png", Vector2i.ZERO],
 	"pick_feedback": [GROTTO + "Fx/Spritesheets/pick-feedback.png", Vector2i(16, 24)],
 	"big_explosion": [GROTTO + "Fx/Spritesheets/big-explosion.png", Vector2i(64, 64)],
-	"seabed": ["sprites/underwater-fantasy-files/Assets/PNG/layers/foregound-merged.png", Vector2i.ZERO],
+	"seabed": ["sprites/fantasy/Assets/PNG/layers/foregound-merged.png", Vector2i.ZERO],
 }
 
 const CELL := 16
