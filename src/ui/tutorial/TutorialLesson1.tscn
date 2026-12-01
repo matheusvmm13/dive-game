@@ -19,14 +19,47 @@ script = ExtResource("1_root")
 [node name="AbyssBackdrop" parent="." instance=ExtResource("2_backdrop")]
 layout_mode = 1
 
-[node name="PlayColumn" parent="." instance=ExtResource("3_column")]
-layout_mode = 0
+[node name="LayoutMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="MainVBox" type="VBoxContainer" parent="LayoutMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="PlaySlot" type="HBoxContainer" parent="LayoutMargin/MainVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+alignment = 1
+
+[node name="PlayColumn" parent="LayoutMargin/MainVBox/PlaySlot" instance=ExtResource("3_column")]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ConveyorSlot" type="HBoxContainer" parent="LayoutMargin/MainVBox"]
+custom_minimum_size = Vector2(0, 162)
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ConveyorStrip" parent="LayoutMargin/MainVBox/ConveyorSlot" instance=ExtResource("5_conveyor")]
+custom_minimum_size = Vector2(560, 162)
+layout_mode = 2
 
 [node name="SideMeters" parent="." instance=ExtResource("4_meters")]
 layout_mode = 1
-
-[node name="ConveyorStrip" parent="." instance=ExtResource("5_conveyor")]
-layout_mode = 0
 
 [node name="ModalBackdrop" type="ColorRect" parent="."]
 visible = false
@@ -38,32 +71,30 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.0, 0.0, 0.04, 0.72)
 
-[node name="ModalPanel" type="PanelContainer" parent="ModalBackdrop"]
+[node name="ModalCenter" type="CenterContainer" parent="ModalBackdrop"]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -240.0
-offset_top = -200.0
-offset_right = 240.0
-offset_bottom = 200.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBox" type="VBoxContainer" parent="ModalBackdrop/ModalPanel"]
+[node name="ModalPanel" type="PanelContainer" parent="ModalBackdrop/ModalCenter"]
+custom_minimum_size = Vector2(460, 340)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="ModalBackdrop/ModalCenter/ModalPanel"]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="TitleLabel" type="Label" parent="ModalBackdrop/ModalPanel/VBox"]
+[node name="TitleLabel" type="Label" parent="ModalBackdrop/ModalCenter/ModalPanel/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.83, 0.3, 1)
 theme_override_font_sizes/font_size = 18
 text = "SALVAGE PRESS"
 horizontal_alignment = 1
 
-[node name="SubtitleLabel" type="Label" parent="ModalBackdrop/ModalPanel/VBox"]
+[node name="SubtitleLabel" type="Label" parent="ModalBackdrop/ModalCenter/ModalPanel/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.96, 0.82, 1)
 theme_override_font_sizes/font_size = 13
@@ -71,12 +102,12 @@ text = ""
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="ContentBox" type="VBoxContainer" parent="ModalBackdrop/ModalPanel/VBox"]
+[node name="ContentBox" type="VBoxContainer" parent="ModalBackdrop/ModalCenter/ModalPanel/VBox"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 8
 
-[node name="ActionButton" type="Button" parent="ModalBackdrop/ModalPanel/VBox"]
+[node name="ActionButton" type="Button" parent="ModalBackdrop/ModalCenter/ModalPanel/VBox"]
 custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 focus_mode = 0

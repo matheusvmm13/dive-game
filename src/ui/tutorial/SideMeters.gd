@@ -1,30 +1,34 @@
 class_name SideMeters
 extends Control
 
-## Flanking Downwell-style side chrome for Tutorial Lesson 1:
-## Left: O2 vertical gauge, next-turn drain, turnaround warning, depth.
-## Right: Research Point quota progress, dive count, 3-slot backpack, and
-## batteries + gadgets (gated off during Dive 1's 3-card belt per HudModel).
+## Flanking Downwell-style side chrome for Tutorial Lesson 1 built with centered
+## HBoxContainer framing around the central PlayColumn gap so nothing drifts or
+## overlaps across 1152x648, 1280x720, and 1920x1080.
 
 signal loot_tapped(index: int)
 signal battery_tapped(spend: int)
 signal gadget_tapped(index: int)
 
-@onready var _o2_panel: PanelContainer = $LeftColumn/O2Panel
-@onready var _o2_value: Label = $LeftColumn/O2Panel/VBox/O2Value
-@onready var _o2_bar: ProgressBar = $LeftColumn/O2Panel/VBox/O2Bar
-@onready var _drain_label: Label = $LeftColumn/O2Panel/VBox/DrainLabel
-@onready var _warning_label: Label = $LeftColumn/O2Panel/VBox/WarningLabel
-@onready var _depth_value: Label = $LeftColumn/DepthPanel/VBox/DepthValue
+@onready var _left_column: VBoxContainer = $Margin/Row/LeftColumn
+@onready var _right_column: VBoxContainer = $Margin/Row/RightColumn
+@onready var _o2_panel: PanelContainer = $Margin/Row/LeftColumn/O2Panel
+@onready var _o2_value: Label = $Margin/Row/LeftColumn/O2Panel/VBox/O2Value
+@onready var _o2_bar: ProgressBar = $Margin/Row/LeftColumn/O2Panel/VBox/O2Bar
+@onready var _drain_label: Label = $Margin/Row/LeftColumn/O2Panel/VBox/DrainLabel
+@onready var _warning_label: Label = $Margin/Row/LeftColumn/O2Panel/VBox/WarningLabel
+@onready var _depth_panel: PanelContainer = $Margin/Row/LeftColumn/DepthPanel
+@onready var _depth_value: Label = $Margin/Row/LeftColumn/DepthPanel/VBox/DepthValue
 
-@onready var _quota_value: Label = $RightColumn/QuotaPanel/VBox/QuotaValue
-@onready var _quota_bar: ProgressBar = $RightColumn/QuotaPanel/VBox/QuotaBar
-@onready var _dive_value: Label = $RightColumn/QuotaPanel/VBox/DiveValue
-@onready var _pack_box: HBoxContainer = $RightColumn/PackPanel/VBox/PackSlots
-@onready var _tools_panel: PanelContainer = $RightColumn/ToolsPanel
-@onready var _bat_label: Label = $RightColumn/ToolsPanel/VBox/BatLabel
-@onready var _bat_row: HBoxContainer = $RightColumn/ToolsPanel/VBox/BatButtons
-@onready var _gadget_row: HBoxContainer = $RightColumn/ToolsPanel/VBox/GadgetButtons
+@onready var _quota_panel: PanelContainer = $Margin/Row/RightColumn/QuotaPanel
+@onready var _quota_value: Label = $Margin/Row/RightColumn/QuotaPanel/VBox/QuotaValue
+@onready var _quota_bar: ProgressBar = $Margin/Row/RightColumn/QuotaPanel/VBox/QuotaBar
+@onready var _dive_value: Label = $Margin/Row/RightColumn/QuotaPanel/VBox/DiveValue
+@onready var _pack_panel: PanelContainer = $Margin/Row/RightColumn/PackPanel
+@onready var _pack_box: HBoxContainer = $Margin/Row/RightColumn/PackPanel/VBox/PackSlots
+@onready var _tools_panel: PanelContainer = $Margin/Row/RightColumn/ToolsPanel
+@onready var _bat_label: Label = $Margin/Row/RightColumn/ToolsPanel/VBox/BatLabel
+@onready var _bat_row: HBoxContainer = $Margin/Row/RightColumn/ToolsPanel/VBox/BatButtons
+@onready var _gadget_row: HBoxContainer = $Margin/Row/RightColumn/ToolsPanel/VBox/GadgetButtons
 
 var _session: GameSession
 var _pack_buttons: Array[Button] = []
@@ -62,6 +66,14 @@ func get_o2_global_rect() -> Rect2:
 
 func get_gadget_tray_global_rect() -> Rect2:
 	return _tools_panel.get_global_rect() if _tools_panel != null else Rect2()
+
+
+func get_left_column_global_rect() -> Rect2:
+	return _left_column.get_global_rect() if _left_column != null else Rect2()
+
+
+func get_right_column_global_rect() -> Rect2:
+	return _right_column.get_global_rect() if _right_column != null else Rect2()
 
 
 func _representative_preview() -> TurnReport:
@@ -156,7 +168,7 @@ func _update_tools(hud: HudModel) -> void:
 func _build_slot_buttons() -> void:
 	for i in UiMetrics.BACKPACK_BUBBLES:
 		var btn := Button.new()
-		btn.custom_minimum_size = Vector2(46, 36)
+		btn.custom_minimum_size = Vector2(46, 32)
 		btn.focus_mode = Control.FOCUS_NONE
 		btn.add_theme_font_override("font", UiKit.number_font())
 		btn.add_theme_font_size_override("font_size", 14)
@@ -167,7 +179,7 @@ func _build_slot_buttons() -> void:
 	for spend in range(1, UiMetrics.MAX_BATTERY_BUTTONS + 1):
 		var btn := Button.new()
 		btn.text = "+%d" % spend
-		btn.custom_minimum_size = Vector2(46, 28)
+		btn.custom_minimum_size = Vector2(46, 26)
 		btn.focus_mode = Control.FOCUS_NONE
 		btn.add_theme_font_override("font", UiKit.number_font())
 		btn.add_theme_font_size_override("font_size", 13)
@@ -177,7 +189,7 @@ func _build_slot_buttons() -> void:
 		_bat_buttons.append(btn)
 	for i in UiMetrics.MAX_GADGET_BUTTONS:
 		var btn := Button.new()
-		btn.custom_minimum_size = Vector2(46, 30)
+		btn.custom_minimum_size = Vector2(46, 28)
 		btn.focus_mode = Control.FOCUS_NONE
 		btn.add_theme_font_override("font", UiKit.font_for(UiKit.SMALL))
 		btn.add_theme_font_size_override("font_size", 11)
@@ -189,12 +201,12 @@ func _build_slot_buttons() -> void:
 
 func _apply_panel_themes() -> void:
 	var panel_box := StyleBoxFlat.new()
-	panel_box.bg_color = Color(0.05, 0.09, 0.14, 0.88)
+	panel_box.bg_color = Color(0.05, 0.09, 0.14, 0.90)
 	panel_box.border_color = UiKit.BRASS_DARK
 	panel_box.set_border_width_all(1)
 	panel_box.set_corner_radius_all(4)
 	panel_box.set_content_margin_all(10)
-	for panel in [$LeftColumn/O2Panel, $LeftColumn/DepthPanel, $RightColumn/QuotaPanel, $RightColumn/PackPanel, _tools_panel]:
+	for panel in [_o2_panel, _depth_panel, _quota_panel, _pack_panel, _tools_panel]:
 		panel.add_theme_stylebox_override("panel", panel_box)
 	var bar_bg := StyleBoxFlat.new()
 	bar_bg.bg_color = Color("#08121C")
@@ -209,7 +221,16 @@ func _apply_panel_themes() -> void:
 	_quota_bar.add_theme_stylebox_override("fill", gold_fill)
 	for lbl in [_o2_value, _depth_value, _quota_value]:
 		lbl.add_theme_font_override("font", UiKit.number_font())
-	for lbl in [$LeftColumn/O2Panel/VBox/O2Title, _drain_label, _warning_label, $LeftColumn/DepthPanel/VBox/DepthTitle, $RightColumn/QuotaPanel/VBox/QuotaTitle, _dive_value, $RightColumn/PackPanel/VBox/PackTitle, _bat_label]:
+	for lbl in [
+		$Margin/Row/LeftColumn/O2Panel/VBox/O2Title,
+		_drain_label,
+		_warning_label,
+		$Margin/Row/LeftColumn/DepthPanel/VBox/DepthTitle,
+		$Margin/Row/RightColumn/QuotaPanel/VBox/QuotaTitle,
+		_dive_value,
+		$Margin/Row/RightColumn/PackPanel/VBox/PackTitle,
+		_bat_label,
+	]:
 		lbl.add_theme_font_override("font", UiKit.font_for(UiKit.SMALL))
 
 

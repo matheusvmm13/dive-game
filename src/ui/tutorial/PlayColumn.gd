@@ -1,29 +1,24 @@
 class_name PlayColumn
 extends Control
 
-## Centered vertical play column for Tutorial Lesson 1. Renders Row 0 (Submarine)
-## and the trench tiles as real Control rows, animates the diver sprite from the
-## underwater pack, highlights reachable TurnPlanner destinations, and animates
-## the Dive 2 collapse via CollapseAnimation.
+## Centered vertical play column for Tutorial Lesson 1. Uses a real VBoxContainer
+## so Row 0 (Submarine) and all trench tiles scale cleanly across 1152x648,
+## 1280x720, and 1920x1080 without overlap or clipping.
 
 signal row_tapped(row: int, column: int)
 
 const TEX_DIVER_IDLE := preload("res://assets/sprites/diving/PNG/player/player-idle.png")
 const TEX_DIVER_SWIM := preload("res://assets/sprites/diving/PNG/player/player-swiming.png")
 
-const ROW_HEIGHT := 46.0
-const ROW_GAP := 4.0
-const ROW_PITCH := ROW_HEIGHT + ROW_GAP
-const INNER_PAD := 12.0
-const DIVER_LANE_W := 56.0
-
 const DIVER_IDLE_FRAMES := 6
 const DIVER_SWIM_FRAMES := 7
 const DIVER_FRAME_SIZE := Vector2(80, 80)
 
 @onready var _shaft_panel: PanelContainer = $ShaftPanel
-@onready var _rows_area: Control = $ShaftPanel/RowsArea
-@onready var _diver_sprite: TextureRect = $ShaftPanel/RowsArea/DiverSprite
+@onready var _diver_lane: Control = $ShaftPanel/InnerMargin/BodyHBox/DiverLane
+@onready var _diver_sprite: TextureRect = $ShaftPanel/InnerMargin/BodyHBox/DiverLane/DiverSprite
+@onready var _rows_vbox: VBoxContainer = $ShaftPanel/InnerMargin/BodyHBox/RowsHost/RowsVBox
+@onready var _collapse_layer: Control = $ShaftPanel/InnerMargin/BodyHBox/RowsHost/CollapseLayer
 
 var _session: GameSession
 var _destinations: Array[TurnPlanner.Destination] = []
@@ -46,7 +41,11 @@ func _ready() -> void:
 	_diver_atlas.atlas = TEX_DIVER_IDLE
 	_diver_atlas.region = Rect2(Vector2.ZERO, DIVER_FRAME_SIZE)
 	_diver_sprite.texture = _diver_atlas
-	_diver_sprite.z_index = 10
+	_rows_vbox.sort_children.connect(func() -> void: _place_diver(_diver_row))
+	resized.connect(func() -> void:
+		_place_diver(_diver_row)
+		if _collapse_plan != null:
+			_update_collapse_overlay())
 
 
 func bind(session: GameSession) -> void:
@@ -62,7 +61,7 @@ func refresh() -> void:
 		return
 	_destinations = _session.planner.destinations()
 	_rebuild_rows()
-	_place_diver(_diver_row)
+	_place_diver.call_deferred(_diver_row)
 
 
 func animate_diver_to_current() -> void:
@@ -89,7 +88,7 @@ func snap_diver_to_current() -> void:
 		_diver_tween.kill()
 	_swimming = false
 	_diver_row = float(_current_row())
-	_place_diver(_diver_row)
+	_place_diver.call_deferred(_diver_row)
 
 
 func begin_collapse(plan: CollapsePlan) -> void:
@@ -146,15 +145,33 @@ func _current_row() -> int:
 	return _session.run.trench.row_of(_session.resolver().depth)
 
 
+func _row_center_y(row: float) -> float:
+	var row_count := maxi(_row_buttons.size(), 1)
+	var lo := clampi(floori(row), 0, row_count - 1)
+	var hi := clampi(ceili(row), 0, row_count - 1)
+	if _row_buttons.has(lo) and _row_buttons.has(hi):
+		var a: Control = _row_buttons[lo]
+		var b: Control = _row_buttons[hi]
+		if a.size.y > 0.0 and b.size.y > 0.0:
+			var t := row - float(lo)
+			return lerpf(a.position.y + a.size.y * 0.5, b.position.y + b.size.y * 0.5, t)
+	var h := maxf(_diver_lane.size.y, 360.0)
+	var slot_h := h / float(row_count)
+	return (row + 0.5) * slot_h
+
+
 func _place_diver(row: float) -> void:
 	_diver_row = row
-	var y := INNER_PAD + row * ROW_PITCH + (ROW_HEIGHT - 44.0) * 0.5
-	_diver_sprite.position = Vector2(8.0, y)
+	var sprite_h := _diver_sprite.size.y if _diver_sprite.size.y > 0.0 else 44.0
+	var sprite_w := _diver_sprite.size.x if _diver_sprite.size.x > 0.0 else 44.0
+	var x := maxf((_diver_lane.size.x - sprite_w) * 0.5, 2.0)
+	var y := _row_center_y(row) - sprite_h * 0.5
+	_diver_sprite.position = Vector2(x, y)
 
 
 func _style_shaft() -> void:
 	var box := StyleBoxFlat.new()
-	box.bg_color = Color(0.03, 0.07, 0.12, 0.90)
+	box.bg_color = Color(0.03, 0.07, 0.12, 0.92)
 	box.border_color = UiKit.BRASS_DARK
 	box.set_border_width_all(2)
 	box.set_corner_radius_all(4)
@@ -162,33 +179,30 @@ func _style_shaft() -> void:
 
 
 func _rebuild_rows() -> void:
-	for btn in _row_buttons.values():
-		btn.queue_free()
+	for child in _rows_vbox.get_children():
+		_rows_vbox.remove_child(child)
+		child.queue_free()
 	_row_buttons.clear()
-	var area_w := maxf(_rows_area.size.x, size.x - 4.0)
-	var tile_x := DIVER_LANE_W + 6.0
-	var tile_w := maxf(area_w - tile_x - INNER_PAD, 240.0)
 	var dest_by_row := {}
 	for d in _destinations:
 		dest_by_row[d.row] = d
-	var sub_btn := _make_submarine_button(Rect2(tile_x, INNER_PAD, tile_w, ROW_HEIGHT), dest_by_row.get(0, null))
-	_rows_area.add_child(sub_btn)
+	var sub_btn := _make_submarine_button(dest_by_row.get(0, null))
+	_rows_vbox.add_child(sub_btn)
 	_row_buttons[0] = sub_btn
 	var cells := TrenchLayout.cells(_session.resolver())
 	for cell in cells:
 		if cell.row <= 0:
 			continue
-		var rect := Rect2(tile_x, INNER_PAD + cell.row * ROW_PITCH, tile_w, ROW_HEIGHT)
-		var btn := _make_tile_button(cell, rect, dest_by_row.get(cell.row, null))
-		btn.visible = _collapse_plan == null
-		_rows_area.add_child(btn)
+		var btn := _make_tile_button(cell, dest_by_row.get(cell.row, null))
+		btn.modulate.a = 0.0 if _collapse_plan != null else 1.0
+		_rows_vbox.add_child(btn)
 		_row_buttons[cell.row] = btn
 
 
-func _make_submarine_button(rect: Rect2, dest: TurnPlanner.Destination) -> Button:
+func _make_submarine_button(dest: TurnPlanner.Destination) -> Button:
 	var btn := Button.new()
-	btn.position = rect.position
-	btn.size = rect.size
+	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	btn.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	btn.focus_mode = Control.FOCUS_NONE
 	var hud := HudModel.from(_session)
 	var warn := TurnaroundWarning.pulses_submarine(hud.warning)
@@ -201,16 +215,16 @@ func _make_submarine_button(rect: Rect2, dest: TurnPlanner.Destination) -> Butto
 	_apply_tile_style(btn, bg, border, 3 if (focused or warn) else 2)
 	btn.text = "SUBMARINE  [SURFACE]" if dest != null else "SUBMARINE"
 	btn.add_theme_font_override("font", UiKit.font_for(UiKit.SMALL))
-	btn.add_theme_font_size_override("font_size", 14)
+	btn.add_theme_font_size_override("font_size", 13)
 	btn.add_theme_color_override("font_color", UiKit.GOLD if not focused else Color.WHITE)
 	btn.pressed.connect(func() -> void: row_tapped.emit(0, TrenchLayout.CENTRE))
 	return btn
 
 
-func _make_tile_button(cell: TrenchLayout.Cell, rect: Rect2, dest: TurnPlanner.Destination) -> Button:
+func _make_tile_button(cell: TrenchLayout.Cell, dest: TurnPlanner.Destination) -> Button:
 	var btn := Button.new()
-	btn.position = rect.position
-	btn.size = rect.size
+	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	btn.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	btn.focus_mode = Control.FOCUS_NONE
 	var focused := dest != null and _session.planner.is_focus(dest)
 	var bg := _cell_fill(cell)
@@ -224,7 +238,7 @@ func _make_tile_button(cell: TrenchLayout.Cell, rect: Rect2, dest: TurnPlanner.D
 	_apply_tile_style(btn, bg, border, border_w)
 	btn.text = _cell_text(cell, dest, focused)
 	btn.add_theme_font_override("font", UiKit.font_for(UiKit.SMALL))
-	btn.add_theme_font_size_override("font_size", 13)
+	btn.add_theme_font_size_override("font_size", 12)
 	btn.add_theme_color_override("font_color", _cell_ink(cell, focused))
 	var target_row := cell.row
 	var target_col := cell.column
@@ -303,7 +317,7 @@ func _rebuild_collapse_overlay() -> void:
 	_clear_collapse_overlay()
 	for row_key in _row_buttons:
 		if row_key > 0:
-			_row_buttons[row_key].visible = false
+			_row_buttons[row_key].modulate.a = 0.0
 	_update_collapse_overlay()
 
 
@@ -311,9 +325,13 @@ func _update_collapse_overlay() -> void:
 	if _collapse_plan == null:
 		return
 	var frames := CollapseAnimation.frames(_collapse_plan, CollapseAnimation.progress_at(_collapse_time))
-	var area_w := maxf(_rows_area.size.x, size.x - 4.0)
-	var tile_x := DIVER_LANE_W + 6.0
-	var tile_w := maxf(area_w - tile_x - INNER_PAD, 240.0)
+	var host_size := _collapse_layer.size
+	if host_size.x <= 0.0 or host_size.y <= 0.0:
+		return
+	var max_rows := maxi(_collapse_plan.entries.size() + 1, _row_buttons.size())
+	var gap := 4.0
+	var row_h := maxf((host_size.y - gap * float(max_rows - 1)) / float(max_rows), 24.0)
+	var pitch := row_h + gap
 	while _collapse_nodes.size() < frames.size():
 		var panel := PanelContainer.new()
 		panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -321,9 +339,9 @@ func _update_collapse_overlay() -> void:
 		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		lbl.add_theme_font_override("font", UiKit.font_for(UiKit.SMALL))
-		lbl.add_theme_font_size_override("font_size", 13)
+		lbl.add_theme_font_size_override("font_size", 12)
 		panel.add_child(lbl)
-		_rows_area.add_child(panel)
+		_collapse_layer.add_child(panel)
 		_collapse_nodes.append(panel)
 	for i in _collapse_nodes.size():
 		var panel: PanelContainer = _collapse_nodes[i]
@@ -332,8 +350,8 @@ func _update_collapse_overlay() -> void:
 			continue
 		var frame := frames[i]
 		panel.visible = true
-		panel.position = Vector2(tile_x, INNER_PAD + frame.row * ROW_PITCH)
-		panel.size = Vector2(tile_w, ROW_HEIGHT)
+		panel.position = Vector2(0.0, frame.row * pitch)
+		panel.size = Vector2(host_size.x, row_h)
 		panel.modulate = Color(1, 1, 1, frame.alpha)
 		var cell := TrenchLayout.Cell.new(frame.tile, frame.from_depth)
 		var box := StyleBoxFlat.new()
@@ -349,5 +367,6 @@ func _update_collapse_overlay() -> void:
 
 func _clear_collapse_overlay() -> void:
 	for node in _collapse_nodes:
+		_collapse_layer.remove_child(node)
 		node.queue_free()
 	_collapse_nodes.clear()

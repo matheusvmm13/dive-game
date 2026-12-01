@@ -13,15 +13,15 @@ signal lesson_completed
 const MAIN_SCENE_PATH := "res://src/ui/Main.tscn"
 
 @onready var backdrop: AbyssBackdrop = $AbyssBackdrop
-@onready var play_column: PlayColumn = $PlayColumn
+@onready var play_column: PlayColumn = $LayoutMargin/MainVBox/PlaySlot/PlayColumn
 @onready var side_meters: SideMeters = $SideMeters
-@onready var conveyor_strip: ConveyorStrip = $ConveyorStrip
+@onready var conveyor_strip: ConveyorStrip = $LayoutMargin/MainVBox/ConveyorSlot/ConveyorStrip
 @onready var modal_backdrop: ColorRect = $ModalBackdrop
-@onready var modal_panel: PanelContainer = $ModalBackdrop/ModalPanel
-@onready var modal_title: Label = $ModalBackdrop/ModalPanel/VBox/TitleLabel
-@onready var modal_subtitle: Label = $ModalBackdrop/ModalPanel/VBox/SubtitleLabel
-@onready var modal_content: VBoxContainer = $ModalBackdrop/ModalPanel/VBox/ContentBox
-@onready var modal_action_btn: Button = $ModalBackdrop/ModalPanel/VBox/ActionButton
+@onready var modal_panel: PanelContainer = $ModalBackdrop/ModalCenter/ModalPanel
+@onready var modal_title: Label = $ModalBackdrop/ModalCenter/ModalPanel/VBox/TitleLabel
+@onready var modal_subtitle: Label = $ModalBackdrop/ModalCenter/ModalPanel/VBox/SubtitleLabel
+@onready var modal_content: VBoxContainer = $ModalBackdrop/ModalCenter/ModalPanel/VBox/ContentBox
+@onready var modal_action_btn: Button = $ModalBackdrop/ModalCenter/ModalPanel/VBox/ActionButton
 @onready var coach_overlay: CoachOverlay = $CoachOverlay
 
 ## Injectable before entering the tree so headless tests stay isolated from user://.
@@ -57,6 +57,7 @@ func _ready() -> void:
 	play_column.bind(session)
 	side_meters.bind(session)
 	conveyor_strip.bind(session)
+	resized.connect(func() -> void: _sync_coach.call_deferred())
 	_sync_all()
 
 
@@ -181,6 +182,7 @@ func _sync_all() -> void:
 	conveyor_strip.refresh()
 	_sync_modal()
 	_sync_coach()
+	_sync_coach.call_deferred()
 
 
 func _sync_coach() -> void:
