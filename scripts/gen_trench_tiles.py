@@ -228,22 +228,74 @@ def tile_current(down, seed):
     return img
 
 
-def tile_wall(base, facet, speck, seed, mortar=False):
-    """Edge-to-edge terrain fill (no outline, no rounding) so neighbours merge into a mass."""
-    img = new_canvas(base, seed, grain=12.0, blotch=18.0)
+ROCK = "#2B3A5E"
+
+
+def rock_base(seed, base=ROCK, mortar=False):
+    """Chunky lit boulders on a dark ground: reads as a rock mass at any tile size."""
+    img = new_canvas(base, seed, grain=8.0, blotch=14.0)
     rng = np.random.RandomState(seed + 90)
-    for _ in range(4):
-        x, y = rng.randint(6, 58), rng.randint(6, 58)
-        fill_all(img, disc(x, y, rng.randint(5, 9)), rgb(facet), 0.55)
-    for _ in range(12):
-        x, y = rng.randint(4, 60), rng.randint(4, 60)
-        fill_all(img, disc(x, y, 1.3), rgb(speck), 0.8)
+    base_c = rgb(base)
+    for _ in range(6):
+        cx, cy = rng.randint(6, 58), rng.randint(6, 58)
+        r = rng.randint(8, 14)
+        body = disc(cx, cy, r)
+        lit = body & ~disc(cx + 3, cy + 3, r - 1)
+        shade = body & ~disc(cx - 3, cy - 3, r - 1)
+        fill_all(img, body, base_c * 1.1, 0.9)
+        fill_all(img, lit, base_c * 1.32, 0.8)
+        fill_all(img, shade, base_c * 0.74, 0.8)
+    for _ in range(3):
+        x0, y0 = rng.randint(4, 60), rng.randint(4, 60)
+        x1, y1 = x0 + rng.randint(-14, 14), y0 + rng.randint(6, 16)
+        fill_all(img, line(x0, y0, x1, y1, 1.6), base_c * 0.5, 0.8)
     if mortar:
         joint = rgb("#0E1428")
-        fill_all(img, line(0, 31, 64, 31, 2.2), joint, 0.75)
-        fill_all(img, line(20, 0, 20, 31, 2.2), joint, 0.75)
-        fill_all(img, line(44, 31, 44, 64, 2.2), joint, 0.75)
+        fill_all(img, line(0, 31, 64, 31, 2.4), joint, 0.8)
+        fill_all(img, line(20, 0, 20, 31, 2.4), joint, 0.8)
+        fill_all(img, line(44, 31, 44, 64, 2.4), joint, 0.8)
     return img
+
+
+def blob_mask(rng, cx, cy, r):
+    mask = np.zeros((TILE, TILE), dtype=bool)
+    for _ in range(5):
+        mask |= disc(cx + rng.randint(-r // 2, r // 2 + 1), cy + rng.randint(-r // 3, r // 3 + 1), rng.randint(max(r // 2, 3), r))
+    return mask
+
+
+def tile_rock(seed=21):
+    return rock_base(seed)
+
+
+def tile_moss(seed=22):
+    img = rock_base(seed)
+    rng = np.random.RandomState(seed + 7)
+    for cx, cy, r in ((14, 12, 12), (50, 40, 11), (30, 56, 9)):
+        m = blob_mask(rng, cx, cy, r)
+        top = m & ~np.roll(m, 3, axis=0)
+        fill_all(img, m, rgb("#2A5C4C"), 0.9)
+        fill_all(img, top, rgb("#4FA878"), 0.85)
+        for _ in range(6):
+            fill_all(img, disc(cx + rng.randint(-r, r), cy + rng.randint(-r, r), 1.2), rgb("#7CCB96"), 0.8)
+    return img
+
+
+def tile_sandy(seed=23):
+    img = rock_base(seed)
+    rng = np.random.RandomState(seed + 7)
+    for cx, cy, r in ((46, 14, 12), (12, 46, 12)):
+        m = blob_mask(rng, cx, cy, r)
+        top = m & ~np.roll(m, 3, axis=0)
+        fill_all(img, m, rgb("#8C7447"), 0.95)
+        fill_all(img, top, rgb("#CDAF72"), 0.9)
+        for _ in range(8):
+            fill_all(img, disc(cx + rng.randint(-r, r), cy + rng.randint(-r, r), 1.0), rgb("#E8D49A"), 0.8)
+    return img
+
+
+def tile_deep(seed=24):
+    return rock_base(seed, base="#1D2744", mortar=True)
 
 
 def fill_all(img, mask, colour, strength=1.0):
@@ -273,10 +325,10 @@ LAYOUT = {
     (1, 2): lambda: tile_vent(),
     (2, 2): lambda: tile_current(True, 11),
     (3, 2): lambda: tile_current(False, 12),
-    (0, 3): lambda: tile_wall("#2B3A5E", "#3A4D7A", "#5873A8", 21),
-    (1, 3): lambda: tile_wall("#25454F", "#32616B", "#5FB0A8", 22),
-    (2, 3): lambda: tile_wall("#5C4B35", "#76603F", "#A88A55", 23),
-    (3, 3): lambda: tile_wall("#1D2744", "#2A3860", "#425690", 24, mortar=True),
+    (0, 3): lambda: tile_rock(),
+    (1, 3): lambda: tile_moss(),
+    (2, 3): lambda: tile_sandy(),
+    (3, 3): lambda: tile_deep(),
 }
 
 

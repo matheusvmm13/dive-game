@@ -44,6 +44,7 @@ mouse_filter = 2
 script = ExtResource("3_atmos")
 
 [node name="TerrainMap" type="TileMapLayer" parent="ShaftPanel/InnerMargin/TileHost"]
+modulate = Color(0.86, 0.9, 1, 1)
 texture_filter = 1
 tile_set = ExtResource("2_tileset")
 

@@ -6,7 +6,7 @@ extends Control
 ## the diver stay the highest-contrast thing in the shaft.
 
 const BAND_COUNT := 3
-const SPECK_COUNT := 8
+const SPECK_COUNT := 5
 const BAND_COLOUR := Color(0.55, 0.85, 1.0, 0.07)
 const SPECK_COLOUR := Color(0.75, 0.95, 1.0, 0.45)
 const TOP_COLOUR := Color(0.10, 0.30, 0.50, 0.55)

@@ -25,6 +25,8 @@ const DIVER_FRAME_SIZE := Vector2(80, 80)
 const TERRAIN_COLS := 6
 ## How much of the floor row shows once the diver reaches the bottom of a long trench.
 const FLOOR_PEEK_ROWS := 0.6
+## Solid rows under the last tile, so a short trench still ends on ground.
+const FLOOR_ROWS := 4
 ## Share of the tile width a tap on the swim column accepts; terrain never takes taps.
 const HIT_WIDTH_SHARE := 1.5
 const SHAFT_RIM := Color("#8FE3F5")
@@ -250,6 +252,7 @@ func _position_rows(host: Vector2) -> void:
 	_terrain_rim.terrain = _terrain_map
 	_terrain_rim.edge = _edge
 	_terrain_rim.skip_cols = TERRAIN_COLS
+	_terrain_rim.path_col = 0
 	_terrain_rim.position = Vector2.ZERO
 	_terrain_rim.queue_redraw()
 	for row in _hit_buttons:
@@ -408,9 +411,12 @@ func _build_terrain() -> void:
 			for step in range(inner, TERRAIN_COLS + 1):
 				var kind := _wall_kind(row, side, step, step == inner)
 				_terrain_map.set_cell(Vector2i(side * step, row), TrenchTileset.SOURCE_ID, TrenchTileset.atlas_coords(kind))
-	for col in range(-TERRAIN_COLS, TERRAIN_COLS + 1):
-		var kind := _wall_kind(_layout_rows, 1, absi(col), true)
-		_terrain_map.set_cell(Vector2i(col, _layout_rows), TrenchTileset.SOURCE_ID, TrenchTileset.atlas_coords(kind))
+	for depth in FLOOR_ROWS:
+		for col in range(-TERRAIN_COLS, TERRAIN_COLS + 1):
+			var kind := TrenchTileset.Kind.WALL_ROCK if depth == 0 else TrenchTileset.Kind.WALL_DEEP
+			if depth == 0 and UiKit.noise(col * 23 + 4) < 0.25:
+				kind = TrenchTileset.Kind.WALL_SAND
+			_terrain_map.set_cell(Vector2i(col, _layout_rows + depth), TrenchTileset.SOURCE_ID, TrenchTileset.atlas_coords(kind))
 
 
 ## First terrain column from the path: 1 hugs the swim tile, 2 leaves a water gap.
@@ -418,13 +424,19 @@ func _wall_inner_edge(row: int, side: int) -> int:
 	return 2 if UiKit.noise(row * 13 + side * 7 + 3) < 0.38 else 1
 
 
+## Mostly plain rock; moss and sand gather in runs of a few rows along the walls
+## (a coarse per-band zone) instead of being sprinkled tile by tile.
 func _wall_kind(row: int, side: int, step: int, on_edge: bool) -> int:
 	var n := UiKit.noise(row * 31 + step * 17 + side * 5 + 11)
+	var band := floori(float(row) / 3.0)
+	var zone := UiKit.noise(band * 7 + side * 13 + 5)
 	if step >= 3:
-		return TrenchTileset.Kind.WALL_DEEP if n < 0.7 else TrenchTileset.Kind.WALL_ROCK
-	if on_edge:
-		return TrenchTileset.Kind.WALL_SAND if n < 0.12 else TrenchTileset.Kind.WALL_ROCK
-	return TrenchTileset.Kind.WALL_MOSS if n < 0.16 else TrenchTileset.Kind.WALL_ROCK
+		return TrenchTileset.Kind.WALL_DEEP if n < 0.75 else TrenchTileset.Kind.WALL_ROCK
+	if zone < 0.22 and n < (0.7 if on_edge else 0.25):
+		return TrenchTileset.Kind.WALL_MOSS
+	if zone > 0.8 and n < (0.55 if on_edge else 0.25):
+		return TrenchTileset.Kind.WALL_SAND
+	return TrenchTileset.Kind.WALL_ROCK
 
 
 # --- collapse animation ------------------------------------------------------------
