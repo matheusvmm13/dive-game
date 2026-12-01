@@ -4,7 +4,7 @@ extends ShotDriver
 ## Dev tool: stages the Brass Ledger Gauge in each state it has (empty, a ghost
 ## carried, uncertain relics, the last-dive warning, the level brief, the press, the
 ## Confirm slam, QUOTA MET) and saves a still of each under fixed names.
-## Start with: godot res://src/ui/Main.tscn -- --ledger-shots=DIR
+## Start with: godot res://src/ui/StageShell.tscn -- --ledger-shots=DIR
 
 
 func setup(game: GameSession, shots_dir: String) -> void:

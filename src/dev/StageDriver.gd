@@ -45,6 +45,11 @@ func _relics(session: GameSession) -> void:
 	await _window(MOBILE)
 	await _settle(8)
 	await _still("relic-tiles")
+	var sheet := BadgeSheet.new()
+	_shell.main.add_child(sheet)
+	await _settle(4)
+	await _still("tile-key-every-kind")
+	sheet.queue_free()
 
 
 func _belt(session: GameSession) -> void:
