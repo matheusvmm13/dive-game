@@ -1,20 +1,21 @@
 class_name SubmarineArt
 extends Control
 
-## Flat placeholder submarine that docks above the first swim tile (the hatch). Drawn
-## from a few rounded boxes in the shaft palette, so it scrolls away with the trench
-## as the diver descends and can be swapped for sprite art later.
+## Flat placeholder for the submarine's underside: just the hull base docked over the
+## first swim tile (the hatch), running off the top of the shaft like the boat sits
+## above the frame. Sized from the tile edge, so it reads as the dive berth rather
+## than a toy boat, and scrolls away with the trench as the diver descends.
 
 const OUTLINE := Color("#070D1E")
-const HULL := Color("#D9A63A")
-const HULL_LIGHT := Color("#F4D472")
-const HULL_DARK := Color("#8A5F1C")
+const HULL := Color("#C99A38")
+const HULL_LIGHT := Color("#E8C468")
+const HULL_DARK := Color("#7C5719")
 const GLASS := Color("#7FD8F0")
 
-## Hull width / height and tower height, in tile edges.
-const HULL_W := 2.3
-const HULL_H := 0.5
-const TOWER_H := 0.2
+## Hull width and visible height, in tile edges. The hull is a little taller than the
+## headroom above row 0, so its top is cut off by the shaft frame.
+const HULL_W := 1.7
+const HULL_H := 0.9
 
 var edge: float = 0.0
 ## Horizontal centre and the y of the berth tile's top edge (host-local).
@@ -26,12 +27,15 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
-func _box(rect: Rect2, fill: Color, border: Color, radius: float, border_w: float) -> void:
+func _box(rect: Rect2, fill: Color, radius_bottom: float, radius_top: float, border_w: float) -> void:
 	var box := StyleBoxFlat.new()
 	box.bg_color = fill
-	box.border_color = border
+	box.border_color = OUTLINE
 	box.set_border_width_all(int(border_w))
-	box.set_corner_radius_all(int(radius))
+	box.corner_radius_bottom_left = int(radius_bottom)
+	box.corner_radius_bottom_right = int(radius_bottom)
+	box.corner_radius_top_left = int(radius_top)
+	box.corner_radius_top_right = int(radius_top)
 	draw_style_box(box, rect)
 
 
@@ -41,21 +45,16 @@ func _draw() -> void:
 	var u := edge
 	var ow := maxf(roundf(u * 0.04), 2.0)
 	var hull_w := HULL_W * u
-	var hull_h := HULL_H * u
-	var hull_bottom := berth_top + u * 0.04
-	var hull := Rect2(centre_x - hull_w * 0.5, hull_bottom - hull_h, hull_w, hull_h)
-	var tower := Rect2(centre_x - u * 0.62, hull.position.y - u * TOWER_H + ow, u * 0.5, u * TOWER_H + ow)
-	_box(Rect2(centre_x - u * 0.2, berth_top - u * 0.1, u * 0.4, u * 0.2), HULL_DARK, OUTLINE, u * 0.04, ow)
-	var peri_x := tower.position.x + tower.size.x * 0.7
-	_box(Rect2(peri_x, tower.position.y - u * 0.1, u * 0.07, u * 0.14), OUTLINE, OUTLINE, 0.0, 0.0)
-	_box(Rect2(peri_x, tower.position.y - u * 0.1, u * 0.2, u * 0.07), OUTLINE, OUTLINE, 0.0, 0.0)
-	_box(tower, HULL, OUTLINE, u * 0.08, ow)
-	_box(hull, HULL, OUTLINE, u * 0.22, ow)
-	draw_rect(Rect2(hull.position.x + u * 0.2, hull.position.y + ow * 1.5, hull.size.x - u * 0.4, ow * 1.4), HULL_LIGHT)
-	draw_rect(Rect2(hull.position.x + u * 0.2, hull.end.y - ow * 3.0, hull.size.x - u * 0.4, ow * 1.6), HULL_DARK)
-	for px in [0.35, 0.7, 1.05]:
-		var c := Vector2(centre_x + u * px - u * 0.15, hull.position.y + hull_h * 0.48)
+	var bottom := berth_top + ow
+	var hull := Rect2(centre_x - hull_w * 0.5, bottom - HULL_H * u, hull_w, HULL_H * u)
+	_box(hull, HULL, u * 0.34, 0.0, ow)
+	draw_rect(Rect2(hull.position.x + ow, hull.position.y, hull.size.x - ow * 2.0, ow * 2.0), HULL_LIGHT)
+	var belly := Rect2(hull.position.x + u * 0.18, hull.end.y - u * 0.2, hull.size.x - u * 0.36, u * 0.12)
+	draw_rect(belly, HULL_DARK)
+	draw_line(Vector2(hull.position.x + ow, hull.position.y + u * 0.42), Vector2(hull.end.x - ow, hull.position.y + u * 0.42), HULL_DARK, ow)
+	for side in [-1.0, 1.0]:
+		var c := Vector2(centre_x + side * u * 0.58, hull.position.y + u * 0.2)
 		draw_circle(c, u * 0.085, OUTLINE)
-		draw_circle(c, u * 0.055, GLASS)
-	_box(Rect2(hull.position.x - u * 0.16, hull.position.y + hull_h * 0.3, u * 0.2, hull_h * 0.4), HULL_DARK, OUTLINE, u * 0.03, ow)
-	_box(Rect2(hull.position.x - u * 0.22, hull.position.y + hull_h * 0.05, u * 0.07, hull_h * 0.9), HULL, OUTLINE, u * 0.02, ow)
+		draw_circle(c, u * 0.052, GLASS)
+	var hatch := Rect2(centre_x - u * 0.34, berth_top - u * 0.16, u * 0.68, u * 0.16 + ow)
+	_box(hatch, HULL_DARK, 0.0, u * 0.05, ow)
