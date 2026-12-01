@@ -3,11 +3,9 @@
 [ext_resource type="Script" path="res://src/ui/tutorial/ConveyorStrip.gd" id="1_conveyor"]
 
 [node name="ConveyorStrip" type="Control"]
+custom_minimum_size = Vector2(560, 162)
 layout_mode = 3
-offset_left = 340.0
-offset_top = 514.0
-offset_right = 940.0
-offset_bottom = 706.0
+anchors_preset = 0
 script = ExtResource("1_conveyor")
 
 [node name="StripPanel" type="PanelContainer" parent="."]
@@ -20,10 +18,10 @@ grow_vertical = 2
 
 [node name="VBox" type="VBoxContainer" parent="StripPanel"]
 layout_mode = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 4
 
 [node name="ActionBar" type="HBoxContainer" parent="StripPanel/VBox"]
-custom_minimum_size = Vector2(0, 30)
+custom_minimum_size = Vector2(0, 26)
 layout_mode = 2
 theme_override_constants/separation = 8
 
@@ -38,7 +36,7 @@ clip_text = true
 
 [node name="ModeButton" type="Button" parent="StripPanel/VBox/ActionBar"]
 visible = false
-custom_minimum_size = Vector2(104, 26)
+custom_minimum_size = Vector2(96, 24)
 layout_mode = 2
 focus_mode = 0
 theme_override_font_sizes/font_size = 10
@@ -46,7 +44,7 @@ text = "PICK UP"
 
 [node name="ConfirmButton" type="Button" parent="StripPanel/VBox/ActionBar"]
 visible = false
-custom_minimum_size = Vector2(96, 26)
+custom_minimum_size = Vector2(88, 24)
 layout_mode = 2
 focus_mode = 0
 theme_override_font_sizes/font_size = 11
@@ -54,7 +52,7 @@ text = "CONFIRM"
 
 [node name="CancelButton" type="Button" parent="StripPanel/VBox/ActionBar"]
 visible = false
-custom_minimum_size = Vector2(36, 26)
+custom_minimum_size = Vector2(32, 24)
 layout_mode = 2
 focus_mode = 0
 theme_override_font_sizes/font_size = 11
@@ -63,5 +61,5 @@ text = "X"
 [node name="CardsRow" type="HBoxContainer" parent="StripPanel/VBox"]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_constants/separation = 8
 alignment = 1
-theme_override_constants/separation = 10

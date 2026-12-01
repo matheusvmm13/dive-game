@@ -2,8 +2,8 @@ class_name ConveyorStrip
 extends Control
 
 ## Bottom-centered action conveyor for Tutorial Lesson 1.
-## Renders the 3-card Dive 1 belt and automatically expands to the full 5-card
-## belt on Dive 2+, reusing TurnPlanner / PreviewSummary / FlushLabels / DisplayNames.
+## Renders the 3-card Dive 1 belt and expands to the full 5-card belt on Dive 2+,
+## sized cleanly for 560x162 inside a Container parent.
 
 signal card_tapped(slot: int)
 signal flush_tapped(slot: int)
@@ -70,6 +70,7 @@ func _update_action_bar() -> void:
 
 func _rebuild_cards() -> void:
 	for child in _cards_row.get_children():
+		_cards_row.remove_child(child)
 		child.queue_free()
 	_slot_buttons.clear()
 	var planner := _session.planner
@@ -82,13 +83,13 @@ func _rebuild_cards() -> void:
 	for slot in range(1, slots.size() + 1):
 		var card_id := slots[slot - 1]
 		var col := VBoxContainer.new()
-		col.custom_minimum_size = Vector2(106, 134)
-		col.add_theme_constant_override("separation", 4)
+		col.custom_minimum_size = Vector2(100, 114)
+		col.add_theme_constant_override("separation", 3)
 		if can_flush and conveyor.can_flush(slot):
 			col.add_child(_make_flush_button(slot, conveyor, planner))
 		else:
 			var spacer := Control.new()
-			spacer.custom_minimum_size = Vector2(0, 22)
+			spacer.custom_minimum_size = Vector2(0, 20)
 			col.add_child(spacer)
 		var card_btn := _make_card_button(slot, card_id, growth.get(slot, 0))
 		col.add_child(card_btn)
@@ -98,7 +99,7 @@ func _rebuild_cards() -> void:
 
 func _make_flush_button(slot: int, conveyor: ConveyorState, planner: TurnPlanner) -> Button:
 	var btn := Button.new()
-	btn.custom_minimum_size = Vector2(106, 22)
+	btn.custom_minimum_size = Vector2(100, 20)
 	btn.focus_mode = Control.FOCUS_NONE
 	btn.text = FlushLabels.for_slot(slot)
 	btn.add_theme_font_override("font", UiKit.font_for(UiKit.SMALL))
@@ -124,7 +125,7 @@ func _make_card_button(slot: int, card_id: String, grows_to: int) -> Button:
 	var permitted := _session.tutorial.permits_slot(slot)
 	var accent: Color = UiKit.CARD_COLOURS.get(card_id, UiKit.BRASS)
 	var btn := Button.new()
-	btn.custom_minimum_size = Vector2(106, 108)
+	btn.custom_minimum_size = Vector2(100, 90)
 	btn.focus_mode = Control.FOCUS_NONE
 	var title := DisplayNames.card_label(card_id)
 	if level >= RunState.LEVEL_II:
@@ -132,7 +133,7 @@ func _make_card_button(slot: int, card_id: String, grows_to: int) -> Button:
 	var shift_line := "\n[%d>%d]" % [slot, grows_to] if grows_to > 0 else ""
 	btn.text = "%s\n\n%d%s" % [title, strength, shift_line]
 	btn.add_theme_font_override("font", UiKit.font_for(UiKit.SMALL))
-	btn.add_theme_font_size_override("font_size", 13)
+	btn.add_theme_font_size_override("font_size", 12)
 	var bg := accent.darkened(0.30 if selected else 0.52)
 	var border := UiKit.GOLD if (selected or level >= RunState.LEVEL_II) else accent.lightened(0.15)
 	var ink := Color.WHITE if selected else UiKit.INK

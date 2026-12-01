@@ -135,3 +135,63 @@ func test_returning_launch_with_saved_completion_hands_off_immediately_to_main()
 	add_child_autofree(scene)
 	await wait_process_frames(2)
 	assert_eq(handed_off, [TutorialLesson1.MAIN_SCENE_PATH] as Array[String])
+
+
+func _assert_no_overlap_and_on_screen(root: TutorialLesson1, viewport_size: Vector2, tag: String) -> void:
+	var screen := Rect2(Vector2.ZERO, viewport_size)
+	var play_rect := root.play_column.get_column_global_rect()
+	var conv_rect := root.conveyor_strip.get_global_rect()
+	var left_rect := root.side_meters.get_left_column_global_rect()
+	var right_rect := root.side_meters.get_right_column_global_rect()
+	var prompt_rect := root.coach_overlay.get_prompt_global_rect()
+	var regions := {
+		"left_meters": left_rect,
+		"play_column": play_rect,
+		"right_meters": right_rect,
+		"conveyor_strip": conv_rect,
+		"coach_prompt": prompt_rect,
+	}
+	for name in regions:
+		var r: Rect2 = regions[name]
+		assert_gt(r.size.x, 100.0, "%s %s width > 100" % [tag, name])
+		assert_gt(r.size.y, 100.0, "%s %s height > 100" % [tag, name])
+		assert_true(screen.grow(1.0).encloses(r), "%s %s %s stays inside %s" % [tag, name, r, screen])
+	assert_almost_eq(play_rect.get_center().x, viewport_size.x * 0.5, 2.0, "%s play column is centered" % tag)
+	assert_almost_eq(conv_rect.get_center().x, viewport_size.x * 0.5, 2.0, "%s conveyor is centered" % tag)
+	assert_gte(play_rect.size.y, viewport_size.y * 0.65, "%s play column is tall" % tag)
+	assert_lte(play_rect.end.y, conv_rect.position.y, "%s play column sits above conveyor" % tag)
+	assert_lte(left_rect.end.x, play_rect.position.x, "%s left meters sit left of column" % tag)
+	assert_gte(right_rect.position.x, play_rect.end.x, "%s right meters sit right of column" % tag)
+	var keys := regions.keys()
+	for i in keys.size():
+		for j in range(i + 1, keys.size()):
+			var a: Rect2 = regions[keys[i]]
+			var b: Rect2 = regions[keys[j]]
+			assert_false(a.intersects(b), "%s %s %s must not overlap %s %s" % [tag, keys[i], a, keys[j], b])
+	for row in range(0, root.session.run.trench.length() + 1):
+		var row_rect := root.play_column.get_row_global_rect(row)
+		assert_true(play_rect.grow(1.0).encloses(row_rect), "%s trench row %d sits inside play column" % [tag, row])
+	for slot in range(1, root.session.resolver().conveyor.slots.size() + 1):
+		var slot_rect := root.conveyor_strip.get_slot_global_rect(slot)
+		assert_true(conv_rect.grow(1.0).encloses(slot_rect), "%s slot %d sits inside conveyor" % [tag, slot])
+
+
+func test_layout_has_centered_column_side_meters_and_zero_overlaps_across_resolutions():
+	var sizes: Array[Vector2] = [Vector2(1280, 720), Vector2(1920, 1080), Vector2(1152, 648)]
+	for target_size in sizes:
+		var root := await _spawn()
+		root.set_anchors_preset(Control.PRESET_TOP_LEFT)
+		root.position = Vector2.ZERO
+		root.size = target_size
+		await wait_process_frames(3)
+		_assert_no_overlap_and_on_screen(root, target_size, "dive1@%dx%d" % [int(target_size.x), int(target_size.y)])
+		# Also verify Dive 2 layout with full 5-card belt + ToolsPanel + Step 5 collapse prompt visible.
+		root.session.resolver().set_carried([Treasure.of_dots(1, 3)] as Array[Treasure])
+		root.session.resolver().extracted = true
+		root.session.finish_dive_if_over()
+		root.session.bank_relic(0)
+		root.session.confirm_workbench()
+		await wait_process_frames(3)
+		_assert_no_overlap_and_on_screen(root, target_size, "dive2@%dx%d" % [int(target_size.x), int(target_size.y)])
+		root.queue_free()
+		await wait_process_frames(1)
