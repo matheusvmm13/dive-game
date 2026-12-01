@@ -5,6 +5,8 @@ extends Control
 ## state (diver position, conveyor slide, flashes, particles) and asks the
 ## painters to draw. No game rules live here.
 
+const FLOATER_STACK_GAP := 9.0
+
 var session: GameSession
 
 var diver_row: float = 0.0
@@ -130,8 +132,11 @@ func _destination_at(pos: Vector2) -> TurnPlanner.Destination:
 # --- animation ----------------------------------------------------------------------
 
 func _on_turn_resolved(report: TurnReport, cues: Array[int]) -> void:
+	var stacked := {}
 	for floater in TurnFloaters.for_turn(report, session.planner.last_o2_before, session.planner.last_relics_before):
-		_float(floater)
+		var above: int = stacked.get(floater.anchor, 0)
+		stacked[floater.anchor] = above + 1
+		_float(floater, above)
 	if report.legal:
 		var rows := absf(_row_now() - diver_row)
 		var tween := create_tween()
@@ -247,8 +252,9 @@ func _update_bubbles(delta: float) -> void:
 	_bubbles = _bubbles.filter(func(b): return b.life > 0.0)
 
 
-func _float(floater: TurnFloaters.Floater) -> void:
+func _float(floater: TurnFloaters.Floater, above: int = 0) -> void:
 	var at := Vector2(206, 42) if floater.anchor == TurnFloaters.AIR else Vector2(UiMetrics.DIVER_X + 8.0, _diver_y() - 12.0)
+	at.y += FLOATER_STACK_GAP * above
 	var tone: Color = PreviewPainter.TONES[floater.tone].lightened(0.3)
 	_floaters.append({"text": floater.text, "pos": at, "life": 1.1, "colour": tone})
 

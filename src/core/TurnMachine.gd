@@ -100,7 +100,10 @@ static func _play(dive: TurnResolver, action: TurnAction, report: TurnReport) ->
 		_refuse(report, TurnReport.REASON_CARD, problem)
 		return false
 	dive.conveyor.try_spend_batteries(action.batteries)
+	var o2_before := dive.o2
 	_apply_card(dive, action, strength)
+	if action.kind == TurnAction.Kind.REBREATHER:
+		report.o2_restored = dive.o2 - o2_before
 	dive.conveyor.play_card(action.slot)
 	return true
 

@@ -21,6 +21,9 @@ var depth_after_action: int = 0
 var depth: int = 0
 var pushed_by_current: int = 0
 var o2: int = 0
+## Oxygen a Rebreather play actually restored (after the Max O2 cap), before the
+## next turn's drain; 0 for every other card. `o2` is the net of this and the drain.
+var o2_restored: int = 0
 ## Oxygen the next turn's drain took at the end of this turn.
 var o2_drain: int = 0
 var outcome: String = TurnResolver.OUTCOME_OK
