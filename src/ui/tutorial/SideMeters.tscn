@@ -1,0 +1,174 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/ui/tutorial/SideMeters.gd" id="1_meters"]
+
+[node name="SideMeters" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_meters")
+
+[node name="LeftColumn" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 36.0
+offset_right = 384.0
+offset_bottom = 450.0
+theme_override_constants/separation = 12
+
+[node name="O2Panel" type="PanelContainer" parent="LeftColumn"]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="LeftColumn/O2Panel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="O2Title" type="Label" parent="LeftColumn/O2Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.73, 0.54, 1)
+theme_override_font_sizes/font_size = 12
+text = "O2"
+horizontal_alignment = 1
+
+[node name="O2Value" type="Label" parent="LeftColumn/O2Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.82, 1)
+theme_override_font_sizes/font_size = 20
+text = "25 / 25"
+horizontal_alignment = 1
+
+[node name="O2Bar" type="ProgressBar" parent="LeftColumn/O2Panel/VBox"]
+custom_minimum_size = Vector2(36, 156)
+layout_mode = 2
+size_flags_horizontal = 4
+max_value = 25.0
+value = 25.0
+fill_mode = 3
+show_percentage = false
+
+[node name="DrainLabel" type="Label" parent="LeftColumn/O2Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.73, 0.54, 1)
+theme_override_font_sizes/font_size = 11
+text = "-1 O2 / TURN"
+horizontal_alignment = 1
+
+[node name="WarningLabel" type="Label" parent="LeftColumn/O2Panel/VBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.77, 0.24, 1)
+theme_override_font_sizes/font_size = 11
+text = "LOW AIR"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="DepthPanel" type="PanelContainer" parent="LeftColumn"]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="LeftColumn/DepthPanel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="DepthTitle" type="Label" parent="LeftColumn/DepthPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.73, 0.54, 1)
+theme_override_font_sizes/font_size = 11
+text = "DEPTH"
+horizontal_alignment = 1
+
+[node name="DepthValue" type="Label" parent="LeftColumn/DepthPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.82, 1)
+theme_override_font_sizes/font_size = 18
+text = "0 / 8"
+horizontal_alignment = 1
+
+[node name="RightColumn" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 896.0
+offset_top = 36.0
+offset_right = 1100.0
+offset_bottom = 450.0
+theme_override_constants/separation = 12
+
+[node name="QuotaPanel" type="PanelContainer" parent="RightColumn"]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="RightColumn/QuotaPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="QuotaTitle" type="Label" parent="RightColumn/QuotaPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.73, 0.54, 1)
+theme_override_font_sizes/font_size = 11
+text = "QUOTA"
+horizontal_alignment = 1
+
+[node name="QuotaValue" type="Label" parent="RightColumn/QuotaPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.83, 0.3, 1)
+theme_override_font_sizes/font_size = 16
+text = "0/8 RP"
+horizontal_alignment = 1
+
+[node name="QuotaBar" type="ProgressBar" parent="RightColumn/QuotaPanel/VBox"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+max_value = 8.0
+show_percentage = false
+
+[node name="DiveValue" type="Label" parent="RightColumn/QuotaPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.73, 0.54, 1)
+theme_override_font_sizes/font_size = 11
+text = "DIVE 1 / 3"
+horizontal_alignment = 1
+
+[node name="PackPanel" type="PanelContainer" parent="RightColumn"]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="RightColumn/PackPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PackTitle" type="Label" parent="RightColumn/PackPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.73, 0.54, 1)
+theme_override_font_sizes/font_size = 11
+text = "PACK"
+horizontal_alignment = 1
+
+[node name="PackSlots" type="HBoxContainer" parent="RightColumn/PackPanel/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="ToolsPanel" type="PanelContainer" parent="RightColumn"]
+visible = false
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="RightColumn/ToolsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BatLabel" type="Label" parent="RightColumn/ToolsPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.83, 0.3, 1)
+theme_override_font_sizes/font_size = 11
+text = "BAT 0/3"
+horizontal_alignment = 1
+
+[node name="BatButtons" type="HBoxContainer" parent="RightColumn/ToolsPanel/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="GadgetButtons" type="HBoxContainer" parent="RightColumn/ToolsPanel/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 6

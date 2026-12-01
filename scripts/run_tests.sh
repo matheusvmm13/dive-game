@@ -17,11 +17,11 @@ if [ "$status" -ne 0 ]; then
 	echo "FAIL: godot exited with $status" >&2
 	exit "$status"
 fi
-if printf '%s\n' "$out" | grep -qE "SCRIPT ERROR|Parse Error|Ignoring script|[0-9]+ failing tests"; then
+if grep -qE "SCRIPT ERROR|Parse Error|Ignoring script|[0-9]+ failing tests" <<< "$out"; then
 	echo "FAIL: script errors, ignored scripts, or failing tests detected" >&2
 	exit 1
 fi
-if ! printf '%s\n' "$out" | grep -q "All tests passed"; then
+if ! grep -q "All tests passed" <<< "$out"; then
 	echo "FAIL: GUT did not report 'All tests passed'" >&2
 	exit 1
 fi

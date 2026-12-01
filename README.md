@@ -48,10 +48,10 @@ export PATH="$HOME/.local/bin:$PATH"   # if godot installed there
 Needs [Godot 4.7.2](https://godotengine.org/download) (Standard build).
 
 ```bash
-godot --path . res://src/ui/Main.tscn            # play (or open the project and press F5)
-godot --path . res://src/ui/Main.tscn -- --seed=7        # a fixed trench
+godot --path .                                           # launch (starts Tutorial Lesson 1 on first run, then free-play Main)
+godot --path . res://src/ui/Main.tscn -- --seed=7        # a fixed free-play trench
 godot --path . res://src/ui/Main.tscn -- --demo --seed=7 # a scripted player plays a full level
-godot --path . res://src/ui/Main.tscn -- --tutorial     # the first-level tutorial (shown automatically on first launch)
+godot --path . res://src/ui/tutorial/TutorialLesson1.tscn -- --tutorial # replay Tutorial Lesson 1
 ```
 
 Controls (mouse or touch, portrait 9:16): tap a card to select it. For Propellers / Tow Cable the highlighted tiles are your reach: tap one to **preview** it (the strip under the trench shows what it would cost), tap it again or press CONFIRM to go. Other cards preview their own effect; tap the card again or CONFIRM. The red X cancels. The tabs over Slots 3-5 flush that card to Slot 1 without playing it (`CYCLE` on 3 and 4, `+1 BAT` on 5, the only one that earns a battery), `+1` / `+2` / `+3` spend batteries as extra power, a gadget arms a free single-use tool, the Salvage mode button switches pick-up and drop (then tap a backpack slot to choose what to drop). After a safe return, the Salvage Press lets you Bank each relic for Research Points or Melt it into a tool; the level ends when the quota is met or the dives run out.

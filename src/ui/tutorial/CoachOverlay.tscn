@@ -1,0 +1,66 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/ui/tutorial/CoachOverlay.gd" id="1_coach"]
+
+[node name="CoachOverlay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_coach")
+
+[node name="PromptPanel" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 956.0
+offset_top = 486.0
+offset_right = 1260.0
+offset_bottom = 702.0
+
+[node name="VBox" type="VBoxContainer" parent="PromptPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="StepLabel" type="Label" parent="PromptPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.43, 0.31, 0.11, 1)
+theme_override_font_sizes/font_size = 11
+text = "STEP 1 / 5"
+
+[node name="BodyLabel" type="Label" parent="PromptPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.16, 0.1, 0.04, 1)
+theme_override_font_sizes/font_size = 14
+text = "Prompt text"
+autowrap_mode = 3
+
+[node name="HintLabel" type="Label" parent="PromptPanel/VBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.43, 0.31, 0.11, 1)
+theme_override_font_sizes/font_size = 10
+text = "Tap the spotlighted card."
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="PromptPanel/VBox"]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 8
+
+[node name="ContinueButton" type="Button" parent="PromptPanel/VBox/Buttons"]
+custom_minimum_size = Vector2(116, 28)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+text = "CONTINUE"
+
+[node name="SkipButton" type="Button" parent="PromptPanel/VBox/Buttons"]
+custom_minimum_size = Vector2(72, 28)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+text = "SKIP"

@@ -171,10 +171,10 @@ func test_every_screen_fills_the_canvas_so_the_gui_can_hit_it():
 ## The control Godot's GUI would hand a click at `pos` to: the topmost visible
 ## child that stops the mouse and contains the point.
 func _topmost_at(main: Control, pos: Vector2) -> Control:
-	var children := main.get_children()
+	var children: Array = main.stage.get_children()
 	children.reverse()
 	for child in children:
-		if child is Control and child.visible and child.mouse_filter == Control.MOUSE_FILTER_STOP and child.get_global_rect().has_point(pos):
+		if child is Control and child.visible and child.mouse_filter == Control.MOUSE_FILTER_STOP and child.get_rect().has_point(pos):
 			return child
 	return null
 
