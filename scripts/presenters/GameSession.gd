@@ -3,7 +3,7 @@ extends RefCounted
 
 ## One level as the UI sees it: the run loop, the planner for the current dive, and
 ## which screen is showing. Scenes call these methods and read the models; the
-## rules all stay in src/core.
+## rules all stay in scripts/core.
 
 signal turn_resolved(report: TurnReport, cues: Array[int])
 signal screen_changed(screen: int)

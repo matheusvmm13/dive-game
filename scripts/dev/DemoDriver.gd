@@ -4,7 +4,7 @@ extends Node
 ## Dev tool: lets the DemoBot play the game on screen at a watchable pace,
 ## pausing between "select" (preview visible) and "commit". With a directory it
 ## also saves 2x screenshots of the real viewport at the interesting moments.
-## Start with: godot res://src/ui/Main.tscn -- --demo [--seed=7] [--shots=/dir]
+## Start with: godot res://scenes/main.tscn -- --demo [--seed=7] [--shots=/dir]
 
 const PREVIEW_SECONDS := 0.9
 const SETTLE_SECONDS := 1.1

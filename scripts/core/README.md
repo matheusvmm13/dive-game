@@ -2,7 +2,7 @@
 
 Zero `Node` dependencies. Game rules live here so GUT can unit-test them headlessly. The rules are the locked ones in `docs/core-rules-mvp-constraints.md`.
 
-**Rule:** no production logic in `src/ui/` without a failing test in `tests/unit/` first.
+**Rule:** no production logic in `scripts/ui/` without a failing test in `tests/unit/` first.
 
 | File | Responsibility |
 | :--- | :--- |
@@ -31,4 +31,4 @@ Zero `Node` dependencies. Game rules live here so GUT can unit-test them headles
 
 ## Used by
 
-`src/ui` only calls `TurnMachine.simulate()` / `execute()` and reads `TurnReport`; see `src/ui/presenters`.
+`scripts/ui` / `scenes/` only calls `TurnMachine.simulate()` / `execute()` and reads `TurnReport`; see `scripts/presenters`.

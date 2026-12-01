@@ -13,7 +13,7 @@ func after_all() -> void:
 
 func _main(options: LaunchOptions = null) -> Control:
 	DirAccess.remove_absolute(SMOKE_PROGRESS_PATH)
-	var main: Control = load("res://src/ui/Main.tscn").instantiate()
+	var main: Control = load("res://scenes/main.tscn").instantiate()
 	main.progress_path = SMOKE_PROGRESS_PATH
 	main.launch_options = options if options != null else LaunchOptions.from_args(PackedStringArray(["--no-tutorial"]))
 	add_child_autofree(main)
@@ -301,7 +301,7 @@ func _assert_lesson_one_dive_one(main: Control) -> void:
 
 func test_main_with_tutorial_flag_starts_lesson_one_even_when_saved_completed():
 	TutorialProgress.new(SMOKE_PROGRESS_PATH).mark_completed()
-	var main: Control = load("res://src/ui/Main.tscn").instantiate()
+	var main: Control = load("res://scenes/main.tscn").instantiate()
 	main.progress_path = SMOKE_PROGRESS_PATH
 	main.launch_options = LaunchOptions.from_args(PackedStringArray(["--tutorial"]))
 	add_child_autofree(main)
@@ -311,9 +311,9 @@ func test_main_with_tutorial_flag_starts_lesson_one_even_when_saved_completed():
 
 func test_main_with_tutorial_flag_before_double_dash_starts_lesson_one():
 	TutorialProgress.new(SMOKE_PROGRESS_PATH).mark_completed()
-	var main: Control = load("res://src/ui/Main.tscn").instantiate()
+	var main: Control = load("res://scenes/main.tscn").instantiate()
 	main.progress_path = SMOKE_PROGRESS_PATH
-	main.launch_options = LaunchOptions.from_args(PackedStringArray(), PackedStringArray(["res://src/ui/Main.tscn", "--tutorial"]))
+	main.launch_options = LaunchOptions.from_args(PackedStringArray(), PackedStringArray(["res://scenes/main.tscn", "--tutorial"]))
 	add_child_autofree(main)
 	await wait_process_frames(3)
 	_assert_lesson_one_dive_one(main)

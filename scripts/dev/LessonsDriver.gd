@@ -3,7 +3,7 @@ extends ShotDriver
 
 ## Dev tool: walks through the teaching beats of lessons 2-4 (Sonar, the fork, the
 ## first gadget, hazard tooltips) with the real session calls and saves a screenshot
-## of each. Start with: godot res://src/ui/Main.tscn -- --lessons-shots=/some/dir
+## of each. Start with: godot res://scenes/main.tscn -- --lessons-shots=/some/dir
 
 const REB := ConveyorState.ID_REBREATHER
 const SALV := ConveyorState.ID_SALVAGE

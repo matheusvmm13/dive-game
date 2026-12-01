@@ -7,6 +7,12 @@ extends Control
 ## `--no-tutorial` skips them, `--tutorial-shots=DIR` plays the first lesson's five
 ## beats and `--lessons-shots=DIR` lessons 2-4, saving a screenshot of each.
 
+const GAME_SCREEN := preload("res://scenes/ui/game_screen.tscn")
+const INTERMISSION_SCREEN := preload("res://scenes/ui/intermission_screen.tscn")
+const WORKBENCH_SCREEN := preload("res://scenes/ui/workbench_screen.tscn")
+const RESULT_SCREEN := preload("res://scenes/ui/result_screen.tscn")
+const OFFER_OVERLAY := preload("res://scenes/ui/offer_overlay.tscn")
+
 var session: GameSession
 ## Overridable before entering the tree so tests never touch `user://tutorial.cfg`.
 var progress_path: String = TutorialProgress.DEFAULT_PATH
@@ -28,11 +34,11 @@ func _ready() -> void:
 	var lesson := options.tutorial_lesson(progress)
 	if lesson > 0:
 		session.start_tutorial(lesson)
-	game = GameScreen.new()
-	intermission = IntermissionScreen.new()
-	workbench = WorkbenchScreen.new()
-	result = ResultScreen.new()
-	offers = OfferOverlay.new()
+	game = GAME_SCREEN.instantiate() as GameScreen
+	intermission = INTERMISSION_SCREEN.instantiate() as IntermissionScreen
+	workbench = WORKBENCH_SCREEN.instantiate() as WorkbenchScreen
+	result = RESULT_SCREEN.instantiate() as ResultScreen
+	offers = OFFER_OVERLAY.instantiate() as OfferOverlay
 	for screen in [game, intermission, workbench, result, offers]:
 		add_child(screen)
 		screen.setup(session)
