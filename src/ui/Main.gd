@@ -8,6 +8,9 @@ extends Control
 ## beats and `--lessons-shots=DIR` lessons 2-4, saving a screenshot of each.
 
 var session: GameSession
+## Overridable before entering the tree so tests never touch `user://tutorial.cfg`.
+var progress_path: String = TutorialProgress.DEFAULT_PATH
+var launch_options: LaunchOptions = null
 
 var game: GameScreen
 var intermission: IntermissionScreen
@@ -17,9 +20,12 @@ var offers: OfferOverlay
 
 
 func _ready() -> void:
-	var progress := TutorialProgress.new()
-	session = GameSession.new(_seed_from_args(), progress)
-	var lesson := _tutorial_lesson(progress)
+	var options := launch_options if launch_options != null else LaunchOptions.from_os()
+	var progress: TutorialProgress = null
+	if not options.is_automated() and progress_path != "":
+		progress = TutorialProgress.new(progress_path)
+	session = GameSession.new(options.seed_value(int(Time.get_unix_time_from_system())), progress)
+	var lesson := options.tutorial_lesson(progress)
 	if lesson > 0:
 		session.start_tutorial(lesson)
 	game = GameScreen.new()
@@ -35,26 +41,26 @@ func _ready() -> void:
 	feedback.setup(session)
 	session.screen_changed.connect(_show_screen)
 	_show_screen(session.screen)
-	if _arg("--polish-shots") != null:
+	if options.arg("--polish-shots") != null:
 		var polish := PolishDriver.new()
 		add_child(polish)
-		polish.setup(session, str(_arg("--polish-shots")))
-	if _arg("--salvage-shots") != null:
+		polish.setup(session, str(options.arg("--polish-shots")))
+	if options.arg("--salvage-shots") != null:
 		var salvage := SalvageDriver.new()
 		add_child(salvage)
-		salvage.setup(session, str(_arg("--salvage-shots")))
-	if _arg("--lessons-shots") != null:
+		salvage.setup(session, str(options.arg("--salvage-shots")))
+	if options.arg("--lessons-shots") != null:
 		var lessons := LessonsDriver.new()
 		add_child(lessons)
-		lessons.setup(session, str(_arg("--lessons-shots")))
-	if _arg("--tutorial-shots") != null:
+		lessons.setup(session, str(options.arg("--lessons-shots")))
+	if options.arg("--tutorial-shots") != null:
 		var tour := TutorialDriver.new()
 		add_child(tour)
-		tour.setup(session, str(_arg("--tutorial-shots")))
-	if _arg("--demo") != null:
+		tour.setup(session, str(options.arg("--tutorial-shots")))
+	if options.arg("--demo") != null:
 		var driver := DemoDriver.new()
 		add_child(driver)
-		driver.setup(session, str(_arg("--shots", "")), true)
+		driver.setup(session, str(options.arg("--shots", "")), true)
 
 
 func _show_screen(screen: int) -> void:
@@ -62,32 +68,3 @@ func _show_screen(screen: int) -> void:
 	intermission.visible = screen == GameSession.SCREEN_INTERMISSION
 	workbench.visible = screen == GameSession.SCREEN_WORKBENCH
 	result.visible = screen == GameSession.SCREEN_RESULT
-
-
-## Which scripted lesson to start with (0: a normal level). A first launch begins
-## the lessons where the player left off; `--tutorial` forces them (from lesson 1, or
-## `--tutorial-level=N`); `--no-tutorial`, `--seed` and `--demo` skip them.
-func _tutorial_lesson(progress: TutorialProgress) -> int:
-	var forced: Variant = _arg("--tutorial-level")
-	if forced != null:
-		return clampi(int(forced), 1, TutorialCampaign.LEVEL_COUNT)
-	if _arg("--tutorial") != null or _arg("--tutorial-shots") != null or _arg("--lessons-shots") != null:
-		return 1
-	if _arg("--no-tutorial") != null or _arg("--seed") != null or _arg("--demo") != null or _arg("--polish-shots") != null or _arg("--salvage-shots") != null:
-		return 0
-	return 0 if progress.is_completed() else progress.next_level()
-
-
-func _seed_from_args() -> int:
-	var seed_arg: Variant = _arg("--seed")
-	return int(seed_arg) if seed_arg != null else int(Time.get_unix_time_from_system())
-
-
-## `--name=value` gives the value, a bare `--name` gives true, absent gives `fallback`.
-func _arg(name: String, fallback: Variant = null) -> Variant:
-	for arg in OS.get_cmdline_user_args():
-		if arg == name:
-			return true
-		if arg.begins_with(name + "="):
-			return arg.get_slice("=", 1)
-	return fallback

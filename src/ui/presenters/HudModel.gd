@@ -23,6 +23,9 @@ var drain: int
 var batteries: int
 var max_batteries: int
 var gadgets: Array[String]
+## Short tutorial belts without Slot 5 hide battery and gadget UI until unlocked.
+var show_batteries: bool = true
+var show_gadgets: bool = true
 ## Dot Level of each carried treasure, in backpack order.
 var bubbles: Array[Bubble] = []
 var backpack_used: int
@@ -47,6 +50,9 @@ static func from(session: GameSession) -> HudModel:
 	hud.batteries = dive_state.conveyor.batteries
 	hud.max_batteries = dive_state.conveyor.max_batteries
 	hud.gadgets = session.run.state.hand.gadgets.duplicate()
+	var full_belt := dive_state.conveyor.can_flush(ConveyorState.BATTERY_FLUSH_SLOT)
+	hud.show_batteries = full_belt or hud.batteries > 0
+	hud.show_gadgets = full_belt or not hud.gadgets.is_empty()
 	var stack: Bubble = null
 	for i in dive_state.carried.size():
 		var treasure := dive_state.carried[i]

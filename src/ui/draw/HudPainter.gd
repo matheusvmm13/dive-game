@@ -14,7 +14,8 @@ static func paint(ci: CanvasItem, hud: HudModel, bar: O2BarModel, time: float) -
 	_oxygen(ci, hud, bar, time)
 	_backpack(ci, hud)
 	_status(ci, hud, time)
-	_batteries(ci, hud)
+	if hud.show_batteries:
+		_batteries(ci, hud)
 
 
 ## The first row: a small caps label with its figure in the sans number face.

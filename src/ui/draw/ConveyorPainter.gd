@@ -18,11 +18,8 @@ static func paint(ci: CanvasItem, session: GameSession, slots: Array[String], of
 	var growth := {}
 	for pair in planner.shift_preview():
 		growth[pair.x] = pair.y
-	for slot in range(1, 6):
+	for slot in range(1, slots.size() + 1):
 		var index := slot - 1
-		if index >= slots.size():
-			_empty_slot(ci, slot)
-			continue
 		var rect := UiMetrics.slot_rect(slot)
 		rect.position.x += offsets[index]
 		var selected := planner.slot == slot and not planner.flushing
@@ -43,12 +40,6 @@ static func _rail(ci: CanvasItem, panel: Rect2, time: float) -> void:
 		var x := panel.position.x + i * 8.0 + drift
 		if x >= panel.position.x and x + 3 <= panel.end.x:
 			ci.draw_rect(Rect2(x, y + 1, 3, 1), UiKit.BRASS_LIGHT)
-
-
-static func _empty_slot(ci: CanvasItem, slot: int) -> void:
-	var rect := UiMetrics.slot_rect(slot)
-	UiKit.well(ci, rect)
-	UiKit.number_in(ci, rect, "%d" % slot, 12, UiKit.DIM)
 
 
 static func _card(ci: CanvasItem, session: GameSession, card_id: String, rect: Rect2, selected: bool, slot: int, grows_to: int, time: float) -> void:
