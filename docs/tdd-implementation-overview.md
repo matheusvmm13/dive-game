@@ -15,7 +15,7 @@ NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST
 4. **REFACTOR** — Clean names/duplication; keep the suite green.  
 5. Commit. Next test.
 
-UI scenes (`src/ui/`) only wrap already-tested `src/core/` APIs. Preview highlights call the same `TurnMachine.simulate()` the real turn uses.
+UI scenes (`scripts/ui/`) only wrap already-tested `scripts/core/` APIs. Preview highlights call the same `TurnMachine.simulate()` the real turn uses.
 
 ## What you need installed
 
@@ -33,13 +33,16 @@ Download: [Godot 4.7.2 Standard](https://godotengine.org/download) (or Steam). N
 ```text
 trench-shift/
 ├── project.godot
-├── src/core/          # Pure GDScript — TDD here first
-├── src/ui/            # Scenes, input, juice — after core is green
-├── tests/unit/        # GUT scripts (test_*.gd)
-├── tests/support/     # test-only builders (not collected)
-├── scripts/           # run_tests.sh (strict headless runner)
-├── addons/gut/        # Vendor GUT after first local install
-└── docs/              # This plan + GDD snapshot
+├── scenes/                # main.tscn + ui/ + levels/
+├── scripts/core/          # Pure GDScript — TDD here first
+├── scripts/presenters/    # Scene-free view-models
+├── scripts/ui/            # Screen scripts + draw painters
+├── resources/             # TileSet and shared .tres data
+├── tests/unit/            # GUT scripts (test_*.gd)
+├── tests/support/         # test-only builders (not collected)
+├── tools/                 # run_tests.sh, export_web.sh, balance
+├── addons/gut/            # Vendor GUT after first local install
+└── docs/                  # This plan + GDD snapshot
 ```
 
 ## Test pyramid for this game
@@ -179,7 +182,7 @@ Mutation-checked (27 mutants: tray band and size, the lasting-pick guarantee, ow
 | Rule | Code |
 | :--- | :--- |
 | Turn order | `TurnMachine` (steps 2-5) + `TurnResolver.begin_turn` (step 1) |
-| Card formulas | `src/core/cards/*Card.gd` |
+| Card formulas | `scripts/core/cards/*Card.gd` |
 | Movement, coral, vents | `WalkPlan` + `TurnResolver.walk / resolve_tiles` |
 | Backpack | `TurnResolver.backpack_slots_used / backpack_has_room` |
 | Salvage Press (Bank / Melt), melt trays | `Workbench`, `MeltTray`, `RunLoop.confirm_workbench` |

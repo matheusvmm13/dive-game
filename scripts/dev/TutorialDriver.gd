@@ -3,7 +3,7 @@ extends ShotDriver
 
 ## Dev tool: plays the five tutorial beats through the real session calls and saves
 ## a 2x screenshot of each. Start with:
-## godot res://src/ui/Main.tscn -- --tutorial-shots=/some/dir
+## godot res://scenes/main.tscn -- --tutorial-shots=/some/dir
 
 func setup(game: GameSession, shots_dir: String) -> void:
 	_prepare(game, shots_dir)

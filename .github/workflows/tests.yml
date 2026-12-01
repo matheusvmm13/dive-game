@@ -24,4 +24,4 @@ jobs:
           include-templates: false
 
       - name: Run GUT (headless)
-        run: ./scripts/run_tests.sh
+        run: ./tools/run_tests.sh

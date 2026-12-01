@@ -4,7 +4,7 @@ extends ShotDriver
 ## Dev tool: stages the moments a playtester cares about in a normal level (every
 ## tile kind on screen, selecting, previewing, confirming, the belt slide, the air
 ## warnings, flush and gadgets, blackout, the Salvage Press, the result) and saves a screenshot
-## of each. Start with: godot res://src/ui/Main.tscn -- --polish-shots=/some/dir
+## of each. Start with: godot res://scenes/main.tscn -- --polish-shots=/some/dir
 
 
 func setup(game: GameSession, shots_dir: String) -> void:

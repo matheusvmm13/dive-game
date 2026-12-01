@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" path="res://assets/sprites/tutorial/ui_atmosphere.png" id="1_atm"]
 [ext_resource type="Texture2D" path="res://assets/sprites/tutorial/shaft_background.png" id="2_shaft"]
-[ext_resource type="TileSet" uid="uid://dmesnl1mril55" path="res://assets/tactical_tileset.tres" id="3_tiles"]
+[ext_resource type="TileSet" uid="uid://dmesnl1mril55" path="res://resources/tilesets/tactical_tileset.tres" id="3_tiles"]
 [ext_resource type="Texture2D" uid="uid://di76vlcv2gvb7" path="res://assets/sprites/tutorial/player_idle_frame.png" id="4_player"]
 [ext_resource type="Texture2D" path="res://assets/sprites/tutorial/ui_shaft_frame.png" id="5_frame"]
 [ext_resource type="Texture2D" path="res://assets/sprites/tutorial/player_cell_glow.png" id="6_glow"]

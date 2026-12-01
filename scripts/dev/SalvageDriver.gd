@@ -2,7 +2,7 @@ class_name SalvageDriver
 extends ShotDriver
 
 ## Dev tool: stages the Salvage Press and the two blackout endings and saves a still of
-## each under fixed names. Start with: godot res://src/ui/Main.tscn -- --salvage-shots=DIR
+## each under fixed names. Start with: godot res://scenes/main.tscn -- --salvage-shots=DIR
 
 
 func setup(game: GameSession, shots_dir: String) -> void:

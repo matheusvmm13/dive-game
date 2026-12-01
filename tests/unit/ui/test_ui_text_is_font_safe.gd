@@ -17,8 +17,8 @@ func _gd_files(dir_path: String) -> Array[String]:
 
 
 func test_ui_code_uses_only_ascii_outside_comments():
-	var files := _gd_files("res://src/ui")
-	files.append_array(_gd_files("res://src/dev"))
+	var files := _gd_files("res://scripts/ui")
+	files.append_array(_gd_files("res://scripts/dev"))
 	assert_true(files.size() > 15, "found the UI sources")
 	for path in files:
 		var lines := FileAccess.get_file_as_string(path).split("\n")
