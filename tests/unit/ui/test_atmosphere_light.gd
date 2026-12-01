@@ -2,17 +2,17 @@ extends GutTest
 
 
 func test_the_surface_water_is_cerulean():
-	assert_true(AtmospherePainter.deep_tint(0.0).is_equal_approx(Color("#1ca3ec")))
-	assert_true(AtmospherePainter.deep_tint(-3.0).is_equal_approx(Color("#1ca3ec")))
+	assert_true(AtmospherePainter.deep_tint(0.0).is_equal_approx(PackPalette.SURFACE))
+	assert_true(AtmospherePainter.deep_tint(-3.0).is_equal_approx(PackPalette.SURFACE))
 
 
 func test_the_water_passes_through_deep_teal_blue_on_the_way_down():
-	assert_true(AtmospherePainter.deep_tint(8.0).is_equal_approx(Color("#0a2e46")))
+	assert_true(AtmospherePainter.deep_tint(8.0).is_equal_approx(PackPalette.DEEP))
 
 
 func test_the_deepest_water_is_nearly_black_blue():
-	assert_true(AtmospherePainter.deep_tint(16.0).is_equal_approx(Color("#040b14")))
-	assert_true(AtmospherePainter.deep_tint(40.0).is_equal_approx(Color("#040b14")))
+	assert_true(AtmospherePainter.deep_tint(16.0).is_equal_approx(PackPalette.ABYSS))
+	assert_true(AtmospherePainter.deep_tint(40.0).is_equal_approx(PackPalette.ABYSS))
 
 
 func test_the_water_only_gets_darker_with_depth():

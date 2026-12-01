@@ -1,19 +1,19 @@
 class_name DepthPalette
 extends RefCounted
 
-## Background and accent colours by depth (GDD §0 aesthetic direction). Each
+## Background and accent colours by depth, all from PackPalette. Each
 ## zone has an anchor colour at its centre row; depths in between blend.
 
 const ZONE_CENTRES: Array[int] = [2, 7, 12, 17]
 const ZONE_COLOURS: Array[Color] = [
-	Color("#0EA5E9"), # Sunlit Turquoise
-	Color("#1E3A8A"), # Twilight Indigo
-	Color("#1E1B4B"), # Midnight Violet
-	Color("#090D1F"), # Bioluminescent Abyss
+	PackPalette.SURFACE, # Sunlit
+	PackPalette.WATER, # Twilight
+	PackPalette.DEEP, # Midnight
+	PackPalette.ABYSS, # Abyss
 ]
-const TEAL := Color("#2DD4BF")
-const CYAN := Color("#22D3EE")
-const AMBER := Color("#FBBF24")
+const TEAL := PackPalette.FOAM
+const CYAN := PackPalette.ACCENT
+const AMBER := PackPalette.GOLD
 
 
 static func background(depth: int) -> Color:

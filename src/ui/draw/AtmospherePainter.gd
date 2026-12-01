@@ -1,8 +1,8 @@
 class_name AtmospherePainter
 extends RefCounted
 
-## The water behind everything: a vertical gradient that deepens from cerulean through
-## `#0a2e46` to `#040b14`, slow light shafts that fade with depth, parallax rock and kelp
+## The water behind everything: a vertical gradient that deepens from pack surface blue through
+## deep water to the abyss, slow light shafts that fade with depth, parallax rock and kelp
 ## silhouettes down both edges, sparse pixel dust and bubbles, a rippling surface line and a
 ## soft spotlight round the diver. Motions stay few: shafts sway, kelp sways, dust drifts.
 
@@ -10,9 +10,9 @@ const SHAFTS := 3
 const SILHOUETTE_PERIOD := 76.0
 const PARALLAX := 0.35
 
-const WATER_SURFACE := Color("#1ca3ec")
-const WATER_DEEP := Color("#0a2e46")
-const WATER_ABYSS := Color("#040b14")
+const WATER_SURFACE := PackPalette.SURFACE
+const WATER_DEEP := PackPalette.DEEP
+const WATER_ABYSS := PackPalette.ABYSS
 ## Rows over which the water goes cerulean to deep (half way) to abyss (full).
 const DEEPEN_ROWS := 16.0
 const SPOT_RADIUS := 46.0
