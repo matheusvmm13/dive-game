@@ -1,6 +1,8 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://src/ui/tutorial/ConveyorStrip.gd" id="1_conveyor"]
+[ext_resource type="Script" path="res://src/ui/tutorial/chrome/BeltDeck.gd" id="2_deck"]
+[ext_resource type="Script" path="res://src/ui/tutorial/chrome/ChromeButton.gd" id="3_chrome"]
 
 [node name="ConveyorStrip" type="Control"]
 custom_minimum_size = Vector2(560, 162)
@@ -8,58 +10,65 @@ layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_conveyor")
 
-[node name="StripPanel" type="PanelContainer" parent="."]
+[node name="BeltDeck" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("2_deck")
+
+[node name="VBox" type="VBoxContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="VBox" type="VBoxContainer" parent="StripPanel"]
-layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 4
 
-[node name="ActionBar" type="HBoxContainer" parent="StripPanel/VBox"]
-custom_minimum_size = Vector2(0, 26)
+[node name="ActionBar" type="HBoxContainer" parent="VBox"]
+custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 8
+alignment = 1
 
-[node name="ChipsLabel" type="Label" parent="StripPanel/VBox/ActionBar"]
+[node name="ChipsLabel" type="Label" parent="VBox/ActionBar"]
 layout_mode = 2
-size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.8, 0.73, 0.54, 1)
+theme_override_colors/font_color = Color(1, 0.96, 0.82, 1)
 theme_override_font_sizes/font_size = 11
-text = "TAP A CARD TO PREVIEW"
 vertical_alignment = 1
-clip_text = true
 
-[node name="ModeButton" type="Button" parent="StripPanel/VBox/ActionBar"]
+[node name="ModeButton" type="Button" parent="VBox/ActionBar"]
 visible = false
 custom_minimum_size = Vector2(96, 24)
 layout_mode = 2
 focus_mode = 0
 theme_override_font_sizes/font_size = 10
-text = "PICK UP"
 
-[node name="ConfirmButton" type="Button" parent="StripPanel/VBox/ActionBar"]
+[node name="ConfirmButton" type="Button" parent="VBox/ActionBar"]
 visible = false
-custom_minimum_size = Vector2(88, 24)
+custom_minimum_size = Vector2(52, 24)
 layout_mode = 2
-focus_mode = 0
-theme_override_font_sizes/font_size = 11
-text = "CONFIRM"
+script = ExtResource("3_chrome")
+kind = 4
 
-[node name="CancelButton" type="Button" parent="StripPanel/VBox/ActionBar"]
+[node name="CancelButton" type="Button" parent="VBox/ActionBar"]
 visible = false
-custom_minimum_size = Vector2(32, 24)
+custom_minimum_size = Vector2(36, 24)
 layout_mode = 2
-focus_mode = 0
-theme_override_font_sizes/font_size = 11
-text = "X"
+script = ExtResource("3_chrome")
+kind = 5
 
-[node name="CardsRow" type="HBoxContainer" parent="StripPanel/VBox"]
+[node name="CardsRow" type="HBoxContainer" parent="VBox"]
 layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/separation = 8
+mouse_filter = 2
+theme_override_constants/separation = 10
 alignment = 1
