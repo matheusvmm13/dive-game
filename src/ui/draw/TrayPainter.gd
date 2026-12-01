@@ -7,16 +7,19 @@ extends RefCounted
 static func paint(ci: CanvasItem, session: GameSession, hud: HudModel, time: float) -> void:
 	var planner := session.planner
 	UiKit.plate(ci, UiMetrics.TRAY, false)
-	UiKit.text(ci, Vector2(7, UiMetrics.TRAY.position.y + 10), "GADGETS", 8, UiKit.DIM)
-	for i in 3:
-		_gadget(ci, session, i, time)
-	_batteries(ci, hud, planner)
+	if hud.show_gadgets:
+		UiKit.text(ci, Vector2(7, UiMetrics.TRAY.position.y + 10), "GADGETS", 8, UiKit.DIM)
+		for i in 3:
+			_gadget(ci, session, i, time)
+	if hud.show_batteries:
+		_batteries(ci, hud, planner)
 	var label := TapRouter.mode_label(session)
 	if label != "":
 		UiKit.button(ci, UiMetrics.mode_button_rect(), label, true, false, 8)
 	else:
 		var hint := _hint(session, hud)
-		UiKit.paragraph(ci, Vector2(114, UiMetrics.TRAY.position.y + 37), hint, 8, UiKit.INK if (session.planner.gadget_id != "" or session.planner.flushing) else UiKit.DIM, 150.0)
+		if hint != "":
+			UiKit.paragraph(ci, Vector2(114, UiMetrics.TRAY.position.y + 37), hint, 8, UiKit.INK if (session.planner.gadget_id != "" or session.planner.flushing) else UiKit.DIM, 150.0)
 
 
 static func _hint(session: GameSession, hud: HudModel) -> String:
@@ -26,7 +29,9 @@ static func _hint(session: GameSession, hud: HudModel) -> String:
 		return DisplayNames.gadget_hint(session.planner.gadget_id).to_upper()
 	if not session.run.state.hand.gadgets.is_empty():
 		return "TAP A GADGET TO ARM IT"
-	return "BATTERY: +1 POWER EACH"
+	if hud.show_batteries:
+		return "BATTERY: +1 POWER EACH"
+	return ""
 
 
 static func _gadget(ci: CanvasItem, session: GameSession, index: int, time: float) -> void:

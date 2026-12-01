@@ -331,6 +331,10 @@ func test_offer_taps_toggle_options_and_finish():
 const TUTORIAL_PATH := "user://test_router_progress.cfg"
 
 
+func after_all() -> void:
+	DirAccess.remove_absolute(TUTORIAL_PATH)
+
+
 func _tutorial() -> GameSession:
 	DirAccess.remove_absolute(TUTORIAL_PATH)
 	var s := GameSession.new(1, TutorialProgress.new(TUTORIAL_PATH))

@@ -77,3 +77,25 @@ func test_the_hud_lists_the_drain_the_next_turn_will_take_and_the_dive_pips():
 	assert_eq(hud.drain, 3)
 	assert_eq(hud.drain_label(), "-3 O2/TURN")
 	assert_eq(hud.dives_left, session.run.dives_left())
+
+
+func test_short_tutorial_belt_hides_battery_and_gadget_ui_until_unlocked():
+	var session := _session()
+	session.start_tutorial(1)
+	var hud := HudModel.from(session)
+	assert_false(hud.show_batteries, "no Slot 5 and no batteries on lesson 1 dive 1")
+	assert_false(hud.show_gadgets, "no gadgets on lesson 1 dive 1")
+
+	session.run.state.hand.add(Gadgets.SPARE_O2_CANISTER)
+	assert_true(HudModel.from(session).show_gadgets, "gaining a gadget shows the gadget tray")
+
+	session.resolver().conveyor.batteries = 1
+	assert_true(HudModel.from(session).show_batteries, "holding a battery shows the battery UI")
+
+
+func test_full_five_card_belt_shows_battery_and_gadget_ui():
+	var session := _session()
+	var hud := HudModel.from(session)
+	assert_true(hud.show_batteries)
+	assert_true(hud.show_gadgets)
+
