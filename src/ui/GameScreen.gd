@@ -25,6 +25,9 @@ var _animated_plan: CollapsePlan = null
 var _floaters: Array[Dictionary] = []
 var _snap_age: float = 0.0
 var _snap_serial: int = 0
+var _hurt_left: float = 0.0
+## One-shot pack FX (bubbles, puffs): name, centre, age, tint.
+var _fx: Array[Dictionary] = []
 
 
 func setup(game: GameSession) -> void:
@@ -49,6 +52,7 @@ func _process(delta: float) -> void:
 	_update_bubbles(delta)
 	_update_collapse(delta)
 	_update_floaters(delta)
+	_update_fx(delta)
 	queue_redraw()
 
 
@@ -68,8 +72,9 @@ func _draw() -> void:
 	var preview := _representative_preview()
 	var bar := O2BarModel.from(hud.o2, hud.max_o2, preview) if preview != null else O2BarModel.from(hud.o2, hud.max_o2, TurnReport.illegal("", null))
 	HudPainter.paint(self, hud, bar, _time, LedgerModel.for_dive(session).with_snap(session.ledger_snap.frame(_snap_age)))
-	TrenchPainter.paint(self, session, hud, _first_row(), diver_row, _destinations, _time, _collapse_frames())
+	TrenchPainter.paint(self, session, hud, _first_row(), diver_row, _destinations, _time, _collapse_frames(), DiverPose.pick(diver_row, _hurt_left))
 	_draw_bubbles()
+	_draw_fx()
 	PreviewPainter.paint_strip(self, session)
 	_draw_floaters()
 	TrayPainter.paint(self, session, hud, _time)
@@ -217,10 +222,13 @@ func _cue_visuals(cue: int) -> void:
 	match cue:
 		FeedbackCues.MOVE, FeedbackCues.CURRENT:
 			_burst(Vector2(UiMetrics.DIVER_X, _diver_y()), 6, Color(1, 1, 1, 0.6))
+			_spawn_fx("bubbles", Vector2(UiMetrics.DIVER_X + 6.0, _diver_y() - 14.0))
 		FeedbackCues.GRAB:
 			_burst(Vector2(UiMetrics.DIVER_X, _diver_y()), 10, UiKit.GOLD)
+			_spawn_fx("bubbles", Vector2(UiMetrics.DIVER_X + 14.0, _diver_y() - 8.0), Color(1, 0.95, 0.6, 0.95))
 			_hitstop()
 		FeedbackCues.DENIED:
+			_hurt_left = DiverPose.HURT_TIME
 			_shake = 1.5
 			_flash = Color(1, 0.2, 0.2, 0.25)
 			create_tween().tween_property(self, "_flash:a", 0.0, 0.25)
@@ -228,6 +236,8 @@ func _cue_visuals(cue: int) -> void:
 			_flash = Color(1, 1, 1, 0.5)
 			create_tween().tween_property(self, "_flash:a", 0.0, 0.45)
 		FeedbackCues.BLACKOUT:
+			_hurt_left = DiverPose.HURT_TIME * 2.0
+			_spawn_fx("explosion_small", Vector2(UiMetrics.DIVER_X + 4.0, _diver_y()))
 			_shake = 4.0
 			create_tween().tween_property(self, "_dim", 0.85, 0.35)
 
@@ -285,6 +295,23 @@ func _draw_floaters() -> void:
 		colour.a = clampf(floater.life * 2.0, 0.0, 1.0)
 		UiKit.text(self, floater.pos + Vector2(1, 1), floater.text, 8, Color(0, 0, 0, colour.a * 0.7))
 		UiKit.text(self, floater.pos, floater.text, 8, colour)
+
+
+func _spawn_fx(name: String, at: Vector2, tint: Color = Color.WHITE) -> void:
+	if PackArt.frame_count(name) > 0:
+		_fx.append({"name": name, "pos": at, "age": 0.0, "tint": tint})
+
+
+func _update_fx(delta: float) -> void:
+	_hurt_left = maxf(0.0, _hurt_left - delta)
+	for fx in _fx:
+		fx.age += delta
+	_fx = _fx.filter(func(fx: Dictionary) -> bool: return fx.age < PackArt.fx_duration(fx.name))
+
+
+func _draw_fx() -> void:
+	for fx in _fx:
+		PackArt.draw_fx(self, fx.name, fx.pos, fx.age, fx.tint)
 
 
 func _draw_bubbles() -> void:

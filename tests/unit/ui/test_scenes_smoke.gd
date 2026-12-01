@@ -656,3 +656,41 @@ func test_the_gauge_slams_when_the_press_banks_and_the_result_stamps_a_win():
 	assert_ne(main.result.position, Vector2.ZERO, "the result screen is shaking")
 	await get_tree().create_timer(LedgerSnap.SHAKE_TIME + 0.2).timeout
 	assert_eq(main.result.position, Vector2.ZERO, "and settles")
+
+
+# --- pack art feedback ------------------------------------------------------------------
+
+func test_a_grab_cue_spawns_golden_bubbles_that_play_out():
+	var main := await _main()
+	main.game._cue_visuals(FeedbackCues.GRAB)
+	assert_eq(main.game._fx.size(), 1)
+	await get_tree().create_timer(PackArt.fx_duration("bubbles") + 0.3).timeout
+	assert_eq(main.game._fx.size(), 0)
+
+
+func test_moving_spawns_bubbles_and_a_denied_move_hurts_the_diver_briefly():
+	var main := await _main()
+	main.game._cue_visuals(FeedbackCues.MOVE)
+	assert_eq(main.game._fx[0].name, "bubbles")
+	main.game._cue_visuals(FeedbackCues.DENIED)
+	assert_eq(DiverPose.pick(main.game.diver_row, main.game._hurt_left), DiverPose.HURT)
+	await get_tree().create_timer(DiverPose.HURT_TIME + 0.2).timeout
+	assert_eq(DiverPose.pick(float(roundi(main.game.diver_row)), main.game._hurt_left), DiverPose.SWIM)
+
+
+func test_a_blackout_cue_blows_a_small_puff_at_the_diver():
+	var main := await _main()
+	main.game._cue_visuals(FeedbackCues.BLACKOUT)
+	assert_eq(main.game._fx[0].name, "explosion_small")
+
+
+func test_without_the_pack_cues_still_work_and_spawn_no_fx():
+	PackArt.root = "res://assets/does-not-exist/"
+	PackArt.reset()
+	var main := await _main()
+	main.game._cue_visuals(FeedbackCues.GRAB)
+	main.game._cue_visuals(FeedbackCues.MOVE)
+	await wait_process_frames(3)
+	assert_eq(main.game._fx.size(), 0)
+	PackArt.root = "res://assets/underwater-diving-files/PNG/"
+	PackArt.reset()

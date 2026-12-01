@@ -5,7 +5,7 @@ extends RefCounted
 ## (with the previewed tile ringed), the submarine and the diver.
 
 
-static func paint(ci: CanvasItem, session: GameSession, hud: HudModel, first_row: int, diver_row: float, destinations: Array[TurnPlanner.Destination], time: float, collapse: Array[CollapseAnimation.Frame] = []) -> void:
+static func paint(ci: CanvasItem, session: GameSession, hud: HudModel, first_row: int, diver_row: float, destinations: Array[TurnPlanner.Destination], time: float, collapse: Array[CollapseAnimation.Frame] = [], pose: String = DiverPose.SWIM) -> void:
 	var background := DepthPalette.background(roundi(diver_row))
 	AtmospherePainter.paint(ci, UiMetrics.TRENCH, background, diver_row, time)
 	if first_row == 0:
@@ -21,7 +21,7 @@ static func paint(ci: CanvasItem, session: GameSession, hud: HudModel, first_row
 		_collapsing(ci, collapse, first_row, background, time)
 	AtmospherePainter.spotlight(ci, UiMetrics.TRENCH, _diver_centre(first_row, diver_row), diver_row)
 	_highlights(ci, session.planner, destinations, first_row, time)
-	_diver(ci, hud, first_row, diver_row, time)
+	_diver(ci, hud, first_row, diver_row, time, pose)
 
 
 static func _submarine(ci: CanvasItem, first_row: int, hud: HudModel, time: float) -> void:
@@ -85,7 +85,7 @@ static func _ghost_arrow(ci: CanvasItem, from: Rect2, to: Rect2) -> void:
 	ci.draw_circle(finish, 2.2, Color(0.7, 1, 1, 0.95))
 
 
-static func _diver(ci: CanvasItem, hud: HudModel, first_row: int, diver_row: float, time: float) -> void:
+static func _diver(ci: CanvasItem, hud: HudModel, first_row: int, diver_row: float, time: float, pose: String) -> void:
 	var y := UiMetrics.TRENCH.position.y + (diver_row - first_row) * UiMetrics.ROW_HEIGHT + UiMetrics.ROW_HEIGHT / 2.0
 	var x := UiMetrics.DIVER_X
 	var bob := sin(time * 3.0) * 1.0
@@ -94,7 +94,7 @@ static func _diver(ci: CanvasItem, hud: HudModel, first_row: int, diver_row: flo
 		var loot := Vector2(x + 10 + i * 6, y - 8 + sin(time * 2.0 + i) * 2.0)
 		ci.draw_line(Vector2(x, y + bob), loot, Color(1, 1, 1, 0.25), 1.0)
 		UiKit.gem(ci, loot, 2.6, UiKit.DOT_COLOURS[hud.bubbles[i].dots])
-	PixelAtlas.draw_diver(ci, Vector2(x, y + bob - 1.0), int(time * 4.0) % 2)
+	PackArt.draw_diver(ci, Vector2(x + 4.0, y + bob), pose, time)
 
 
 static func _diver_centre(first_row: int, diver_row: float) -> Vector2:

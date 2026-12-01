@@ -39,3 +39,25 @@ func test_the_painter_still_draws_at_every_depth_without_errors():
 	holder.queue_redraw()
 	await wait_process_frames(2)
 	assert_true(holder.is_inside_tree())
+
+
+func test_the_pack_backdrop_gets_stronger_with_depth():
+	assert_gt(AtmospherePainter.backdrop_alpha(16.0), AtmospherePainter.backdrop_alpha(0.0))
+	assert_gt(AtmospherePainter.backdrop_alpha(0.0), 0.0)
+	assert_lte(AtmospherePainter.backdrop_alpha(40.0), 1.0)
+
+
+func test_ruins_only_show_in_the_deep():
+	assert_eq(AtmospherePainter.ruin_alpha(2.0), 0.0)
+	assert_gt(AtmospherePainter.ruin_alpha(10.0), 0.0)
+
+
+func test_ambient_fish_stay_inside_the_trench_and_cross_it_over_time():
+	for i in 3:
+		var seen := {}
+		for step in 200:
+			var pos := AtmospherePainter.fish_position(i, step * 0.5, UiMetrics.TRENCH)
+			assert_between(pos.y, UiMetrics.TRENCH.position.y, UiMetrics.TRENCH.end.y)
+			assert_between(pos.x, UiMetrics.TRENCH.position.x - 60.0, UiMetrics.TRENCH.end.x + 60.0)
+			seen[int(pos.x / 40.0)] = true
+		assert_gt(seen.size(), 3, "fish %d crosses the water" % i)

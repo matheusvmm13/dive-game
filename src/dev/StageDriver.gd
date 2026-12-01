@@ -36,6 +36,7 @@ func _play() -> void:
 	await _still("desktop-sidebars-carrying")
 	await _relics(session)
 	await _belt(session)
+	await _deep(session)
 	await _o2_pulse(session)
 	get_tree().quit()
 
@@ -63,6 +64,25 @@ func _belt(session: GameSession) -> void:
 	session.confirm()
 	await _wait(0.07)
 	await _still("conveyor-rack-slide")
+
+
+func _deep(session: GameSession) -> void:
+	await _wait(1.0)
+	session.start_free_level(7, 2)
+	await _window(MOBILE)
+	session.resolver().depth = 14
+	var game: GameScreen = _shell.main.game
+	game._reset_view()
+	await _settle(8)
+	await _still("deep-trench-cave-layers")
+	_set_carried(session, [Vector3i(3, 8, 1)])
+	game._cue_visuals(FeedbackCues.GRAB)
+	game._cue_visuals(FeedbackCues.MOVE)
+	await _wait(0.12)
+	await _still("fx-bubbles-and-puff")
+	game._cue_visuals(FeedbackCues.DENIED)
+	await _wait(0.1)
+	await _still("diver-hurt-pose")
 
 
 func _o2_pulse(session: GameSession) -> void:

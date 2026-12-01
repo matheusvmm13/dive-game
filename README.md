@@ -86,3 +86,9 @@ godot --path . res://src/ui/StageShell.tscn -- --stage-shots=DIR        # the wh
 ## Layout
 
 `src/core` rules (no scene code) · `src/ui/presenters` scene-free view-models and the tap router · `src/ui` thin scenes (`StageShell` wraps `Main`; `companions/` are the desktop side panels) and `draw/` painters (`PixelAtlas` holds the sprites) · `src/dev` demo driver · `tests/unit` GUT tests · `scripts` test runner and Web export.
+
+
+## Credits
+
+- **Pixel art** (diver, fish, bubbles and puffs, cave background and midground, tileset, props): *Underwater Diving* pack by Luis Zuno ([@ansimuz](https://www.patreon.com/ansimuz)), public domain, from [pixelgameart.org](http://www.pixelgameart.org). Credit is not required but appreciated; the pack's `public-license.txt` is kept in `assets/underwater-diving-files/`. The pack's music (Pascal Belisle) is **not** used in the game.
+- **Fonts:** Silkscreen, Press Start 2P and Atkinson Hyperlegible, all SIL Open Font License (see `assets/fonts/`).

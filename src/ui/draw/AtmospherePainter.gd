@@ -31,14 +31,53 @@ static func spot_strength(row: float) -> float:
 	return lerpf(0.05, 0.16, clampf(row / DEEPEN_ROWS, 0.0, 1.0))
 
 
+## How strongly the pack's cave layers show: faint in the sunlit shallows, solid deep down.
+static func backdrop_alpha(row: float) -> float:
+	return lerpf(0.3, 0.85, clampf(row / DEEPEN_ROWS, 0.0, 1.0))
+
+
+## Ancient ruins only loom out of the dark below the shallows.
+static func ruin_alpha(row: float) -> float:
+	return clampf((row - 5.0) / 8.0, 0.0, 1.0) * 0.55
+
+
+## `dest` clipped to `clip`, with the matching part of `src` (same offset, same size);
+## empty when nothing is left. Painters draw sheet regions this way so art never spills
+## out of the trench over the HUD or the tray.
+static func clip_region(dest: Rect2, clip: Rect2, src: Rect2) -> Array[Rect2]:
+	var inside := dest.intersection(clip)
+	if inside.size.x <= 0.0 or inside.size.y <= 0.0:
+		return []
+	return [inside, Rect2(src.position + (inside.position - dest.position), inside.size)]
+
+
+## Where ambient fish `index` is at `time` seconds: a steady crossing, bobbing a little.
+static func fish_position(index: int, time: float, rect: Rect2) -> Vector2:
+	var speed := 5.0 + index * 3.0
+	var span := rect.size.x + 120.0
+	var travel := fposmod(time * speed + index * 97.0, span)
+	var going_right := index % 2 == 0
+	var x := rect.position.x - 60.0 + (travel if going_right else span - travel)
+	var lane := 0.22 + 0.27 * index
+	var y := rect.position.y + rect.size.y * lane + sin(time * 0.8 + index * 2.0) * 4.0
+	return Vector2(x, y)
+
+
 static func paint(ci: CanvasItem, rect: Rect2, base: Color, depth_row: float, time: float) -> void:
 	var top := base.lerp(deep_tint(depth_row), 0.5).lightened(0.1)
 	var bottom := base.lerp(deep_tint(depth_row + 8.0), 0.6).darkened(0.25)
 	ci.draw_polygon(
 		PackedVector2Array([rect.position, Vector2(rect.end.x, rect.position.y), rect.end, Vector2(rect.position.x, rect.end.y)]),
 		PackedColorArray([top, top, bottom, bottom]))
+	_backdrop(ci, rect, depth_row)
 	_shafts(ci, rect, depth_row, time)
-	_silhouettes(ci, rect, base, depth_row, time)
+	if PackArt.has("midground"):
+		_midground(ci, rect, depth_row)
+		_ruins(ci, rect, depth_row)
+		_plants(ci, rect, base, depth_row, time)
+		_fish(ci, rect, base, time)
+	else:
+		_silhouettes(ci, rect, base, depth_row, time)
 	_dust(ci, rect, base, time)
 	_bubbles(ci, rect, base, time)
 
@@ -128,3 +167,77 @@ static func _bubbles(ci: CanvasItem, rect: Rect2, base: Color, time: float) -> v
 		var rise := fposmod(time * (9.0 + i * 3.0) + i * 61.0, rect.size.y)
 		var at := Vector2(rect.position.x + floorf(30.0 + i * 61.0 + sin(time * 1.3 + i * 2.0) * 3.0), rect.end.y - floorf(rise))
 		ci.draw_rect(Rect2(at, Vector2(3, 3)), Color(colour, 0.45), false, 1.0)
+
+
+static func blit_region(ci: CanvasItem, tex: Texture2D, src: Rect2, pos: Vector2, clip: Rect2, tint: Color) -> void:
+	var parts := clip_region(Rect2(pos.round(), src.size), clip, src)
+	if not parts.is_empty():
+		ci.draw_texture_rect_region(tex, parts[0], parts[1], tint)
+
+
+## The pack's glowing crystal layer, faint and slow, tiled upwards so it never runs out.
+static func _backdrop(ci: CanvasItem, rect: Rect2, depth_row: float) -> void:
+	var tex := PackArt.texture("background")
+	if tex == null:
+		return
+	var scroll := fposmod(depth_row * UiMetrics.ROW_HEIGHT * 0.12, tex.get_height())
+	var tint := Color(0.75, 0.9, 1.0, 0.16 * backdrop_alpha(depth_row))
+	for tile in 2:
+		blit_region(ci, tex, Rect2(Vector2.ZERO, tex.get_size()), Vector2(rect.position.x - 9.0, rect.position.y - scroll + tile * tex.get_height()), rect, tint)
+
+
+## The cave wall layer from the pack, scrolling a little slower than the trench.
+static func _midground(ci: CanvasItem, rect: Rect2, depth_row: float) -> void:
+	var tex := PackArt.texture("midground")
+	var scroll := clampf(depth_row * UiMetrics.ROW_HEIGHT * PARALLAX, 0.0, tex.get_height() - rect.size.y)
+	var shade := clampf(depth_row / DEEPEN_ROWS, 0.0, 1.0)
+	var tint := Color(lerpf(0.8, 0.55, shade), lerpf(0.95, 0.75, shade), lerpf(1.0, 0.85, shade), backdrop_alpha(depth_row) * 0.75)
+	blit_region(ci, tex, Rect2(Vector2.ZERO, tex.get_size()), Vector2(rect.position.x, rect.position.y - scroll), rect, tint)
+
+
+## Statues and arches half lost in the dark, one per stretch of trench, alternating sides.
+static func _ruins(ci: CanvasItem, rect: Rect2, depth_row: float) -> void:
+	var alpha := ruin_alpha(depth_row)
+	var tex := PackArt.texture("props")
+	if alpha <= 0.0 or tex == null:
+		return
+	var scroll := depth_row * UiMetrics.ROW_HEIGHT * 0.55
+	var period := 300.0
+	var first := floori(scroll / period) - 1
+	for k in range(first, first + 4):
+		var y := rect.position.y + k * period - scroll + 40.0
+		var prop := "pillar" if k % 2 == 0 else "pillar_moss"
+		var region := PackArt.prop_region(prop)
+		var x := rect.position.x - 52.0 if k % 2 == 0 else rect.end.x - region.size.x + 52.0
+		blit_region(ci, tex, region, Vector2(x, y), rect, Color(0.5, 0.7, 0.75, alpha))
+
+
+## Seaweed, coral and bush along the rock edges, swapped in for the drawn kelp.
+static func _plants(ci: CanvasItem, rect: Rect2, base: Color, depth_row: float, time: float) -> void:
+	var tex := PackArt.texture("props")
+	if tex == null:
+		return
+	var scroll := depth_row * UiMetrics.ROW_HEIGHT * PARALLAX
+	var first := floori(scroll / SILHOUETTE_PERIOD) - 1
+	var dim := lerpf(0.9, 0.4, clampf(depth_row / DEEPEN_ROWS, 0.0, 1.0))
+	for k in range(first, first + 6):
+		for side in 2:
+			var seed_n := k * 2 + side
+			if UiKit.noise(seed_n + 90) < 0.5:
+				continue
+			var prop: String = ["seaweed", "coral", "bush"][int(UiKit.noise(seed_n + 7) * 3.0) % 3]
+			var region := PackArt.prop_region(prop)
+			var y := rect.position.y + k * SILHOUETTE_PERIOD - scroll + 20.0 + UiKit.noise(seed_n + 3) * 30.0
+			var sway := roundf(sin(time * 1.1 + seed_n) * 1.0)
+			var x := rect.position.x - 8.0 + sway if side == 0 else rect.end.x - region.size.x + 8.0 + sway
+			blit_region(ci, tex, region, Vector2(x, y), rect, Color(dim, dim, dim, 0.95))
+
+
+## Three fish drifting through the background water. Scenery only.
+static func _fish(ci: CanvasItem, rect: Rect2, base: Color, time: float) -> void:
+	var kinds := ["fish", "fish_big", "fish_dart"]
+	var tint := Color(0.55, 0.7, 0.85, 0.75).lerp(base.lightened(0.2), 0.25)
+	for i in kinds.size():
+		var here := fish_position(i, time, rect)
+		var ahead := fish_position(i, time + 0.2, rect)
+		PackArt.draw_fish(ci, kinds[i], here, ahead.x > here.x, time + i, tint)

@@ -13,6 +13,7 @@ const VENT_PLATE := Color("#4A2A22")
 const STACK_PLATE := Color("#4A3B14")
 
 const WELL_WIDTH := 17.0
+const GRAIN_ALPHA := 0.22
 
 
 static func paint(ci: CanvasItem, cell: TrenchLayout.Cell, rect: Rect2, background: Color, time: float) -> void:
@@ -22,6 +23,8 @@ static func paint(ci: CanvasItem, cell: TrenchLayout.Cell, rect: Rect2, backgrou
 	UiKit.bevel(ci, rect, _plate_colour(cell, background))
 	if cell.is_sand:
 		_sand_speckle(ci, rect, cell.depth)
+	else:
+		_rock_grain(ci, rect)
 	ci.draw_rect(rect, PixelAtlas.OUTLINE if not cell.is_stack else UiKit.GOLD, false, 1.0)
 	var well := Rect2(rect.position + Vector2(1, 1), Vector2(WELL_WIDTH, rect.size.y - 2))
 	UiKit.well(ci, well, UiKit.GLASS.lerp(UiKit.BRASS_SHADOW, 0.4))
@@ -40,6 +43,19 @@ static func paint(ci: CanvasItem, cell: TrenchLayout.Cell, rect: Rect2, backgrou
 	if caption != "":
 		var colour := UiKit.INK if (cell.points >= 0 or cell.is_stack) else Color(UiKit.INK, 0.85)
 		UiKit.text(ci, Vector2(x, centre_y + 3.0), caption, 8, colour)
+
+
+## Mossy rock from the pack's tileset tiled faintly over every plate that is not sand, so
+## relics, coral, vents and ruin stacks read as carved into the trench wall.
+static func _rock_grain(ci: CanvasItem, rect: Rect2) -> void:
+	var rock := PackArt.cell("tiles", 2, 2)
+	if rock == null:
+		return
+	var area := Rect2(rect.position.x + WELL_WIDTH + 2.0, rect.position.y + 1.0, rect.size.x - WELL_WIDTH - 3.0, rect.size.y - 2.0)
+	var x := area.position.x
+	while x < area.end.x:
+		AtmospherePainter.blit_region(ci, rock.atlas, rock.region, Vector2(x, area.position.y), area, Color(1, 1, 1, GRAIN_ALPHA))
+		x += rock.region.size.x
 
 
 ## The roman numeral on a small parchment cartouche tinted by the tier. Returns the
