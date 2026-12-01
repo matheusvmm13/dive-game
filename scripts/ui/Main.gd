@@ -1,17 +1,20 @@
 extends Control
 
-## Entry scene: builds the session and the screens and shows the right one.
-## Command-line user args (after `--`): `--seed=N` picks the trench seed;
-## `--demo` lets a scripted player play the run, `--shots=DIR` saves screenshots.
-## `--tutorial` forces the teaching levels (`--tutorial-level=N` picks one),
-## `--no-tutorial` skips them, `--tutorial-shots=DIR` plays the first lesson's five
-## beats and `--lessons-shots=DIR` lessons 2-4, saving a screenshot of each.
+## Entry scene: session + screen stack. CLI flags live on `LaunchOptions`.
 
 const GAME_SCREEN := preload("res://scenes/ui/game_screen.tscn")
 const INTERMISSION_SCREEN := preload("res://scenes/ui/intermission_screen.tscn")
 const WORKBENCH_SCREEN := preload("res://scenes/ui/workbench_screen.tscn")
 const RESULT_SCREEN := preload("res://scenes/ui/result_screen.tscn")
 const OFFER_OVERLAY := preload("res://scenes/ui/offer_overlay.tscn")
+
+## Screenshot drivers keyed by CLI flag (`--demo` is special-cased below).
+var _shot_drivers := {
+	"--polish-shots": PolishDriver,
+	"--salvage-shots": SalvageDriver,
+	"--lessons-shots": LessonsDriver,
+	"--tutorial-shots": TutorialDriver,
+}
 
 var session: GameSession
 ## Overridable before entering the tree so tests never touch `user://tutorial.cfg`.
@@ -47,26 +50,15 @@ func _ready() -> void:
 	feedback.setup(session)
 	session.screen_changed.connect(_show_screen)
 	_show_screen(session.screen)
-	if options.arg("--polish-shots") != null:
-		var polish := PolishDriver.new()
-		add_child(polish)
-		polish.setup(session, str(options.arg("--polish-shots")))
-	if options.arg("--salvage-shots") != null:
-		var salvage := SalvageDriver.new()
-		add_child(salvage)
-		salvage.setup(session, str(options.arg("--salvage-shots")))
-	if options.arg("--lessons-shots") != null:
-		var lessons := LessonsDriver.new()
-		add_child(lessons)
-		lessons.setup(session, str(options.arg("--lessons-shots")))
-	if options.arg("--tutorial-shots") != null:
-		var tour := TutorialDriver.new()
-		add_child(tour)
-		tour.setup(session, str(options.arg("--tutorial-shots")))
+	for flag in _shot_drivers:
+		if options.arg(flag) != null:
+			var driver: Node = _shot_drivers[flag].new()
+			add_child(driver)
+			driver.setup(session, str(options.arg(flag)))
 	if options.arg("--demo") != null:
-		var driver := DemoDriver.new()
-		add_child(driver)
-		driver.setup(session, str(options.arg("--shots", "")), true)
+		var demo := DemoDriver.new()
+		add_child(demo)
+		demo.setup(session, str(options.arg("--shots", "")), true)
 
 
 func _show_screen(screen: int) -> void:
