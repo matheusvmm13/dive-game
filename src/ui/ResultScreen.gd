@@ -9,6 +9,8 @@ var session: GameSession
 
 var _time: float = 0.0
 var _age: float = 0.0
+var _snap_age: float = 0.0
+var _snap_serial: int = 0
 
 
 func setup(game: GameSession) -> void:
@@ -24,6 +26,11 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if session != null and session.ledger_snap.serial != _snap_serial:
+		_snap_serial = session.ledger_snap.serial
+		_snap_age = 0.0
+	_snap_age += delta
+	position = session.ledger_snap.frame(_snap_age).shake if session != null else Vector2.ZERO
 	if visible:
 		_time += delta
 		_age += delta
@@ -47,8 +54,9 @@ func _draw() -> void:
 	var slam := clampf(_age / 0.3, 0.0, 1.0)
 	UiKit.text(self, Vector2(0, 100 - (1.0 - slam) * 16.0), model.title, UiKit.LARGE, Color(tone, slam), 270.0, HORIZONTAL_ALIGNMENT_CENTER)
 	UiKit.text(self, Vector2(0, 118), model.subtitle, 8, UiKit.INK, 270.0, HORIZONTAL_ALIGNMENT_CENTER)
-	var shown := int(state.research_points * clampf(_age / 0.8, 0.0, 1.0))
-	QuotaBar.paint(self, Rect2(30, 134, 210, 16), shown, 0, state.level.quota, tone)
+	var ledger := LedgerModel.for_level(session).with_snap(session.ledger_snap.frame(_snap_age))
+	LedgerPainter.paint_tube(self, Rect2(30, 134, 210, 16), ledger, _time)
+	LedgerPainter.paint_bells(self, ledger, 240.0, 160.0, _time)
 	if blackout:
 		_wreck()
 	_lines(model)

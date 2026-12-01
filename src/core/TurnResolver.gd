@@ -254,6 +254,7 @@ func choose_lane(fork_index: int, lane: int) -> bool:
 
 ## Picks up one treasure from the current tile into the backpack.
 func pick_up(tile: TrenchTile, treasure: Treasure) -> void:
+	treasure.known = tile.revealed
 	tile.take(treasure)
 	carried.append(treasure)
 	if run.has_module(SuitModules.SALVAGE_MAGNET) and not magnet_used:
@@ -264,6 +265,7 @@ func pick_up(tile: TrenchTile, treasure: Treasure) -> void:
 ## Lifts a whole Ruin Stack into the backpack (one slot).
 func pick_up_stack(tile: TrenchTile) -> void:
 	for treasure in tile.take_stack():
+		treasure.known = true
 		carried.append(treasure)
 
 

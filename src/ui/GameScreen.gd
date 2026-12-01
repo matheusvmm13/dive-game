@@ -23,6 +23,8 @@ var _collapse_plan: CollapsePlan = null
 var _collapse_time: float = 0.0
 var _animated_plan: CollapsePlan = null
 var _floaters: Array[Dictionary] = []
+var _snap_age: float = 0.0
+var _snap_serial: int = 0
 
 
 func setup(game: GameSession) -> void:
@@ -42,7 +44,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_time += delta
 	_shake = maxf(0.0, _shake - delta * 14.0)
-	position = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * _shake
+	_advance_snap(delta)
+	position = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * _shake + session.ledger_snap.frame(_snap_age).shake
 	_update_bubbles(delta)
 	_update_collapse(delta)
 	_update_floaters(delta)
@@ -64,7 +67,7 @@ func _draw() -> void:
 	var hud := HudModel.from(session)
 	var preview := _representative_preview()
 	var bar := O2BarModel.from(hud.o2, hud.max_o2, preview) if preview != null else O2BarModel.from(hud.o2, hud.max_o2, TurnReport.illegal("", null))
-	HudPainter.paint(self, hud, bar, _time)
+	HudPainter.paint(self, hud, bar, _time, LedgerModel.for_dive(session).with_snap(session.ledger_snap.frame(_snap_age)))
 	TrenchPainter.paint(self, session, hud, _first_row(), diver_row, _destinations, _time, _collapse_frames())
 	_draw_bubbles()
 	PreviewPainter.paint_strip(self, session)
@@ -75,6 +78,16 @@ func _draw() -> void:
 	_draw_alert_overlays(hud)
 	TooltipPainter.paint(self, HazardTooltips.for_session(session, _hover), _first_row(), _time)
 	TutorialPainter.paint(self, session.tutorial, _first_row(), _time)
+
+
+## Counts the seconds since the last Salvage Press Confirm banked points, so the gauge
+## can slam its gold home; runs while another screen is showing so the clock is
+## already going when this one appears.
+func _advance_snap(delta: float) -> void:
+	if session.ledger_snap.serial != _snap_serial:
+		_snap_serial = session.ledger_snap.serial
+		_snap_age = 0.0
+	_snap_age += delta
 
 
 # --- what to show ---------------------------------------------------------------

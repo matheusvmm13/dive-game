@@ -5,12 +5,16 @@ extends RefCounted
 ## one cell per breath (with the preview drain flashing and the air warning pulsing
 ## the frame); the 3-slot backpack, the next turn's drain, and battery tokens.
 
-const FRAME := Rect2(6, 14, 258, 17)
+const FRAME := Rect2(6, 17, 258, 14)
+## The Brass Ledger Gauge on the first row: gold banked, ghost carried, pace ticks.
+const TUBE := Rect2(58, 2, 154, 13)
+const BELLS_RIGHT := 263.0
+const BELLS_CENTRE_Y := 9.0
 
 
-static func paint(ci: CanvasItem, hud: HudModel, bar: O2BarModel, time: float) -> void:
+static func paint(ci: CanvasItem, hud: HudModel, bar: O2BarModel, time: float, ledger: LedgerModel = null) -> void:
 	UiKit.plate(ci, UiMetrics.HUD)
-	_readouts(ci, hud)
+	_readouts(ci, hud, ledger, time)
 	_oxygen(ci, hud, bar, time)
 	_backpack(ci, hud)
 	_status(ci, hud, time)
@@ -18,22 +22,15 @@ static func paint(ci: CanvasItem, hud: HudModel, bar: O2BarModel, time: float) -
 		_batteries(ci, hud)
 
 
-## The first row: a small caps label with its figure in the sans number face.
-static func _readouts(ci: CanvasItem, hud: HudModel) -> void:
+## The first row: the depth in caps and sans, the ledger tube and the dive bells.
+static func _readouts(ci: CanvasItem, hud: HudModel, ledger: LedgerModel, time: float) -> void:
 	var depth := "%d" % hud.depth
-	UiKit.text(ci, Vector2(7, 11), "DEPTH", 8, UiKit.DIM)
-	UiKit.number(ci, Vector2(7 + UiKit.text_width("DEPTH", 8) + 4, 11), depth, 11, UiKit.INK)
-	var dive := "%d/%d" % [hud.dive, hud.dives]
-	var width := UiKit.text_width("DIVE", 8) + 4 + UiKit.number_width(dive, 11)
-	var left := (270.0 - width) / 2.0
-	UiKit.text(ci, Vector2(left, 11), "DIVE", 8, UiKit.DIM)
-	UiKit.number(ci, Vector2(left + UiKit.text_width("DIVE", 8) + 4, 11), dive, 11, UiKit.INK)
-	var points := "%d/%d" % [hud.research_points, hud.quota]
-	var right := 263.0
-	UiKit.text(ci, Vector2(right - UiKit.text_width("RP", 8), 11), "RP", 8, UiKit.DIM)
-	right -= UiKit.text_width("RP", 8) + 4
-	UiKit.number(ci, Vector2(right - UiKit.number_width(points, 11), 11), points, 11, UiKit.GOLD)
-	UiKit.star(ci, Vector2(right - UiKit.number_width(points, 11) - 6, 7), 4.0, UiKit.GOLD)
+	UiKit.text(ci, Vector2(7, 12), "DEPTH", 8, UiKit.DIM)
+	UiKit.number(ci, Vector2(7 + UiKit.text_width("DEPTH", 8) + 4, 12), depth, 11, UiKit.INK)
+	if ledger == null:
+		return
+	LedgerPainter.paint_tube(ci, TUBE, ledger, time)
+	LedgerPainter.paint_bells(ci, ledger, BELLS_RIGHT, BELLS_CENTRE_Y, time)
 
 
 static func _oxygen(ci: CanvasItem, hud: HudModel, bar: O2BarModel, time: float) -> void:
@@ -65,10 +62,10 @@ static func _oxygen(ci: CanvasItem, hud: HudModel, bar: O2BarModel, time: float)
 	if bar.current != bar.after:
 		figure = "%d>%d" % [bar.current, bar.after]
 	var tag_width := UiKit.text_width("O2", 8) + 3.0
-	var plate := Rect2(FRAME.position.x + 3, FRAME.position.y + 3, tag_width + UiKit.number_width(figure, 10) + 7, FRAME.size.y - 6)
+	var plate := Rect2(FRAME.position.x + 3, FRAME.position.y + 3, tag_width + UiKit.number_width(figure, 9) + 7, FRAME.size.y - 6)
 	ci.draw_rect(plate, Color(UiKit.GLASS, 0.85))
-	UiKit.text(ci, Vector2(plate.position.x + 2, FRAME.position.y + 12), "O2", 8, UiKit.DIM)
-	UiKit.number(ci, Vector2(plate.position.x + 2 + tag_width, FRAME.position.y + 12), figure, 10, UiKit.INK)
+	UiKit.text(ci, Vector2(plate.position.x + 2, FRAME.position.y + 10), "O2", 8, UiKit.DIM)
+	UiKit.number(ci, Vector2(plate.position.x + 2 + tag_width, FRAME.position.y + 10), figure, 9, UiKit.INK)
 
 
 static func _backpack(ci: CanvasItem, hud: HudModel) -> void:

@@ -40,7 +40,7 @@ func tutorial_lesson(progress: TutorialProgress) -> int:
 		return clampi(int(forced), 1, TutorialCampaign.LEVEL_COUNT)
 	if arg("--tutorial") != null or arg("--tutorial-shots") != null or arg("--lessons-shots") != null:
 		return 1
-	if arg("--no-tutorial") != null or arg("--seed") != null or arg("--demo") != null or arg("--polish-shots") != null or arg("--salvage-shots") != null:
+	if arg("--no-tutorial") != null or arg("--seed") != null or arg("--demo") != null or arg("--polish-shots") != null or arg("--salvage-shots") != null or arg("--ledger-shots") != null:
 		return 0
 	if progress == null:
 		return 1
@@ -59,7 +59,16 @@ func is_automated() -> bool:
 		or arg("--tutorial-shots") != null \
 		or arg("--lessons-shots") != null \
 		or arg("--polish-shots") != null \
-		or arg("--salvage-shots") != null
+		or arg("--salvage-shots") != null \
+		or arg("--ledger-shots") != null
+
+
+## Demos and screenshot tours skip the level brief (a tour can force one still).
+func skips_brief() -> bool:
+	for flag in ["--demo", "--shots", "--polish-shots", "--salvage-shots", "--ledger-shots", "--tutorial-shots", "--lessons-shots"]:
+		if arg(flag) != null:
+			return true
+	return false
 
 
 static func _find(args: PackedStringArray, name: String) -> Variant:

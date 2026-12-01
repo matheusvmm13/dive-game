@@ -17,6 +17,7 @@ var intermission: IntermissionScreen
 var workbench: WorkbenchScreen
 var result: ResultScreen
 var offers: OfferOverlay
+var brief: BriefOverlay
 
 
 func _ready() -> void:
@@ -25,6 +26,9 @@ func _ready() -> void:
 	if not options.is_automated() and progress_path != "":
 		progress = TutorialProgress.new(progress_path)
 	session = GameSession.new(options.seed_value(int(Time.get_unix_time_from_system())), progress)
+	if options.skips_brief():
+		session.brief.enabled = false
+		session.brief.dismiss()
 	var lesson := options.tutorial_lesson(progress)
 	if lesson > 0:
 		session.start_tutorial(lesson)
@@ -33,7 +37,8 @@ func _ready() -> void:
 	workbench = WorkbenchScreen.new()
 	result = ResultScreen.new()
 	offers = OfferOverlay.new()
-	for screen in [game, intermission, workbench, result, offers]:
+	brief = BriefOverlay.new()
+	for screen in [game, intermission, workbench, result, offers, brief]:
 		add_child(screen)
 		screen.setup(session)
 	var feedback := Feedback.new()
@@ -45,6 +50,10 @@ func _ready() -> void:
 		var polish := PolishDriver.new()
 		add_child(polish)
 		polish.setup(session, str(options.arg("--polish-shots")))
+	if options.arg("--ledger-shots") != null:
+		var ledger := LedgerDriver.new()
+		add_child(ledger)
+		ledger.setup(session, str(options.arg("--ledger-shots")))
 	if options.arg("--salvage-shots") != null:
 		var salvage := SalvageDriver.new()
 		add_child(salvage)
