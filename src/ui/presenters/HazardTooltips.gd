@@ -27,7 +27,17 @@ static func for_session(session: GameSession, hover: TurnPlanner.Destination = n
 	var planner := session.planner
 	if not planner.has_selection() or not planner.is_targeted():
 		return null
-	var destinations := planner.destinations()
+	return for_destinations(session, planner.destinations(), hover)
+
+
+## Same as `for_session`, reusing already-computed destinations (avoids re-running
+## `TurnMachine.simulate()` on every frame).
+static func for_destinations(session: GameSession, destinations: Array[TurnPlanner.Destination], hover: TurnPlanner.Destination = null) -> Tooltip:
+	if not session.tutorial.tooltips_enabled():
+		return null
+	var planner := session.planner
+	if not planner.has_selection() or not planner.is_targeted():
+		return null
 	if hover != null and hover.tile != null and hover.tile.has_current():
 		return _make(Kind.CURRENT, hover.row)
 	if planner.selected_card_id() == ConveyorState.ID_PROPELLERS:

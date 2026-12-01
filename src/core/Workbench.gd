@@ -107,13 +107,6 @@ func projected_points() -> int:
 	return _run.research_points + banked_points()
 
 
-func total_points() -> int:
-	var total := 0
-	for relic in relics:
-		total += relic.points
-	return total
-
-
 func is_complete() -> bool:
 	for i in relics.size():
 		if _choices[i] == Choice.UNDECIDED or (_choices[i] == Choice.MELT and _picks[i] == null):

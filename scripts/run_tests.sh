@@ -6,8 +6,8 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 GODOT="${GODOT:-godot}"
 
-# Refresh the global class cache so new class_name scripts resolve.
-"$GODOT" --headless --editor --quit-after 3 >/dev/null 2>&1 || true
+# Import bundled assets (fonts) and refresh the global class cache before running GUT.
+"$GODOT" --headless --import >/dev/null 2>&1 || true
 
 out="$("$GODOT" --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests/unit -gexit 2>&1)"
 status=$?
@@ -17,11 +17,11 @@ if [ "$status" -ne 0 ]; then
 	echo "FAIL: godot exited with $status" >&2
 	exit "$status"
 fi
-if printf '%s\n' "$out" | grep -qE "SCRIPT ERROR|Parse Error|Ignoring script|[0-9]+ failing tests"; then
+if grep -qE "SCRIPT ERROR|Parse Error|Ignoring script|[0-9]+ failing tests" <<< "$out"; then
 	echo "FAIL: script errors, ignored scripts, or failing tests detected" >&2
 	exit 1
 fi
-if ! printf '%s\n' "$out" | grep -q "All tests passed"; then
+if ! grep -q "All tests passed" <<< "$out"; then
 	echo "FAIL: GUT did not report 'All tests passed'" >&2
 	exit 1
 fi

@@ -1,0 +1,67 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/ui/tutorial/ConveyorStrip.gd" id="1_conveyor"]
+
+[node name="ConveyorStrip" type="Control"]
+layout_mode = 3
+offset_left = 340.0
+offset_top = 514.0
+offset_right = 940.0
+offset_bottom = 706.0
+script = ExtResource("1_conveyor")
+
+[node name="StripPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="StripPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ActionBar" type="HBoxContainer" parent="StripPanel/VBox"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ChipsLabel" type="Label" parent="StripPanel/VBox/ActionBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.8, 0.73, 0.54, 1)
+theme_override_font_sizes/font_size = 11
+text = "TAP A CARD TO PREVIEW"
+vertical_alignment = 1
+clip_text = true
+
+[node name="ModeButton" type="Button" parent="StripPanel/VBox/ActionBar"]
+visible = false
+custom_minimum_size = Vector2(104, 26)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 10
+text = "PICK UP"
+
+[node name="ConfirmButton" type="Button" parent="StripPanel/VBox/ActionBar"]
+visible = false
+custom_minimum_size = Vector2(96, 26)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+text = "CONFIRM"
+
+[node name="CancelButton" type="Button" parent="StripPanel/VBox/ActionBar"]
+visible = false
+custom_minimum_size = Vector2(36, 26)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+text = "X"
+
+[node name="CardsRow" type="HBoxContainer" parent="StripPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+theme_override_constants/separation = 10

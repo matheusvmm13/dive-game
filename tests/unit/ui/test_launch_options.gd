@@ -67,10 +67,9 @@ func test_seed_value_parses_from_user_or_cmdline_args_and_falls_back():
 	assert_eq(LaunchOptions.from_args(PackedStringArray()).seed_value(9), 9)
 
 
-func test_shot_drivers_and_demo_are_marked_automated_so_they_do_not_save_progress():
+func test_demo_is_marked_automated_so_it_does_not_save_progress():
 	assert_false(LaunchOptions.from_args(PackedStringArray(["--tutorial"])).is_automated())
-	assert_true(LaunchOptions.from_args(PackedStringArray(["--tutorial-shots=/tmp/a"])).is_automated())
-	assert_true(LaunchOptions.from_args(PackedStringArray(["--lessons-shots=/tmp/a"])).is_automated())
-	assert_true(LaunchOptions.from_args(PackedStringArray(["--polish-shots=/tmp/a"])).is_automated())
-	assert_true(LaunchOptions.from_args(PackedStringArray(["--salvage-shots=/tmp/a"])).is_automated())
 	assert_true(LaunchOptions.from_args(PackedStringArray(["--demo"])).is_automated())
+	assert_true(LaunchOptions.from_args(PackedStringArray(["--demo"])).skips_brief())
+	assert_true(LaunchOptions.from_args(PackedStringArray(["--shots=/tmp/a"])).skips_brief())
+	assert_false(LaunchOptions.from_args(PackedStringArray(["--tutorial"])).skips_brief())

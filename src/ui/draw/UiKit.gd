@@ -195,12 +195,6 @@ static func text_in(ci: CanvasItem, rect: Rect2, label: String, size: int, colou
 	ci.draw_string(font(size), Vector2(rect.position.x, baseline).round(), label, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, px, colour)
 
 
-static func box(ci: CanvasItem, rect: Rect2, fill: Color, border: Color = Color(0, 0, 0, 0)) -> void:
-	ci.draw_rect(rect, fill)
-	if border.a > 0.0:
-		ci.draw_rect(rect, border, false, 1.0)
-
-
 static func button(ci: CanvasItem, rect: Rect2, label: String, enabled: bool = true, active: bool = false, size: int = 9) -> void:
 	_button_face(ci, rect, enabled, active)
 	text_in(ci, rect, label, size, _button_ink(enabled, active))
@@ -332,26 +326,7 @@ static func noise(n: int) -> float:
 	return fposmod(sin(n * 12.9898) * 43758.5453, 1.0)
 
 
-static func disc(ci: CanvasItem, centre: Vector2, radius: float, colour: Color) -> void:
-	ci.draw_circle(centre, radius, colour)
-
-
-static func triangle(ci: CanvasItem, centre: Vector2, size: float, pointing_down: bool, colour: Color) -> void:
-	var dy := size if pointing_down else -size
-	ci.draw_colored_polygon(PackedVector2Array([
-		centre + Vector2(-size, -dy * 0.7), centre + Vector2(size, -dy * 0.7), centre + Vector2(0, dy * 0.8)]), colour)
-
-
-## Icons are drawn as shapes: the Web export has no font with star or bolt glyphs.
-static func star(ci: CanvasItem, centre: Vector2, radius: float, colour: Color) -> void:
-	var points := PackedVector2Array()
-	for i in 10:
-		var angle := -PI / 2.0 + i * PI / 5.0
-		var r := radius if i % 2 == 0 else radius * 0.45
-		points.append(centre + Vector2(cos(angle), sin(angle)) * r)
-	ci.draw_colored_polygon(points, colour)
-
-
+## Icons are drawn as shapes: the Web export has no font with bolt glyphs.
 static func bolt(ci: CanvasItem, centre: Vector2, size: float, colour: Color) -> void:
 	var shape := PackedVector2Array([Vector2(0.3, -1.0), Vector2(-0.5, 0.1), Vector2(-0.05, 0.1),
 		Vector2(-0.3, 1.0), Vector2(0.5, -0.1), Vector2(0.05, -0.1)])
@@ -363,21 +338,6 @@ static func bolt(ci: CanvasItem, centre: Vector2, size: float, colour: Color) ->
 
 static func text_width(label: String, size: int) -> float:
 	return font(size).get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, _px(size)).x
-
-
-## "<star> label", centred on `centre_x`.
-static func star_label_centred(ci: CanvasItem, centre_x: float, baseline_y: float, label: String, size: int, colour: Color) -> void:
-	var width := text_width(label, size)
-	var left := centre_x - (width + size) / 2.0
-	star(ci, Vector2(left + size * 0.45, baseline_y - size * 0.38), size * 0.5, colour)
-	text(ci, Vector2(left + size, baseline_y), label, size, colour)
-
-
-## "<star> label", ending at `right_x`.
-static func star_label_right(ci: CanvasItem, right_x: float, baseline_y: float, label: String, size: int, colour: Color) -> void:
-	var width := text_width(label, size)
-	star(ci, Vector2(right_x - width - size * 0.65, baseline_y - size * 0.38), size * 0.5, colour)
-	text(ci, Vector2(right_x - width, baseline_y), label, size, colour)
 
 
 ## A button whose label is followed by a lightning bolt (batteries); the figure is set
