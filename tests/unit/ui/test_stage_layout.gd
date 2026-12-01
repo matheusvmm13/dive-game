@@ -21,19 +21,15 @@ func test_the_playfield_never_exceeds_the_window():
 		assert_true(Rect2(Vector2.ZERO, window).grow(0.5).encloses(field), "inside %s" % window)
 
 
-func test_a_phone_sized_window_fills_it_without_companions():
+func test_a_phone_sized_window_is_filled_edge_to_edge():
 	var layout := StageLayout.compute(Vector2(1080, 1920))
 	assert_eq(layout.playfield, Rect2(0, 0, 1080, 1920))
 	assert_eq(layout.scale, 4.0)
-	assert_false(layout.show_companions)
-	assert_eq(layout.left.size, Vector2.ZERO)
-	assert_eq(layout.right.size, Vector2.ZERO)
 
 
 func test_a_tall_phone_is_width_limited_and_keeps_its_ratio():
 	var layout := StageLayout.compute(Vector2(1080, 2340))
 	assert_almost_eq(layout.playfield.size.x, 1080.0, 0.5)
-	assert_false(layout.show_companions)
 
 
 func test_the_scale_snaps_to_whole_pixels_when_little_is_lost():
@@ -51,49 +47,42 @@ func test_the_scale_falls_back_to_the_exact_fit_when_snapping_would_waste_a_lot(
 func test_a_window_smaller_than_the_canvas_scales_down_to_fit():
 	var layout := StageLayout.compute(Vector2(135, 240))
 	assert_almost_eq(layout.scale, 0.5, 0.001)
-	assert_false(layout.show_companions)
 
 
-func test_companions_are_hidden_when_the_leftover_width_is_under_two_panels():
-	var window := Vector2(1080 + 2 * StageLayout.PANEL_MIN - 1.0, 1920)
-	var layout := StageLayout.compute(window)
-	assert_false(layout.show_companions)
-	assert_eq(layout.left.size, Vector2.ZERO)
+func test_the_backdrop_fills_the_whole_window_at_every_size():
+	for window in WINDOWS:
+		assert_eq(StageLayout.compute(window).backdrop, Rect2(Vector2.ZERO, window), "backdrop at %s" % window)
 
 
-func test_companions_show_when_the_leftover_fits_two_panels_and_the_playfield_keeps_its_size():
-	var narrow := StageLayout.compute(Vector2(1080, 1920))
-	var wide := StageLayout.compute(Vector2(1080 + 2 * StageLayout.PANEL_MIN, 1920))
-	assert_true(wide.show_companions)
-	assert_eq(wide.playfield.size, narrow.playfield.size)
-	assert_almost_eq(wide.left.size.x, StageLayout.PANEL_MIN, 0.5)
-	assert_almost_eq(wide.right.size.x, StageLayout.PANEL_MIN, 0.5)
-
-
-func test_panels_hug_the_playfield_and_match_its_height():
+func test_a_wide_desktop_window_keeps_the_column_full_height_and_centred():
 	var layout := StageLayout.compute(Vector2(1920, 1080))
-	assert_true(layout.show_companions)
-	assert_almost_eq(layout.left.end.x, layout.playfield.position.x, 0.5)
-	assert_almost_eq(layout.right.position.x, layout.playfield.end.x, 0.5)
-	assert_eq(layout.left.position.y, layout.playfield.position.y)
-	assert_eq(layout.left.size.y, layout.playfield.size.y)
-	assert_eq(layout.right.size.y, layout.playfield.size.y)
+	assert_eq(layout.scale, 2.0)
+	assert_eq(layout.playfield, Rect2(690, 60, 540, 960))
+	var laptop := StageLayout.compute(Vector2(1366, 768))
+	assert_almost_eq(laptop.playfield.size.y, 768.0, 0.5, "the column fills the height when the exact fit is used")
+	assert_almost_eq(laptop.scale, 1.6, 0.001)
 
 
-func test_panels_never_grow_past_their_maximum_and_never_overlap_the_window_edge():
+func test_a_tall_phone_is_filled_across_its_width_and_centred_in_height():
+	var layout := StageLayout.compute(Vector2(390, 844))
+	assert_almost_eq(layout.playfield.size.x, 390.0, 0.5)
+	assert_almost_eq(layout.playfield.get_center().y, 422.0, 1.0)
+
+
+func test_a_square_window_snaps_to_a_whole_scale_and_centres_the_column():
+	var layout := StageLayout.compute(Vector2(1000, 1000))
+	assert_eq(layout.scale, 2.0)
+	assert_eq(layout.playfield, Rect2(230, 20, 540, 960))
+
+
+func test_the_layout_has_no_companion_panels():
 	var layout := StageLayout.compute(Vector2(3440, 1440))
-	assert_true(layout.show_companions)
-	assert_almost_eq(layout.left.size.x, StageLayout.PANEL_MAX, 0.5)
-	assert_gte(layout.left.position.x, 0.0)
-	assert_lte(layout.right.end.x, 3440.0)
-
-
-func test_a_desktop_window_has_a_scale_for_panels_that_matches_the_playfield():
-	var layout := StageLayout.compute(Vector2(1920, 1080))
-	assert_eq(layout.panel_logical_size(layout.left), layout.left.size / layout.scale)
+	assert_false("show_companions" in layout)
+	assert_false("left" in layout)
+	assert_false("right" in layout)
 
 
 func test_an_empty_window_gives_an_empty_layout():
 	var layout := StageLayout.compute(Vector2.ZERO)
 	assert_eq(layout.playfield.size, Vector2.ZERO)
-	assert_false(layout.show_companions)
+	assert_eq(layout.backdrop.size, Vector2.ZERO)

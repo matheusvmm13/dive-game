@@ -21,8 +21,8 @@ func _shell(window: Vector2) -> StageShell:
 	return shell
 
 
-func test_the_stage_frame_is_the_deep_sea_colour():
-	assert_eq(StageShell.FRAME, Color("#060b14"))
+func test_the_stage_backdrop_is_the_darkest_pack_blue():
+	assert_eq(StageShell.BACKDROP, PackPalette.ABYSS)
 
 
 func test_the_game_lives_in_a_270_by_480_nearest_filtered_viewport():
@@ -44,25 +44,20 @@ func test_a_phone_window_is_filled_edge_to_edge_at_an_integer_scale():
 	var shell := await _shell(Vector2(1080, 1920))
 	assert_eq(shell.container.scale, Vector2(4, 4))
 	assert_eq(shell.container.position, Vector2.ZERO)
-	assert_false(shell.left.visible)
-	assert_false(shell.right.visible)
 
 
-func test_a_desktop_window_centres_the_playfield_and_shows_both_companions():
+func test_a_desktop_window_centres_the_column_on_a_full_window_backdrop():
 	var shell := await _shell(Vector2(1920, 1080))
 	assert_eq(shell.container.scale, Vector2(2, 2))
 	assert_eq(shell.container.position, Vector2(690, 60))
-	assert_true(shell.left.visible)
-	assert_true(shell.right.visible)
-	assert_almost_eq(shell.left.position.x + shell.left.size.x * shell.left.scale.x, 690.0, 0.5)
-	assert_almost_eq(shell.right.position.x, 1230.0, 0.5)
+	assert_eq(shell.layout.backdrop, Rect2(0, 0, 1920, 1080))
 
 
-func test_resizing_back_to_a_phone_hides_the_companions_again():
+func test_resizing_to_a_phone_refills_the_window_with_the_column():
 	var shell := await _shell(Vector2(1920, 1080))
 	shell.relayout(Vector2(540, 960))
-	assert_false(shell.left.visible)
-	assert_false(shell.right.visible)
+	assert_eq(shell.container.position, Vector2.ZERO)
+	assert_eq(shell.container.scale, Vector2(2, 2))
 
 
 func test_screen_pixels_map_back_to_canvas_pixels_for_taps():
@@ -125,40 +120,23 @@ func _count(node: Node, type: Variant) -> int:
 	return total
 
 
-# --- companions ----------------------------------------------------------------------
+# --- no companions, a painted backdrop -----------------------------------------------
 
-func test_companions_are_invisible_below_the_wide_threshold_and_visible_above_it():
-	var shell := await _shell(Vector2(1080, 1920))
-	assert_false(shell.left.visible)
-	assert_false(shell.right.visible)
-	shell.relayout(Vector2(1080 + 2 * StageLayout.PANEL_MIN, 1920))
-	assert_true(shell.left.visible)
-	assert_true(shell.right.visible)
-
-
-func test_the_companions_draw_every_state_without_errors():
+func test_the_shell_has_no_companion_panels():
 	var shell := await _shell(Vector2(1920, 1080))
-	var loot: Array[Treasure] = []
-	for dots in range(1, 6):
-		var treasure := Treasure.of_dots(dots, Treasure.POINT_RANGES[dots].x)
-		treasure.known = dots % 2 == 0
-		loot.append(treasure)
-	shell.main.session.resolver().set_carried(loot)
-	for window in [Vector2(1920, 1080), Vector2(1280, 720), Vector2(2560, 1440), Vector2(3440, 1440)]:
+	assert_false("left" in shell)
+	assert_false("right" in shell)
+	assert_eq(shell.get_child_count(), 1, "only the viewport container")
+
+
+func test_the_backdrop_draws_at_every_window_size_without_errors():
+	var shell := await _shell(Vector2(1920, 1080))
+	for window in [Vector2(1920, 1080), Vector2(540, 960), Vector2(1000, 1000), Vector2(3440, 1440)]:
 		shell.relayout(window)
 		await wait_process_frames(2)
-		assert_true(shell.left.visible)
-		assert_gt(shell.left.size.x, 90.0, "room for the ledger at %s" % window)
-	shell.main.session.screen = GameSession.SCREEN_INTERMISSION
-	await wait_process_frames(2)
-	assert_eq(shell.left.session, shell.main.session)
-	assert_eq(shell.right.session, shell.main.session)
+	assert_not_null(shell.layout)
 
 
-func test_the_left_panel_reads_the_same_gold_as_the_hud():
+func test_the_shell_filters_nearest_everywhere():
 	var shell := await _shell(Vector2(1920, 1080))
-	var session: GameSession = shell.main.session
-	session.run.state.research_points = 7
-	var panel := LedgerPanelModel.from(session)
-	assert_eq(panel.ledger.banked, HudModel.from(session).research_points)
-	assert_eq(panel.ledger.label, LedgerModel.for_dive(session).label)
+	assert_eq(shell.texture_filter, CanvasItem.TEXTURE_FILTER_NEAREST)
