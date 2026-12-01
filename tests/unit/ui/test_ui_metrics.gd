@@ -243,3 +243,12 @@ func test_two_result_buttons_stack_and_one_stays_where_it_was():
 	assert_eq(UiMetrics.result_button_at(next.get_center(), 2), 1)
 	assert_eq(UiMetrics.result_button_at(Vector2(2, 2), 2), -1)
 	assert_true(UiMetrics.result_button_hit(UiMetrics.result_button_rect().get_center()))
+
+
+func test_each_conveyor_slot_sits_in_its_own_rack_bay():
+	for slot in range(1, 6):
+		var bay := ConveyorPainter.bay_rect(slot)
+		assert_true(bay.encloses(UiMetrics.slot_rect(slot)), "bay %d holds its card" % slot)
+		assert_true(UiMetrics.CONVEYOR.encloses(bay), "bay %d is on the conveyor" % slot)
+		if slot < 5:
+			assert_false(bay.intersects(ConveyorPainter.bay_rect(slot + 1)), "bay %d does not touch bay %d" % [slot, slot + 1])

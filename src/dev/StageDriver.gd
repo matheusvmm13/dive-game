@@ -65,7 +65,9 @@ func _o2_pulse(session: GameSession) -> void:
 	await _window(MOBILE)
 	session.resolver().o2 = 6
 	await _settle(4)
-	await _wait(0.2)
+	var game: GameScreen = _shell.main.game
+	while sin(game._time * EdgePulse.RATE) < 0.95:
+		await _settle(1)
 	await _still("o2-edge-pulse")
 
 

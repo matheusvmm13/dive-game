@@ -293,6 +293,7 @@ func _draw_bubbles() -> void:
 
 
 func _draw_alert_overlays(hud: HudModel) -> void:
+	EdgePulse.paint(self, Rect2(0, 0, 270, 480), hud.edge_pulse, _time)
 	if hud.vignette > 0.0:
 		var pulse := 0.5 + 0.5 * sin(_time * 7.0)
 		var alpha := hud.vignette * (0.18 + 0.22 * pulse)

@@ -3,17 +3,23 @@ extends RefCounted
 
 ## The action conveyor in the bottom thumb zone. Each card shows its name, a drawn
 ## icon, and its power (= its slot) as the big number; the selected card lifts, and
-## the cards that will slide right show the strength they grow into.
+## the cards that will slide right show the strength they grow into. The belt runs in a
+## brass-and-wood rack: timber bays, one per slot, between brass posts.
 
 ## How far the selected card lifts (GDD: it elevates when previewed).
 const RAISE := 8
 const RAIL_Y := 24.0
+
+const TIMBER := Color("#2b1d14")
+const TIMBER_LIGHT := Color("#3d2a1c")
+const TIMBER_DARK := Color("#1a110b")
 
 
 static func paint(ci: CanvasItem, session: GameSession, slots: Array[String], offsets: Array[float], time: float) -> void:
 	var planner := session.planner
 	var panel := UiMetrics.CONVEYOR
 	UiKit.plate(ci, panel, false)
+	_rack(ci, panel)
 	_rail(ci, panel, time)
 	var growth := {}
 	for pair in planner.shift_preview():
@@ -29,6 +35,49 @@ static func paint(ci: CanvasItem, session: GameSession, slots: Array[String], of
 	if session.tutorial.permits_flush():
 		for slot in FlushLabels.tab_slots(session.resolver().conveyor):
 			_flush_tab(ci, planner, session.resolver().conveyor, slot)
+
+
+## The rack a slot's card sits in: its card plus a margin.
+static func bay_rect(slot: int) -> Rect2:
+	return UiMetrics.slot_rect(slot).grow(2.0)
+
+
+## Timber planks under the belt with a dark bay per slot, brass posts between the
+## bays, brass bolts and a brass kick plate along the bottom.
+static func _rack(ci: CanvasItem, panel: Rect2) -> void:
+	var lintel := Rect2(panel.position.x, panel.position.y + RAIL_Y - 5.0, panel.size.x, 5)
+	ci.draw_rect(lintel, TIMBER_LIGHT)
+	ci.draw_rect(Rect2(lintel.position, Vector2(lintel.size.x, 1)), PixelAtlas.OUTLINE)
+	ci.draw_rect(Rect2(lintel.position.x, lintel.position.y + 1, lintel.size.x, 1), TIMBER.lightened(0.35))
+	ci.draw_rect(Rect2(lintel.position.x, lintel.end.y - 1, lintel.size.x, 1), TIMBER_DARK)
+	for slot in range(0, 6):
+		UiKit.rivet(ci, Vector2(slot * UiMetrics.SLOT_WIDTH + (3.0 if slot == 0 else 0.0) - (3.0 if slot == 5 else 0.0), lintel.position.y + 2.5))
+	var floor_y := panel.position.y + RAIL_Y + 3.0
+	var planks := Rect2(panel.position.x, floor_y, panel.size.x, panel.end.y - floor_y)
+	ci.draw_rect(planks, TIMBER)
+	var row := 0
+	for y in range(int(planks.position.y) + 3, int(planks.end.y) - 4, 5):
+		ci.draw_rect(Rect2(planks.position.x, y, planks.size.x, 1), Color(TIMBER_DARK, 0.7))
+		for knot in 3:
+			var x := planks.position.x + UiKit.noise(row * 7 + knot) * (planks.size.x - 6.0)
+			ci.draw_rect(Rect2(floorf(x), y + 1, 4, 1), Color(TIMBER_LIGHT, 0.8))
+		row += 1
+	for slot in range(1, 6):
+		var bay := bay_rect(slot)
+		ci.draw_rect(bay.grow(1), PixelAtlas.OUTLINE)
+		ci.draw_rect(bay, Color("#4a3322"))
+		ci.draw_rect(Rect2(bay.position, Vector2(bay.size.x, 2)), Color(0, 0, 0, 0.55))
+		ci.draw_rect(Rect2(bay.position.x, bay.end.y - 1, bay.size.x, 1), Color(TIMBER_LIGHT, 0.6))
+	for slot in range(1, 6):
+		var post_x := slot * UiMetrics.SLOT_WIDTH - 1.0
+		var post := Rect2(post_x, planks.position.y, 2, planks.size.y - 3.0)
+		ci.draw_rect(post, UiKit.BRASS_DARK)
+		ci.draw_rect(Rect2(post.position, Vector2(1, post.size.y)), UiKit.BRASS_LIGHT)
+		UiKit.rivet(ci, Vector2(post_x + 1.0, planks.position.y + 4.0))
+		UiKit.rivet(ci, Vector2(post_x + 1.0, planks.end.y - 8.0))
+	ci.draw_rect(Rect2(planks.position.x, planks.end.y - 3.0, planks.size.x, 3), UiKit.BRASS)
+	ci.draw_rect(Rect2(planks.position.x, planks.end.y - 3.0, planks.size.x, 1), UiKit.BRASS_LIGHT)
+	ci.draw_rect(Rect2(planks.position.x, planks.end.y - 1.0, planks.size.x, 1), UiKit.BRASS_DARK)
 
 
 ## The moving belt: slow ticks drift right along a rail.

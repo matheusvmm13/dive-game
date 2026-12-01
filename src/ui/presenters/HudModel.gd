@@ -33,6 +33,8 @@ var dives_left: int
 var warning: int
 var oxygen_level: int
 var vignette: float
+## Strength of the red playfield-edge pulse (0 above six oxygen).
+var edge_pulse: float
 var background: Color
 
 
@@ -72,6 +74,7 @@ static func from(session: GameSession) -> HudModel:
 	hud.warning = TurnaroundWarning.level(dive_state)
 	hud.oxygen_level = OxygenAlert.level(hud.o2)
 	hud.vignette = OxygenAlert.vignette(hud.o2)
+	hud.edge_pulse = OxygenAlert.edge_pulse(hud.o2)
 	hud.background = DepthPalette.background(hud.depth)
 	return hud
 
