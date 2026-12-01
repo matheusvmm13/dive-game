@@ -54,7 +54,7 @@ godot --path . res://src/ui/StageShell.tscn -- --demo --seed=7 # a scripted play
 godot --path . res://src/ui/StageShell.tscn -- --tutorial     # the first-level tutorial (shown automatically on first launch)
 ```
 
-The game always plays in one centred 9:16 playfield (`StageShell`, a 270x480 SubViewport scaled with nearest pixels). On a phone it fills the screen; on a desktop window wide enough to leave two 160 px panels either side it also shows a **Quota & Dive Ledger** panel on the left and an **Action & tile legend** on the right. Keyboard: `1`-`5` pick a belt slot, `Space` / `Enter` confirm.
+The game always plays in one centred 9:16 column (`StageShell`, a 270x480 SubViewport scaled with nearest pixels) over a full-window abyssal backdrop. On a phone the column fills the screen; on a wider window the same column sits in the middle. There is no top HUD and no side panels: the meters sit on two rails inside the column (left: tall oxygen bar, dive `X/Y`, backpack; right: the Brass Ledger tube with banked gold over the quota), the trench is in the middle and the five action cards fill the bottom quarter. Keyboard: `1`-`5` pick a belt slot, `Space` / `Enter` confirm; the keycap hints show only for a mouse and keyboard.
 
 Controls (mouse or touch, portrait 9:16): tap a card to select it. For Propellers / Tow Cable the highlighted tiles are your reach: tap one to **preview** it (the strip under the trench shows what it would cost), tap it again or press CONFIRM to go. Other cards preview their own effect; tap the card again or CONFIRM. The red X cancels. the tabs over Slots 3-5 flush that card to Slot 1 without playing it (`CYCLE` on 3 and 4, `+1 BAT` on 5, the only one that earns a battery), `+1` / `+2` / `+3` spend batteries as extra power, a gadget arms a free single-use tool, the Salvage mode button switches pick-up and drop (then tap a backpack slot to choose what to drop). After a safe return pick one of three Reward Draft cards; the level ends when the quota is met or the dives run out.
 
@@ -65,7 +65,7 @@ Controls (mouse or touch, portrait 9:16): tap a card to select it. For Propeller
 python3 -m http.server 8060 --directory build/web         # then open http://127.0.0.1:8060/index.html
 ```
 
-The preset is single-threaded (no special server headers) and uses the Compatibility renderer; UI text is ASCII-only because the Web export ships no system fonts.
+The preset is single-threaded (no special server headers) and uses the Compatibility renderer; UI text is ASCII-only because the Web export ships no system fonts. For the itch.io embed (viewport size, scrollbars, touch) see [docs/itch-html5.md](docs/itch-html5.md).
 
 ### Tutorial
 
@@ -80,18 +80,18 @@ godot --path . res://src/ui/StageShell.tscn -- --lessons-shots=DIR      # lesson
 godot --path . res://src/ui/StageShell.tscn -- --salvage-shots=DIR       # the Salvage Press and the blackout / quota end screens
 godot --path . res://src/ui/StageShell.tscn -- --ledger-shots=DIR       # the Brass Ledger Gauge in every state, the level brief and the Confirm slam
 godot --path . res://src/ui/StageShell.tscn -- --polish-shots=DIR       # a normal level: every tile kind, preview/confirm, warnings, Salvage Press, result
-godot --path . res://src/ui/StageShell.tscn -- --stage-shots=DIR        # the whole stage: mobile full-bleed, desktop with sidebars, relic tiles, belt rack, O2 edge pulse
+godot --path . res://src/ui/StageShell.tscn -- --stage-shots=DIR        # the whole stage: desktop and mobile columns, relic tiles, deep trench, belt preview, O2 edge pulse
 ```
 
 ## Layout
 
-`src/core` rules (no scene code) · `src/ui/presenters` scene-free view-models and the tap router · `src/ui` thin scenes (`StageShell` wraps `Main`; `companions/` are the desktop side panels) and `draw/` painters (`PixelAtlas` holds the sprites) · `src/dev` demo driver · `tests/unit` GUT tests · `scripts` test runner and Web export.
+`src/core` rules (no scene code) · `src/ui/presenters` scene-free view-models and the tap router · `src/ui` thin scenes (`StageShell` wraps `Main` on a full-window backdrop) and `draw/` painters (`PixelAtlas` holds the sprites) · `src/dev` demo driver · `tests/unit` GUT tests · `scripts` test runner and Web export.
 
 
 ## Credits
 
 - **Pixel art (Luis Zuno, @ansimuz):** three of his packs, all free to use, modify and redistribute (credit appreciated, not required):
-  - *Underwater Diving* (public domain; `public-license.txt`): the diver, fish, bubbles, cave background and midground, tileset and props. Its music is **not** used.
+  - *Underwater Diving* (public domain; `public-license.txt`): the diver, bubbles, cave background and midground, tileset and props. Its music is **not** used.
   - *Super Grotto Escape* (CC0; `public-license.pdf`): the purple crystal caverns and broken temple layers for the deep water, the carved blue temple stone on ruin stack plates, and the pick sparkle and big blast FX. Its music is **not** used.
   - *Underwater Fantasy* (CC0; `public-license.pdf`): the seabed (statue, kelp and rocks) on the trench floor.
   - Found at [pixelgameart.org](http://www.pixelgameart.org) / [ansimuz.itch.io](https://ansimuz.itch.io/). Only the PNGs the game loads are tracked as imports; the rest of each pack is source material.

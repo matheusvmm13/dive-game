@@ -2,11 +2,11 @@ class_name PackArt
 extends RefCounted
 
 ## Loads real pixel art from the Ansimuz packs (public domain, see the README credits):
-## "Underwater Diving" for the diver's swim / fast / hurt strips, ambient fish, bubbles, the
+## "Underwater Diving" for the diver's swim / fast / hurt strips, bubbles, the
 ## cave background, midground, tileset and props; "Super Grotto Escape" for the deep ruin
 ## caverns, carved stone tiles and pick / blast FX; "Underwater Fantasy" for the seabed.
 ## Strips are cut into frames and trimmed to one shared box per strip so a loop never
-## jitters. Everything is optional: when a sheet is missing, `has()` is false and the
+## jitters. Enemy sprites are deliberately not loaded (no enemy actors). Everything is optional: when a sheet is missing, `has()` is false and the
 ## painters keep their procedural PixelAtlas look. Presentation only, nearest filtering.
 
 ## Where the packs live. Tests point it elsewhere to check the fallback.
@@ -21,11 +21,7 @@ const SHEETS := {
 	"player_fast": ["sprites/diving/PNG/player/player-fast.png", Vector2i(80, 80)],
 	"player_rush": ["sprites/diving/PNG/player/player-rush.png", Vector2i(80, 80)],
 	"player_hurt": ["sprites/diving/PNG/player/player-hurt.png", Vector2i(80, 80)],
-	"fish": ["sprites/diving/PNG/enemies/fish.png", Vector2i(32, 32)],
-	"fish_big": ["sprites/diving/PNG/enemies/fish-big.png", Vector2i(54, 49)],
-	"fish_dart": ["sprites/diving/PNG/enemies/fish-dart.png", Vector2i(39, 20)],
 	"bubbles": ["sprites/diving/PNG/FX/bubbles.png", Vector2i(23, 40)],
-	"enemy_death": ["sprites/diving/PNG/FX/enemy-death.png", Vector2i(52, 53)],
 	"explosion_small": ["sprites/diving/PNG/FX/explosion-small.png", Vector2i(44, 53)],
 	"background": ["sprites/diving/PNG/environment/background.png", Vector2i.ZERO],
 	"midground": ["sprites/diving/PNG/environment/midground.png", Vector2i.ZERO],
@@ -52,7 +48,6 @@ const PROPS := {
 }
 ## Animation speeds in frames per second.
 const DIVER_FPS := {"swim": 8.0, "fast": 14.0, "hurt": 12.0}
-const FISH_FPS := 6.0
 const FX_FPS := 12.0
 ## A pale rim round the diver: the pack's navy suit would sink into deep water.
 const RIM := Color(0.62, 0.9, 1.0, 0.55)
@@ -208,20 +203,12 @@ static func draw_diver(ci: CanvasItem, centre: Vector2, pose: String, time: floa
 	_blit(ci, tex, centre, false)
 
 
-## An ambient fish ("fish", "fish_big" or "fish_dart") swimming; `flip` faces it right.
-## Nothing is drawn without the pack: the fish are only scenery.
-static func draw_fish(ci: CanvasItem, kind: String, centre: Vector2, flip: bool, time: float, tint: Color = Color.WHITE) -> void:
-	if frame_count(kind) == 0:
-		return
-	_blit(ci, frame(kind, int(time * FISH_FPS)), centre, flip, tint)
-
-
 ## How long a one-shot FX strip plays, in seconds (0 if missing).
 static func fx_duration(name: String) -> float:
 	return frame_count(name) / FX_FPS
 
 
-## A one-shot FX (`bubbles`, `enemy_death`, `explosion_small`) `age` seconds into its
+## A one-shot FX (`bubbles`, `explosion_small`) `age` seconds into its
 ## strip; draws nothing past the end or without the pack.
 static func draw_fx(ci: CanvasItem, name: String, centre: Vector2, age: float, tint: Color = Color.WHITE, zoom: int = 1) -> void:
 	var count := frame_count(name)

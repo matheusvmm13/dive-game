@@ -51,11 +51,11 @@ const TEXT_PAIRS := [
 const ACTIVE_FILL := Color("#1F5A4A")
 
 const DOT_COLOURS := {
-	1: Color("#A7F3D0"),
-	2: Color("#FDE68A"),
-	3: Color("#FDBA74"),
-	4: Color("#F0ABFC"),
-	5: Color("#F87171"),
+	1: PackPalette.FOAM,
+	2: PackPalette.GOLD,
+	3: PackPalette.EMBER,
+	4: PackPalette.CORAL,
+	5: PackPalette.DANGER,
 }
 
 const CARD_COLOURS := {

@@ -1,8 +1,8 @@
 class_name StageDriver
 extends Node
 
-## Dev tool: resizes the window and saves stills of the whole stage shell (the frame,
-## the playfield and the companion panels), unlike the other drivers which save only
+## Dev tool: resizes the window and saves stills of the whole stage shell (the abyssal
+## backdrop and the centred play column with its side chrome), unlike the other drivers which save only
 ## the 270x480 game viewport. Fixed file names, no numbering.
 ## Start with: godot res://src/ui/StageShell.tscn -- --stage-shots=DIR
 
@@ -25,15 +25,15 @@ func _play() -> void:
 	var session: GameSession = _shell.main.session
 	session.restart(7)
 	await _window(MOBILE)
-	await _still("mobile-full-bleed")
+	await _still("mobile-column")
 	await _window(TALL_PHONE)
 	await _still("mobile-tall-phone")
 	await _window(DESKTOP)
-	await _still("desktop-with-sidebars")
+	await _still("desktop-column")
 	_set_carried(session, [Vector3i(2, 5, 1), Vector3i(3, 8, 1), Vector3i(4, 13, 0)])
 	session.run.state.research_points = 11
 	await _settle(6)
-	await _still("desktop-sidebars-carrying")
+	await _still("desktop-carrying-ledger")
 	await _relics(session)
 	await _belt(session)
 	await _deep(session)
@@ -60,10 +60,10 @@ func _belt(session: GameSession) -> void:
 	await _settle(4)
 	session.planner.focus_destination(_destination(session, 3))
 	await _settle(4)
-	await _still("conveyor-rack-preview")
+	await _still("conveyor-preview")
 	session.confirm()
 	await _wait(0.07)
-	await _still("conveyor-rack-slide")
+	await _still("conveyor-slide")
 
 
 func _deep(session: GameSession) -> void:
@@ -74,7 +74,7 @@ func _deep(session: GameSession) -> void:
 	var game: GameScreen = _shell.main.game
 	game._reset_view()
 	await _settle(8)
-	await _still("deep-trench-cave-layers")
+	await _still("deep-trench")
 	_set_carried(session, [Vector3i(3, 8, 1)])
 	game._cue_visuals(FeedbackCues.GRAB)
 	game._cue_visuals(FeedbackCues.MOVE)

@@ -1,14 +1,14 @@
 class_name PixelAtlas
 extends RefCounted
 
-## The game's chunky pixel sprites, built once from code: a yellow submarine, a
+## The game's chunky pixel sprites, built once from code: a pack-gold submarine, a
 ## brass-helmet diver, the five relic tiers (pot, rune gem, rune tablet, chest, star
 ## idol), brittle coral, ocean currents, a thermal vent, an abyssal ruin stack and a
-## sand dune. Every sprite is hand-placed pixels with a one pixel `#0d1117` outline and
+## sand dune. Every sprite is hand-placed pixels with a one pixel pack-rock outline and
 ## only fully solid or fully clear pixels, drawn with nearest filtering. Painters only
 ## ask for a sprite by name; no rule or layout lives here.
 
-const OUTLINE := Color("#0d1117")
+const OUTLINE := PackPalette.ROCK_DARK
 
 const NAMES: Array[String] = [
 	"sub", "diver_0", "diver_1",
@@ -17,14 +17,14 @@ const NAMES: Array[String] = [
 	"vent", "ruin", "sand",
 ]
 
-const STEEL := Color("#94a3b8")
-const STEEL_DARK := Color("#475569")
-const YELLOW := Color("#fde047")
-const YELLOW_DARK := Color("#ca8a04")
-const YELLOW_LIGHT := Color("#fff3a0")
-const BRASS_HELM := Color("#d9a93a")
-const GLASS := Color("#7dd3fc")
-const GLASS_DARK := Color("#0369a1")
+const STEEL := PackPalette.SHINE
+const STEEL_DARK := PackPalette.WATER
+const YELLOW := PackPalette.GOLD
+const YELLOW_DARK := PackPalette.EMBER
+const YELLOW_LIGHT := PackPalette.GOLD_PALE
+const BRASS_HELM := PackPalette.SAND_LIGHT
+const GLASS := PackPalette.FOAM
+const GLASS_DARK := PackPalette.WATER
 
 static var _images: Dictionary = {}
 static var _textures: Dictionary = {}
@@ -188,7 +188,7 @@ static func _sub() -> Image:
 	_row(c, 11, 2, 33, YELLOW_DARK)
 	_row(c, 12, 4, 31, YELLOW_DARK)
 	_row(c, 13, 7, 28, YELLOW_DARK)
-	_row(c, 10, 2, 33, Color("#e0b81a"))
+	_row(c, 10, 2, 33, PackPalette.GOLD_HOT)
 	_rect(c, 12, 2, 10, 4, YELLOW)
 	_rect(c, 12, 5, 10, 1, YELLOW_DARK)
 	_rect(c, 14, 3, 6, 2, GLASS)
@@ -205,7 +205,7 @@ static func _sub() -> Image:
 		_rect(c, x, 8, 3, 3, GLASS)
 		_px(c, x, 8, Color.WHITE)
 		_px(c, x + 2, 10, GLASS_DARK)
-	_rect(c, 33, 8, 2, 2, Color("#fff7c2"))
+	_rect(c, 33, 8, 2, 2, PackPalette.GOLD_PALE)
 	return _outlined(c)
 
 
@@ -213,11 +213,11 @@ static func _diver(frame: int) -> Image:
 	var c := _canvas(10, 14)
 	_rect(c, 0, 4, 3, 6, STEEL)
 	_rect(c, 0, 4, 1, 6, STEEL_DARK)
-	_px(c, 1, 3, Color("#ffd34d"))
+	_px(c, 1, 3, PackPalette.GOLD_HOT)
 	_rect(c, 3, 6, 5, 4, YELLOW)
 	_rect(c, 3, 6, 1, 4, YELLOW_DARK)
 	_row(c, 8, 3, 7, STEEL_DARK)
-	_row(c, 9, 3, 7, Color("#b8860b"))
+	_row(c, 9, 3, 7, PackPalette.SAND_DARK)
 	_rect(c, 4, 5, 4, 1, STEEL)
 	_row(c, 0, 4, 7, BRASS_HELM)
 	_rect(c, 3, 1, 6, 3, BRASS_HELM)
@@ -225,7 +225,7 @@ static func _diver(frame: int) -> Image:
 	_rect(c, 6, 1, 3, 2, GLASS)
 	_px(c, 6, 1, Color.WHITE)
 	_px(c, 8, 2, GLASS_DARK)
-	_px(c, 4, 1, Color("#fff1b0"))
+	_px(c, 4, 1, PackPalette.GOLD_PALE)
 	_rect(c, 8, 6, 2, 2, YELLOW_LIGHT)
 	_px(c, 3, 5, STEEL_DARK)
 	var kick := frame == 0
@@ -268,7 +268,7 @@ static func _relic(tier: int) -> Image:
 			_rect(c, 0, 2, 10, 3, light.lerp(tone, 0.45))
 			_rect(c, 0, 5, 10, 1, shade)
 			_rect(c, 0, 7, 10, 3, shade.lerp(tone, 0.4))
-			_rect(c, 4, 4, 2, 3, Color("#ffd34d"))
+			_rect(c, 4, 4, 2, 3, PackPalette.GOLD_HOT)
 			_px(c, 4, 5, YELLOW_DARK)
 			_rect(c, 0, 2, 1, 8, shade)
 			_rect(c, 9, 2, 1, 8, shade)
@@ -285,10 +285,10 @@ static func _relic(tier: int) -> Image:
 
 static func _coral() -> Image:
 	var c := _canvas(10, 10)
-	var pink := Color("#e8509a")
-	var tip := Color("#ff9fcb")
-	_rect(c, 2, 8, 6, 2, Color("#56688a"))
-	_row(c, 8, 2, 7, Color("#7a8cab"))
+	var pink := PackPalette.CORAL
+	var tip := PackPalette.CORAL.lightened(0.45)
+	_rect(c, 2, 8, 6, 2, PackPalette.TWILIGHT)
+	_row(c, 8, 2, 7, PackPalette.TWILIGHT.lightened(0.3))
 	for stem in [[Vector2i(5, 8), Vector2i(5, 0)], [Vector2i(5, 6), Vector2i(2, 2)], [Vector2i(5, 5), Vector2i(8, 1)], [Vector2i(5, 7), Vector2i(8, 4)]]:
 		_line(c, stem[0], stem[1], pink)
 		_line(c, stem[0] + Vector2i(1, 0), stem[1] + Vector2i(1, 0), pink.darkened(0.25))
@@ -299,7 +299,7 @@ static func _coral() -> Image:
 
 static func _current(down: bool, strong: bool) -> Image:
 	var c := _canvas(10, 10)
-	var tone := Color("#2f6fe0") if strong else Color("#4cc3f0")
+	var tone := PackPalette.WATER.lightened(0.15) if strong else PackPalette.ACCENT
 	var light := tone.lightened(0.45)
 	var layers := [[0, 4], [5, 4]] if strong else [[1, 7]]
 	for layer in layers:
@@ -317,36 +317,36 @@ static func _current(down: bool, strong: bool) -> Image:
 
 static func _vent() -> Image:
 	var c := _canvas(10, 10)
-	var rock := Color("#6b3d30")
+	var rock := PackPalette.SAND_DARK
 	_poly(c, PackedVector2Array([Vector2(0, 10), Vector2(3, 3), Vector2(7, 3), Vector2(10, 10)]), rock)
 	_poly(c, PackedVector2Array([Vector2(5, 3), Vector2(7, 3), Vector2(10, 10), Vector2(5, 10)]), rock.darkened(0.35))
 	_rect(c, 2, 8, 2, 1, rock.lightened(0.25))
-	_rect(c, 3, 1, 4, 2, Color("#ff7a1a"))
-	_rect(c, 4, 1, 2, 1, Color("#ffd34d"))
-	_px(c, 5, 4, Color("#ff7a1a"))
-	_px(c, 5, 5, Color("#ff7a1a").darkened(0.2))
+	_rect(c, 3, 1, 4, 2, PackPalette.EMBER.lightened(0.15))
+	_rect(c, 4, 1, 2, 1, PackPalette.GOLD_HOT)
+	_px(c, 5, 4, PackPalette.EMBER.lightened(0.15))
+	_px(c, 5, 5, PackPalette.EMBER.lightened(0.15).darkened(0.2))
 	return _outlined(c)
 
 
 static func _ruin() -> Image:
 	var c := _canvas(10, 10)
-	var stone := Color("#8a8f99")
+	var stone := PackPalette.TWILIGHT.lightened(0.45)
 	_rect(c, 0, 7, 10, 3, stone)
 	_rect(c, 0, 9, 10, 1, stone.darkened(0.4))
 	_rect(c, 1, 4, 8, 3, stone.lightened(0.1))
 	_rect(c, 1, 6, 8, 1, stone.darkened(0.3))
-	_rect(c, 2, 1, 6, 3, Color("#ffd34d"))
-	_rect(c, 2, 1, 6, 1, Color("#fff3a0"))
+	_rect(c, 2, 1, 6, 3, PackPalette.GOLD_HOT)
+	_rect(c, 2, 1, 6, 1, PackPalette.GOLD_PALE)
 	_rect(c, 2, 3, 6, 1, YELLOW_DARK)
-	_px(c, 4, 2, Color("#6b3d00"))
-	_px(c, 5, 2, Color("#6b3d00"))
+	_px(c, 4, 2, PackPalette.SAND_DARK.darkened(0.4))
+	_px(c, 5, 2, PackPalette.SAND_DARK.darkened(0.4))
 	_px(c, 0, 7, stone.lightened(0.3))
 	return _outlined(c)
 
 
 static func _sand() -> Image:
 	var c := _canvas(10, 10)
-	var tan := Color("#d9b878")
+	var tan := PackPalette.SAND_LIGHT
 	_poly(c, PackedVector2Array([Vector2(0, 9), Vector2(1.5, 6), Vector2(4, 3.5), Vector2(6.5, 4.5), Vector2(8.5, 7), Vector2(10, 9)]), tan)
 	_poly(c, PackedVector2Array([Vector2(6, 5), Vector2(8.5, 7), Vector2(10, 9), Vector2(5, 9)]), tan.darkened(0.22))
 	_row(c, 9, 0, 9, tan.darkened(0.3))

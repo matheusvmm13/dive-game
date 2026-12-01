@@ -69,18 +69,6 @@ static func clip_region(dest: Rect2, clip: Rect2, src: Rect2) -> Array[Rect2]:
 	return [inside, Rect2(src.position + (inside.position - dest.position), inside.size)]
 
 
-## Where ambient fish `index` is at `time` seconds: a steady crossing, bobbing a little.
-static func fish_position(index: int, time: float, rect: Rect2) -> Vector2:
-	var speed := 5.0 + index * 3.0
-	var span := rect.size.x + 120.0
-	var travel := fposmod(time * speed + index * 97.0, span)
-	var going_right := index % 2 == 0
-	var x := rect.position.x - 60.0 + (travel if going_right else span - travel)
-	var lane := 0.22 + 0.27 * index
-	var y := rect.position.y + rect.size.y * lane + sin(time * 0.8 + index * 2.0) * 4.0
-	return Vector2(x, y)
-
-
 static func paint(ci: CanvasItem, rect: Rect2, base: Color, depth_row: float, time: float, floor_y: float = INF) -> void:
 	var top := base.lerp(deep_tint(depth_row), 0.5).lightened(0.1)
 	var bottom := base.lerp(deep_tint(depth_row + 8.0), 0.6).darkened(0.25)
@@ -95,7 +83,6 @@ static func paint(ci: CanvasItem, rect: Rect2, base: Color, depth_row: float, ti
 		_seabed(ci, rect, depth_row, floor_y)
 		_ruins(ci, rect, depth_row)
 		_plants(ci, rect, base, depth_row, time)
-		_fish(ci, rect, base, time)
 	else:
 		_silhouettes(ci, rect, base, depth_row, time)
 	_dust(ci, rect, base, time)
@@ -251,16 +238,6 @@ static func _plants(ci: CanvasItem, rect: Rect2, base: Color, depth_row: float, 
 			var sway := roundf(sin(time * 1.1 + seed_n) * 1.0)
 			var x := rect.position.x - 8.0 + sway if side == 0 else rect.end.x - region.size.x + 8.0 + sway
 			blit_region(ci, tex, region, Vector2(x, y), rect, Color(dim, dim, dim, 0.95))
-
-
-## Three fish drifting through the background water. Scenery only.
-static func _fish(ci: CanvasItem, rect: Rect2, base: Color, time: float) -> void:
-	var kinds := ["fish", "fish_big", "fish_dart"]
-	var tint := Color(0.55, 0.7, 0.85, 0.75).lerp(base.lightened(0.2), 0.25)
-	for i in kinds.size():
-		var here := fish_position(i, time, rect)
-		var ahead := fish_position(i, time + 0.2, rect)
-		PackArt.draw_fish(ci, kinds[i], here, ahead.x > here.x, time + i, tint)
 
 
 ## The purple crystal caverns and broken temple of Super Grotto Escape, fading in below the

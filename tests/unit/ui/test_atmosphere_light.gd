@@ -52,15 +52,11 @@ func test_ruins_only_show_in_the_deep():
 	assert_gt(AtmospherePainter.ruin_alpha(10.0), 0.0)
 
 
-func test_ambient_fish_stay_inside_the_trench_and_cross_it_over_time():
-	for i in 3:
-		var seen := {}
-		for step in 200:
-			var pos := AtmospherePainter.fish_position(i, step * 0.5, UiMetrics.TRENCH)
-			assert_between(pos.y, UiMetrics.TRENCH.position.y, UiMetrics.TRENCH.end.y)
-			assert_between(pos.x, UiMetrics.TRENCH.position.x - 60.0, UiMetrics.TRENCH.end.x + 60.0)
-			seen[int(pos.x / 40.0)] = true
-		assert_gt(seen.size(), 3, "fish %d crosses the water" % i)
+func test_no_enemy_or_fish_sprites_are_loaded_or_drawn():
+	for name in PackArt.names():
+		assert_false(name.begins_with("fish") or name.begins_with("enemy"), name)
+		assert_false(PackArt.SHEETS[name][0].contains("enemies"), "%s is not from an enemies folder" % name)
+	assert_false(PackArt.has("fish"))
 
 
 func test_the_abyss_takes_over_from_the_shallow_cave_layers_with_depth():

@@ -1,6 +1,6 @@
 extends GutTest
 
-const OUTLINE := Color("#0d1117")
+const OUTLINE := PackPalette.ROCK_DARK
 
 
 func _all_names() -> Array[String]:

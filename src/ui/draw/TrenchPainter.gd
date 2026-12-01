@@ -12,7 +12,9 @@ static func paint(ci: CanvasItem, session: GameSession, hud: HudModel, first_row
 	if first_row == 0:
 		_submarine(ci, first_row, hud, time)
 	if collapse.is_empty():
-		for cell in TrenchLayout.cells(session.resolver()):
+		var cells := TrenchLayout.cells(session.resolver())
+		_pillars(ci, cells, first_row)
+		for cell in cells:
 			if cell.row >= first_row and cell.row < first_row + UiMetrics.VISIBLE_ROWS:
 				var rect := UiMetrics.tile_rect(cell.row, first_row, cell.column)
 				TilePainter.paint(ci, cell, rect, background, time)
@@ -30,11 +32,25 @@ static func _submarine(ci: CanvasItem, first_row: int, hud: HudModel, time: floa
 	var centre := rect.position + rect.size / 2.0 + Vector2(0, sin(time * 1.6) * 0.8)
 	AtmospherePainter.surface(ci, rect.position.y - 1.0, 270.0, time)
 	PixelAtlas.draw_sub(ci, centre + Vector2(0, -2))
-	UiKit.text(ci, centre + Vector2(24, 4), "SUB", 8, UiKit.INK)
 	if TurnaroundWarning.pulses_submarine(hud.warning):
 		var pulse := 0.5 + 0.5 * sin(time * 8.0)
 		ci.draw_rect(UiMetrics.submarine_rect(first_row), Color(UiKit.WARN, 0.4 + 0.6 * pulse), false, 2.0)
 		UiKit.chevron(ci, centre + Vector2(0, 14 + pulse * 2.0), 4.0, false, Color(UiKit.WARN, 0.4 + 0.6 * pulse))
+
+
+## A stone pillar between the two lanes of every fork row, one 16x16 cell wide.
+static func _pillars(ci: CanvasItem, cells: Array[TrenchLayout.Cell], first_row: int) -> void:
+	var rows := {}
+	for cell in cells:
+		if cell.column != TrenchLayout.CENTRE and cell.row >= first_row and cell.row < first_row + UiMetrics.VISIBLE_ROWS:
+			rows[cell.row] = true
+	for row in rows:
+		var left := UiMetrics.tile_rect(row, first_row, TrenchLayout.LEFT)
+		var right := UiMetrics.tile_rect(row, first_row, TrenchLayout.RIGHT)
+		var pillar := Rect2(left.end.x, left.position.y, right.position.x - left.end.x, left.size.y)
+		ci.draw_rect(pillar, PackPalette.ROCK)
+		TilePainter._grain(ci, pillar, "tiles", 2, 2, 0.6)
+		ci.draw_rect(pillar, PackPalette.ROCK_DARK, false, 1.0)
 
 
 ## The between-dives collapse: sand fades away (drawn over with the water colour),

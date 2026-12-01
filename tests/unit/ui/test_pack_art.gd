@@ -71,12 +71,8 @@ func test_the_diver_strips_have_the_documented_frame_counts():
 	assert_eq(PackArt.frame_count("player_rush"), 7)
 
 
-func test_fish_and_fx_strips_slice_to_their_cells():
-	assert_eq(PackArt.frame_count("fish"), 4)
-	assert_eq(PackArt.frame_count("fish_big"), 4)
-	assert_eq(PackArt.frame_count("fish_dart"), 4)
+func test_fx_strips_slice_to_their_cells():
 	assert_eq(PackArt.frame_count("bubbles"), 4)
-	assert_eq(PackArt.frame_count("enemy_death"), 6)
 	assert_eq(PackArt.frame_count("explosion_small"), 11)
 
 
@@ -115,7 +111,7 @@ func test_a_cell_outside_the_sheet_is_refused():
 
 
 func test_textures_are_cached():
-	assert_same(PackArt.frame("fish", 1), PackArt.frame("fish", 1))
+	assert_same(PackArt.frame("bubbles", 1), PackArt.frame("bubbles", 1))
 	assert_same(PackArt.texture("midground"), PackArt.texture("midground"))
 
 
@@ -149,7 +145,6 @@ func test_the_painters_fall_back_to_the_procedural_atlas_when_the_pack_is_missin
 	add_child_autofree(holder)
 	holder.draw.connect(func() -> void:
 		PackArt.draw_diver(holder, Vector2(24, 100), "swim", 1.0)
-		PackArt.draw_fish(holder, "fish", Vector2(100, 100), true, 0.5)
 		AtmospherePainter.paint(holder, UiMetrics.TRENCH, DepthPalette.background(3), 3.0, 1.0))
 	holder.queue_redraw()
 	await wait_process_frames(2)
@@ -162,8 +157,6 @@ func test_the_painters_draw_the_pack_art_without_errors():
 	holder.draw.connect(func() -> void:
 		for pose in ["swim", "fast", "hurt"]:
 			PackArt.draw_diver(holder, Vector2(24, 100), pose, 0.7)
-		for kind in ["fish", "fish_big", "fish_dart"]:
-			PackArt.draw_fish(holder, kind, Vector2(100, 100), false, 0.3)
 		PackArt.draw_fx(holder, "bubbles", Vector2(50, 50), 0.2)
 		PackArt.draw_fx(holder, "explosion_small", Vector2(50, 50), 0.4)
 		AtmospherePainter.paint(holder, UiMetrics.TRENCH, DepthPalette.background(9), 9.0, 2.0))

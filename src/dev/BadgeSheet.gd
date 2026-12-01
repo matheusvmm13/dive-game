@@ -21,15 +21,15 @@ func _draw() -> void:
 	UiKit.text(self, Vector2(0, 14), "TILE KEY", 8, UiKit.INK, 270.0, HORIZONTAL_ALIGNMENT_CENTER)
 	var y := 22.0
 	for cell in _wide_cells():
-		TilePainter.paint(self, cell, Rect2(37, y, 196, 14), background, time)
-		y += 17.0
+		TilePainter.paint(self, cell, Rect2(47, y, 176, 16), background, time)
+		y += 19.0
 	y += 6.0
 	var lane_cells := _lane_cells()
 	for i in lane_cells.size():
-		var x := 37.0 if i % 2 == 0 else 137.0
-		TilePainter.paint(self, lane_cells[i], Rect2(x, y, 96, 14), background, time)
+		var x := 47.0 if i % 2 == 0 else 143.0
+		TilePainter.paint(self, lane_cells[i], Rect2(x, y, 80, 16), background, time)
 		if i % 2 == 1:
-			y += 17.0
+			y += 19.0
 
 
 static func _cells(tiles: Array[TrenchTile]) -> Array[TrenchLayout.Cell]:
