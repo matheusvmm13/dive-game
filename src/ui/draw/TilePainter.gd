@@ -1,7 +1,7 @@
 class_name TilePainter
 extends RefCounted
 
-## One trench tile as a brass-rimmed plate. The left end is a badge well holding the
+## One trench tile as a plate with a crisp dark pixel outline. The left end is a badge well holding the
 ## tile's silhouette (TileBadges: dune, coral, vent, current, tier shapes, chest); relic
 ## tiles add a numeral cartouche I-V and one pip per dot; a short caption follows.
 ## Nothing relies on colour alone.
@@ -22,7 +22,7 @@ static func paint(ci: CanvasItem, cell: TrenchLayout.Cell, rect: Rect2, backgrou
 	UiKit.bevel(ci, rect, _plate_colour(cell, background))
 	if cell.is_sand:
 		_sand_speckle(ci, rect, cell.depth)
-	ci.draw_rect(rect, UiKit.BRASS_DARK if not cell.is_stack else UiKit.GOLD, false, 1.0)
+	ci.draw_rect(rect, PixelAtlas.OUTLINE if not cell.is_stack else UiKit.GOLD, false, 1.0)
 	var well := Rect2(rect.position + Vector2(1, 1), Vector2(WELL_WIDTH, rect.size.y - 2))
 	UiKit.well(ci, well, UiKit.GLASS.lerp(UiKit.BRASS_SHADOW, 0.4))
 	BadgePainter.paint(ci, badge, well.get_center(), time)

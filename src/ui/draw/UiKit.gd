@@ -1,8 +1,8 @@
 class_name UiKit
 extends RefCounted
 
-## Small drawing helpers shared by every painter. Placeholder art: flat shapes
-## and text, no asset files.
+## Small drawing helpers shared by every painter: brass chrome, wells, text. The
+## sprites (diver, sub, relics, terrain) live in PixelAtlas.
 
 ## The weathered brass and parchment palette. Text on dark brass and glass is cream
 ## (INK); text on parchment and light brass is PARCHMENT_INK. TEXT_PAIRS lists every

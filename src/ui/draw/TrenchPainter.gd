@@ -19,6 +19,7 @@ static func paint(ci: CanvasItem, session: GameSession, hud: HudModel, first_row
 					ci.draw_rect(rect.grow(1), Color(background, 0.5))
 	else:
 		_collapsing(ci, collapse, first_row, background, time)
+	AtmospherePainter.spotlight(ci, UiMetrics.TRENCH, _diver_centre(first_row, diver_row), diver_row)
 	_highlights(ci, session.planner, destinations, first_row, time)
 	_diver(ci, hud, first_row, diver_row, time)
 
@@ -27,15 +28,8 @@ static func _submarine(ci: CanvasItem, first_row: int, hud: HudModel, time: floa
 	var rect := UiMetrics.tile_rect(0, first_row)
 	var centre := rect.position + rect.size / 2.0 + Vector2(0, sin(time * 1.6) * 0.8)
 	AtmospherePainter.surface(ci, rect.position.y - 1.0, 270.0, time)
-	var hull := Rect2(centre + Vector2(-27, -5), Vector2(54, 12))
-	ci.draw_rect(hull, UiKit.GOLD)
-	ci.draw_rect(Rect2(hull.position.x, hull.end.y - 3, hull.size.x, 3), UiKit.GOLD.darkened(0.25))
-	ci.draw_rect(Rect2(centre + Vector2(-8, -11), Vector2(14, 6)), UiKit.GOLD.darkened(0.12))
-	ci.draw_rect(Rect2(centre + Vector2(4, -15), Vector2(2, 5)), UiKit.GOLD.darkened(0.3))
-	for i in 3:
-		ci.draw_circle(centre + Vector2(-14 + i * 10, 0), 2.2, Color("#0C4A6E"))
-		ci.draw_circle(centre + Vector2(-14.5 + i * 10, -0.5), 0.8, Color("#7DD3FC"))
-	UiKit.text(ci, centre + Vector2(32, 4), "SUB", 8, UiKit.INK)
+	PixelAtlas.draw_sub(ci, centre + Vector2(0, -2))
+	UiKit.text(ci, centre + Vector2(24, 4), "SUB", 8, UiKit.INK)
 	if TurnaroundWarning.pulses_submarine(hud.warning):
 		var pulse := 0.5 + 0.5 * sin(time * 8.0)
 		ci.draw_rect(UiMetrics.submarine_rect(first_row), Color(UiKit.WARN, 0.4 + 0.6 * pulse), false, 2.0)
@@ -95,15 +89,13 @@ static func _diver(ci: CanvasItem, hud: HudModel, first_row: int, diver_row: flo
 	var y := UiMetrics.TRENCH.position.y + (diver_row - first_row) * UiMetrics.ROW_HEIGHT + UiMetrics.ROW_HEIGHT / 2.0
 	var x := UiMetrics.DIVER_X
 	var bob := sin(time * 3.0) * 1.0
-	var kick := sin(time * 6.0) * 1.0
 	ci.draw_colored_polygon(PackedVector2Array([Vector2(x + 3, y - 5 + bob), Vector2(x + 26, y - 9 + bob), Vector2(x + 26, y + 3 + bob)]), Color(1, 0.95, 0.7, 0.1))
 	for i in hud.bubbles.size():
 		var loot := Vector2(x + 10 + i * 6, y - 8 + sin(time * 2.0 + i) * 2.0)
 		ci.draw_line(Vector2(x, y + bob), loot, Color(1, 1, 1, 0.25), 1.0)
 		UiKit.gem(ci, loot, 2.6, UiKit.DOT_COLOURS[hud.bubbles[i].dots])
-	ci.draw_rect(Rect2(x - 3, y - 2 + bob, 7, 8), Color("#FDE047"))
-	ci.draw_rect(Rect2(x - 5, y - 1 + bob, 2, 6), Color("#475569"))
-	ci.draw_rect(Rect2(x - 2, y + 5 + bob + kick * 0.5, 2, 3), Color("#CA8A04"))
-	ci.draw_rect(Rect2(x + 1, y + 5 + bob - kick * 0.5, 2, 3), Color("#CA8A04"))
-	ci.draw_circle(Vector2(x, y - 5 + bob), 4.0, Color("#E0F2FE"))
-	ci.draw_circle(Vector2(x + 1, y - 5 + bob), 2.0, Color("#0369A1"))
+	PixelAtlas.draw_diver(ci, Vector2(x, y + bob - 1.0), int(time * 4.0) % 2)
+
+
+static func _diver_centre(first_row: int, diver_row: float) -> Vector2:
+	return Vector2(UiMetrics.DIVER_X, UiMetrics.TRENCH.position.y + (diver_row - first_row) * UiMetrics.ROW_HEIGHT + UiMetrics.ROW_HEIGHT / 2.0)

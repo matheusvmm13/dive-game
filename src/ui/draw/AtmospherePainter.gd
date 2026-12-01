@@ -1,24 +1,57 @@
 class_name AtmospherePainter
 extends RefCounted
 
-## The water behind everything: a vertical gradient, slow light shafts that fade
-## with depth, parallax rock and kelp silhouettes down both edges, marine snow, and
-## a rippling surface line. Three motions only: shafts sway, kelp sways, snow drifts.
+## The water behind everything: a vertical gradient that deepens from cerulean through
+## `#0a2e46` to `#040b14`, slow light shafts that fade with depth, parallax rock and kelp
+## silhouettes down both edges, sparse pixel dust and bubbles, a rippling surface line and a
+## soft spotlight round the diver. Motions stay few: shafts sway, kelp sways, dust drifts.
 
 const SHAFTS := 3
 const SILHOUETTE_PERIOD := 76.0
 const PARALLAX := 0.35
 
+const WATER_SURFACE := Color("#1ca3ec")
+const WATER_DEEP := Color("#0a2e46")
+const WATER_ABYSS := Color("#040b14")
+## Rows over which the water goes cerulean to deep (half way) to abyss (full).
+const DEEPEN_ROWS := 16.0
+const SPOT_RADIUS := 46.0
+
+
+## The water colour at a row: cerulean at the surface, `#0a2e46` half way, `#040b14` below.
+static func deep_tint(row: float) -> Color:
+	var t := clampf(row / DEEPEN_ROWS, 0.0, 1.0)
+	if t <= 0.5:
+		return WATER_SURFACE.lerp(WATER_DEEP, t * 2.0)
+	return WATER_DEEP.lerp(WATER_ABYSS, (t - 0.5) * 2.0)
+
+
+## How strong the diver's light pool is: a little in the shallows, more in the dark.
+static func spot_strength(row: float) -> float:
+	return lerpf(0.05, 0.16, clampf(row / DEEPEN_ROWS, 0.0, 1.0))
+
 
 static func paint(ci: CanvasItem, rect: Rect2, base: Color, depth_row: float, time: float) -> void:
-	var top := base.lightened(0.14)
-	var bottom := base.darkened(0.3)
+	var top := base.lerp(deep_tint(depth_row), 0.5).lightened(0.1)
+	var bottom := base.lerp(deep_tint(depth_row + 8.0), 0.6).darkened(0.25)
 	ci.draw_polygon(
 		PackedVector2Array([rect.position, Vector2(rect.end.x, rect.position.y), rect.end, Vector2(rect.position.x, rect.end.y)]),
 		PackedColorArray([top, top, bottom, bottom]))
 	_shafts(ci, rect, depth_row, time)
 	_silhouettes(ci, rect, base, depth_row, time)
-	_snow(ci, rect, base, time)
+	_dust(ci, rect, base, time)
+	_bubbles(ci, rect, base, time)
+
+
+## A soft pool of light round `centre`, drawn over the tiles and under the diver.
+static func spotlight(ci: CanvasItem, rect: Rect2, centre: Vector2, depth_row: float) -> void:
+	var strength := spot_strength(depth_row)
+	for ring in 4:
+		var radius := SPOT_RADIUS * (1.0 - ring * 0.22)
+		var inside := Rect2(centre - Vector2(radius, radius), Vector2(radius, radius) * 2.0).intersection(rect)
+		if inside.size.x <= 0.0 or inside.size.y <= 0.0:
+			continue
+		ci.draw_circle(centre.round(), radius, Color(1, 0.96, 0.78, strength * 0.5), true)
 
 
 ## The rippling surface line at the top of row 0.
@@ -78,8 +111,20 @@ static func _kelp(ci: CanvasItem, root: Vector2, height: float, time: float, bas
 	ci.draw_polyline(points, colour, 2.0)
 
 
-static func _snow(ci: CanvasItem, rect: Rect2, base: Color, time: float) -> void:
-	for i in 16:
-		var x := fposmod(i * 71.3 + sin(time * 0.5 + i) * 4.0, rect.size.x)
-		var y := fposmod(-time * (5.0 + i % 5 * 3.0) + i * 53.7, rect.size.y)
-		ci.draw_circle(Vector2(rect.position.x + x, rect.position.y + y), 0.8 + i % 3 * 0.5, base.lightened(0.4) * Color(1, 1, 1, 0.35))
+## Sparse pixel dust: single bright pixels that drift up and sway, never round blobs.
+static func _dust(ci: CanvasItem, rect: Rect2, base: Color, time: float) -> void:
+	var colour := base.lightened(0.45)
+	for i in 14:
+		var x := floorf(fposmod(i * 71.3 + sin(time * 0.5 + i) * 4.0, rect.size.x))
+		var y := floorf(fposmod(-time * (5.0 + i % 5 * 3.0) + i * 53.7, rect.size.y))
+		var size := 2.0 if i % 5 == 0 else 1.0
+		ci.draw_rect(Rect2(rect.position + Vector2(x, y), Vector2(size, size)), Color(colour, 0.5 if size == 1.0 else 0.35))
+
+
+## A few little hollow pixel bubbles rising on their own lines.
+static func _bubbles(ci: CanvasItem, rect: Rect2, base: Color, time: float) -> void:
+	var colour := base.lightened(0.6)
+	for i in 4:
+		var rise := fposmod(time * (9.0 + i * 3.0) + i * 61.0, rect.size.y)
+		var at := Vector2(rect.position.x + floorf(30.0 + i * 61.0 + sin(time * 1.3 + i * 2.0) * 3.0), rect.end.y - floorf(rise))
+		ci.draw_rect(Rect2(at, Vector2(3, 3)), Color(colour, 0.45), false, 1.0)
