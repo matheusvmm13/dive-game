@@ -21,6 +21,7 @@ const DIVER_FRAME_SIZE := Vector2(80, 80)
 ## because the body is stretched out horizontally).
 ## Only this many tile rows are visible at once; the column scrolls to follow the
 ## diver, which keeps tiles big instead of shrinking the whole trench to fit.
+const SHAFT_RIM := Color("#8FE3F5")
 const VISIBLE_ROWS := 6
 const DIVER_ROWS_ABOVE := 2
 const DIVER_LAND_SCALE := 1.3
@@ -243,9 +244,8 @@ func _position_rows(host: Vector2) -> void:
 			hl.size = rect.size
 		if _labels.has(row):
 			var lbl: Label = _labels[row]
-			var x := rect.end.x + 8.0
-			lbl.position = Vector2(x, rect.position.y)
-			lbl.size = Vector2(maxf(host.x - x, 0.0), _edge)
+			lbl.position = rect.position + Vector2(0.0, _edge * 0.04)
+			lbl.size = Vector2(_edge * 0.92, _edge * 0.92)
 
 
 func _place_diver(row: float) -> void:
@@ -275,10 +275,12 @@ func _style_halo() -> void:
 
 func _style_shaft() -> void:
 	var box := StyleBoxFlat.new()
-	box.bg_color = Color(0.02, 0.06, 0.10, 0.22)
-	box.border_color = UiKit.BRASS_DARK
-	box.set_border_width_all(2)
-	box.set_corner_radius_all(6)
+	box.bg_color = Color(0.015, 0.05, 0.11, 0.86)
+	box.border_color = SHAFT_RIM
+	box.set_border_width_all(3)
+	box.set_corner_radius_all(4)
+	box.shadow_color = Color(0.0, 0.02, 0.06, 0.55)
+	box.shadow_size = 10
 	_shaft_panel.add_theme_stylebox_override("panel", box)
 
 
@@ -331,18 +333,18 @@ func _add_row(row: int, cell: TrenchLayout.Cell, dest: TurnPlanner.Destination) 
 		hl.add_theme_stylebox_override("panel", _highlight_style(dest, focused, warn_sub))
 		_highlight_layer.add_child(hl)
 		_highlights[row] = hl
-	var text := _row_text(cell, dest, focused)
-	if text != "":
+	var badge := _badge_text(cell)
+	if badge != "":
 		var lbl := Label.new()
 		lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		lbl.text = text
-		lbl.clip_text = true
-		lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		lbl.add_theme_font_override("font", UiKit.font_for(UiKit.SMALL))
-		lbl.add_theme_font_size_override("font_size", 11)
-		lbl.add_theme_color_override("font_color", _row_ink(cell, focused))
-		lbl.add_theme_color_override("font_outline_color", Color(0.01, 0.03, 0.06, 0.95))
-		lbl.add_theme_constant_override("outline_size", 4)
+		lbl.text = badge
+		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		lbl.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+		lbl.add_theme_font_override("font", UiKit.number_font())
+		lbl.add_theme_font_size_override("font_size", 16)
+		lbl.add_theme_color_override("font_color", Color.WHITE)
+		lbl.add_theme_color_override("font_outline_color", Color(0.02, 0.04, 0.09, 1.0))
+		lbl.add_theme_constant_override("outline_size", 6)
 		_label_layer.add_child(lbl)
 		_labels[row] = lbl
 
@@ -364,43 +366,12 @@ func _highlight_style(dest: TurnPlanner.Destination, focused: bool, warn_sub: bo
 	return box
 
 
-func _row_ink(cell: TrenchLayout.Cell, focused: bool) -> Color:
-	if focused:
-		return Color.WHITE
-	if cell == null:
-		return UiKit.GOLD
-	if cell.is_stack:
-		return UiKit.GOLD
-	if cell.dots > 0:
-		return UiKit.DOT_COLOURS.get(cell.dots, UiKit.INK)
-	return Color("#9DB6CC")
-
-
-## Short, quiet side tag. Plain sand only speaks when it is a move target.
-func _row_text(cell: TrenchLayout.Cell, dest: TurnPlanner.Destination, focused: bool) -> String:
-	var tag := ""
-	if cell == null:
-		tag = "SUB  [SURFACE]" if dest != null else "SUB"
-	elif cell.is_stack:
-		tag = "STACK x%d (%d PTS)" % [cell.stack_count, cell.points]
-	elif cell.dots > 0:
-		if cell.points >= 0:
-			tag = "%s RELIC %d PTS" % ["*".repeat(cell.dots), cell.points]
-		else:
-			tag = "%s RELIC" % "*".repeat(cell.dots)
-	elif cell.has_coral:
-		tag = "CORAL (+1 MOVE)"
-	elif cell.has_vent:
-		tag = "VENT (+2 O2)"
-	elif cell.current_dir != 0:
-		tag = "CURRENT %s" % ("DOWN" if cell.current_dir == Direction.DOWN else "UP")
-	elif dest != null:
-		tag = "SAND"
-	if tag == "":
+## Trench text stays out of the way: the tile art carries the kind, and only a
+## known score (Sonar-revealed relic or Ruin Stack) gets a number on the tile.
+func _badge_text(cell: TrenchLayout.Cell) -> String:
+	if cell == null or cell.points < 0:
 		return ""
-	if focused:
-		return "TAP AGAIN\n%s" % tag
-	return tag
+	return str(cell.points)
 
 
 # --- collapse animation ------------------------------------------------------------

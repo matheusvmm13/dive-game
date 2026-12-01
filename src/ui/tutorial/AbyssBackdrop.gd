@@ -5,7 +5,7 @@ extends Control
 ## silhouettes, seabed), darkened by a Darken layer so the bright tile path stays the
 ## focus. Reacts subtly to depth and the critical-oxygen vignette.
 
-const DARKEN_BASE := 0.14
+const DARKEN_BASE := 0.10
 const DARKEN_PER_DEPTH := 0.015
 
 const TEX_FAR := preload("res://assets/sprites/fantasy/Assets/PNG/layers/far.png")
@@ -14,7 +14,7 @@ const TEX_MID := preload("res://assets/sprites/diving/PNG/environment/midground.
 const TEX_SAND := preload("res://assets/sprites/fantasy/Assets/PNG/layers/sand.png")
 const TEX_BUBBLES := preload("res://assets/sprites/diving/PNG/FX/bubbles.png")
 
-const BUBBLE_COUNT := 10
+const BUBBLE_COUNT := 5
 
 @onready var _base_fill: ColorRect = $BaseFill
 @onready var _far_layer: TextureRect = $FarLayer
@@ -37,6 +37,7 @@ func _ready() -> void:
 	_water_layer.texture = TEX_WATER
 	_mid_layer.texture = TEX_MID
 	_sand_layer.texture = TEX_SAND
+	_add_depth_gradient()
 	_spawn_bubbles()
 	_apply_palette()
 
@@ -69,11 +70,31 @@ func _process(delta: float) -> void:
 func _apply_palette() -> void:
 	_base_fill.color = DepthPalette.background(roundi(_depth)).darkened(0.4)
 	var depth_fade := clampf(1.0 - _depth * 0.03, 0.6, 1.0)
-	_far_layer.modulate = Color(depth_fade, depth_fade, 1.0, 1.0)
-	_water_layer.modulate = Color(0.7, 0.9, 1.0, 0.35)
-	_mid_layer.modulate = Color(0.6, 0.9, 1.0, 0.20)
-	_sand_layer.modulate = Color(0.9, 0.95, 1.0, 0.95)
-	_darken_rect.color = Color(0.02, 0.07, 0.14, clampf(DARKEN_BASE + _depth * DARKEN_PER_DEPTH, 0.0, 0.7))
+	_far_layer.modulate = Color(0.62 * depth_fade, 0.85 * depth_fade, 1.0 * depth_fade, 1.0)
+	_water_layer.modulate = Color(0.6, 0.85, 1.0, 0.10)
+	_mid_layer.modulate = Color(0.45, 0.70, 0.85, 0.10)
+	_sand_layer.modulate = Color(0.55, 0.75, 0.95, 0.80)
+	_darken_rect.color = Color(0.01, 0.05, 0.12, clampf(DARKEN_BASE + _depth * DARKEN_PER_DEPTH, 0.0, 0.7))
+
+
+## Soft surface light fading to a darker floor, so the flat water reads as depth.
+func _add_depth_gradient() -> void:
+	var gradient := Gradient.new()
+	gradient.offsets = PackedFloat32Array([0.0, 0.45, 1.0])
+	gradient.colors = PackedColorArray([
+		Color(0.45, 0.80, 1.0, 0.26), Color(0.0, 0.0, 0.0, 0.0), Color(0.0, 0.02, 0.08, 0.38)])
+	var tex := GradientTexture2D.new()
+	tex.gradient = gradient
+	tex.fill_from = Vector2(0.5, 0.0)
+	tex.fill_to = Vector2(0.5, 1.0)
+	var rect := TextureRect.new()
+	rect.texture = tex
+	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	rect.stretch_mode = TextureRect.STRETCH_SCALE
+	rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(rect)
+	move_child(rect, _darken_rect.get_index() + 1)
 
 
 func _spawn_bubbles() -> void:
@@ -85,7 +106,7 @@ func _spawn_bubbles() -> void:
 		sprite.texture = atlas
 		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		sprite.modulate = Color(0.55, 0.85, 1.0, 0.22)
+		sprite.modulate = Color(0.6, 0.9, 1.0, 0.16)
 		sprite.custom_minimum_size = Vector2(18, 32)
 		sprite.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		var on_left := i % 2 == 0

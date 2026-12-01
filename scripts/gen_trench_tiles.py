@@ -49,7 +49,8 @@ def value_noise(rng, cell, amp):
 def textured(base, seed, grain=14.0, blotch=18.0):
     rng = np.random.RandomState(seed)
     n = value_noise(rng, 8, blotch) + value_noise(rng, 4, blotch * 0.5)
-    n += (rng.rand(TILE, TILE) - 0.5) * grain
+    n += value_noise(rng, 2, grain)
+    n = np.round(n / 7.0) * 7.0
     img = np.zeros((TILE, TILE, 3))
     for c in range(3):
         img[:, :, c] = base[c] + n
@@ -82,48 +83,54 @@ def diamond(cx, cy, rx, ry):
     return (np.abs(XX - cx) / rx + np.abs(YY - cy) / ry) <= 1.0
 
 
+OUTLINE = np.array([7.0, 12.0, 24.0])
+OUTLINE_PX = 3.0
+
+
 def finish(img):
     out = np.zeros((TILE, TILE, 4), dtype=np.uint8)
     d = DEPTH
-    shade = np.ones_like(d)
-    shade = np.where(d < 2.0, 0.42, shade)
     top_left = (XX + YY) < (TILE - 1)
-    rim = (d >= 2.0) & (d < 4.0)
-    shade = np.where(rim & top_left, 1.22, shade)
-    shade = np.where(rim & ~top_left, 0.80, shade)
+    rim = (d >= OUTLINE_PX) & (d < OUTLINE_PX + 3.0)
+    shade = np.ones_like(d)
+    shade = np.where(rim & top_left, 1.35, shade)
+    shade = np.where(rim & ~top_left, 0.72, shade)
     lit = img * shade[:, :, None]
+    lit = np.where((d < OUTLINE_PX)[:, :, None], OUTLINE, lit)
     out[:, :, :3] = np.clip(lit, 0, 255).astype(np.uint8)
     out[:, :, 3] = np.where(MASK, 255, 0).astype(np.uint8)
     return out
 
 
 def tile_sand(seed=1):
-    img = new_canvas("#C8A96A", seed)
+    img = new_canvas("#E0B45A", seed, grain=16.0, blotch=20.0)
     rng = np.random.RandomState(seed + 50)
     for _ in range(26):
         x, y = rng.randint(6, 58), rng.randint(6, 58)
-        fill(img, disc(x, y, 1.0), rgb("#8E7342"), 0.9)
+        fill(img, disc(x, y, 1.0), rgb("#7A5A28"), 0.95)
     for _ in range(14):
         x, y = rng.randint(6, 58), rng.randint(6, 58)
-        fill(img, disc(x, y, 1.0), rgb("#EAD8A4"), 0.9)
+        fill(img, disc(x, y, 1.0), rgb("#FFE9A8"), 0.95)
     for y in (22, 40):
         fill(img, line(10, y, 54, y + 3, 1.2), rgb("#A88A52"), 0.55)
     return img
 
 
 def tile_water(seed=2):
-    img = new_canvas("#1D5F86", seed, grain=8.0, blotch=14.0)
-    for y in (16, 30, 44):
-        fill(img, line(8, y, 56, y, 1.4), rgb("#4FA6CE"), 0.45)
+    img = new_canvas("#123E6E", seed, grain=8.0, blotch=12.0)
+    for y, x0 in ((16, 10), (30, 22), (44, 12)):
+        fill(img, line(x0, y, x0 + 24, y, 2.0), rgb("#7FD0F0"), 0.7)
     return img
 
 
 def tile_stone(seed=3):
-    img = new_canvas("#6B7480", seed, grain=18.0, blotch=26.0)
-    fill(img, line(14, 12, 28, 30, 1.4), rgb("#2E3540"), 0.9)
-    fill(img, line(28, 30, 22, 46, 1.4), rgb("#2E3540"), 0.9)
-    fill(img, line(28, 30, 46, 38, 1.4), rgb("#2E3540"), 0.9)
-    fill(img, line(44, 10, 52, 22, 1.2), rgb("#2E3540"), 0.8)
+    img = new_canvas("#7C8296", seed, grain=14.0, blotch=22.0)
+    joint = rgb("#242A3A")
+    fill(img, line(6, 32, 58, 32, 2.6), joint, 1.0)
+    fill(img, line(24, 8, 24, 32, 2.6), joint, 1.0)
+    fill(img, line(42, 32, 42, 56, 2.6), joint, 1.0)
+    for x, y in ((14, 18), (38, 20), (14, 44), (30, 46), (50, 20)):
+        fill(img, line(x - 3, y, x + 3, y, 1.4), rgb("#B4BAD0"), 0.8)
     return img
 
 
@@ -145,7 +152,7 @@ GEM = {1: "#2FE0F5", 2: "#FFD23F", 3: "#FF5CC8"}
 
 def gem(img, cx, cy, size, colour):
     base = rgb(colour)
-    fill(img, disc(cx, cy, size * 1.5), base, 0.28)
+    fill(img, disc(cx, cy, size * 1.1), base, 0.22)
     fill(img, diamond(cx, cy + 1.5, size + 1.5, size + 1.5), rgb("#10161C"), 0.55)
     fill(img, diamond(cx, cy, size, size * 1.15), base * 0.8, 1.0)
     fill(img, diamond(cx, cy, size * 0.62, size * 0.75), np.minimum(base * 1.18, 255.0), 1.0)
@@ -153,8 +160,9 @@ def gem(img, cx, cy, size, colour):
 
 
 def tile_relic(level, seed):
-    img = new_canvas("#5C84A6", seed, grain=10.0, blotch=14.0)
-    fill(img, disc(32, 32, 26), rgb("#86B0D0"), 0.55)
+    img = new_canvas("#2F5FA8", seed, grain=10.0, blotch=14.0)
+    fill(img, disc(32, 32, 26), rgb("#4F86D0"), 0.6)
+    fill(img, disc(32, 32, 20), rgb("#7FB4F0"), 0.35)
     colour = GEM[level]
     if level == 1:
         gem(img, 32, 33, 14, colour)
