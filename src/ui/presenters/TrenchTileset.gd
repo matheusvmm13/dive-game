@@ -21,6 +21,10 @@ enum Kind {
 	VENT,
 	CURRENT_DOWN,
 	CURRENT_UP,
+	WALL_ROCK,
+	WALL_MOSS,
+	WALL_SAND,
+	WALL_DEEP,
 }
 
 const ATLAS := {
@@ -36,7 +40,14 @@ const ATLAS := {
 	Kind.VENT: Vector2i(1, 2),
 	Kind.CURRENT_DOWN: Vector2i(2, 2),
 	Kind.CURRENT_UP: Vector2i(3, 2),
+	Kind.WALL_ROCK: Vector2i(0, 3),
+	Kind.WALL_MOSS: Vector2i(1, 3),
+	Kind.WALL_SAND: Vector2i(2, 3),
+	Kind.WALL_DEEP: Vector2i(3, 3),
 }
+
+## Decorative, non-interactive terrain that frames the swim path.
+const WALL_KINDS: Array[int] = [Kind.WALL_ROCK, Kind.WALL_MOSS, Kind.WALL_SAND, Kind.WALL_DEEP]
 
 
 static func load_tileset() -> TileSet:

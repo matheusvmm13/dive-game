@@ -21,6 +21,12 @@ const DIVER_FRAME_SIZE := Vector2(80, 80)
 ## because the body is stretched out horizontally).
 ## Only this many tile rows are visible at once; the column scrolls to follow the
 ## diver, which keeps tiles big instead of shrinking the whole trench to fit.
+## Decorative terrain columns drawn each side of the swim column (clipped by the shaft).
+const TERRAIN_COLS := 6
+## How much of the floor row shows once the diver reaches the bottom of a long trench.
+const FLOOR_PEEK_ROWS := 0.6
+## Share of the tile width a tap on the swim column accepts; terrain never takes taps.
+const HIT_WIDTH_SHARE := 1.5
 const SHAFT_RIM := Color("#8FE3F5")
 const VISIBLE_ROWS := 6
 const DIVER_ROWS_ABOVE := 2
@@ -31,6 +37,8 @@ const MAX_EDGE_SHARE_OF_WIDTH := 0.4
 
 @onready var _shaft_panel: PanelContainer = $ShaftPanel
 @onready var _tile_host: Control = $ShaftPanel/InnerMargin/TileHost
+@onready var _terrain_map: TileMapLayer = $ShaftPanel/InnerMargin/TileHost/TerrainMap
+@onready var _terrain_rim: TerrainRim = $ShaftPanel/InnerMargin/TileHost/TerrainRim
 @onready var _tile_map: TileMapLayer = $ShaftPanel/InnerMargin/TileHost/TileMap
 @onready var _highlight_layer: Control = $ShaftPanel/InnerMargin/TileHost/HighlightLayer
 @onready var _label_layer: Control = $ShaftPanel/InnerMargin/TileHost/LabelLayer
@@ -147,6 +155,10 @@ func tile_layer() -> TileMapLayer:
 	return _tile_map
 
 
+func terrain_layer() -> TileMapLayer:
+	return _terrain_map
+
+
 ## TrenchTileset.Kind drawn on `row`, or -1 when the row is empty.
 func tile_kind_at(row: int) -> int:
 	var coords := _tile_map.get_cell_atlas_coords(Vector2i(0, row))
@@ -220,6 +232,7 @@ func _layout() -> void:
 		return
 	_edge = maxf(floorf(minf(host.y / float(VISIBLE_ROWS), host.x * MAX_EDGE_SHARE_OF_WIDTH)), 16.0)
 	_tile_map.scale = Vector2.ONE * (_edge / float(TrenchTileset.TILE_PX))
+	_terrain_map.scale = _tile_map.scale
 	_place_diver(_diver_row)
 	if _collapse_plan != null:
 		_update_collapse_overlay()
@@ -227,17 +240,24 @@ func _layout() -> void:
 
 ## Rows scrolled off the top, following the diver so it stays ~2 rows below the top.
 func _scroll_rows(diver_row: float) -> float:
-	var span := maxi(_layout_rows - VISIBLE_ROWS, 0)
-	return clampf(diver_row - float(DIVER_ROWS_ABOVE), 0.0, float(span))
+	var span := maxf(float(_layout_rows - VISIBLE_ROWS) + FLOOR_PEEK_ROWS, 0.0)
+	return clampf(diver_row - float(DIVER_ROWS_ABOVE), 0.0, span)
 
 
 func _position_rows(host: Vector2) -> void:
 	_tile_map.position = Vector2(floorf((host.x - _edge) * 0.5), -_scroll * _edge)
+	_terrain_map.position = _tile_map.position
+	_terrain_rim.terrain = _terrain_map
+	_terrain_rim.edge = _edge
+	_terrain_rim.skip_cols = TERRAIN_COLS
+	_terrain_rim.position = Vector2.ZERO
+	_terrain_rim.queue_redraw()
 	for row in _hit_buttons:
 		var rect := _cell_local_rect(row)
 		var btn: Button = _hit_buttons[row]
-		btn.position = Vector2(0.0, rect.position.y)
-		btn.size = Vector2(host.x, _edge)
+		var hit_w := _edge * HIT_WIDTH_SHARE
+		btn.position = Vector2(rect.get_center().x - hit_w * 0.5, rect.position.y)
+		btn.size = Vector2(hit_w, _edge)
 		if _highlights.has(row):
 			var hl: Panel = _highlights[row]
 			hl.position = rect.position
@@ -300,6 +320,7 @@ func _rebuild_rows() -> void:
 	_layout_rows = TrenchLayout.total_rows(dive)
 	if _collapse_plan != null:
 		_layout_rows = maxi(_layout_rows, _collapse_plan.entries.size() + 1)
+	_build_terrain()
 	var dest_by_row := {}
 	for d in _destinations:
 		dest_by_row[d.row] = d
@@ -372,6 +393,38 @@ func _badge_text(cell: TrenchLayout.Cell) -> String:
 	if cell == null or cell.points < 0:
 		return ""
 	return str(cell.points)
+
+
+# --- decorative terrain ------------------------------------------------------------
+
+## Rough rock / sand walls hugging the swim column, so the path reads as carved
+## through the trench. The inner edge wobbles by row (stable hash, so it does not
+## shimmer while scrolling) and the floor row closes the shaft under the last tile.
+func _build_terrain() -> void:
+	_terrain_map.clear()
+	for row in range(0, _layout_rows):
+		for side in [-1, 1]:
+			var inner := _wall_inner_edge(row, side)
+			for step in range(inner, TERRAIN_COLS + 1):
+				var kind := _wall_kind(row, side, step, step == inner)
+				_terrain_map.set_cell(Vector2i(side * step, row), TrenchTileset.SOURCE_ID, TrenchTileset.atlas_coords(kind))
+	for col in range(-TERRAIN_COLS, TERRAIN_COLS + 1):
+		var kind := _wall_kind(_layout_rows, 1, absi(col), true)
+		_terrain_map.set_cell(Vector2i(col, _layout_rows), TrenchTileset.SOURCE_ID, TrenchTileset.atlas_coords(kind))
+
+
+## First terrain column from the path: 1 hugs the swim tile, 2 leaves a water gap.
+func _wall_inner_edge(row: int, side: int) -> int:
+	return 2 if UiKit.noise(row * 13 + side * 7 + 3) < 0.38 else 1
+
+
+func _wall_kind(row: int, side: int, step: int, on_edge: bool) -> int:
+	var n := UiKit.noise(row * 31 + step * 17 + side * 5 + 11)
+	if step >= 3:
+		return TrenchTileset.Kind.WALL_DEEP if n < 0.7 else TrenchTileset.Kind.WALL_ROCK
+	if on_edge:
+		return TrenchTileset.Kind.WALL_SAND if n < 0.12 else TrenchTileset.Kind.WALL_ROCK
+	return TrenchTileset.Kind.WALL_MOSS if n < 0.16 else TrenchTileset.Kind.WALL_ROCK
 
 
 # --- collapse animation ------------------------------------------------------------

@@ -14,7 +14,7 @@ import numpy as np
 
 TILE = 64
 COLS = 4
-ROWS = 3
+ROWS = 4
 INSET = 2.0
 RADIUS = 12.0
 
@@ -228,6 +228,37 @@ def tile_current(down, seed):
     return img
 
 
+def tile_wall(base, facet, speck, seed, mortar=False):
+    """Edge-to-edge terrain fill (no outline, no rounding) so neighbours merge into a mass."""
+    img = new_canvas(base, seed, grain=12.0, blotch=18.0)
+    rng = np.random.RandomState(seed + 90)
+    for _ in range(4):
+        x, y = rng.randint(6, 58), rng.randint(6, 58)
+        fill_all(img, disc(x, y, rng.randint(5, 9)), rgb(facet), 0.55)
+    for _ in range(12):
+        x, y = rng.randint(4, 60), rng.randint(4, 60)
+        fill_all(img, disc(x, y, 1.3), rgb(speck), 0.8)
+    if mortar:
+        joint = rgb("#0E1428")
+        fill_all(img, line(0, 31, 64, 31, 2.2), joint, 0.75)
+        fill_all(img, line(20, 0, 20, 31, 2.2), joint, 0.75)
+        fill_all(img, line(44, 31, 44, 64, 2.2), joint, 0.75)
+    return img
+
+
+def fill_all(img, mask, colour, strength=1.0):
+    m = mask[:, :, None]
+    c = np.asarray(colour, dtype=np.float64)
+    img[:] = np.where(m, img * (1.0 - strength) + c * strength, img)
+
+
+def finish_flat(img):
+    out = np.zeros((TILE, TILE, 4), dtype=np.uint8)
+    out[:, :, :3] = np.clip(img, 0, 255).astype(np.uint8)
+    out[:, :, 3] = 255
+    return out
+
+
 # (column, row) -> painter. Keep in sync with src/ui/presenters/TrenchTileset.gd.
 LAYOUT = {
     (0, 0): lambda: tile_sand(),
@@ -242,6 +273,10 @@ LAYOUT = {
     (1, 2): lambda: tile_vent(),
     (2, 2): lambda: tile_current(True, 11),
     (3, 2): lambda: tile_current(False, 12),
+    (0, 3): lambda: tile_wall("#2B3A5E", "#3A4D7A", "#5873A8", 21),
+    (1, 3): lambda: tile_wall("#25454F", "#32616B", "#5FB0A8", 22),
+    (2, 3): lambda: tile_wall("#5C4B35", "#76603F", "#A88A55", 23),
+    (3, 3): lambda: tile_wall("#1D2744", "#2A3860", "#425690", 24, mortar=True),
 }
 
 
@@ -264,7 +299,8 @@ def write_png(path, rgba):
 def main():
     atlas = np.zeros((TILE * ROWS, TILE * COLS, 4), dtype=np.uint8)
     for (col, row), painter in LAYOUT.items():
-        atlas[row * TILE:(row + 1) * TILE, col * TILE:(col + 1) * TILE] = finish(painter())
+        art = painter()
+        atlas[row * TILE:(row + 1) * TILE, col * TILE:(col + 1) * TILE] = finish_flat(art) if row == 3 else finish(art)
     out = os.path.join(os.path.dirname(__file__), "..", "assets", "tiles", "trench_tiles.png")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     write_png(out, atlas)

@@ -114,3 +114,35 @@ func test_tile_cells_stay_inside_the_column_at_other_resolutions():
 			assert_true(shaft.grow(1.0).encloses(column.get_row_global_rect(row)), "row %d inside column at %s" % [row, target])
 		root.queue_free()
 		await wait_process_frames(1)
+
+
+func test_terrain_frames_the_path_without_covering_it():
+	var root := await _spawn()
+	var column := root.play_column
+	var terrain := column.terrain_layer()
+	assert_eq(terrain.tile_set.resource_path, TrenchTileset.TILESET_PATH, "terrain shares the TileSet")
+	var rows := TutorialLevel.LAYOUT.size() + 1
+	for row in range(0, rows):
+		assert_eq(terrain.get_cell_source_id(Vector2i(0, row)), -1, "swim column stays clear at row %d" % row)
+		var left := terrain.get_cell_source_id(Vector2i(-1, row)) != -1 or terrain.get_cell_source_id(Vector2i(-2, row)) != -1
+		var right := terrain.get_cell_source_id(Vector2i(1, row)) != -1 or terrain.get_cell_source_id(Vector2i(2, row)) != -1
+		assert_true(left and right, "terrain on both sides of row %d" % row)
+	for col in range(-2, 3):
+		assert_ne(terrain.get_cell_source_id(Vector2i(col, rows)), -1, "floor under the last tile at col %d" % col)
+	for cell in terrain.get_used_cells():
+		var kind := -1
+		var coords := terrain.get_cell_atlas_coords(cell)
+		for k in TrenchTileset.ATLAS:
+			if TrenchTileset.ATLAS[k] == coords:
+				kind = k
+		assert_true(TrenchTileset.WALL_KINDS.has(kind), "terrain only uses wall kinds")
+
+
+func test_terrain_is_not_a_tap_target():
+	var root := await _spawn()
+	var column := root.play_column
+	var rect := column.get_row_global_rect(3)
+	for btn in column.get_node("ShaftPanel/InnerMargin/TileHost/HitLayer").get_children():
+		var b := btn as Button
+		assert_lte(b.size.x, column.get_cell_edge() * PlayColumn.HIT_WIDTH_SHARE + 0.5, "hit area stays near the path")
+	assert_gt(rect.size.x, 0.0)
