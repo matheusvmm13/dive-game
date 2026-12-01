@@ -2,14 +2,11 @@ class_name PackPalette
 extends RefCounted
 
 ## The one palette of the game, read once from the pixels of the Ansimuz packs (see the
-## README credits): deep blues from the Super Grotto Escape tileset, sand and crate wood
-## from its props, kelp and rock from Underwater Diving's tileset, coral and the diver's
+## README credits): deep blues from the Super Grotto Escape tileset along with sand and its wood-brown shade,
+## and kelp and rock from Underwater Diving's tileset, coral and the diver's
 ## ember orange from its sprites, gold and danger red from its blasts. UI chrome, tiles
 ## and painters take their colours from here so the screen reads as one pack.
-## `SOURCES` names the PNG each key was read from; a test checks the pixel is there.
-
-const DIVING := "underwater-diving-files/PNG/"
-const GROTTO := "sprites/Super Grotto Escape Files/Assets/"
+## `SOURCES` names the PackArt sheet each key was read from; a test checks the pixel is there.
 
 ## The darkest pack blue: the full-window backdrop.
 const ABYSS := Color("#002a3e")
@@ -44,32 +41,29 @@ const COLOURS := {
 	"CORAL_DARK": CORAL_DARK, "EMBER": EMBER, "GOLD": GOLD, "DANGER": DANGER, "VIOLET": VIOLET, "WHITE": WHITE,
 }
 
-## key -> PNG under `assets/` that holds the exact pixel.
+## key -> PackArt sheet name holding the exact pixel (paths stay in PackArt).
 const SOURCES := {
-	"ABYSS": GROTTO + "Environment/Layers/tileset.png",
-	"DEEP": GROTTO + "Environment/Layers/tileset.png",
-	"WATER": GROTTO + "Environment/Layers/tileset.png",
-	"SURFACE": GROTTO + "Environment/Layers/tileset.png",
-	"SHINE": GROTTO + "Environment/Layers/tileset.png",
-	"ACCENT": GROTTO + "Fx/Spritesheets/pick-feedback.png",
-	"FOAM": GROTTO + "Fx/Spritesheets/pick-feedback.png",
-	"TWILIGHT": GROTTO + "Environment/Layers/tileset.png",
-	"VOID": GROTTO + "Environment/Layers/back.png",
-	"ROCK": DIVING + "environment/tiles.png",
-	"ROCK_DARK": DIVING + "environment/tiles.png",
-	"KELP": DIVING + "environment/tiles.png",
-	"KELP_LIGHT": DIVING + "environment/tiles.png",
-	"SAND": GROTTO + "Props/Sprites/crate.png",
-	"SAND_LIGHT": GROTTO + "Props/Sprites/crate.png",
-	"SAND_DARK": GROTTO + "Props/Sprites/crate.png",
-	"CORAL": DIVING + "enemies/fish.png",
-	"CORAL_DARK": DIVING + "enemies/fish.png",
-	"EMBER": DIVING + "player/player-swiming.png",
-	"GOLD": DIVING + "FX/explosion-small.png",
-	"DANGER": DIVING + "FX/explosion-small.png",
-	"VIOLET": DIVING + "player/player-swiming.png",
-	"WHITE": GROTTO + "Fx/Spritesheets/pick-feedback.png",
+	"ABYSS": "grotto_tiles", "DEEP": "grotto_tiles", "WATER": "grotto_tiles", "SURFACE": "grotto_tiles",
+	"SHINE": "grotto_tiles", "TWILIGHT": "grotto_tiles", "SAND": "grotto_tiles", "SAND_LIGHT": "grotto_tiles",
+	"SAND_DARK": "grotto_tiles",
+	"ACCENT": "pick_feedback", "FOAM": "pick_feedback", "WHITE": "pick_feedback",
+	"VOID": "grotto_back",
+	"ROCK": "tiles", "ROCK_DARK": "tiles", "KELP": "tiles", "KELP_LIGHT": "tiles",
+	"CORAL": "fish", "CORAL_DARK": "fish",
+	"EMBER": "player_swim", "VIOLET": "player_swim",
+	"GOLD": "explosion_small", "DANGER": "explosion_small",
 }
+
+## One pack accent per belt card; its header band is this darkened by `BAND_DARKEN`, so
+## white text on the band clears WCAG AA.
+const CARD_ACCENTS := {
+	ConveyorState.ID_TOW: EMBER,
+	ConveyorState.ID_REBREATHER: ACCENT,
+	ConveyorState.ID_SALVAGE: KELP_LIGHT,
+	ConveyorState.ID_SONAR: VIOLET,
+	ConveyorState.ID_PROPELLERS: GOLD,
+}
+const BAND_DARKEN := 0.55
 
 ## Water from the sunlit surface to the abyss.
 const DEPTH_RAMP: Array[Color] = [SURFACE, WATER, DEEP, ABYSS]

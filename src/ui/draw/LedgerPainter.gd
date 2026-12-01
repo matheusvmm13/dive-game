@@ -46,7 +46,74 @@ static func paint_bells(ci: CanvasItem, model: LedgerModel, right_x: float, cent
 		_bell(ci, Vector2(xs[i], centre_y), model.pips[i], time)
 
 
+## The tall ledger column on the right rail: gold from the foot up, the hatched ghost above
+## it, pace ticks, a "?" over the uncertain stretch, an amber pulse over the empty stretch on
+## the last dive and a gold flash on the Confirm slam. The figures are drawn by the rail.
+static func paint_column(ci: CanvasItem, rect: Rect2, model: LedgerModel, time: float) -> void:
+	var inner := ChromeKit.tube(ci, rect)
+	var gold_y := y_for(inner, model.gold_points(), model.quota)
+	var certain_y := minf(y_for(inner, model.banked + model.ghost_min, model.quota), gold_y)
+	var possible_y := minf(y_for(inner, model.banked + model.ghost_max, model.quota), certain_y)
+	var ghost := PackPalette.GOLD
+	if certain_y < gold_y:
+		ci.draw_rect(Rect2(inner.position.x, certain_y, inner.size.x, gold_y - certain_y), Color(ghost, 0.2))
+		for line in column_hatch_lines(inner, certain_y, gold_y, HATCH_SPACING):
+			ci.draw_line(line[0], line[1], Color(ghost, 0.85), 1.0)
+	if possible_y < certain_y and model.ghost_is_range:
+		ci.draw_rect(Rect2(inner.position.x, possible_y, inner.size.x, certain_y - possible_y), Color(ghost, 0.08))
+		for line in column_hatch_lines(inner, possible_y, certain_y, HATCH_SPACING * 2.0):
+			ci.draw_line(line[0], line[1], Color(ghost, 0.45), 1.0)
+		var mark_y := (possible_y + certain_y) / 2.0 if certain_y - possible_y >= 12.0 else possible_y - 2.0
+		UiKit.number_outlined(ci, Vector2(inner.get_center().x - UiKit.number_width("?", 10) / 2.0, mark_y + 4.0), "?", 10, PackPalette.WHITE, PackPalette.ABYSS)
+	if gold_y < inner.end.y:
+		var gold := Rect2(inner.position.x, gold_y, inner.size.x, inner.end.y - gold_y)
+		ci.draw_rect(gold, ghost)
+		ci.draw_rect(Rect2(gold.position, Vector2(gold.size.x, 1)), PackPalette.WHITE)
+	if model.last_dive_warning:
+		var pulse := 0.5 + 0.5 * sin(time * 6.0)
+		ci.draw_rect(Rect2(inner.position.x, inner.position.y, inner.size.x, certain_y - inner.position.y), Color(PackPalette.DANGER, 0.2 + 0.35 * pulse))
+	for y in tick_ys(inner, model.pace_ticks, model.quota):
+		ci.draw_rect(Rect2(rect.position.x - 1.0, y - 0.5, rect.size.x + 2.0, 1), PackPalette.FOAM)
+	if model.snap_flash > 0.0:
+		ci.draw_rect(inner, Color(1, 1, 1, model.snap_flash))
+	if model.stamp_alpha() > 0.0:
+		var alpha := model.stamp_alpha()
+		ci.draw_rect(rect.grow(2), Color(PackPalette.FOAM, alpha), false, 1.0)
+
+
 # --- geometry (pure, tested) -----------------------------------------------------------------
+
+## Where `points` of `quota` reach up a vertical tube: the foot at zero, the head when full.
+static func y_for(inner: Rect2, points: float, quota: int) -> float:
+	if quota <= 0:
+		return inner.position.y
+	return inner.end.y - inner.size.y * clampf(points / quota, 0.0, 1.0)
+
+
+static func tick_ys(inner: Rect2, ticks: Array[int], quota: int) -> Array[float]:
+	var ys: Array[float] = []
+	for tick in ticks:
+		ys.append(y_for(inner, tick, quota))
+	return ys
+
+
+## 45-degree stripes (as pairs of points) filling a vertical tube between `top` and
+## `bottom` and never leaving it.
+static func column_hatch_lines(inner: Rect2, top: float, bottom: float, spacing: float) -> Array:
+	var lines: Array = []
+	if bottom <= top:
+		return lines
+	var width := inner.size.x
+	var start := top - width
+	while start < bottom:
+		var from_t := maxf(0.0, top - start)
+		var to_t := minf(width, bottom - start)
+		if to_t > from_t:
+			lines.append([
+				Vector2(inner.position.x + from_t, start + from_t),
+				Vector2(inner.position.x + to_t, start + to_t)])
+		start += spacing
+	return lines
 
 static func x_for(inner: Rect2, points: float, quota: int) -> float:
 	if quota <= 0:

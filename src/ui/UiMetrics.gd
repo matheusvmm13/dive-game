@@ -6,20 +6,35 @@ extends RefCounted
 
 const SIZE := Vector2i(270, 480)
 
-const HUD := Rect2(0, 0, 270, 48)
-const TRENCH := Rect2(0, 48, 270, 260)
-const TRAY := Rect2(0, 308, 270, 52)
+## The play well (the trench, between the side rails), the two side rails that carry the
+## meters (left: oxygen, dive, backpack; right: the Brass Ledger), the gadget tray and the
+## conveyor (the bottom quarter). There is no top HUD strip.
+const STAGE := Rect2(0, 0, 270, 320)
+const LEFT_RAIL := Rect2(0, 0, 28, 320)
+const RIGHT_RAIL := Rect2(242, 0, 28, 320)
+const TRENCH := Rect2(28, 0, 214, 320)
+const TRAY := Rect2(0, 320, 270, 40)
 const CONVEYOR := Rect2(0, 360, 270, 120)
 
+## The smallest an interactive control may be in canvas pixels: 44 px at the 2x
+## reference density of a phone (540x960 for the 270x480 canvas).
+const MIN_TAP := 22.0
+
 const ROW_HEIGHT := 16
-const VISIBLE_ROWS := 16
-const COLUMN_X := 142.0
-const TILE_SIZE := Vector2(196, 14)
-const LANE_SIZE := Vector2(96, 14)
-const LANE_GAP := 4.0
-const DIVER_X := 24.0
+## Rows that fit; the 16 px under them holds the preview strip.
+const VISIBLE_ROWS := 19
+const COLUMN_X := 150.0
+const TILE_SIZE := Vector2(176, 16)
+const LANE_SIZE := Vector2(80, 16)
+const LANE_GAP := 16.0
+const DIVER_X := 44.0
+## Where the air floaters (Rebreather's gross gain and the turn drain) rise from: in the
+## water just right of the oxygen bar.
+const AIR_FLOATER := Vector2(32, 46)
 
 const SLOT_WIDTH := 54.0
+## How far the selected card lifts off its bay.
+const CARD_LIFT := 5.0
 
 const BTN_GADGET := 0
 const BTN_BATTERY := 1
@@ -37,7 +52,7 @@ static func slot_rect(slot: int) -> Rect2:
 ## Slots 3-5 can flush, so each has a tab over its card. Slots 1-2 have none; that
 ## stretch of the rail holds CONFIRM and cancel.
 static func flush_tab_rect(slot: int = ConveyorState.BATTERY_FLUSH_SLOT) -> Rect2:
-	return Rect2((slot - 1) * SLOT_WIDTH + 5, CONVEYOR.position.y + 3, 44, 16)
+	return Rect2((slot - 1) * SLOT_WIDTH + 5, CONVEYOR.position.y + 1, 44, MIN_TAP)
 
 
 ## The flush slot (3-5) whose tab is under `pos`, or 0.
@@ -60,7 +75,7 @@ static func flush_tab_hit(pos: Vector2) -> bool:
 
 
 static func tile_rect(row: float, first_row: int, column: int = TrenchLayout.CENTRE) -> Rect2:
-	var top := TRENCH.position.y + (row - first_row) * ROW_HEIGHT + 1
+	var top := TRENCH.position.y + (row - first_row) * ROW_HEIGHT
 	match column:
 		TrenchLayout.LEFT:
 			return Rect2(COLUMN_X - LANE_GAP / 2.0 - LANE_SIZE.x, top, LANE_SIZE.x, LANE_SIZE.y)
@@ -90,15 +105,15 @@ static func row_at(pos: Vector2, first_row: int) -> int:
 
 
 static func gadget_rect(index: int) -> Rect2:
-	return Rect2(6 + index * 34, TRAY.position.y + 13, 30, 35)
+	return Rect2(6 + index * 34, TRAY.position.y + 4, 30, 32)
 
 
 static func battery_button_rect(spend: int) -> Rect2:
-	return Rect2(114 + (spend - 1) * 50, TRAY.position.y + 6, 46, 18)
+	return Rect2(110 + (spend - 1) * 38, TRAY.position.y + 9, 36, MIN_TAP)
 
 
 static func mode_button_rect() -> Rect2:
-	return Rect2(114, TRAY.position.y + 28, 150, 18)
+	return Rect2(224, TRAY.position.y + 9, 40, MIN_TAP)
 
 
 ## (kind, index) of the tray button under a tap, or (-1, -1).
@@ -117,12 +132,12 @@ static func tray_hit(pos: Vector2) -> Vector2i:
 ## CONFIRM and cancel sit on the conveyor's rail over Slots 1-2, in the thumb zone, so
 ## they never cover the bottom rows of the trench (the richest relics live there).
 static func confirm_rect() -> Rect2:
-	return Rect2(6, CONVEYOR.position.y + 3, 66, 16)
+	return Rect2(6, CONVEYOR.position.y + 1, 66, MIN_TAP)
 
 
 ## Drops the selection and any previewed tile.
 static func cancel_rect() -> Rect2:
-	return Rect2(confirm_rect().end.x + 4, confirm_rect().position.y, 30, 16)
+	return Rect2(confirm_rect().end.x + 4, confirm_rect().position.y, 30, MIN_TAP)
 
 
 static func cancel_hit(pos: Vector2) -> bool:
@@ -133,10 +148,10 @@ static func confirm_hit(pos: Vector2) -> bool:
 	return confirm_rect().has_point(pos)
 
 
-## Backpack slot bubbles along the bottom of the HUD (tap one to name its treasure
-## for a gadget or a Salvage drop).
+## Backpack slots stacked at the foot of the left rail (tap one to name its treasure for
+## a gadget or a Salvage drop).
 static func loot_rect(index: int) -> Rect2:
-	return Rect2(8 + index * 18, 36, 16, 11)
+	return Rect2(2, 238 + index * 28, 24, 26)
 
 
 static func loot_at(pos: Vector2) -> int:
@@ -150,8 +165,8 @@ static func loot_at(pos: Vector2) -> int:
 
 ## The coaching prompt floats in the empty water under a short trench, above the
 ## CONFIRM banner. Tapping it dismisses it; SKIP ends the tutorial.
-const PROMPT := Rect2(10, 210, 250, 50)
-const PROMPT_SKIP := Rect2(214, 244, 42, 13)
+const PROMPT := Rect2(32, 190, 206, 70)
+const PROMPT_SKIP := Rect2(190, 235, 44, MIN_TAP)
 
 
 static func prompt_hit(pos: Vector2) -> bool:
@@ -163,29 +178,52 @@ static func prompt_skip_hit(pos: Vector2) -> bool:
 
 
 ## Contextual hazard tooltip: in the water under a short trench, above CONFIRM.
-const TOOLTIP := Rect2(10, 224, 250, 36)
+const TOOLTIP := Rect2(32, 214, 206, 44)
 
 ## The three gadget slots as one spotlight.
 static func gadget_tray_rect() -> Rect2:
 	return gadget_rect(0).merge(gadget_rect(MAX_GADGET_BUTTONS - 1)).grow(3)
 
 
-## The oxygen gauge in the HUD.
+## The tall oxygen bar in the left rail.
 static func o2_bar_rect() -> Rect2:
-	return Rect2(6, 17, 258, 14)
+	return Rect2(6, 20, 16, 186)
+
+
+## "1/3": which dive of the level this is, at the head of the left rail.
+static func dive_rect() -> Rect2:
+	return Rect2(1, 3, 26, 13)
+
+
+## The oxygen figure and, under it, the next turn's drain.
+static func o2_figure_rect() -> Rect2:
+	return Rect2(0, 208, 28, 12)
+
+
+static func drain_rect() -> Rect2:
+	return Rect2(0, 221, 28, 12)
+
+
+## The Brass Ledger in the right rail: the figures over a tall tube.
+static func ledger_figure_rect() -> Rect2:
+	return Rect2(243, 3, 26, 22)
+
+
+static func ledger_column_rect() -> Rect2:
+	return Rect2(248, 28, 16, 288)
 
 
 ## A conveyor card plus the lift it gets when selected, with a little margin.
 static func spotlight_slot_rect(slot: int) -> Rect2:
 	var rect := slot_rect(slot).grow(3)
-	rect.position.y -= 8
-	rect.size.y += 8
+	rect.position.y -= CARD_LIFT
+	rect.size.y += CARD_LIFT
 	return rect
 
 
 static func submarine_rect(first_row: int) -> Rect2:
 	var centre := tile_rect(0, first_row).get_center()
-	return Rect2(centre - Vector2(34, 12), Vector2(68, 24))
+	return Rect2(centre - Vector2(34, 8), Vector2(68, 22))
 
 
 # --- intermission, result, workbench and gadget-offer screens -----------------------

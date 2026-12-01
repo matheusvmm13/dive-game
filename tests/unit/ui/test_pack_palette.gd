@@ -17,7 +17,8 @@ func test_every_key_is_listed_with_the_pack_image_it_came_from():
 func test_each_hex_really_occurs_in_its_source_png():
 	for key in PackPalette.keys():
 		var source: String = PackPalette.SOURCES[key]
-		var image := Image.load_from_file(ProjectSettings.globalize_path("res://assets/" + source))
+		assert_true(PackArt.SHEETS.has(source), "%s names a PackArt sheet" % key)
+		var image := Image.load_from_file(ProjectSettings.globalize_path(PackArt.root + PackArt.SHEETS[source][0]))
 		assert_not_null(image, "%s opens" % source)
 		if image == null:
 			continue
@@ -55,3 +56,9 @@ func test_light_text_on_every_chrome_fill_clears_wcag_aa():
 
 func test_the_danger_and_accent_are_far_apart_in_hue():
 	assert_gt(absf(PackPalette.DANGER.h - PackPalette.ACCENT.h), 0.3)
+
+
+func test_card_accents_cover_every_belt_card_and_white_text_reads_on_their_bands():
+	for id in [ConveyorState.ID_TOW, ConveyorState.ID_REBREATHER, ConveyorState.ID_SALVAGE, ConveyorState.ID_SONAR, ConveyorState.ID_PROPELLERS]:
+		assert_true(PackPalette.CARD_ACCENTS.has(id), id)
+		assert_gte(UiKit.contrast(PackPalette.WHITE, ConveyorPainter.band_colour(id)), 4.5, "%s header band" % id)

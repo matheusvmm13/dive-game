@@ -8,7 +8,7 @@ extends RefCounted
 static func paint(ci: CanvasItem, session: GameSession, hud: HudModel, first_row: int, diver_row: float, destinations: Array[TurnPlanner.Destination], time: float, collapse: Array[CollapseAnimation.Frame] = [], pose: String = DiverPose.SWIM) -> void:
 	var background := DepthPalette.background(roundi(diver_row))
 	var floor_y := UiMetrics.TRENCH.position.y + (TrenchLayout.total_rows(session.resolver()) - first_row) * UiMetrics.ROW_HEIGHT
-	AtmospherePainter.paint(ci, UiMetrics.TRENCH, background, diver_row, time, floor_y)
+	AtmospherePainter.paint(ci, UiMetrics.STAGE, background, diver_row, time, floor_y)
 	if first_row == 0:
 		_submarine(ci, first_row, hud, time)
 	if collapse.is_empty():
@@ -20,7 +20,7 @@ static func paint(ci: CanvasItem, session: GameSession, hud: HudModel, first_row
 					ci.draw_rect(rect.grow(1), Color(background, 0.5))
 	else:
 		_collapsing(ci, collapse, first_row, background, time)
-	AtmospherePainter.spotlight(ci, UiMetrics.TRENCH, _diver_centre(first_row, diver_row), diver_row)
+	AtmospherePainter.spotlight(ci, UiMetrics.STAGE, _diver_centre(first_row, diver_row), diver_row)
 	_highlights(ci, session.planner, destinations, first_row, time)
 	_diver(ci, hud, first_row, diver_row, time, pose)
 

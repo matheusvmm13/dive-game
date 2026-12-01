@@ -28,6 +28,8 @@ var _snap_serial: int = 0
 var _hurt_left: float = 0.0
 ## One-shot pack FX (bubbles, puffs): name, centre, age, tint.
 var _fx: Array[Dictionary] = []
+## Keycap hints show for a mouse and keyboard only, never for touch.
+var pointer := PointerHints.new(DisplayServer.is_touchscreen_available())
 
 
 func setup(game: GameSession) -> void:
@@ -56,6 +58,10 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 
+func _input(event: InputEvent) -> void:
+	pointer.observe(event)
+
+
 func _gui_input(event: InputEvent) -> void:
 	if session == null:
 		return
@@ -71,14 +77,14 @@ func _draw() -> void:
 	var hud := HudModel.from(session)
 	var preview := _representative_preview()
 	var bar := O2BarModel.from(hud.o2, hud.max_o2, preview) if preview != null else O2BarModel.from(hud.o2, hud.max_o2, TurnReport.illegal("", null))
-	HudPainter.paint(self, hud, bar, _time, LedgerModel.for_dive(session).with_snap(session.ledger_snap.frame(_snap_age)))
 	TrenchPainter.paint(self, session, hud, _first_row(), diver_row, _destinations, _time, _collapse_frames(), DiverPose.pick(diver_row, _hurt_left))
 	_draw_bubbles()
 	_draw_fx()
+	SideChromePainter.paint(self, hud, bar, _time, LedgerModel.for_dive(session).with_snap(session.ledger_snap.frame(_snap_age)))
 	PreviewPainter.paint_strip(self, session)
 	_draw_floaters()
 	TrayPainter.paint(self, session, hud, _time)
-	ConveyorPainter.paint(self, session, session.planner.display_slots(), _offsets, _time)
+	ConveyorPainter.paint(self, session, session.planner.display_slots(), _offsets, _time, pointer.keycaps_visible)
 	PreviewPainter.paint_buttons(self, session, _time)
 	_draw_alert_overlays(hud)
 	TooltipPainter.paint(self, HazardTooltips.for_session(session, _hover), _first_row(), _time)
@@ -277,7 +283,7 @@ func _update_bubbles(delta: float) -> void:
 
 
 func _float(floater: TurnFloaters.Floater, above: int = 0) -> void:
-	var at := Vector2(206, 42) if floater.anchor == TurnFloaters.AIR else Vector2(UiMetrics.DIVER_X + 8.0, _diver_y() - 12.0)
+	var at := UiMetrics.AIR_FLOATER if floater.anchor == TurnFloaters.AIR else Vector2(UiMetrics.DIVER_X + 8.0, _diver_y() - 12.0)
 	at.y += FLOATER_STACK_GAP * above
 	var tone: Color = PreviewPainter.TONES[floater.tone].lightened(0.3)
 	_floaters.append({"text": floater.text, "pos": at, "life": 1.1, "colour": tone})

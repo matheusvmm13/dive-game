@@ -5,7 +5,7 @@ const CANVAS := Rect2(0, 0, 270, 480)
 
 func test_the_regions_stack_to_fill_the_portrait_canvas():
 	assert_eq(UiMetrics.SIZE, Vector2i(270, 480))
-	assert_eq(UiMetrics.HUD.end.y, UiMetrics.TRENCH.position.y)
+	assert_eq(UiMetrics.TRENCH.position.y, 0.0, "no top HUD strip: the well starts at the top")
 	assert_eq(UiMetrics.TRENCH.end.y, UiMetrics.TRAY.position.y)
 	assert_eq(UiMetrics.TRAY.end.y, UiMetrics.CONVEYOR.position.y)
 	assert_eq(UiMetrics.CONVEYOR.end.y, 480.0)
@@ -13,6 +13,35 @@ func test_the_regions_stack_to_fill_the_portrait_canvas():
 
 func test_the_conveyor_sits_in_the_bottom_thumb_zone():
 	assert_gt(UiMetrics.CONVEYOR.position.y, 480.0 * 0.7)
+
+
+func test_the_conveyor_is_about_a_quarter_of_the_column():
+	assert_almost_eq(UiMetrics.CONVEYOR.size.y / 480.0, 0.25, 0.01)
+
+
+func test_the_rails_flank_the_well_and_stand_clear_of_the_tray():
+	assert_eq(UiMetrics.LEFT_RAIL.end.x, UiMetrics.TRENCH.position.x)
+	assert_eq(UiMetrics.RIGHT_RAIL.position.x, UiMetrics.TRENCH.end.x)
+	assert_eq(UiMetrics.RIGHT_RAIL.end.x, 270.0)
+	assert_eq(UiMetrics.LEFT_RAIL.size.y, UiMetrics.TRENCH.size.y)
+	assert_eq(UiMetrics.STAGE, UiMetrics.LEFT_RAIL.merge(UiMetrics.TRENCH).merge(UiMetrics.RIGHT_RAIL))
+
+
+func test_every_interactive_control_is_at_least_a_finger_wide_and_tall():
+	var rects := {"confirm": UiMetrics.confirm_rect(), "cancel": UiMetrics.cancel_rect(), "mode": UiMetrics.mode_button_rect(), "skip": UiMetrics.PROMPT_SKIP}
+	for slot in range(1, 6):
+		rects["slot %d" % slot] = UiMetrics.slot_rect(slot)
+	for slot in [3, 4, 5]:
+		rects["tab %d" % slot] = UiMetrics.flush_tab_rect(slot)
+	for i in 3:
+		rects["gadget %d" % i] = UiMetrics.gadget_rect(i)
+		rects["loot %d" % i] = UiMetrics.loot_rect(i)
+	for spend in [1, 2, 3]:
+		rects["battery %d" % spend] = UiMetrics.battery_button_rect(spend)
+	for name in rects:
+		var rect: Rect2 = rects[name]
+		assert_gte(rect.size.x, UiMetrics.MIN_TAP, "%s is wide enough" % name)
+		assert_gte(rect.size.y, UiMetrics.MIN_TAP, "%s is tall enough" % name)
 
 
 func test_five_slots_fit_across_the_conveyor_without_overlap():
@@ -47,10 +76,12 @@ func test_the_flush_tabs_do_not_overlap_each_other_and_slots_one_and_two_have_no
 func test_rows_map_to_one_column_of_tiles():
 	for row in [0, 3, 10]:
 		var rect := UiMetrics.tile_rect(row, 0)
-		assert_true(UiMetrics.TRENCH.encloses(rect) or row > 14, "row %d" % row)
+		assert_true(UiMetrics.TRENCH.encloses(rect), "row %d" % row)
 		assert_eq(UiMetrics.row_at(rect.get_center(), 0), row)
-	assert_eq(UiMetrics.row_at(Vector2(5, 300), 0), UiMetrics.row_at(Vector2(260, 300), 0), "any x hits the row")
-	assert_eq(UiMetrics.row_at(Vector2(100, 10), 0), -1, "the HUD is not the trench")
+	assert_eq(UiMetrics.row_at(Vector2(40, 100), 0), UiMetrics.row_at(Vector2(238, 100), 0), "any x in the well hits the row")
+	assert_eq(UiMetrics.row_at(Vector2(10, 100), 0), -1, "a rail is not the trench")
+	assert_eq(UiMetrics.row_at(Vector2(255, 100), 0), -1, "a rail is not the trench")
+	assert_eq(UiMetrics.row_at(Vector2(100, UiMetrics.TRENCH.end.y - 4.0), 0), -1, "the preview strip is not a row")
 
 
 func test_scrolled_rows_shift_the_tiles():
@@ -79,17 +110,31 @@ func test_confirm_sits_on_the_conveyor_rail_clear_of_the_trench_the_flush_tab_an
 	for slot in [3, 4, 5]:
 		assert_false(confirm.merge(UiMetrics.cancel_rect()).intersects(UiMetrics.flush_tab_rect(slot)), "slot %d" % slot)
 	var lifted := UiMetrics.slot_rect(3)
-	lifted.position.y -= 8
+	lifted.position.y -= UiMetrics.CARD_LIFT
 	assert_false(confirm.intersects(lifted))
 	assert_true(UiMetrics.confirm_hit(UiMetrics.confirm_rect().get_center()))
 
 
-func test_three_backpack_bubbles_live_in_the_hud():
+func test_three_backpack_slots_stack_at_the_foot_of_the_left_rail():
 	for i in 3:
-		assert_true(UiMetrics.HUD.encloses(UiMetrics.loot_rect(i)))
+		assert_true(UiMetrics.LEFT_RAIL.encloses(UiMetrics.loot_rect(i)))
 		assert_eq(UiMetrics.loot_at(UiMetrics.loot_rect(i).get_center()), i)
-	assert_false(UiMetrics.loot_rect(0).intersects(UiMetrics.loot_rect(1)))
+		if i < 2:
+			assert_false(UiMetrics.loot_rect(i).intersects(UiMetrics.loot_rect(i + 1)))
 	assert_eq(UiMetrics.loot_at(Vector2(200, 20)), -1)
+	assert_gt(UiMetrics.loot_rect(0).position.y, UiMetrics.drain_rect().end.y)
+
+
+func test_the_oxygen_bar_is_tall_and_the_ledger_column_fills_the_right_rail():
+	assert_gt(UiMetrics.o2_bar_rect().size.y, UiMetrics.o2_bar_rect().size.x * 8.0)
+	assert_true(UiMetrics.LEFT_RAIL.encloses(UiMetrics.o2_bar_rect()))
+	assert_true(UiMetrics.LEFT_RAIL.encloses(UiMetrics.dive_rect()))
+	assert_true(UiMetrics.LEFT_RAIL.encloses(UiMetrics.o2_figure_rect()))
+	assert_true(UiMetrics.LEFT_RAIL.encloses(UiMetrics.drain_rect()))
+	assert_true(UiMetrics.RIGHT_RAIL.encloses(UiMetrics.ledger_column_rect()))
+	assert_true(UiMetrics.RIGHT_RAIL.encloses(UiMetrics.ledger_figure_rect()))
+	assert_lt(UiMetrics.ledger_figure_rect().end.y, UiMetrics.ledger_column_rect().position.y)
+	assert_lt(UiMetrics.o2_bar_rect().end.y, UiMetrics.o2_figure_rect().position.y)
 
 
 func test_continue_fits_the_canvas_and_answers_a_tap():
@@ -123,7 +168,7 @@ func test_the_tutorial_prompt_sits_in_the_water_below_the_tutorial_trench():
 
 
 func test_spotlight_targets_are_inside_the_canvas():
-	assert_true(UiMetrics.HUD.encloses(UiMetrics.o2_bar_rect()))
+	assert_true(UiMetrics.LEFT_RAIL.encloses(UiMetrics.o2_bar_rect()))
 	for slot in range(1, 6):
 		assert_true(CANVAS.encloses(UiMetrics.spotlight_slot_rect(slot)))
 		assert_true(UiMetrics.spotlight_slot_rect(slot).encloses(UiMetrics.slot_rect(slot)))
@@ -150,8 +195,8 @@ func test_lane_tiles_sit_side_by_side_inside_the_trench_and_the_centre_tile_span
 
 
 func test_a_tap_picks_the_column_by_which_side_of_the_centre_it_lands():
-	assert_eq(UiMetrics.column_at(Vector2(60, 100)), TrenchLayout.LEFT)
-	assert_eq(UiMetrics.column_at(Vector2(220, 100)), TrenchLayout.RIGHT)
+	assert_eq(UiMetrics.column_at(Vector2(70, 100)), TrenchLayout.LEFT)
+	assert_eq(UiMetrics.column_at(Vector2(230, 100)), TrenchLayout.RIGHT)
 	assert_eq(UiMetrics.column_at(UiMetrics.tile_rect(3, 0, TrenchLayout.LEFT).get_center()), TrenchLayout.LEFT)
 	assert_eq(UiMetrics.column_at(UiMetrics.tile_rect(3, 0, TrenchLayout.RIGHT).get_center()), TrenchLayout.RIGHT)
 
@@ -185,7 +230,7 @@ func test_the_cancel_button_sits_beside_confirm_without_overlapping_it():
 	assert_false(cancel.intersects(UiMetrics.confirm_rect()))
 	assert_true(UiMetrics.cancel_hit(cancel.get_center()))
 	assert_false(UiMetrics.cancel_hit(UiMetrics.confirm_rect().get_center()))
-	assert_true(cancel.size.x >= 24.0 and cancel.size.y >= 16.0, "big enough for a thumb")
+	assert_true(cancel.size.x >= 24.0 and cancel.size.y >= UiMetrics.MIN_TAP, "big enough for a thumb")
 
 
 # --- salvage press and end-of-level buttons -------------------------------------------

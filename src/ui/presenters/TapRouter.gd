@@ -31,7 +31,7 @@ static func screen_tap(session: GameSession, pos: Vector2, first_row: int) -> Tu
 		if button.x >= 0 and coach.permits_tray():
 			tray_tap(session, button.x, button.y)
 		return null
-	if UiMetrics.HUD.has_point(pos):
+	if UiMetrics.LEFT_RAIL.has_point(pos):
 		var loot := UiMetrics.loot_at(pos)
 		if loot >= 0 and coach.permits_tray():
 			loot_tap(session, loot)

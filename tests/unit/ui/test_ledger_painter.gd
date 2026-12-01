@@ -63,22 +63,67 @@ func test_one_bell_per_dive_spaced_from_the_right_edge_inwards():
 	assert_eq(LedgerPainter.bell_positions(263.0, 0).size(), 0)
 
 
-func test_four_bells_fit_beside_the_tube_on_the_dive_hud():
-	var xs := LedgerPainter.bell_positions(263.0, 4)
-	assert_gt(xs[0] - LedgerPainter.BELL_HALF, HudPainter.TUBE.end.x)
-
-
 func test_the_gauge_text_colours_pass_wcag_on_the_glass():
 	for pair in [[UiKit.INK, UiKit.GLASS], [UiKit.GOOD, UiKit.GLASS], [UiKit.WARN, UiKit.GLASS], [UiKit.BAD, UiKit.GLASS], [UiKit.DIM, UiKit.GLASS]]:
 		assert_gte(UiKit.contrast(pair[0], pair[1]), 4.5)
 	assert_gte(UiKit.contrast(LedgerPainter.OUTLINE, UiKit.INK), 4.5, "the outline round the digits separates them from the gold behind")
 
 
-func test_the_dive_hud_layout_leaves_a_clear_row_for_the_tube():
-	assert_true(UiMetrics.HUD.encloses(HudPainter.TUBE))
-	assert_lt(HudPainter.TUBE.end.y, HudPainter.FRAME.position.y, "the tube sits above the oxygen gauge")
-	assert_true(UiMetrics.HUD.encloses(HudPainter.FRAME))
-	assert_gte(HudPainter.TUBE.size.y, 12.0)
+const COLUMN := Rect2(0, 0, 12, 200)
+
+
+func test_the_column_fills_from_the_bottom_up():
+	assert_eq(LedgerPainter.y_for(COLUMN, 0.0, 27), 200.0, "empty is the foot")
+	assert_eq(LedgerPainter.y_for(COLUMN, 27.0, 27), 0.0, "full is the head")
+	assert_almost_eq(LedgerPainter.y_for(COLUMN, 13.5, 27), 100.0, 0.001)
+	assert_eq(LedgerPainter.y_for(COLUMN, 99.0, 27), 0.0, "over quota stays in the tube")
+	assert_eq(LedgerPainter.y_for(COLUMN, 5.0, 0), 0.0)
+
+
+func test_pace_ticks_sit_on_the_column_at_each_dives_share():
+	var ys := LedgerPainter.tick_ys(COLUMN, [9, 18], 27)
+	assert_eq(ys.size(), 2)
+	assert_almost_eq(ys[0], LedgerPainter.y_for(COLUMN, 9.0, 27), 0.001)
+	assert_gt(ys[0], ys[1], "the second tick is higher")
+
+
+func test_the_column_hatching_stays_inside_the_glass_and_covers_its_span():
+	var lines := LedgerPainter.column_hatch_lines(COLUMN, 40.0, 120.0, 4.0)
+	assert_gt(lines.size(), 10)
+	for line in lines:
+		for point in line:
+			assert_between(point.x, COLUMN.position.x - 0.001, COLUMN.end.x + 0.001)
+			assert_between(point.y, 40.0 - 0.001, 120.0 + 0.001)
+	assert_eq(LedgerPainter.column_hatch_lines(COLUMN, 120.0, 120.0, 4.0).size(), 0)
+	assert_eq(LedgerPainter.column_hatch_lines(COLUMN, 120.0, 40.0, 4.0).size(), 0, "an inverted span is empty")
+
+
+func test_the_column_painter_draws_every_state_without_errors():
+	var holder := Control.new()
+	add_child_autofree(holder)
+	var gold := LedgerModel.new()
+	gold.banked = 12
+	gold.quota = 27
+	gold.pace_ticks = [9, 18]
+	var ghost := LedgerModel.new()
+	ghost.banked = 6
+	ghost.quota = 27
+	ghost.ghost_known = 4
+	ghost.ghost_min = 6
+	ghost.ghost_max = 12
+	ghost.unknown_count = 1
+	ghost.pace_ticks = [9, 18]
+	ghost.last_dive_warning = true
+	var met := LedgerModel.new()
+	met.banked = 30
+	met.quota = 27
+	met.quota_met_stamp = true
+	holder.draw.connect(func() -> void:
+		for model in [gold, ghost, met]:
+			LedgerPainter.paint_column(holder, UiMetrics.ledger_column_rect(), model, 1.0))
+	holder.queue_redraw()
+	await wait_process_frames(2)
+	assert_true(true)
 
 
 func test_hatching_runs_right_up_to_the_end_of_its_span():
