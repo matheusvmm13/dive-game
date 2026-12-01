@@ -134,3 +134,15 @@ func test_a_skipped_tutorial_silences_the_tooltips():
 	assert_not_null(_tooltip(s))
 	s.tutorial.skip()
 	assert_null(_tooltip(s))
+
+
+func test_for_destinations_reuses_cached_destinations_without_recomputing():
+	var s := _hazards()
+	s.resolver().conveyor.slots = [REB, SALV, SONAR, TOW, PROPS] as Array[String]
+	s.planner.tap_card(5)
+	var cached := s.planner.destinations()
+	var tip := HazardTooltips.for_destinations(s, cached, null)
+	assert_not_null(tip)
+	assert_eq(tip.kind, HazardTooltips.Kind.CORAL)
+	assert_eq(tip.row, 3)
+	assert_null(HazardTooltips.for_destinations(s, [] as Array[TurnPlanner.Destination], null))

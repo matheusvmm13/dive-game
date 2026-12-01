@@ -54,7 +54,7 @@ godot --path . res://src/ui/Main.tscn -- --demo --seed=7 # a scripted player pla
 godot --path . res://src/ui/Main.tscn -- --tutorial     # the first-level tutorial (shown automatically on first launch)
 ```
 
-Controls (mouse or touch, portrait 9:16): tap a card to select it. For Propellers / Tow Cable the highlighted tiles are your reach: tap one to **preview** it (the strip under the trench shows what it would cost), tap it again or press CONFIRM to go. Other cards preview their own effect; tap the card again or CONFIRM. The red X cancels. the tabs over Slots 3-5 flush that card to Slot 1 without playing it (`CYCLE` on 3 and 4, `+1 BAT` on 5, the only one that earns a battery), `+1` / `+2` / `+3` spend batteries as extra power, a gadget arms a free single-use tool, the Salvage mode button switches pick-up and drop (then tap a backpack slot to choose what to drop). After a safe return pick one of three Reward Draft cards; the level ends when the quota is met or the dives run out.
+Controls (mouse or touch, portrait 9:16): tap a card to select it. For Propellers / Tow Cable the highlighted tiles are your reach: tap one to **preview** it (the strip under the trench shows what it would cost), tap it again or press CONFIRM to go. Other cards preview their own effect; tap the card again or CONFIRM. The red X cancels. The tabs over Slots 3-5 flush that card to Slot 1 without playing it (`CYCLE` on 3 and 4, `+1 BAT` on 5, the only one that earns a battery), `+1` / `+2` / `+3` spend batteries as extra power, a gadget arms a free single-use tool, the Salvage mode button switches pick-up and drop (then tap a backpack slot to choose what to drop). After a safe return, the Salvage Press lets you Bank each relic for Research Points or Melt it into a tool; the level ends when the quota is met or the dives run out.
 
 ### Web build
 
@@ -73,11 +73,6 @@ The first launch plays four scripted lessons (GDD sections 5b and 5c): the belt,
 godot --path . res://src/ui/Main.tscn -- --tutorial               # lessons from lesson 1
 godot --path . res://src/ui/Main.tscn -- --tutorial-level=3       # jump to one lesson (1-4)
 godot --path . res://src/ui/Main.tscn -- --no-tutorial            # a normal level (so do --seed=N and --demo)
-godot --path . res://src/ui/Main.tscn -- --tutorial-shots=DIR     # lesson 1's five beats, one screenshot each
-godot --path . res://src/ui/Main.tscn -- --lessons-shots=DIR      # lessons 2-4, one screenshot per beat
-godot --path . res://src/ui/Main.tscn -- --salvage-shots=DIR       # the Salvage Press and the blackout / quota end screens
-godot --path . res://src/ui/Main.tscn -- --ledger-shots=DIR       # the Brass Ledger Gauge in every state, the level brief and the Confirm slam
-godot --path . res://src/ui/Main.tscn -- --polish-shots=DIR       # a normal level: every tile kind, preview/confirm, warnings, Salvage Press, result
 ```
 
 ## Layout

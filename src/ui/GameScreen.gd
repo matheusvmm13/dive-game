@@ -42,9 +42,12 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if session != null:
+		_advance_snap(delta)
+	if not visible:
+		return
 	_time += delta
 	_shake = maxf(0.0, _shake - delta * 14.0)
-	_advance_snap(delta)
 	position = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * _shake + session.ledger_snap.frame(_snap_age).shake
 	_update_bubbles(delta)
 	_update_collapse(delta)
@@ -73,10 +76,10 @@ func _draw() -> void:
 	PreviewPainter.paint_strip(self, session)
 	_draw_floaters()
 	TrayPainter.paint(self, session, hud, _time)
-	ConveyorPainter.paint(self, session, session.planner.display_slots(), _offsets, _time)
+	ConveyorPainter.paint(self, session, _shown_slots, _offsets, _time)
 	PreviewPainter.paint_buttons(self, session, _time)
 	_draw_alert_overlays(hud)
-	TooltipPainter.paint(self, HazardTooltips.for_session(session, _hover), _first_row(), _time)
+	TooltipPainter.paint(self, HazardTooltips.for_destinations(session, _destinations, _hover), _first_row(), _time)
 	TutorialPainter.paint(self, session.tutorial, _first_row(), _time)
 
 

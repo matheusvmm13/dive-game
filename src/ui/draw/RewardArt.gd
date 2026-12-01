@@ -1,9 +1,9 @@
 class_name RewardArt
 extends RefCounted
 
-## Small drawn icons for the Reward Draft cards: a gadget is a bolt in a box, an air
-## tank or a battery slot are suit boosts, an upgrade is a card with an up arrow, a
-## module is a chip.
+## Small drawn icons for the Salvage Press melt tray options: a gadget is a bolt in a
+## box, an air tank or a battery slot are suit boosts, an upgrade is a card with an up
+## arrow, a module is a chip.
 
 
 static func paint(ci: CanvasItem, reward: RewardCard, centre: Vector2, time: float) -> void:

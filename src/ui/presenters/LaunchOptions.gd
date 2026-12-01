@@ -38,9 +38,9 @@ func tutorial_lesson(progress: TutorialProgress) -> int:
 	var forced: Variant = arg("--tutorial-level")
 	if forced != null:
 		return clampi(int(forced), 1, TutorialCampaign.LEVEL_COUNT)
-	if arg("--tutorial") != null or arg("--tutorial-shots") != null or arg("--lessons-shots") != null:
+	if arg("--tutorial") != null:
 		return 1
-	if arg("--no-tutorial") != null or arg("--seed") != null or arg("--demo") != null or arg("--polish-shots") != null or arg("--salvage-shots") != null or arg("--ledger-shots") != null:
+	if arg("--no-tutorial") != null or arg("--seed") != null or arg("--demo") != null:
 		return 0
 	if progress == null:
 		return 1
@@ -52,23 +52,15 @@ func seed_value(default_seed: int) -> int:
 	return int(seed_arg) if seed_arg != null else default_seed
 
 
-## Automated demo and screenshot drivers must never overwrite the player's saved
-## tutorial progress in `user://tutorial.cfg`.
+## Automated demo runs must never overwrite the player's saved tutorial progress in
+## `user://tutorial.cfg`.
 func is_automated() -> bool:
-	return arg("--demo") != null \
-		or arg("--tutorial-shots") != null \
-		or arg("--lessons-shots") != null \
-		or arg("--polish-shots") != null \
-		or arg("--salvage-shots") != null \
-		or arg("--ledger-shots") != null
+	return arg("--demo") != null
 
 
-## Demos and screenshot tours skip the level brief (a tour can force one still).
+## Demo runs skip the level brief.
 func skips_brief() -> bool:
-	for flag in ["--demo", "--shots", "--polish-shots", "--salvage-shots", "--ledger-shots", "--tutorial-shots", "--lessons-shots"]:
-		if arg(flag) != null:
-			return true
-	return false
+	return arg("--demo") != null or arg("--shots") != null
 
 
 static func _find(args: PackedStringArray, name: String) -> Variant:

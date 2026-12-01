@@ -6,8 +6,8 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 GODOT="${GODOT:-godot}"
 
-# Refresh the global class cache so new class_name scripts resolve.
-"$GODOT" --headless --editor --quit-after 3 >/dev/null 2>&1 || true
+# Import bundled assets (fonts) and refresh the global class cache before running GUT.
+"$GODOT" --headless --import >/dev/null 2>&1 || true
 
 out="$("$GODOT" --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests/unit -gexit 2>&1)"
 status=$?
