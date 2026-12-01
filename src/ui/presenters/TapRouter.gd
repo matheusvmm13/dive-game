@@ -42,6 +42,28 @@ static func screen_tap(session: GameSession, pos: Vector2, first_row: int) -> Tu
 	return trench_tap(session, row, UiMetrics.column_at(pos))
 
 
+## Keyboard shortcuts on the diving screen: 1-5 tap that belt slot, Space or Enter
+## confirm the previewed card. They route to exactly what a tap would do.
+static func key_press(session: GameSession, keycode: Key) -> TurnReport:
+	if session.screen != GameSession.SCREEN_DIVING or session.brief.visible or session.run.state.hand.has_pending_offer():
+		return null
+	var slot := slot_for_key(keycode)
+	if slot > 0:
+		return session.tap_card(slot) if session.tutorial.permits_slot(slot) else null
+	if keycode == KEY_SPACE or keycode == KEY_ENTER or keycode == KEY_KP_ENTER:
+		return confirm_tap(session) if session.planner.is_confirmable() else null
+	return null
+
+
+## The belt slot (1-5) a number key names, or 0.
+static func slot_for_key(keycode: Key) -> int:
+	if keycode >= KEY_1 and keycode <= KEY_5:
+		return keycode - KEY_0
+	if keycode >= KEY_KP_1 and keycode <= KEY_KP_5:
+		return keycode - KEY_KP_0
+	return 0
+
+
 ## Returns true when the tap started the next dive.
 static func intermission_tap(session: GameSession, pos: Vector2) -> bool:
 	return UiMetrics.continue_hit(pos) and session.continue_from_intermission()

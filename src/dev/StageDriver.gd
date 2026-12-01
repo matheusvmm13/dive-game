@@ -1,0 +1,107 @@
+class_name StageDriver
+extends Node
+
+## Dev tool: resizes the window and saves stills of the whole stage shell (the frame,
+## the playfield and the companion panels), unlike the other drivers which save only
+## the 270x480 game viewport. Fixed file names, no numbering.
+## Start with: godot res://src/ui/StageShell.tscn -- --stage-shots=DIR
+
+const MOBILE := Vector2i(540, 960)
+const TALL_PHONE := Vector2i(432, 936)
+const DESKTOP := Vector2i(1600, 900)
+
+var _shell: StageShell
+var _dir: String
+
+
+func setup(shell: StageShell, shots_dir: String) -> void:
+	_shell = shell
+	_dir = shots_dir
+	DirAccess.make_dir_recursive_absolute(_dir)
+	_play.call_deferred()
+
+
+func _play() -> void:
+	var session: GameSession = _shell.main.session
+	session.restart(7)
+	await _window(MOBILE)
+	await _still("mobile-full-bleed")
+	await _window(TALL_PHONE)
+	await _still("mobile-tall-phone")
+	await _window(DESKTOP)
+	await _still("desktop-with-sidebars")
+	_set_carried(session, [Vector3i(2, 5, 1), Vector3i(3, 8, 1), Vector3i(4, 13, 0)])
+	session.run.state.research_points = 11
+	await _settle(6)
+	await _still("desktop-sidebars-carrying")
+	await _relics(session)
+	await _belt(session)
+	await _o2_pulse(session)
+	get_tree().quit()
+
+
+func _relics(session: GameSession) -> void:
+	session.restart(7)
+	await _window(MOBILE)
+	await _settle(8)
+	await _still("relic-tiles")
+
+
+func _belt(session: GameSession) -> void:
+	session.restart(7)
+	await _window(MOBILE)
+	session.planner.tap_card(5)
+	await _settle(4)
+	session.planner.focus_destination(_destination(session, 3))
+	await _settle(4)
+	await _still("conveyor-rack-preview")
+	session.confirm()
+	await _wait(0.07)
+	await _still("conveyor-rack-slide")
+
+
+func _o2_pulse(session: GameSession) -> void:
+	session.restart(7)
+	await _window(MOBILE)
+	session.resolver().o2 = 6
+	await _settle(4)
+	await _wait(0.2)
+	await _still("o2-edge-pulse")
+
+
+func _set_carried(session: GameSession, relics: Array) -> void:
+	var loot: Array[Treasure] = []
+	for entry in relics:
+		var treasure := Treasure.of_dots(entry.x, entry.y)
+		treasure.known = entry.z == 1
+		loot.append(treasure)
+	session.resolver().set_carried(loot)
+
+
+func _destination(session: GameSession, depth: int) -> TurnPlanner.Destination:
+	return session.planner.destinations().filter(func(d: TurnPlanner.Destination) -> bool: return d.depth == depth)[0]
+
+
+func _window(size: Vector2i) -> void:
+	get_window().size = size
+	await _settle(6)
+	_shell.relayout(Vector2(size))
+	await _settle(3)
+
+
+func _settle(frames: int) -> void:
+	for _i in frames:
+		await get_tree().process_frame
+
+
+func _wait(seconds: float) -> void:
+	await get_tree().create_timer(seconds).timeout
+
+
+func _still(label: String) -> void:
+	await RenderingServer.frame_post_draw
+	await RenderingServer.frame_post_draw
+	var image := get_viewport().get_texture().get_image()
+	if image == null or image.is_empty():
+		return
+	image.save_png("%s/%s.png" % [_dir, label])

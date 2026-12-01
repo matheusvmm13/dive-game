@@ -1,6 +1,6 @@
 extends Control
 
-## Entry scene: builds the session and the screens and shows the right one.
+## The game: builds the session and the screens and shows the right one.
 ## Command-line user args (after `--`): `--seed=N` picks the trench seed;
 ## `--demo` lets a scripted player play the run, `--shots=DIR` saves screenshots.
 ## `--tutorial` forces the teaching levels (`--tutorial-level=N` picks one),
@@ -77,3 +77,9 @@ func _show_screen(screen: int) -> void:
 	intermission.visible = screen == GameSession.SCREEN_INTERMISSION
 	workbench.visible = screen == GameSession.SCREEN_WORKBENCH
 	result.visible = screen == GameSession.SCREEN_RESULT
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	var key := event as InputEventKey
+	if key != null and key.pressed and not key.echo:
+		TapRouter.key_press(session, key.keycode)

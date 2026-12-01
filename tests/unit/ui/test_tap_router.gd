@@ -435,3 +435,73 @@ func _tutorial_at(level_number: int) -> GameSession:
 	var s := GameSession.new(1, TutorialProgress.new(TUTORIAL_PATH))
 	s.start_tutorial(level_number)
 	return s
+
+
+# --- keyboard shortcuts (1-5 pick a belt slot, Space confirms) -------------------------
+
+func _no_brief() -> GameSession:
+	var s := _session()
+	s.brief.enabled = false
+	s.brief.dismiss()
+	return s
+
+
+func test_a_number_key_taps_that_conveyor_slot():
+	var s := _no_brief()
+	assert_null(TapRouter.key_press(s, KEY_5))
+	assert_eq(s.planner.slot, 5)
+
+
+func test_the_keypad_numbers_work_too():
+	var s := _no_brief()
+	TapRouter.key_press(s, KEY_KP_5)
+	assert_eq(s.planner.slot, 5)
+
+
+func test_space_confirms_a_previewed_card():
+	var s := _no_brief()
+	_first_descent(s, 1)
+	var breather := s.resolver().conveyor.slots.find(ConveyorState.ID_REBREATHER) + 1
+	TapRouter.key_press(s, KEY_0 + breather)
+	assert_true(s.planner.is_confirmable())
+	var report := TapRouter.key_press(s, KEY_SPACE)
+	assert_not_null(report)
+	assert_true(report.legal)
+
+
+func test_space_with_nothing_to_confirm_does_nothing():
+	var s := _no_brief()
+	assert_null(TapRouter.key_press(s, KEY_SPACE))
+	assert_false(s.planner.has_selection())
+
+
+func test_other_keys_are_ignored():
+	var s := _no_brief()
+	assert_null(TapRouter.key_press(s, KEY_A))
+	assert_null(TapRouter.key_press(s, KEY_6))
+	assert_false(s.planner.has_selection())
+
+
+func test_keys_do_nothing_off_the_diving_screen_or_under_the_brief():
+	var s := _session()
+	s.brief.enabled = true
+	s.start_free_level(7, 0)
+	assert_true(s.brief.visible)
+	TapRouter.key_press(s, KEY_5)
+	assert_false(s.planner.has_selection())
+	s.brief.enabled = false
+	s.brief.dismiss()
+	s.screen = GameSession.SCREEN_INTERMISSION
+	TapRouter.key_press(s, KEY_5)
+	assert_false(s.planner.has_selection())
+
+
+func test_a_number_key_follows_the_tutorial_lock():
+	var s := _tutorial()
+	var locked := 0
+	for slot in range(1, 6):
+		if not s.tutorial.permits_slot(slot):
+			locked += 1
+			TapRouter.key_press(s, KEY_0 + slot)
+			assert_false(s.planner.has_selection(), "slot %d is locked" % slot)
+	assert_gt(locked, 0)

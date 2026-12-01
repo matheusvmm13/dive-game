@@ -7,7 +7,7 @@ config_version=5
 
 config/name="Trench Shift"
 config/description="Single-player turn-based push-your-luck trench diver. 5-slot action conveyor, 3 dives, oxygen risk."
-run/main_scene="res://src/ui/Main.tscn"
+run/main_scene="res://src/ui/StageShell.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -15,16 +15,16 @@ config/icon="res://icon.svg"
 
 window/size/viewport_width=270
 window/size/viewport_height=480
-window/size/window_width_override=1080
-window/size/window_height_override=1920
-window/stretch/mode="viewport"
-window/stretch/aspect="keep"
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="disabled"
 window/handheld/orientation=1
 
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
 textures/canvas_textures/default_texture_filter=0
+environment/defaults/default_clear_color=Color(0.0235294, 0.0431373, 0.0784314, 1)
 
 [editor_plugins]
 
