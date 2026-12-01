@@ -29,16 +29,9 @@ func _spawn(size: Vector2 = Vector2(1280, 720)) -> TutorialLesson1:
 
 
 func _expected_kind(depth: int) -> int:
-	var dots: int = 0 if depth == 0 else TutorialLevel.LAYOUT[depth - 1]
-	match dots:
-		0:
-			return TrenchTileset.Kind.SAND
-		1:
-			return TrenchTileset.Kind.RELIC_1
-		2:
-			return TrenchTileset.Kind.RELIC_2
-		_:
-			return TrenchTileset.Kind.RELIC_3
+	if depth == 0:
+		return TrenchTileset.Kind.SAND
+	return LevelCatalog.lesson(1).path_kinds[depth - 1]
 
 
 func test_tile_layer_is_one_wide_and_maps_each_row_to_its_kind():
@@ -48,9 +41,9 @@ func test_tile_layer_is_one_wide_and_maps_each_row_to_its_kind():
 	assert_not_null(layer)
 	assert_eq(layer.tile_set.resource_path, TrenchTileset.TILESET_PATH, "shared TileSet resource")
 	assert_eq(column.tile_kind_at(0), TrenchTileset.Kind.SUB_BERTH)
-	for row in range(1, TutorialLevel.LAYOUT.size() + 1):
+	for row in range(1, LevelCatalog.lesson(1).length() + 1):
 		assert_eq(column.tile_kind_at(row), _expected_kind(row), "row %d kind" % row)
-	assert_eq(column.tile_kind_at(TutorialLevel.LAYOUT.size() + 1), -1, "no tile below the trench")
+	assert_eq(column.tile_kind_at(LevelCatalog.lesson(1).length() + 1), -1, "no tile below the trench")
 	for cell in layer.get_used_cells():
 		assert_eq(cell.x, 0, "single column")
 
@@ -110,7 +103,7 @@ func test_tile_cells_stay_inside_the_column_at_other_resolutions():
 		var root := await _spawn(target)
 		var column := root.play_column
 		var shaft := column.get_column_global_rect()
-		for row in range(0, TutorialLevel.LAYOUT.size() + 1):
+		for row in range(0, LevelCatalog.lesson(1).length() + 1):
 			assert_true(shaft.grow(1.0).encloses(column.get_row_global_rect(row)), "row %d inside column at %s" % [row, target])
 		root.queue_free()
 		await wait_process_frames(1)
@@ -121,7 +114,7 @@ func test_terrain_frames_the_path_without_covering_it():
 	var column := root.play_column
 	var terrain := column.terrain_layer()
 	assert_eq(terrain.tile_set.resource_path, TrenchTileset.TILESET_PATH, "terrain shares the TileSet")
-	var rows := TutorialLevel.LAYOUT.size() + 1
+	var rows := LevelCatalog.lesson(1).length() + 1
 	for row in range(0, rows):
 		assert_eq(terrain.get_cell_source_id(Vector2i(0, row)), -1, "swim column stays clear at row %d" % row)
 		var left := terrain.get_cell_source_id(Vector2i(-1, row)) != -1 or terrain.get_cell_source_id(Vector2i(-2, row)) != -1

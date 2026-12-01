@@ -287,10 +287,10 @@ func _assert_lesson_one_dive_one(main: Control) -> void:
 	var s: GameSession = main.session
 	assert_true(s.is_tutorial)
 	assert_eq(s.tutorial_level, 1)
-	assert_eq(s.run.state.level.quota, TutorialLevel.QUOTA)
-	assert_eq(s.run.state.level.dives, TutorialLevel.DIVES)
+	assert_eq(s.run.state.level.quota, LevelCatalog.lesson(1).quota)
+	assert_eq(s.run.state.level.dives, LevelCatalog.lesson(1).dives)
 	assert_eq(s.resolver().conveyor.slot_names(), ConveyorState.TUTORIAL_ORDER)
-	assert_eq(s.run.trench.length(), TutorialLevel.LAYOUT.size())
+	assert_eq(s.run.trench.length(), LevelCatalog.lesson(1).length())
 	for tile in s.run.trench.all_tiles():
 		assert_false(tile.has_coral, "lesson 1 has no coral")
 		assert_false(tile.has_current(), "lesson 1 has no currents")

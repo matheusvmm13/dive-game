@@ -29,6 +29,8 @@ var _depth: float = 0.0
 var _vignette: float = 0.0
 var _time: float = 0.0
 var _bubbles: Array[Dictionary] = []
+var _extra_nodes: Array[TextureRect] = []
+var _extra_drift: Array[float] = []
 
 
 func _ready() -> void:
@@ -42,11 +44,71 @@ func _ready() -> void:
 	_apply_palette()
 
 
+## Swap in the textures a level authored for its backdrop layers; empty slots keep the
+## default art.
+func apply_level(data: LevelData) -> void:
+	if data == null:
+		return
+	if data.far_layer != null:
+		_far_layer.texture = data.far_layer
+	if data.water_layer != null:
+		_water_layer.texture = data.water_layer
+	if data.midground_layer != null:
+		_mid_layer.texture = data.midground_layer
+	if data.seabed_layer != null:
+		_sand_layer.texture = data.seabed_layer
+	_clear_extra_layers()
+	for layer in data.extra_layers:
+		if layer != null and layer.texture != null:
+			_add_extra_layer(layer)
+	_apply_drift()
+
+
+func _clear_extra_layers() -> void:
+	for node in _extra_nodes:
+		node.queue_free()
+	_extra_nodes.clear()
+	_extra_drift.clear()
+
+
+func _add_extra_layer(layer: BackdropLayer) -> void:
+	var rect := TextureRect.new()
+	rect.texture = layer.texture
+	rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rect.modulate = layer.tint
+	rect.stretch_mode = TextureRect.STRETCH_SCALE
+	if layer.placement == BackdropLayer.Placement.BOTTOM:
+		rect.expand_mode = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
+		rect.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+		rect.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	else:
+		rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		rect.stretch_mode = TextureRect.STRETCH_SCALE
+		rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+		rect.offset_bottom = BackdropLayer.DRIFT_LIMIT
+	add_child(rect)
+	move_child(rect, _mid_layer.get_index() + 1 + _extra_nodes.size())
+	_extra_nodes.append(rect)
+	_extra_drift.append(layer.drift)
+
+
+func _apply_drift() -> void:
+	for i in _extra_nodes.size():
+		_extra_nodes[i].position.y = _drift_offset(_extra_drift[i], _depth)
+
+
+## Upward shift of a layer at `depth_row`, held to the limit so its edge never shows.
+static func _drift_offset(drift: float, depth_row: float) -> float:
+	return -minf(drift * depth_row, BackdropLayer.DRIFT_LIMIT)
+
+
 func set_depth_and_alert(depth_row: float, oxygen_vignette: float) -> void:
 	_depth = maxf(depth_row, 0.0)
 	_vignette = clampf(oxygen_vignette, 0.0, 1.0)
 	if is_node_ready():
 		_apply_palette()
+		_apply_drift()
 
 
 func _process(delta: float) -> void:

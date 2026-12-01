@@ -243,8 +243,8 @@ func test_the_tutorial_level_starts_with_the_scripted_trench_and_three_card_belt
 	assert_eq(s.screen, GameSession.SCREEN_DIVING)
 	assert_eq(s.resolver().conveyor.slot_names(), TutorialLevel.BELT)
 	assert_eq([s.resolver().depth, s.resolver().o2, s.run.state.dive_number], [0, 24, 1])
-	assert_eq(s.run.state.level.dives, TutorialLevel.DIVES)
-	assert_eq(s.run.trench.length(), TutorialLevel.LAYOUT.size())
+	assert_eq(s.run.state.level.dives, LevelCatalog.lesson(1).dives)
+	assert_eq(s.run.trench.length(), LevelCatalog.lesson(1).length())
 	assert_eq(s.seed_value, TutorialLevel.SEED)
 
 

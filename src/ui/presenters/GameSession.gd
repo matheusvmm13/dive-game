@@ -35,6 +35,9 @@ var tutorial_level: int = 0
 var is_tutorial: bool:
 	get:
 		return tutorial_level > 0
+## The painted level being played (Lesson 1, or a level scene previewed from the
+## editor); null for every other level. Supplies hand-placed walls and backdrop layers.
+var level_data: LevelData = null
 var progress: TutorialProgress
 var tutorial: TutorialCoach
 var run: RunLoop
@@ -67,6 +70,7 @@ func restart(new_seed: int) -> void:
 func start_free_level(new_seed: int, index: int) -> void:
 	tutorial_level = 0
 	level_index = index
+	level_data = null
 	var level := LevelConfig.for_level(index)
 	_begin(new_seed, TrenchGenerator.generate(new_seed, level.depth), level, [] as Array[String])
 
@@ -75,8 +79,21 @@ func start_free_level(new_seed: int, index: int) -> void:
 ## the coach walking the player through it.
 func start_tutorial(lesson: int = 1) -> void:
 	tutorial_level = clampi(lesson, 1, TutorialCampaign.LEVEL_COUNT)
+	level_data = LevelCatalog.lesson(tutorial_level)
+	if level_data != null and level_data.problems().is_empty():
+		_begin(tutorial_level - 1, level_data.to_graph(), level_data.to_config(), level_data.belt_ids())
+		return
+	level_data = null
 	_begin(tutorial_level - 1, TutorialCampaign.trench(tutorial_level), TutorialCampaign.level(tutorial_level),
 		TutorialCampaign.belt(tutorial_level))
+
+
+## A painted level scene played as a plain level (no coach), for trying a level out.
+func start_authored(data: LevelData) -> void:
+	tutorial_level = 0
+	level_index = 0
+	level_data = data
+	_begin(0, data.to_graph(), data.to_config(), data.belt_ids())
 
 
 func _begin(new_seed: int, graph: TrenchGraph, level: LevelConfig, belt: Array[String]) -> void:
@@ -118,6 +135,8 @@ func new_run() -> void:
 func retry_level() -> void:
 	if is_tutorial:
 		start_tutorial(tutorial_level)
+	elif level_data != null:
+		start_authored(level_data)
 	else:
 		start_free_level(seed_value, level_index)
 

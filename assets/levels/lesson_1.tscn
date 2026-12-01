@@ -1,0 +1,18 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://src/ui/LevelScene.gd" id="1_8h55j"]
+[ext_resource type="Resource" path="res://assets/levels/lesson_1.tres" id="2_lyckh"]
+[ext_resource type="TileSet" path="res://assets/tiles/trench_tileset.tres" id="3_sqxc7"]
+
+[node name="Lesson1" type="Node2D" unique_id=1643918819]
+script = ExtResource("1_8h55j")
+data = ExtResource("2_lyckh")
+
+[node name="Walls" type="TileMapLayer" parent="." unique_id=1915050472]
+texture_filter = 1
+tile_set = ExtResource("3_sqxc7")
+
+[node name="Path" type="TileMapLayer" parent="." unique_id=1398407562]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAAAAAAAAADAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAEAAAAAAAQAAAAAAAAAAAAAAAUAAAABAAEAAAAAAAYAAAAAAAAAAAAAAAcAAAABAAEAAAAAAAgAAAACAAEAAAA=")
+tile_set = ExtResource("3_sqxc7")

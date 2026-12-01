@@ -38,7 +38,7 @@ func test_scene_composes_the_five_child_scenes_and_injects_lesson_one_core():
 	assert_true(root.session.is_tutorial)
 	assert_eq(root.session.tutorial_level, 1)
 	assert_eq(root.session.resolver().conveyor.slot_names(), TutorialLevel.BELT)
-	assert_eq(root.session.run.trench.length(), TutorialLevel.LAYOUT.size())
+	assert_eq(root.session.run.trench.length(), LevelCatalog.lesson(1).length())
 	assert_eq(root.session.tutorial.prompt().step, TutorialCoach.Step.BELT)
 
 

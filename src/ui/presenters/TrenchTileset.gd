@@ -1,3 +1,4 @@
+@tool
 class_name TrenchTileset
 extends RefCounted
 
@@ -56,6 +57,14 @@ static func load_tileset() -> TileSet:
 
 static func atlas_coords(kind: int) -> Vector2i:
 	return ATLAS[kind]
+
+
+## The Kind painted with these atlas coordinates, or -1 for an unknown tile.
+static func kind_at_atlas(coords: Vector2i) -> int:
+	for kind in ATLAS:
+		if ATLAS[kind] == coords:
+			return kind
+	return -1
 
 
 static func region(kind: int) -> Rect2:
