@@ -499,6 +499,19 @@ func test_a_committed_turn_floats_its_air_cost_over_the_gauge():
 	assert_eq(main.game._floaters.size(), 0, "they fade away on their own")
 
 
+func test_breathing_floats_the_gain_and_the_drain_one_above_the_other():
+	var main := await _main()
+	var s: GameSession = main.session
+	s.resolver().o2 = 10
+	var breather := s.resolver().conveyor.slots.find(ConveyorState.ID_REBREATHER) + 1
+	s.tap_card(breather)
+	s.tap_card(breather)
+	await wait_process_frames(2)
+	var texts: Array = main.game._floaters.map(func(f: Dictionary) -> String: return f.text)
+	assert_eq(texts, ["O2 +2", "O2 -1"])
+	assert_ne(main.game._floaters[0].pos.y, main.game._floaters[1].pos.y, "they do not overprint")
+
+
 func test_the_air_warning_draws_in_every_state():
 	var main := await _main()
 	var s: GameSession = main.session

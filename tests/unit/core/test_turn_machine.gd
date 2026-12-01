@@ -88,6 +88,28 @@ func test_the_next_turns_oxygen_drain_follows_the_belt_shift_and_tile_trigger():
 	assert_eq(tr.turn_number, 1)
 
 
+func test_the_report_separates_the_breath_from_the_next_turns_drain():
+	var tr := _turn()
+	tr.o2 = 10
+	var report := TurnMachine.execute(tr, TurnAction.rebreather(2, 0))
+	assert_eq(report.o2_restored, 2)
+	assert_eq(report.o2_drain, 1)
+	assert_eq(report.o2, 11)
+
+
+func test_the_reported_breath_is_what_the_cap_allowed():
+	var tr := _turn()
+	tr.o2 = tr.max_o2() - 1
+	var report := TurnMachine.execute(tr, TurnAction.rebreather(2, 0))
+	assert_eq(report.o2_restored, 1)
+
+
+func test_other_cards_report_no_breath():
+	var tr := _turn("..........", 0)
+	var report := TurnMachine.execute(tr, TurnAction.propellers(5, 0, Direction.DOWN, 3))
+	assert_eq(report.o2_restored, 0)
+
+
 func test_a_current_pushes_after_the_action_and_before_the_next_drain():
 	var tr := _turn("..>...", 0)
 	var report := TurnMachine.execute(tr, TurnAction.propellers(5, 0, Direction.DOWN, 3))

@@ -25,8 +25,35 @@ func test_breathing_floats_the_air_gained():
 	var dive := Factory.dive("....", 2)
 	dive.o2 = 10
 	var found := _play(dive, TurnAction.rebreather(2, 0))
-	assert_eq(_texts(found), ["O2 +1"], "+2 breathed, -1 drained")
+	assert_eq(_texts(found), ["O2 +2", "O2 -1"], "+2 breathed, then -1 drained: both shown")
 	assert_eq(found[0].tone, PreviewSummary.GOOD)
+	assert_eq(found[1].tone, PreviewSummary.BAD)
+	assert_eq(found[0].anchor, TurnFloaters.AIR)
+	assert_eq(found[1].anchor, TurnFloaters.AIR)
+
+
+func test_breathing_that_the_drain_cancels_still_floats_the_gain_and_the_cost():
+	var dive := Factory.dive("....", 1)
+	dive.conveyor.slots = ConveyorState.TUTORIAL_ORDER.duplicate()
+	dive.o2 = 10
+	var found := _play(dive, TurnAction.rebreather(1, 0))
+	assert_eq(dive.o2, 10, "slot 1 breathes +1, the drain takes 1")
+	assert_eq(_texts(found), ["O2 +1", "O2 -1"])
+
+
+func test_breathing_with_relics_floats_the_bigger_drain():
+	var dive := Factory.dive("....", 2)
+	dive.o2 = 10
+	dive.set_carried(Factory.loot(2))
+	var found := _play(dive, TurnAction.rebreather(2, 0))
+	assert_eq(_texts(found), ["O2 +2", "O2 -3"])
+
+
+func test_breathing_at_full_air_floats_only_the_drain():
+	var dive := Factory.dive("....", 2)
+	dive.o2 = dive.max_o2()
+	var found := _play(dive, TurnAction.rebreather(2, 0))
+	assert_eq(_texts(found), ["O2 -1"])
 
 
 func test_picking_up_a_relic_floats_it_at_the_diver_as_well():

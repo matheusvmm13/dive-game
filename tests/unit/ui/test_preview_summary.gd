@@ -12,7 +12,7 @@ func _tones(chips: Array[PreviewSummary.Chip]) -> Array:
 
 
 func _chips_for(dive: TurnResolver, action: TurnAction) -> Array[PreviewSummary.Chip]:
-	return PreviewSummary.chips(dive, TurnMachine.simulate(dive, action))
+	return PreviewSummary.chips(dive, TurnMachine.simulate(dive, action), action)
 
 
 func test_a_move_shows_depth_and_the_air_after_the_next_drain():
@@ -43,6 +43,36 @@ func test_dropping_a_relic_shows_it_leaving_and_the_air_it_buys():
 	var chips := _chips_for(dive, TurnAction.salvage(3, 0, false, 0))
 	assert_true(_texts(chips).has("RELIC -1"))
 	assert_true(_texts(chips).has("O2 10>12"))
+
+
+func test_breathing_shows_the_gain_and_the_drain_apart_from_the_net_air():
+	var dive := Factory.dive("....", 2)
+	dive.o2 = 10
+	var chips := _chips_for(dive, TurnAction.rebreather(2, 0))
+	assert_eq(_texts(chips), ["BREATHE +2", "DRAIN -1", "O2 10>11"])
+	assert_eq(chips[0].tone, PreviewSummary.GOOD)
+	assert_eq(chips[1].tone, PreviewSummary.BAD)
+
+
+func test_breathing_that_the_drain_cancels_does_not_read_as_nothing():
+	var dive := Factory.dive("....", 1)
+	dive.conveyor.slots = ConveyorState.TUTORIAL_ORDER.duplicate()
+	dive.o2 = 10
+	var chips := _chips_for(dive, TurnAction.rebreather(1, 0))
+	assert_eq(_texts(chips), ["BREATHE +1", "DRAIN -1", "O2 10>10"])
+
+
+func test_breathing_is_capped_at_max_air_in_the_gain_chip():
+	var dive := Factory.dive("....", 2)
+	dive.o2 = dive.max_o2() - 1
+	var chips := _chips_for(dive, TurnAction.rebreather(2, 0))
+	assert_eq(_texts(chips)[0], "BREATHE +1")
+
+
+func test_other_cards_keep_the_single_air_chip():
+	var dive := Factory.dive("..2....", 3)
+	var chips := _chips_for(dive, TurnAction.salvage(3, 0, true))
+	assert_false(_texts(chips).any(func(t: String) -> bool: return t.begins_with("BREATHE") or t.begins_with("DRAIN")))
 
 
 func test_a_flush_shows_the_battery():
