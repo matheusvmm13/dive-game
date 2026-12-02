@@ -90,6 +90,25 @@ func confirm_workbench() -> bool:
 	return true
 
 
+## Won stratum, not the Vault: a new trench, no Lost Loot, empty tool hand,
+## 0 Power Cells. Lasting upgrades and the run AP total stay.
+func advance_stratum() -> bool:
+	if phase != Phase.WON:
+		return false
+	if state.stratum_index < 1 or state.stratum_index >= StratumTable.count():
+		return false
+	var next := state.stratum_index + 1
+	state.begin_stratum(next)
+	trench = StratumTable.trench_for(state.run_seed, next)
+	resolver.set_trench(trench)
+	state.hand = ToolHand.new()
+	resolver.conveyor.power_cells = 0
+	bench = null
+	last_collapse = null
+	phase = Phase.BETWEEN
+	return true
+
+
 func _phase_after_dive() -> Phase:
 	if state.archive_points >= state.level.quota:
 		return Phase.WON

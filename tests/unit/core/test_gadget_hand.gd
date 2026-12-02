@@ -159,3 +159,15 @@ func test_req_tool_001_twelve_tools_six_common_six_rare():
 		seen[id] = true
 	for id in Tools.COMMON + Tools.RARE:
 		assert_true(seen.has(id))
+
+
+func test_req_tool_003_hand_clears_at_stratum_end():
+	var fresh := RunLoop.new(Factory.trench("."), StratumConfig.new(), 1)
+	assert_eq(fresh.state.hand.tools.size(), 0, "a run starts with an empty hand")
+	var loop := RunLoop.new(Factory.trench("."), StratumConfig.new(), 4)
+	loop.state.run_seed = 4
+	loop.state.stratum_index = 2
+	assert_true(loop.state.hand.add(Tools.SPARE_TANK))
+	loop.phase = RunLoop.Phase.WON
+	assert_true(loop.advance_stratum())
+	assert_eq(loop.state.hand.tools.size(), 0)

@@ -320,3 +320,46 @@ func test_req_loop_013_three_dive_stratum_runs_in_order():
 	assert_eq(dive_numbers, [1, 2, 3])
 	assert_eq(loop.phase, RunLoop.Phase.LOST)
 	assert_false(loop.begin_dive(), "no fourth dive")
+
+
+func _won_on_stratum(index: int) -> RunLoop:
+	var loop := _loop("....")
+	loop.state.run_seed = 11
+	loop.state.stratum_index = index
+	loop.phase = RunLoop.Phase.WON
+	return loop
+
+
+func test_req_loop_012_new_stratum_has_no_lost_loot():
+	var loop := _won_on_stratum(1)
+	loop.trench.deposit_lost_loot([Treasure.of_dots(2, 5)] as Array[Treasure])
+	assert_true(loop.trench.tile_at(loop.trench.length()).is_lost_loot)
+	assert_true(loop.advance_stratum())
+	for tile in loop.trench.all_tiles():
+		assert_false(tile.is_lost_loot)
+	assert_eq(loop.state.stratum_index, 2)
+	assert_eq(loop.trench.length(), StratumTable.at(2).depth)
+
+
+func test_req_belt_009_power_cells_reset_at_new_stratum():
+	var loop := _won_on_stratum(1)
+	loop.resolver.conveyor.power_cells = 2
+	assert_true(loop.advance_stratum())
+	assert_eq(loop.resolver.conveyor.power_cells, 0)
+	assert_true(loop.begin_dive())
+	assert_eq(loop.resolver.conveyor.power_cells, 0, "dive 1 of the new stratum still has 0")
+
+
+func test_req_run_003_lasting_upgrades_carry_to_next_stratum():
+	var loop := _won_on_stratum(1)
+	loop.state.max_o2_bonus = 3
+	loop.state.power_cell_slot_bonus = 1
+	loop.state.card_levels[ConveyorState.ID_SONAR] = RunState.LEVEL_II
+	loop.state.hand.add(Tools.SPARE_TANK)
+	loop.resolver.conveyor.power_cells = 2
+	assert_true(loop.advance_stratum())
+	assert_eq(loop.state.max_o2(), 28)
+	assert_eq(loop.state.max_power_cells(), ConveyorState.BASE_MAX_POWER_CELLS + 1)
+	assert_eq(loop.state.level_of(ConveyorState.ID_SONAR), RunState.LEVEL_II)
+	assert_eq(loop.state.hand.tools.size(), 0)
+	assert_eq(loop.resolver.conveyor.power_cells, 0)
