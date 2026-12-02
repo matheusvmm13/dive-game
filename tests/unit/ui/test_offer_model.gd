@@ -1,9 +1,9 @@
 extends GutTest
 
-const A := Gadgets.CONVEYOR_CLUTCH
-const B := Gadgets.REVERSE_GEAR
-const C := Gadgets.BALLAST_BALLOON
-const D := Gadgets.HYDRO_ANCHOR
+const A := Tools.CONVEYOR_CLUTCH
+const B := Tools.REVERSE_GEAR
+const C := Tools.BALLAST_BALLOON
+const D := Tools.HYDRO_ANCHOR
 
 
 func _session_with_offer(options: Array[String], keep: int, hand: Array[String] = []) -> GameSession:
@@ -37,7 +37,7 @@ func test_finishing_adds_the_kept_gadgets_to_the_hand():
 	var model := OfferModel.new(s)
 	model.toggle_keep(1)
 	assert_true(model.finish())
-	assert_eq(s.run.state.hand.gadgets, [B] as Array[String])
+	assert_eq(s.run.state.hand.tools, [B] as Array[String])
 	assert_eq(s.pending_offer(), [] as Array[String])
 
 
@@ -46,12 +46,12 @@ func test_a_full_hand_must_discard_before_finishing():
 	var model := OfferModel.new(s)
 	assert_eq(model.hand, [A, B, C] as Array[String])
 	model.toggle_keep(0)
-	assert_false(model.can_finish(), "four gadgets will not fit")
+	assert_false(model.can_finish(), "four tools will not fit")
 	assert_false(model.finish())
 	assert_true(model.toggle_discard(1))
 	assert_true(model.can_finish())
 	assert_true(model.finish())
-	assert_eq(s.run.state.hand.gadgets, [A, C, D] as Array[String])
+	assert_eq(s.run.state.hand.tools, [A, C, D] as Array[String])
 
 
 func test_an_unneeded_discard_is_not_required_and_can_be_toggled_off():

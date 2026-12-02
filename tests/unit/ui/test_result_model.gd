@@ -5,7 +5,7 @@ extends GutTest
 
 func _lost_by_blackout(carried: Array[Treasure] = []) -> GameSession:
 	var s := GameSession.new(3)
-	s.run.state.level = LevelConfig.new(1, 50)
+	s.run.state.level = StratumConfig.new(1, 50)
 	s.resolver().set_carried(carried)
 	s.resolver().blacked_out = true
 	s.finish_dive_if_over()
@@ -14,7 +14,7 @@ func _lost_by_blackout(carried: Array[Treasure] = []) -> GameSession:
 
 func _lost_short_of_quota() -> GameSession:
 	var s := GameSession.new(3)
-	s.run.state.level = LevelConfig.new(1, 50)
+	s.run.state.level = StratumConfig.new(1, 50)
 	var loot: Array[Treasure] = [Treasure.of_dots(2, 5)]
 	s.resolver().set_carried(loot)
 	s.resolver().extracted = true
@@ -26,7 +26,7 @@ func _lost_short_of_quota() -> GameSession:
 
 func _won() -> GameSession:
 	var s := GameSession.new(3)
-	s.run.state.level = LevelConfig.new(3, 5)
+	s.run.state.level = StratumConfig.new(3, 5)
 	var loot: Array[Treasure] = [Treasure.of_dots(3, 9)]
 	s.resolver().set_carried(loot)
 	s.resolver().extracted = true
@@ -77,7 +77,7 @@ func test_a_lost_free_level_offers_retry_and_new_level():
 func test_a_lost_lesson_offers_only_retry_lesson():
 	var s := GameSession.new(3)
 	s.start_tutorial(2)
-	s.run.state.level = LevelConfig.new(1, 50)
+	s.run.state.level = StratumConfig.new(1, 50)
 	s.resolver().blacked_out = true
 	s.finish_dive_if_over()
 	var model := ResultModel.from(s)
@@ -96,7 +96,7 @@ func test_the_haul_lines_summarise_the_level():
 
 func test_melted_relics_are_counted_in_the_haul():
 	var s := GameSession.new(3)
-	s.run.state.level = LevelConfig.new(2, 50)
+	s.run.state.level = StratumConfig.new(2, 50)
 	var loot: Array[Treasure] = [Treasure.of_dots(1, 2), Treasure.of_dots(2, 4)]
 	s.resolver().set_carried(loot)
 	s.resolver().extracted = true
@@ -115,7 +115,7 @@ func test_melted_relics_are_counted_in_the_haul():
 func test_the_retry_button_restarts_the_same_level():
 	var s := _lost_by_blackout()
 	s.retry_level()
-	assert_eq([s.seed_value, s.level_index, s.screen, s.run.state.research_points], [3, 0, GameSession.SCREEN_DIVING, 0])
+	assert_eq([s.seed_value, s.level_index, s.screen, s.run.state.archive_points], [3, 0, GameSession.SCREEN_DIVING, 0])
 
 
 func test_retrying_a_lesson_restarts_that_lesson():
@@ -127,7 +127,7 @@ func test_retrying_a_lesson_restarts_that_lesson():
 
 func test_a_mid_level_blackout_is_not_an_end_screen():
 	var s := GameSession.new(3)
-	s.run.state.level = LevelConfig.new(3, 50)
+	s.run.state.level = StratumConfig.new(3, 50)
 	s.resolver().blacked_out = true
 	s.finish_dive_if_over()
 	assert_eq(s.screen, GameSession.SCREEN_INTERMISSION)

@@ -47,10 +47,10 @@ func test_smashed_coral_is_sand_and_collapses_away_later():
 
 func test_blackout_loot_goes_into_one_stack_on_the_very_bottom_tile():
 	var g := Factory.sand_trench(3)
-	g.deposit_ruin_stack([Treasure.of_dots(2, 5), Treasure.of_dots(4, 13)] as Array[Treasure])
+	g.deposit_lost_loot([Treasure.of_dots(2, 5), Treasure.of_dots(4, 13)] as Array[Treasure])
 	assert_eq(g.length(), 3, "no tile is added")
 	var bottom := g.tile_at(3)
-	assert_true(bottom.is_ruin_stack)
+	assert_true(bottom.is_lost_loot)
 	assert_eq(bottom.treasures.size(), 2)
 	for t in bottom.treasures:
 		assert_true(t.stacked)
@@ -60,25 +60,25 @@ func test_a_second_blackout_joins_the_same_stack_and_a_mystery_on_the_bottom_til
 	var g := TrenchGraph.new()
 	g.add(TrenchTile.sand())
 	g.add(TrenchTile.mystery(Treasure.of_dots(5, 20)))
-	g.deposit_ruin_stack([Treasure.of_dots(1, 2)] as Array[Treasure])
+	g.deposit_lost_loot([Treasure.of_dots(1, 2)] as Array[Treasure])
 	assert_eq(g.tile_at(2).treasures.size(), 2, "the mystery treasure joined the stack")
-	g.deposit_ruin_stack([Treasure.of_dots(3, 8)] as Array[Treasure])
+	g.deposit_lost_loot([Treasure.of_dots(3, 8)] as Array[Treasure])
 	assert_eq(g.tile_at(2).treasures.size(), 3)
 	assert_eq(g.tile_at(2).highest_dots(), 5)
 
 
 func test_depositing_nothing_changes_nothing():
 	var g := Factory.sand_trench(2)
-	g.deposit_ruin_stack([] as Array[Treasure])
-	assert_false(g.tile_at(2).is_ruin_stack)
+	g.deposit_lost_loot([] as Array[Treasure])
+	assert_false(g.tile_at(2).is_lost_loot)
 
 
 func test_a_stack_survives_collapse_and_stays_the_bottom_tile():
 	var g := Factory.sand_trench(4)
-	g.deposit_ruin_stack([Treasure.of_dots(2, 5)] as Array[Treasure])
+	g.deposit_lost_loot([Treasure.of_dots(2, 5)] as Array[Treasure])
 	g.collapse()
 	assert_eq(g.length(), 1)
-	assert_true(g.tile_at(1).is_ruin_stack)
+	assert_true(g.tile_at(1).is_lost_loot)
 
 
 func test_tiles_below_lists_deeper_tiles_nearest_first():
@@ -101,9 +101,9 @@ func test_clone_is_deep():
 
 func test_blackout_loot_on_an_empty_trench_makes_the_stack_tile():
 	var g := TrenchGraph.new()
-	g.deposit_ruin_stack([Treasure.of_dots(2, 5)] as Array[Treasure])
+	g.deposit_lost_loot([Treasure.of_dots(2, 5)] as Array[Treasure])
 	assert_eq(g.length(), 1)
-	assert_true(g.tile_at(1).is_ruin_stack)
+	assert_true(g.tile_at(1).is_lost_loot)
 
 
 func test_a_hazard_on_the_bottom_tile_is_kept_and_the_stack_goes_one_tile_deeper():
@@ -111,9 +111,9 @@ func test_a_hazard_on_the_bottom_tile_is_kept_and_the_stack_goes_one_tile_deeper
 		var g := TrenchGraph.new()
 		g.add(TrenchTile.sand())
 		g.add(hazard)
-		g.deposit_ruin_stack([Treasure.of_dots(2, 5)] as Array[Treasure])
+		g.deposit_lost_loot([Treasure.of_dots(2, 5)] as Array[Treasure])
 		assert_eq(g.length(), 3)
-		assert_true(g.tile_at(3).is_ruin_stack)
+		assert_true(g.tile_at(3).is_lost_loot)
 		assert_eq(g.tile_at(2), hazard)
 
 
@@ -146,25 +146,25 @@ func test_req_loop_009_lost_loot_four_placement_cases():
 		return [Treasure.of_dots(2, 5)] as Array[Treasure]
 
 	var plain := Factory.sand_trench(3)
-	plain.deposit_ruin_stack(pile.call())
-	assert_eq([plain.length(), plain.tile_at(3).is_ruin_stack], [3, true], "plain bottom")
+	plain.deposit_lost_loot(pile.call())
+	assert_eq([plain.length(), plain.tile_at(3).is_lost_loot], [3, true], "plain bottom")
 
 	var hazard := Factory.trench("..v")
-	hazard.deposit_ruin_stack(pile.call())
+	hazard.deposit_lost_loot(pile.call())
 	assert_eq(hazard.length(), 4, "a hazard bottom keeps its hazard and the loot sits one tile below")
 	assert_true(hazard.tile_at(3).has_vent)
-	assert_true(hazard.tile_at(4).is_ruin_stack)
+	assert_true(hazard.tile_at(4).is_lost_loot)
 
 	var forked := TrenchGraph.new()
 	forked.add(TrenchTile.sand())
 	forked.add_fork([TrenchTile.sand()] as Array[TrenchTile], [TrenchTile.sand()] as Array[TrenchTile])
 	var length_before := forked.length()
-	forked.deposit_ruin_stack(pile.call())
+	forked.deposit_lost_loot(pile.call())
 	assert_eq(forked.length(), length_before + 1, "a fork bottom puts the loot below the fork")
-	assert_true(forked.tile_at(forked.length()).is_ruin_stack)
+	assert_true(forked.tile_at(forked.length()).is_lost_loot)
 
 	var twice := Factory.sand_trench(3)
-	twice.deposit_ruin_stack(pile.call())
-	twice.deposit_ruin_stack(pile.call())
+	twice.deposit_lost_loot(pile.call())
+	twice.deposit_lost_loot(pile.call())
 	assert_eq(twice.tile_at(3).treasures.size(), 2, "two blackouts in a row share one stack")
 	assert_eq(twice.length(), 3)

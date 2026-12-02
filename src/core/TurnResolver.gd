@@ -1,12 +1,12 @@
 class_name TurnResolver
 extends RefCounted
 
-## The live state of one dive and the rules every card and gadget acts through:
+## The live state of one dive and the rules every card and tool acts through:
 ## oxygen, depth, backpack, walking, and end-of-turn tile triggers. Higher-level
 ## turn sequencing lives in TurnMachine; card effects live in `cards/`.
 
 signal tiles_revealed(revealed: Array[TrenchTile])
-signal gadgets_drawn(draw_count: int, keep_count: int)
+signal tools_drawn(draw_count: int, keep_count: int)
 
 const OUTCOME_OK := "ok"
 const OUTCOME_BLACKOUT := "blackout"
@@ -14,6 +14,10 @@ const OUTCOME_EXTRACTED := "extracted"
 
 const BACKPACK_SLOTS := 3
 const VENT_OXYGEN := 2
+const TOXIC_OXYGEN := 2
+
+## Lift Bag: extra backpack slots for this dive only.
+var backpack_bonus: int = 0
 
 var run := RunState.new()
 var trench := TrenchGraph.new()
@@ -32,7 +36,7 @@ var weight_penalty_next: int = 0
 var ignore_drain_next: bool = false
 
 var turn_number: int = 0
-var gadget_used_this_turn: bool = false
+var tool_used_this_turn: bool = false
 ## Salvage Magnet module: only the first pickup of a dive is made weightless.
 var magnet_used: bool = false
 
@@ -67,13 +71,12 @@ func start_dive() -> void:
 	weight_penalty_next = 0
 	ignore_drain_next = false
 	turn_number = 0
-	gadget_used_this_turn = false
+	tool_used_this_turn = false
 	magnet_used = false
+	backpack_bonus = 0
 	conveyor.reset_to_dive_default(run.belt_order())
-	conveyor.max_batteries = run.max_batteries()
-	conveyor.batteries = mini(conveyor.batteries, conveyor.max_batteries)
-	if run.has_module(SuitModules.CAPACITOR_HARNESS):
-		conveyor.batteries = maxi(conveyor.batteries, mini(SuitModules.CAPACITOR_START_BATTERIES, conveyor.max_batteries))
+	conveyor.max_power_cells = run.max_power_cells()
+	conveyor.power_cells = mini(conveyor.power_cells, conveyor.max_power_cells)
 
 
 func is_over() -> bool:
@@ -99,7 +102,7 @@ func next_turn_drain() -> int:
 
 
 ## Starts a turn: drain oxygen (blackout at 0), rotate the vent weight, and make
-## gadgets playable again.
+## tools playable again.
 func begin_turn() -> String:
 	if is_over():
 		return outcome()
@@ -107,7 +110,7 @@ func begin_turn() -> String:
 	ignore_drain_next = false
 	weight_penalty = weight_penalty_next
 	weight_penalty_next = 0
-	gadget_used_this_turn = false
+	tool_used_this_turn = false
 	o2 -= drain
 	if o2 <= 0:
 		o2 = 0
@@ -128,13 +131,9 @@ func carried_weight() -> int:
 	return weight
 
 
-## Weight that slows Level I Propellers: carried treasure, plus any vent penalty,
-## minus Titanium Fins.
+## Weight that slows Level I Propellers: carried treasure, plus any vent penalty.
 func propellers_weight() -> int:
-	var weight := carried_weight() + weight_penalty
-	if run.has_module(SuitModules.TITANIUM_FINS):
-		weight -= 1
-	return maxi(weight, 0)
+	return maxi(carried_weight() + weight_penalty, 0)
 
 
 func backpack_slots_used() -> int:
@@ -148,8 +147,12 @@ func backpack_slots_used() -> int:
 	return slots + (1 if has_stack else 0)
 
 
+func backpack_capacity() -> int:
+	return BACKPACK_SLOTS + backpack_bonus
+
+
 func backpack_has_room() -> bool:
-	return backpack_slots_used() < BACKPACK_SLOTS
+	return backpack_slots_used() < backpack_capacity()
 
 
 func carried_points() -> int:
@@ -172,17 +175,17 @@ func adjacent_tiles() -> Array[TrenchTile]:
 	return tiles
 
 
-# --- gadgets (step 2) --------------------------------------------------------------
+# --- tools (step 2) --------------------------------------------------------------
 
-## Plays a held gadget: one per turn, never once the dive is over. A refused use
-## burns nothing and does not count as the turn's gadget.
-func use_gadget(gadget_id: String, target: GadgetTarget) -> bool:
-	if is_over() or gadget_used_this_turn or not run.hand.has(gadget_id):
+## Plays a held tool: one per turn, never once the dive is over. A refused use
+## burns nothing and does not count as the turn's tool.
+func use_tool(tool_id: String, target: ToolTarget) -> bool:
+	if is_over() or tool_used_this_turn or not run.hand.has(tool_id):
 		return false
-	if not Gadgets.use(self, gadget_id, target):
+	if not Tools.use(self, tool_id, target):
 		return false
-	run.hand.remove(gadget_id)
-	gadget_used_this_turn = true
+	run.hand.remove(tool_id)
+	tool_used_this_turn = true
 	return true
 
 
@@ -199,6 +202,8 @@ func walk(direction: int, points: int) -> WalkPlan:
 	depth = plan.end_depth
 	for _vent in plan.vents:
 		_trigger_vent()
+	for _toxic in plan.toxics:
+		_trigger_toxic()
 	if plan.surfaced():
 		extracted = true
 	return plan
@@ -209,11 +214,18 @@ func _trigger_vent() -> void:
 	weight_penalty_next += 1
 
 
+func _trigger_toxic() -> void:
+	o2 -= TOXIC_OXYGEN
+	if o2 <= 0:
+		o2 = 0
+		blacked_out = true
+
+
 # --- step 5: tile triggers --------------------------------------------------------
 
-## Resolves end-of-turn terrain. An Ocean Current pushes the diver one tile at a time
-## up to its strength (1 in normal play), never chaining into the next current and
-## stopping before coral or the trench ends. Returns the push direction, or 0.
+## Resolves end-of-turn terrain. An Ocean Current pushes the diver exactly 1 tile
+## (DECISIONS 0005), never chaining into the next current and stopping before coral,
+## a Cable Snag or the trench ends. Returns the push direction, or 0.
 func resolve_tiles() -> int:
 	if is_over():
 		return 0
@@ -221,19 +233,14 @@ func resolve_tiles() -> int:
 	if tile == null or not tile.has_current():
 		return 0
 	var direction := tile.current_dir
-	var pushed := false
-	for _step in tile.current_strength:
-		var next := depth + direction
-		if next < 0 or next > trench.length():
-			break
-		var target := trench.tile_at(next)
-		if target != null and target.has_coral:
-			break
-		walk(direction, 1)
-		pushed = true
-		if extracted:
-			break
-	return direction if pushed else 0
+	var next := depth + direction
+	if next < 0 or next > trench.length():
+		return 0
+	var target := trench.tile_at(next)
+	if target != null and (target.has_coral or target.has_cable_snag):
+		return 0
+	walk(direction, 1)
+	return direction
 
 
 ## Picks a lane of a fork. Allowed until the diver is inside the fork; keeping the
@@ -254,18 +261,19 @@ func choose_lane(fork_index: int, lane: int) -> bool:
 
 ## Picks up one treasure from the current tile into the backpack.
 func pick_up(tile: TrenchTile, treasure: Treasure) -> void:
-	treasure.known = tile.revealed
+	## A pick-up always shows tier and identity; points stay known only if Sonar
+	## or a face-up source already marked them (REQ-RELIC-005).
+	treasure.known_identity = true
+	tile.revealed = true
 	tile.take(treasure)
 	carried.append(treasure)
-	if run.has_module(SuitModules.SALVAGE_MAGNET) and not magnet_used:
-		magnet_used = true
-		treasure.weightless = true
 
 
 ## Lifts a whole Ruin Stack into the backpack (one slot).
 func pick_up_stack(tile: TrenchTile) -> void:
 	for treasure in tile.take_stack():
 		treasure.known = true
+		treasure.known_identity = true
 		carried.append(treasure)
 
 
@@ -282,5 +290,5 @@ func reveal_tiles(revealed: Array[TrenchTile]) -> void:
 	tiles_revealed.emit(revealed)
 
 
-func draw_gadgets(draw_count: int, keep_count: int) -> void:
-	gadgets_drawn.emit(draw_count, keep_count)
+func draw_tools(draw_count: int, keep_count: int) -> void:
+	tools_drawn.emit(draw_count, keep_count)

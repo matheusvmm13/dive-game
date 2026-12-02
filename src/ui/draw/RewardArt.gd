@@ -1,8 +1,8 @@
 class_name RewardArt
 extends RefCounted
 
-## Small drawn icons for the Salvage Press melt tray options: a gadget is a bolt in a
-## box, an air tank or a battery slot are suit boosts, an upgrade is a card with an up
+## Small drawn icons for the Salvage Press melt tray options: a tool is a bolt in a
+## box, an air tank or a Power Cell slot are suit boosts, an upgrade is a card with an up
 ## arrow, a module is a chip.
 
 
@@ -15,7 +15,7 @@ static func paint(ci: CanvasItem, reward: RewardCard, centre: Vector2, time: flo
 			ci.draw_rect(Rect2(centre.x - 6, centre.y - 8, 12, 17), UiKit.GOOD)
 			ci.draw_rect(Rect2(centre.x - 3, centre.y - 12, 6, 4), UiKit.GOOD.darkened(0.4))
 			ci.draw_circle(centre + Vector2(8, -9 - fposmod(time, 1.0) * 4.0), 1.5, Color(1, 1, 1, 0.8))
-		RewardCard.Kind.SUIT_BATTERY:
+		RewardCard.Kind.SUIT_POWER_CELL:
 			_box(ci, centre, Color("#3B2A00"))
 			ci.draw_rect(Rect2(centre.x - 7, centre.y - 5, 14, 10), UiKit.GOLD)
 			ci.draw_rect(Rect2(centre.x + 7, centre.y - 2, 2, 4), UiKit.GOLD)

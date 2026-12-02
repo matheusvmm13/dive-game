@@ -10,7 +10,7 @@ extends RefCounted
 ##   C Deep          depths 11-16  2 different high-risk chunks
 ##   D Abyss Floor   depths 17-18  1 jackpot chunk
 ##
-## Early levels are shallower (the depth ramp, see LevelConfig): 10 tiles is zones A and
+## Early levels are shallower (the depth ramp, see StratumConfig): 10 tiles is zones A and
 ## B; 14 adds one trimmed, four-tall deep chunk (no abyss floor); 18 is the full stitch.
 ## The same seed always draws the same chunks and rolls the top of the trench the same
 ## way, so a deeper level only continues the shallower one. Nothing is padded.

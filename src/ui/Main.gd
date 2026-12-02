@@ -11,7 +11,7 @@ var launch_options: LaunchOptions = null
 var stage: Control
 var game: GameScreen
 var intermission: IntermissionScreen
-var workbench: WorkbenchScreen
+var bench: LegacyBenchScreen
 var result: ResultScreen
 var offers: OfferOverlay
 var brief: BriefOverlay
@@ -35,11 +35,11 @@ func _ready() -> void:
 	add_child(stage)
 	game = GameScreen.new()
 	intermission = IntermissionScreen.new()
-	workbench = WorkbenchScreen.new()
+	bench = LegacyBenchScreen.new()
 	result = ResultScreen.new()
 	offers = OfferOverlay.new()
 	brief = BriefOverlay.new()
-	for screen in [game, intermission, workbench, result, offers, brief]:
+	for screen in [game, intermission, bench, result, offers, brief]:
 		stage.add_child(screen)
 		screen.setup(session)
 	var feedback := Feedback.new()
@@ -75,5 +75,5 @@ func _fit_stage() -> void:
 func _show_screen(screen: int) -> void:
 	game.visible = screen == GameSession.SCREEN_DIVING
 	intermission.visible = screen == GameSession.SCREEN_INTERMISSION
-	workbench.visible = screen == GameSession.SCREEN_WORKBENCH
+	bench.visible = screen == GameSession.SCREEN_WORKBENCH
 	result.visible = screen == GameSession.SCREEN_RESULT

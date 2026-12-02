@@ -43,10 +43,10 @@ func test_card_specific_cues():
 
 
 func test_gadgets_and_draws_are_announced():
-	var action := TurnAction.rebreather(2, 0).using_gadget(Gadgets.REVERSE_GEAR)
+	var action := TurnAction.rebreather(2, 0).using_tool(Tools.REVERSE_GEAR)
 	assert_true(FeedbackCues.for_turn(action, _report(), 5).has(FeedbackCues.GADGET))
 	var drew := _report()
-	drew.gadget_draws.append(Vector2i(1, 1))
+	drew.tool_draws.append(Vector2i(1, 1))
 	assert_true(FeedbackCues.for_turn(TurnAction.sonar(4, 0), drew, 5).has(FeedbackCues.DRAW))
 
 

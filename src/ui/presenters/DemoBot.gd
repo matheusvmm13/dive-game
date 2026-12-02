@@ -51,7 +51,7 @@ func plan() -> String:
 		GameSession.SCREEN_INTERMISSION:
 			return _arm(session.continue_from_intermission, "continue")
 	if session.run.state.hand.has_pending_offer():
-		return _arm(_take_offer, "take gadgets")
+		return _arm(_take_offer, "take tools")
 	return _plan_dive()
 
 
@@ -91,8 +91,8 @@ func _prepare() -> void:
 	var planner := session.planner
 	planner.clear()
 	var dive := session.resolver()
-	if dive.o2 <= 8 and session.run.state.hand.has(Gadgets.SPARE_O2_CANISTER):
-		planner.toggle_gadget(Gadgets.SPARE_O2_CANISTER)
+	if dive.o2 <= 8 and session.run.state.hand.has(Tools.SPARE_TANK):
+		planner.toggle_tool(Tools.SPARE_TANK)
 
 
 func _plan_recovery(dive: TurnResolver) -> String:
@@ -100,10 +100,10 @@ func _plan_recovery(dive: TurnResolver) -> String:
 		var breathe := _plan_card(ConveyorState.ID_REBREATHER, "breathe")
 		if breathe != "":
 			return breathe
-	for slot in [ConveyorState.BATTERY_FLUSH_SLOT, 4, 3]:
+	for slot in [ConveyorState.POWER_CELL_FLUSH_SLOT, 4, 3]:
 		session.planner.tap_flush(slot)
 		if session.planner.is_confirmable():
-			return _arm(session.confirm, "flush" if ConveyorState.earns_battery(slot) else "cycle")
+			return _arm(session.confirm, "flush" if ConveyorState.earns_power_cell(slot) else "cycle")
 	for card_id in [ConveyorState.ID_REBREATHER, ConveyorState.ID_SONAR]:
 		var filler := _plan_card(card_id, "pass")
 		if filler != "":
@@ -115,9 +115,9 @@ func _plan_recovery(dive: TurnResolver) -> String:
 func _plan_card(card_id: String, label: String) -> String:
 	var dive := session.resolver()
 	var slot := dive.conveyor.slots.find(card_id) + 1
-	for spend in range(0, mini(ConveyorState.BASE_MAX_BATTERIES, dive.conveyor.batteries) + 1):
+	for spend in range(0, mini(ConveyorState.BASE_MAX_POWER_CELLS, dive.conveyor.power_cells) + 1):
 		_select(slot)
-		session.planner.set_batteries(spend)
+		session.planner.set_power_cells(spend)
 		if session.planner.is_confirmable():
 			return _arm(session.confirm, label)
 	return ""
@@ -135,9 +135,9 @@ func _plan_move(down: bool) -> String:
 		var card := dive.conveyor.slots[slot - 1]
 		if card != ConveyorState.ID_PROPELLERS and (card != ConveyorState.ID_TOW or down):
 			continue
-		for spend in range(0, mini(ConveyorState.BASE_MAX_BATTERIES, dive.conveyor.batteries) + 1):
+		for spend in range(0, mini(ConveyorState.BASE_MAX_POWER_CELLS, dive.conveyor.power_cells) + 1):
 			_select(slot)
-			session.planner.set_batteries(spend)
+			session.planner.set_power_cells(spend)
 			for destination in session.planner.destinations():
 				if destination.report.depth == dive.depth:
 					continue
@@ -150,7 +150,7 @@ func _plan_move(down: bool) -> String:
 	if best == null:
 		return ""
 	_select(best_slot)
-	session.planner.set_batteries(best_spend)
+	session.planner.set_power_cells(best_spend)
 	var target := best
 	for fresh in session.planner.destinations():
 		if fresh.depth == target.depth and fresh.column == target.column:
@@ -200,25 +200,25 @@ func _select(slot: int) -> void:
 		planner.tap_card(slot)
 
 
-# --- the Salvage Press and gadget offers -----------------------------------------------------
+# --- the Salvage Press and tool offers -----------------------------------------------------
 
 const REWARD_PRIORITY := [
-	RewardCard.Kind.UPGRADE, RewardCard.Kind.MODULE, RewardCard.Kind.SUIT_O2,
-	RewardCard.Kind.SUIT_BATTERY, RewardCard.Kind.GADGET,
+	RewardCard.Kind.UPGRADE, RewardCard.Kind.SUIT_O2,
+	RewardCard.Kind.SUIT_POWER_CELL, RewardCard.Kind.GADGET,
 ]
 
 
 ## Banks the most valuable relics until the quota is on pace for this dive (all of
 ## it on the last), melts the surplus for the best option on each tray, and confirms.
 func _press() -> void:
-	var bench := session.workbench()
+	var bench := session.bench()
 	var state := session.run.state
 	var target := ceili(float(state.level.quota) * state.dive_number / maxf(state.level.dives, 1))
 	var order: Array[int] = []
 	for i in bench.relic_count():
 		order.append(i)
 	order.sort_custom(func(a: int, b: int) -> bool: return bench.relics[a].points > bench.relics[b].points)
-	var total := state.research_points
+	var total := state.archive_points
 	for i in order:
 		if total < target:
 			bench.bank(i)
@@ -229,7 +229,7 @@ func _press() -> void:
 	session.confirm_workbench()
 
 
-func _pick_best(bench: Workbench, relic: int) -> void:
+func _pick_best(bench: SortingBench, relic: int) -> void:
 	var options := bench.tray(relic)
 	var ranked: Array[int] = []
 	for i in options.size():
@@ -242,7 +242,7 @@ func _pick_best(bench: Workbench, relic: int) -> void:
 
 func _take_offer() -> void:
 	var hand := session.run.state.hand
-	var room := GadgetHand.LIMIT - hand.gadgets.size()
+	var room := ToolHand.LIMIT - hand.tools.size()
 	var keep: Array[int] = []
 	for i in mini(mini(hand.current_keep_count(), session.pending_offer().size()), room):
 		keep.append(i)
@@ -255,5 +255,5 @@ func _take_offer() -> void:
 func _progress() -> String:
 	var dive := session.resolver()
 	return "%d|%d|%d|%d|%d|%d|%d|%d" % [session.screen, dive.depth, dive.o2, dive.turn_number,
-		session.run.state.dive_number, session.run.state.research_points,
-		session.run.state.hand.gadgets.size(), session.run.state.hand.pending_offer_count()]
+		session.run.state.dive_number, session.run.state.archive_points,
+		session.run.state.hand.tools.size(), session.run.state.hand.pending_offer_count()]

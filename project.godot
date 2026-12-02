@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Trench Shift"
+config/name="No Oxygen Included"
 config/description="Single-player turn-based push-your-luck trench diver. 5-slot action conveyor, 3 dives, oxygen risk."
 run/main_scene="res://src/ui/tutorial/TutorialLesson1.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")

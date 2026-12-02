@@ -21,7 +21,7 @@ func _play(loop: RunLoop, action: TurnAction, label: String) -> TurnReport:
 
 
 func test_a_level_from_first_descent_to_quota():
-	var loop := RunLoop.new(Factory.trench(".3.<.4"), LevelConfig.new(3, 18), 1)
+	var loop := RunLoop.new(Factory.trench(".3.<.4"), StratumConfig.new(3, 18), 1)
 
 	# Dive 1: take the 3-dot treasure at depth 2 and winch it home.
 	assert_true(loop.begin_dive())
@@ -33,29 +33,29 @@ func test_a_level_from_first_descent_to_quota():
 	assert_true(loop.resolver.extracted)
 	loop.end_dive()
 	assert_eq(loop.phase, RunLoop.Phase.WORKBENCH)
-	assert_eq(loop.state.research_points, 0, "points wait for the press")
+	assert_eq(loop.state.archive_points, 0, "points wait for the press")
 	assert_eq(loop.trench.length(), 2, "the emptied tile and the sand collapsed away")
 	assert_true(BenchHelper.bank_all_loop(loop))
-	assert_eq(loop.state.research_points, Treasure.POINT_RANGES[3].x)
+	assert_eq(loop.state.archive_points, Treasure.POINT_RANGES[3].x)
 	assert_eq(loop.phase, RunLoop.Phase.BETWEEN)
 
-	# Dive 2: grab the 4-dot with a battery, then black out carrying it.
-	loop.resolver.conveyor.batteries = 1
+	# Dive 2: grab the 4-dot with a power_cell, then black out carrying it.
+	loop.resolver.conveyor.power_cells = 1
 	assert_true(loop.begin_dive())
-	assert_eq(loop.resolver.conveyor.batteries, 1, "batteries carry over")
+	assert_eq(loop.resolver.conveyor.power_cells, 1, "Power Cells carry over")
 	_play(loop, TurnAction.propellers(5, 0, Direction.DOWN, 2), "descend")
 	assert_eq(loop.resolver.depth, 2)
-	_play(loop, TurnAction.salvage(_slot_of(loop, SALVAGE), 1, true), "pick up with a battery")
+	_play(loop, TurnAction.salvage(_slot_of(loop, SALVAGE), 1, true), "pick up with a Power Cell")
 	loop.resolver.o2 = 2
 	var report := _play(loop, TurnAction.flush(5), "last breath")
 	assert_eq(report.outcome, TurnResolver.OUTCOME_BLACKOUT)
 	loop.end_dive()
-	assert_eq(loop.state.research_points, Treasure.POINT_RANGES[3].x, "a blackout banks nothing")
-	assert_eq(loop.phase, RunLoop.Phase.BETWEEN, "and opens no workbench")
-	assert_true(loop.trench.tile_at(loop.trench.length()).is_ruin_stack)
+	assert_eq(loop.state.archive_points, Treasure.POINT_RANGES[3].x, "a blackout banks nothing")
+	assert_eq(loop.phase, RunLoop.Phase.BETWEEN, "and opens no bench")
+	assert_true(loop.trench.tile_at(loop.trench.length()).is_lost_loot)
 
 	# Dive 3: recover the Ruin Stack and winch it home to meet the quota.
-	loop.resolver.conveyor.batteries = 1
+	loop.resolver.conveyor.power_cells = 1
 	assert_true(loop.begin_dive())
 	_play(loop, TurnAction.propellers(5, 0, Direction.DOWN, 2), "descend")
 	var stack_depth := loop.trench.length()
@@ -66,6 +66,6 @@ func test_a_level_from_first_descent_to_quota():
 	assert_true(loop.resolver.extracted)
 	loop.end_dive()
 	assert_true(BenchHelper.bank_all_loop(loop))
-	assert_gte(loop.state.research_points, 18)
+	assert_gte(loop.state.archive_points, 18)
 	assert_eq(loop.phase, RunLoop.Phase.WON)
 	assert_false(loop.begin_dive())

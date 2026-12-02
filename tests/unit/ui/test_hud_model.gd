@@ -12,22 +12,22 @@ func test_the_hud_reads_the_dive_and_run():
 	session.resolver().depth = 9
 	session.resolver().o2 = 18
 	session.resolver().set_carried(Factory.loot(2))
-	session.run.state.research_points = 24
+	session.run.state.archive_points = 24
 	var hud := HudModel.from(session)
 	assert_eq(hud.depth_label(), "D:9")
 	assert_eq(hud.dive_label(), "DIVE 1/%d" % session.run.state.level.dives)
-	assert_eq(hud.score_label(), "24/%d RP" % session.run.state.level.quota)
+	assert_eq(hud.score_label(), "24/%d AP" % session.run.state.level.quota)
 	assert_eq(hud.o2_label(), "18/25 O2 (-3/t)")
 
 
 func test_batteries_and_gadgets_are_listed_for_the_tray():
 	var session := _session()
-	session.resolver().conveyor.batteries = 3
-	session.run.state.hand.add(Gadgets.REVERSE_GEAR)
+	session.resolver().conveyor.power_cells = 3
+	session.run.state.hand.add(Tools.REVERSE_GEAR)
 	var hud := HudModel.from(session)
-	assert_eq(hud.batteries, 3)
-	assert_eq(hud.max_batteries, 3)
-	assert_eq(hud.gadgets, [Gadgets.REVERSE_GEAR] as Array[String])
+	assert_eq(hud.power_cells, 3)
+	assert_eq(hud.max_power_cells, 3)
+	assert_eq(hud.tools, [Tools.REVERSE_GEAR] as Array[String])
 
 
 func test_the_backpack_is_drawn_one_bubble_per_slot():
@@ -83,21 +83,21 @@ func test_short_tutorial_belt_hides_battery_and_gadget_ui_until_unlocked():
 	var session := _session()
 	session.start_tutorial(1)
 	var hud := HudModel.from(session)
-	assert_false(hud.show_batteries, "no Slot 5 and no batteries on lesson 1 dive 1")
-	assert_false(hud.show_gadgets, "no gadgets on lesson 1 dive 1")
+	assert_false(hud.show_power_cells, "no Slot 5 and no Power Cells on lesson 1 dive 1")
+	assert_false(hud.show_tools, "no tools on lesson 1 dive 1")
 
-	session.run.state.hand.add(Gadgets.SPARE_O2_CANISTER)
-	assert_true(HudModel.from(session).show_gadgets, "gaining a gadget shows the gadget tray")
+	session.run.state.hand.add(Tools.SPARE_TANK)
+	assert_true(HudModel.from(session).show_tools, "gaining a tool shows the tool tray")
 
-	session.resolver().conveyor.batteries = 1
-	assert_true(HudModel.from(session).show_batteries, "holding a battery shows the battery UI")
+	session.resolver().conveyor.power_cells = 1
+	assert_true(HudModel.from(session).show_power_cells, "holding a Power Cell shows the Power Cell UI")
 
 
 func test_full_five_card_belt_shows_battery_and_gadget_ui():
 	var session := _session()
 	var hud := HudModel.from(session)
-	assert_true(hud.show_batteries)
-	assert_true(hud.show_gadgets)
+	assert_true(hud.show_power_cells)
+	assert_true(hud.show_tools)
 
 
 

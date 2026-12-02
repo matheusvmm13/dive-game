@@ -1,7 +1,7 @@
 class_name OfferOverlay
 extends Control
 
-## Modal "you drew gadgets" dialog. Shown whenever the hand has a pending offer.
+## Modal "you drew tools" dialog. Shown whenever the hand has a pending offer.
 
 var session: GameSession
 var _model: OfferModel = null
@@ -47,8 +47,8 @@ func _draw() -> void:
 		if kept:
 			draw_rect(rect, UiKit.GOLD, false, 1.0)
 		UiKit.bolt(self, rect.position + Vector2(13, rect.size.y / 2.0), 6.0, UiKit.GOLD if kept else UiKit.DIM)
-		UiKit.text(self, rect.position + Vector2(28, 14), DisplayNames.gadget(_model.options[i]).to_upper(), 8, UiKit.INK)
-		UiKit.text(self, rect.position + Vector2(28, 26), DisplayNames.gadget_hint(_model.options[i]).to_upper().left(30), 8, UiKit.DIM)
+		UiKit.text(self, rect.position + Vector2(28, 14), DisplayNames.tool(_model.options[i]).to_upper(), 8, UiKit.INK)
+		UiKit.text(self, rect.position + Vector2(28, 26), DisplayNames.tool_hint(_model.options[i]).to_upper().left(30), 8, UiKit.DIM)
 	if not _model.hand.is_empty():
 		UiKit.text(self, Vector2(25, 288), "YOUR HAND (TAP TO DISCARD)", 8, UiKit.DIM)
 	for j in _model.hand.size():
@@ -57,7 +57,7 @@ func _draw() -> void:
 		UiKit.well(self, rect, Color("#6A2018") if dropped else UiKit.BRASS_SHADOW)
 		if dropped:
 			draw_rect(rect, UiKit.BAD, false, 1.0)
-		var lines := UiKit.wrap_lines(DisplayNames.gadget(_model.hand[j]).to_upper(), 8, rect.size.x - 6.0)
+		var lines := UiKit.wrap_lines(DisplayNames.tool(_model.hand[j]).to_upper(), 8, rect.size.x - 6.0)
 		var y := rect.position.y + (rect.size.y - lines.size() * 10.0) / 2.0 + 8.0
 		for line in lines:
 			UiKit.text(self, Vector2(rect.position.x, y), line, 8, UiKit.INK, rect.size.x, HORIZONTAL_ALIGNMENT_CENTER)

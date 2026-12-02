@@ -42,11 +42,10 @@ func test_the_vent_penalty_weighs_on_level_one_propellers_for_a_turn():
 	assert_eq(PropellersCard.budget(tr, 3), 2)
 
 
-func test_titanium_fins_lighten_level_one_propellers_by_one():
+func test_level_one_propellers_pay_full_carried_weight():
 	var tr := _dive("..........", 0)
-	tr.run.modules.append(SuitModules.TITANIUM_FINS)
 	tr.set_carried(Factory.loot(2))
-	assert_eq(PropellersCard.budget(tr, 5), 4)
+	assert_eq(PropellersCard.budget(tr, 5), 3)
 
 
 func test_ballasted_treasure_is_weightless_for_propellers():

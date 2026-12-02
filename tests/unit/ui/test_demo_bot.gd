@@ -2,7 +2,7 @@ extends GutTest
 
 ## The bot plays through the same session/planner calls a player's taps reach,
 ## so a complete level here proves the whole flow (previews, destinations, Salvage
-## Press, gadget offers, dives, result) works end to end.
+## Press, tool offers, dives, result) works end to end.
 
 const SEEDS := [1, 2, 3, 4, 5, 6]
 const MAX_STEPS := 900
@@ -39,7 +39,7 @@ func test_the_bot_scores_points_and_uses_the_press_somewhere():
 	var presses := 0
 	for seed_value in SEEDS:
 		var result := _play(seed_value)
-		points += result.session.run.state.research_points
+		points += result.session.run.state.archive_points
 		presses += result.presses
 	assert_gt(points, 0)
 	assert_gt(presses, 0)
@@ -58,11 +58,11 @@ func test_a_plan_selects_in_the_ui_before_the_commit():
 
 func test_the_bot_resolves_gadget_offers_and_keeps_playing():
 	var session := GameSession.new(4)
-	session.run.state.hand.offer([Gadgets.REVERSE_GEAR, Gadgets.SPARE_O2_CANISTER] as Array[String], 2)
+	session.run.state.hand.offer([Tools.REVERSE_GEAR, Tools.SPARE_TANK] as Array[String], 2)
 	var bot := DemoBot.new(session)
 	bot.step()
 	assert_false(session.run.state.hand.has_pending_offer())
-	assert_eq(session.run.state.hand.gadgets.size(), 2)
+	assert_eq(session.run.state.hand.tools.size(), 2)
 
 
 func _bench_with(session: GameSession, points: Array) -> void:
@@ -76,41 +76,41 @@ func _bench_with(session: GameSession, points: Array) -> void:
 
 func test_the_bot_banks_the_biggest_relics_until_the_dive_is_on_pace_and_melts_the_surplus():
 	var session := GameSession.new(2)
-	session.run.state.level = LevelConfig.new(2, 20)
+	session.run.state.level = StratumConfig.new(2, 20)
 	_bench_with(session, [Vector2i(1, 2), Vector2i(3, 8), Vector2i(2, 5), Vector2i(4, 13)])
-	var bench := session.workbench()
+	var bench := session.bench()
 	var label := DemoBot.new(session).step()
 	assert_eq(label, "press")
 	assert_eq(session.screen, GameSession.SCREEN_DIVING, "the press confirmed and the next dive began")
-	assert_eq(session.run.state.research_points, 13, "the 13 clears the pace of 10 for dive 1 of 2")
+	assert_eq(session.run.state.archive_points, 13, "the 13 clears the pace of 10 for dive 1 of 2")
 	assert_eq(bench.melt_count(), 3)
 	assert_eq(bench.bank_count(), 1)
 
 
 func test_on_the_last_dive_the_bot_banks_whatever_it_needs_for_the_quota():
 	var session := GameSession.new(2)
-	session.run.state.level = LevelConfig.new(1, 20)
+	session.run.state.level = StratumConfig.new(1, 20)
 	_bench_with(session, [Vector2i(5, 19), Vector2i(1, 2), Vector2i(2, 5)])
 	DemoBot.new(session).step()
-	assert_eq(session.run.state.research_points, 24, "the 19 is short of 20, so the 5 is banked too and the 2 melted")
+	assert_eq(session.run.state.archive_points, 24, "the 19 is short of 20, so the 5 is banked too and the 2 melted")
 	assert_true(session.won())
 
 
 func test_the_bot_never_melts_when_it_is_behind_the_pace():
 	var session := GameSession.new(2)
-	session.run.state.level = LevelConfig.new(3, 99)
+	session.run.state.level = StratumConfig.new(3, 99)
 	_bench_with(session, [Vector2i(1, 2), Vector2i(2, 5)])
-	var bench := session.workbench()
+	var bench := session.bench()
 	DemoBot.new(session).step()
 	assert_eq(bench.melt_count(), 0)
-	assert_eq(session.run.state.research_points, 7)
+	assert_eq(session.run.state.archive_points, 7)
 
 
 func test_the_bot_prefers_lasting_picks_over_gadgets_when_it_melts():
 	var session := GameSession.new(2)
-	session.run.state.level = LevelConfig.new(2, 4)
+	session.run.state.level = StratumConfig.new(2, 4)
 	_bench_with(session, [Vector2i(3, 8), Vector2i(5, 19)])
-	var bench := session.workbench()
+	var bench := session.bench()
 	DemoBot.new(session).step()
 	var picked := bench.picked(0)
 	assert_not_null(picked)
@@ -122,7 +122,7 @@ func test_the_bot_prefers_lasting_picks_over_gadgets_when_it_melts():
 
 func test_the_bot_continues_after_a_blackout():
 	var session := GameSession.new(2)
-	session.run.state.level = LevelConfig.new(3, 99)
+	session.run.state.level = StratumConfig.new(3, 99)
 	session.resolver().blacked_out = true
 	session.finish_dive_if_over()
 	assert_eq(session.screen, GameSession.SCREEN_INTERMISSION)
@@ -132,7 +132,7 @@ func test_the_bot_continues_after_a_blackout():
 
 func test_the_bot_stops_at_the_result_screen():
 	var session := GameSession.new(2)
-	session.run.state.level = LevelConfig.new(1, 99)
+	session.run.state.level = StratumConfig.new(1, 99)
 	session.resolver().blacked_out = true
 	session.finish_dive_if_over()
 	assert_eq(session.screen, GameSession.SCREEN_RESULT)

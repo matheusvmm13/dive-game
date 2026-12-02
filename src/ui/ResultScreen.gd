@@ -2,7 +2,7 @@ class_name ResultScreen
 extends Control
 
 ## End of the level: QUOTA MET, QUOTA FAILED, or BLACKOUT on the last dive, the
-## Research Point gauge, a short haul summary, and the buttons (RETRY LEVEL and NEW
+## Archive Point gauge, a short haul summary, and the buttons (RETRY LEVEL and NEW
 ## LEVEL after a loss, one button after a win or a lesson).
 
 var session: GameSession

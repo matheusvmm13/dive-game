@@ -1,9 +1,9 @@
-class_name WorkbenchScreen
+class_name LegacyBenchScreen
 extends Control
 
 ## The Salvage Press after a safe surface: a parchment row per backpack relic with
 ## BANK and MELT, the focused melted relic's three-option tray, the Brass Ledger Gauge
-## (gold banked, ghost for the Banks chosen so far), and CONFIRM once every relic is assigned. All state is in WorkbenchModel.
+## (gold banked, ghost for the Banks chosen so far), and CONFIRM once every relic is assigned. All state is in BenchModel.
 
 var session: GameSession
 
@@ -32,13 +32,13 @@ func _process(delta: float) -> void:
 
 func _gui_input(event: InputEvent) -> void:
 	if session != null and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		TapRouter.workbench_tap(session, event.position)
+		TapRouter.bench_tap(session, event.position)
 
 
 func _draw() -> void:
-	if session == null or session.screen != GameSession.SCREEN_WORKBENCH or not session.has_workbench():
+	if session == null or session.screen != GameSession.SCREEN_WORKBENCH or not session.has_bench():
 		return
-	var model := WorkbenchModel.from(session)
+	var model := BenchModel.from(session)
 	AtmospherePainter.paint(self, Rect2(0, 0, 270, 480), DepthPalette.background(8), 4.0, _time)
 	var slam := clampf(_age / 0.25, 0.0, 1.0)
 	UiKit.text(self, Vector2(0, 32 - (1.0 - slam) * 12.0), "SALVAGE PRESS", UiKit.LARGE, Color(UiKit.GOLD, slam), 270.0, HORIZONTAL_ALIGNMENT_CENTER)
@@ -62,17 +62,17 @@ func _draw() -> void:
 
 
 ## "NEEDS 13 MORE" or "QUOTA REACHED" under the gauge: the preview in words.
-func _quota_line(model: WorkbenchModel, ledger_pips: int) -> void:
-	var text := "QUOTA REACHED WITH THIS BANK" if model.reaches_quota else "%d MORE RP TO THE QUOTA" % (model.quota - model.projected)
+func _quota_line(model: BenchModel, ledger_pips: int) -> void:
+	var text := "QUOTA REACHED WITH THIS BANK" if model.reaches_quota else "%d MORE AP TO THE QUOTA" % (model.quota - model.projected)
 	UiKit.text(self, Vector2(10 + ledger_pips * LedgerPainter.BELL_PITCH + 6.0, 86), text, 8, UiKit.GOOD if model.reaches_quota else UiKit.DIM)
 
 
-func _bank_all(model: WorkbenchModel) -> void:
+func _bank_all(model: BenchModel) -> void:
 	var undecided := model.remaining > 0
 	UiKit.button(self, UiMetrics.bench_bank_all_rect(), "BANK ALL", undecided, false, 8)
 
 
-func _row(row: WorkbenchModel.Row, count: int) -> void:
+func _row(row: BenchModel.Row, count: int) -> void:
 	var rect := UiMetrics.bench_row_rect(row.index, count)
 	UiKit.parchment(self, rect, UiKit.GOLD if row.focused else UiKit.BRASS_DARK)
 	var middle := rect.get_center().y
@@ -87,15 +87,15 @@ func _row(row: WorkbenchModel.Row, count: int) -> void:
 	UiKit.text(self, Vector2(x + UiKit.number_width(figure, 11) + 2, middle + 3), "PTS", 8, UiKit.PARCHMENT_INK)
 	var bank := UiMetrics.bench_bank_rect(row.index, count)
 	var melt := UiMetrics.bench_melt_rect(row.index, count)
-	UiKit.button(self, bank, "BANK", true, row.choice == Workbench.Choice.BANK, 8)
-	var melted := row.choice == Workbench.Choice.MELT and not row.needs_pick
+	UiKit.button(self, bank, "BANK", true, row.choice == SortingBench.Choice.BANK, 8)
+	var melted := row.choice == SortingBench.Choice.MELT and not row.needs_pick
 	UiKit.button(self, melt, "MELT", true, melted, 8)
 	if row.needs_pick:
 		var pulse := 0.5 + 0.5 * sin(_time * 8.0)
 		draw_rect(melt, Color(UiKit.WARN, 0.4 + 0.6 * pulse), false, 2.0)
 
 
-func _tray(model: WorkbenchModel) -> void:
+func _tray(model: BenchModel) -> void:
 	var top := UiMetrics.BENCH_TRAY_TOP
 	if model.focus < 0:
 		var hint := UiMetrics.bench_tray_rect(0).merge(UiMetrics.bench_tray_rect(UiMetrics.BENCH_TRAY_OPTIONS - 1))
@@ -109,7 +109,7 @@ func _tray(model: WorkbenchModel) -> void:
 		_option(model.tray[i], UiMetrics.bench_tray_rect(i))
 
 
-func _option(option: WorkbenchModel.Option, rect: Rect2) -> void:
+func _option(option: BenchModel.Option, rect: Rect2) -> void:
 	UiKit.brass_frame(self, rect, UiKit.ACTIVE_FILL if option.selected else UiKit.BRASS_SHADOW)
 	if option.selected:
 		draw_rect(rect, UiKit.GOLD, false, 1.0)

@@ -22,27 +22,26 @@ func test_a_dive_starts_at_the_submarine_with_full_oxygen():
 func test_suit_boosts_raise_starting_oxygen_and_the_battery_cap():
 	var tr := TurnResolver.new()
 	tr.run.max_o2_bonus = 3
-	tr.run.battery_slot_bonus = 1
+	tr.run.power_cell_slot_bonus = 1
 	tr.set_trench(Factory.trench("..."))
 	tr.start_dive()
 	assert_eq(tr.o2, 28)
 	assert_eq(tr.max_o2(), 28)
-	assert_eq(tr.conveyor.max_batteries, 4)
+	assert_eq(tr.conveyor.max_power_cells, 4)
 
 
 func test_batteries_carry_between_dives_but_never_beyond_the_cap():
 	var tr := _dive()
-	tr.conveyor.batteries = 3
+	tr.conveyor.power_cells = 3
 	tr.start_dive()
-	assert_eq(tr.conveyor.batteries, 3)
+	assert_eq(tr.conveyor.power_cells, 3)
 
 
-func test_the_capacitor_module_tops_batteries_up_to_two_at_dive_start():
+func test_dive_start_keeps_existing_power_cells_without_modules():
 	var tr := TurnResolver.new()
-	tr.run.modules.append(SuitModules.CAPACITOR_HARNESS)
 	tr.set_trench(Factory.trench("..."))
 	tr.start_dive()
-	assert_eq(tr.conveyor.batteries, 2)
+	assert_eq(tr.conveyor.power_cells, 0)
 
 
 # --- step 1: oxygen drain at the start of the turn --------------------------------

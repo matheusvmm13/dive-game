@@ -201,7 +201,7 @@ func _click_in(slot: int) -> void:
 		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
-## The collapse waits behind a pending gadget offer, so it is seen, not covered.
+## The collapse waits behind a pending tool offer, so it is seen, not covered.
 func _update_collapse(delta: float) -> void:
 	if _collapse_plan == null or session.run.state.hand.has_pending_offer():
 		return

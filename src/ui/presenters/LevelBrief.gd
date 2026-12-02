@@ -19,7 +19,7 @@ var _leaving: bool = false
 var _leave_age: float = 0.0
 
 
-func show_for(trench_depth: int, level: LevelConfig) -> void:
+func show_for(trench_depth: int, level: StratumConfig) -> void:
 	if not enabled:
 		return
 	depth = trench_depth

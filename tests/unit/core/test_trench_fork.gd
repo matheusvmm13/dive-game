@@ -148,9 +148,9 @@ func test_a_clone_keeps_the_fork_and_the_lane_choice_separate():
 func test_a_ruin_stack_goes_below_a_fork_that_ends_the_trench():
 	var g := TrenchGraph.new()
 	g.add_fork(_lane("2"), _lane("3"))
-	g.deposit_ruin_stack([Treasure.of_dots(2, 5)] as Array[Treasure])
+	g.deposit_lost_loot([Treasure.of_dots(2, 5)] as Array[Treasure])
 	assert_eq(g.length(), 2)
-	assert_true(g.tile_at(2).is_ruin_stack)
+	assert_true(g.tile_at(2).is_lost_loot)
 
 
 # --- display rows: the suffix sits below the longer lane --------------------------------

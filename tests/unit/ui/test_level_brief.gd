@@ -7,7 +7,7 @@ extends GutTest
 func _brief(enabled: bool = true) -> LevelBrief:
 	var brief := LevelBrief.new()
 	brief.enabled = enabled
-	brief.show_for(10, LevelConfig.new(3, 27))
+	brief.show_for(10, StratumConfig.new(3, 27))
 	return brief
 
 
@@ -75,7 +75,7 @@ func test_dismiss_closes_it_immediately():
 func test_a_disabled_brief_never_shows():
 	var brief := _brief(false)
 	assert_false(brief.visible)
-	brief.show_for(10, LevelConfig.new(3, 27))
+	brief.show_for(10, StratumConfig.new(3, 27))
 	assert_false(brief.visible)
 
 
@@ -83,7 +83,7 @@ func test_showing_again_restarts_the_clock():
 	var brief := _brief()
 	brief.tick(LevelBrief.READ_TIME + LevelBrief.SLIDE_TIME)
 	assert_false(brief.visible)
-	brief.show_for(14, LevelConfig.new(4, 44))
+	brief.show_for(14, StratumConfig.new(4, 44))
 	assert_true(brief.visible)
 	assert_eq([brief.depth, brief.dives, brief.quota, brief.slide()], [14, 4, 44, 0.0])
 
@@ -122,7 +122,7 @@ func test_a_session_with_briefs_off_shows_none():
 func test_later_dives_of_the_same_level_show_no_brief():
 	var s := GameSession.new(3)
 	s.brief.dismiss()
-	s.run.state.level = LevelConfig.new(3, 99)
+	s.run.state.level = StratumConfig.new(3, 99)
 	s.resolver().blacked_out = true
 	s.finish_dive_if_over()
 	s.continue_from_intermission()
@@ -132,7 +132,7 @@ func test_later_dives_of_the_same_level_show_no_brief():
 func test_retrying_a_level_shows_the_brief_again():
 	var s := GameSession.new(3)
 	s.brief.dismiss()
-	s.run.state.level = LevelConfig.new(1, 99)
+	s.run.state.level = StratumConfig.new(1, 99)
 	s.resolver().blacked_out = true
 	s.finish_dive_if_over()
 	s.retry_level()

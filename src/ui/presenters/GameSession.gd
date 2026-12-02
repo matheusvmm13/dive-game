@@ -17,7 +17,7 @@ const SCREEN_WORKBENCH := 3
 ## How the last dive ended, for the banner on the intermission screen.
 class DiveSummary:
 	var outcome: String
-	## Research Points the dive's relics were worth when it surfaced.
+	## Archive Points the dive's relics were worth when it surfaced.
 	var points_hauled: int
 	## Points actually banked once the Salvage Press was confirmed.
 	var points_banked: int
@@ -47,7 +47,7 @@ var last_dive: DiveSummary = null
 ## The order slip shown before dive one, and the gold slam at a Salvage Press Confirm.
 var brief := LevelBrief.new()
 var ledger_snap := LedgerSnap.new()
-## Which melted relic's tray the workbench shows (-1: none).
+## Which melted relic's tray the bench shows (-1: none).
 var bench_focus: int = -1
 ## Totals for the end-of-level screen.
 var level_melted: int = 0
@@ -71,7 +71,7 @@ func start_free_level(new_seed: int, index: int) -> void:
 	tutorial_level = 0
 	level_index = index
 	level_data = null
-	var level := LevelConfig.for_level(index)
+	var level := StratumConfig.for_level(index)
 	_begin(new_seed, TrenchGenerator.generate(new_seed, level.depth), level, [] as Array[String])
 
 
@@ -96,7 +96,7 @@ func start_authored(data: LevelData) -> void:
 	_begin(0, data.to_graph(), data.to_config(), data.belt_ids())
 
 
-func _begin(new_seed: int, graph: TrenchGraph, level: LevelConfig, belt: Array[String]) -> void:
+func _begin(new_seed: int, graph: TrenchGraph, level: StratumConfig, belt: Array[String]) -> void:
 	seed_value = new_seed
 	run = RunLoop.new(graph, level, seed_value)
 	run.state.starting_belt = belt
@@ -165,7 +165,7 @@ func tap_card(slot: int) -> TurnReport:
 	return _committed(planner.tap_card(slot))
 
 
-func tap_flush(slot: int = ConveyorState.BATTERY_FLUSH_SLOT) -> TurnReport:
+func tap_flush(slot: int = ConveyorState.POWER_CELL_FLUSH_SLOT) -> TurnReport:
 	return _committed(planner.tap_flush(slot))
 
 
@@ -202,16 +202,16 @@ func finish_dive_if_over() -> void:
 
 # --- salvage press ------------------------------------------------------------------
 
-func has_workbench() -> bool:
+func has_bench() -> bool:
 	return run.phase == RunLoop.Phase.WORKBENCH
 
 
-func workbench() -> Workbench:
-	return run.workbench
+func bench() -> SortingBench:
+	return run.bench
 
 
 func bank_relic(index: int) -> bool:
-	if not has_workbench() or not run.workbench.bank(index):
+	if not has_bench() or not run.bench.bank(index):
 		return false
 	if bench_focus == index:
 		bench_focus = -1
@@ -219,7 +219,7 @@ func bank_relic(index: int) -> bool:
 
 
 func melt_relic(index: int) -> bool:
-	if not has_workbench() or not run.workbench.melt(index):
+	if not has_bench() or not run.bench.melt(index):
 		return false
 	bench_focus = index
 	return true
@@ -227,26 +227,26 @@ func melt_relic(index: int) -> bool:
 
 ## Banks every relic that has no choice yet (a convenience for big piles).
 func bank_undecided() -> void:
-	if not has_workbench():
+	if not has_bench():
 		return
-	for i in run.workbench.relic_count():
-		if run.workbench.choice_of(i) == Workbench.Choice.UNDECIDED:
-			run.workbench.bank(i)
+	for i in run.bench.relic_count():
+		if run.bench.choice_of(i) == SortingBench.Choice.UNDECIDED:
+			run.bench.bank(i)
 
 
 func pick_melt(index: int, option: int) -> bool:
-	return has_workbench() and run.workbench.pick(index, option)
+	return has_bench() and run.bench.pick(index, option)
 
 
 ## Confirms the press: banked relics score, melted ones become their picks, then the
 ## next dive starts (or the level ends).
 func confirm_workbench() -> bool:
-	if not has_workbench():
+	if not has_bench():
 		return false
-	var gold_before := run.state.research_points
+	var gold_before := run.state.archive_points
 	if not run.confirm_workbench():
 		return false
-	var gold_after := run.state.research_points
+	var gold_after := run.state.archive_points
 	if gold_after > gold_before:
 		var quota := run.state.level.quota
 		ledger_snap.begin(gold_before, gold_after, gold_before < quota and gold_after >= quota)
@@ -269,17 +269,17 @@ func continue_from_intermission() -> bool:
 	return _start_next_dive()
 
 
-# --- gadget offers ------------------------------------------------------------------
+# --- tool offers ------------------------------------------------------------------
 
 func pending_offer() -> Array[String]:
 	return run.state.hand.current_offer()
 
 
 func choose_offer(keep: Array[int], discard_from_hand: Array[int] = []) -> bool:
-	var had_gadgets := not run.state.hand.gadgets.is_empty()
+	var had_tools := not run.state.hand.tools.is_empty()
 	var chosen := run.state.hand.choose(keep, discard_from_hand)
-	if chosen and not had_gadgets and not run.state.hand.gadgets.is_empty():
-		tutorial.on_gadget_gained()
+	if chosen and not had_tools and not run.state.hand.tools.is_empty():
+		tutorial.on_tool_gained()
 	return chosen
 
 

@@ -15,17 +15,17 @@ class Bubble:
 var depth: int
 var dive: int
 var dives: int
-var research_points: int
+var archive_points: int
 var quota: int
 var o2: int
 var max_o2: int
 var drain: int
-var batteries: int
-var max_batteries: int
-var gadgets: Array[String]
-## Short tutorial belts without Slot 5 hide battery and gadget UI until unlocked.
-var show_batteries: bool = true
-var show_gadgets: bool = true
+var power_cells: int
+var max_power_cells: int
+var tools: Array[String]
+## Short tutorial belts without Slot 5 hide power_cell and tool UI until unlocked.
+var show_power_cells: bool = true
+var show_tools: bool = true
 ## Dot Level of each carried treasure, in backpack order.
 var bubbles: Array[Bubble] = []
 var backpack_used: int
@@ -42,17 +42,17 @@ static func from(session: GameSession) -> HudModel:
 	hud.depth = dive_state.depth
 	hud.dive = session.run.state.dive_number
 	hud.dives = session.run.state.level.dives
-	hud.research_points = session.run.state.research_points
+	hud.archive_points = session.run.state.archive_points
 	hud.quota = session.run.state.level.quota
 	hud.o2 = dive_state.o2
 	hud.max_o2 = dive_state.max_o2()
 	hud.drain = dive_state.next_turn_drain()
-	hud.batteries = dive_state.conveyor.batteries
-	hud.max_batteries = dive_state.conveyor.max_batteries
-	hud.gadgets = session.run.state.hand.gadgets.duplicate()
-	var full_belt := dive_state.conveyor.can_flush(ConveyorState.BATTERY_FLUSH_SLOT)
-	hud.show_batteries = full_belt or hud.batteries > 0
-	hud.show_gadgets = full_belt or not hud.gadgets.is_empty()
+	hud.power_cells = dive_state.conveyor.power_cells
+	hud.max_power_cells = dive_state.conveyor.max_power_cells
+	hud.tools = session.run.state.hand.tools.duplicate()
+	var full_belt := dive_state.conveyor.can_flush(ConveyorState.POWER_CELL_FLUSH_SLOT)
+	hud.show_power_cells = full_belt or hud.power_cells > 0
+	hud.show_tools = full_belt or not hud.tools.is_empty()
 	var stack: Bubble = null
 	for i in dive_state.carried.size():
 		var treasure := dive_state.carried[i]
@@ -85,7 +85,7 @@ func dive_label() -> String:
 
 
 func score_label() -> String:
-	return "%d/%d RP" % [research_points, quota]
+	return "%d/%d AP" % [archive_points, quota]
 
 
 func o2_label() -> String:

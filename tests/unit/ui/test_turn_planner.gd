@@ -122,9 +122,9 @@ func test_weight_shrinks_the_level_one_range():
 
 func test_batteries_extend_the_range():
 	var planner := _planner("..............", 0)
-	planner.dive.conveyor.batteries = 2
+	planner.dive.conveyor.power_cells = 2
 	planner.tap_card(5)
-	planner.set_batteries(2)
+	planner.set_power_cells(2)
 	assert_eq(_depths(planner).back(), 7)
 
 
@@ -157,16 +157,16 @@ func test_tapping_a_destination_commits_and_clears():
 	assert_false(planner.has_selection())
 
 
-# --- batteries and flush ---------------------------------------------------------------------
+# --- power_cells and flush ---------------------------------------------------------------------
 
 func test_batteries_are_limited_to_what_is_held():
 	var planner := _planner()
-	planner.dive.conveyor.batteries = 2
+	planner.dive.conveyor.power_cells = 2
 	planner.tap_card(2)
-	planner.set_batteries(3)
-	assert_eq(planner.batteries, 2)
-	planner.set_batteries(-1)
-	assert_eq(planner.batteries, 0)
+	planner.set_power_cells(3)
+	assert_eq(planner.power_cells, 2)
+	planner.set_power_cells(-1)
+	assert_eq(planner.power_cells, 0)
 
 
 func test_flush_selects_slot_five_and_a_second_tap_confirms():
@@ -178,16 +178,16 @@ func test_flush_selects_slot_five_and_a_second_tap_confirms():
 	assert_false(planner.is_targeted())
 	var report := planner.tap_flush()
 	assert_true(report.legal)
-	assert_eq(planner.dive.conveyor.batteries, 1)
+	assert_eq(planner.dive.conveyor.power_cells, 1)
 	assert_eq(planner.dive.conveyor.slots[0], PROPS)
 
 
 func test_a_flush_spends_no_batteries():
 	var planner := _planner()
-	planner.dive.conveyor.batteries = 2
+	planner.dive.conveyor.power_cells = 2
 	planner.tap_flush()
-	planner.set_batteries(2)
-	assert_eq(planner.batteries, 0)
+	planner.set_power_cells(2)
+	assert_eq(planner.power_cells, 0)
 
 
 func test_selecting_a_card_after_a_flush_leaves_flush_mode():
@@ -211,6 +211,7 @@ func test_salvage_picks_up_by_default():
 
 func test_salvage_pickup_is_refused_when_the_treasure_is_too_deep_for_the_slot():
 	var planner := _planner("..5....", 3)
+	planner.dive.trench.tile_at(3).revealed = true
 	planner.tap_card(3)
 	assert_false(planner.is_confirmable())
 
@@ -242,55 +243,55 @@ func test_tapping_a_carried_treasure_chooses_what_a_drop_gives_up():
 	assert_false(planner.tap_treasure(5))
 
 
-# --- gadgets ------------------------------------------------------------------------------------
+# --- tools ------------------------------------------------------------------------------------
 
 func test_arming_a_gadget_reports_what_it_needs():
 	var planner := _planner()
-	for id in [Gadgets.CONVEYOR_CLUTCH, Gadgets.HYDRO_ANCHOR, Gadgets.BALLAST_BALLOON]:
+	for id in [Tools.CONVEYOR_CLUTCH, Tools.HYDRO_ANCHOR, Tools.BALLAST_BALLOON]:
 		planner.dive.run.hand.add(id)
-	assert_eq(planner.toggle_gadget(Gadgets.CONVEYOR_CLUTCH), TurnPlanner.NEED_SLOT)
-	assert_eq(planner.toggle_gadget(Gadgets.HYDRO_ANCHOR), TurnPlanner.NEED_TILE)
-	assert_eq(planner.toggle_gadget(Gadgets.BALLAST_BALLOON), TurnPlanner.NEED_TREASURE)
-	planner.toggle_gadget(Gadgets.BALLAST_BALLOON)
-	assert_eq(planner.gadget_id, "", "tapping it again disarms")
+	assert_eq(planner.toggle_tool(Tools.CONVEYOR_CLUTCH), TurnPlanner.NEED_SLOT)
+	assert_eq(planner.toggle_tool(Tools.HYDRO_ANCHOR), TurnPlanner.NEED_TILE)
+	assert_eq(planner.toggle_tool(Tools.BALLAST_BALLOON), TurnPlanner.NEED_TREASURE)
+	planner.toggle_tool(Tools.BALLAST_BALLOON)
+	assert_eq(planner.tool_id, "", "tapping it again disarms")
 
 
 func test_a_gadget_not_in_the_hand_cannot_be_armed():
 	var planner := _planner()
-	planner.toggle_gadget(Gadgets.REVERSE_GEAR)
-	assert_eq(planner.gadget_id, "")
+	planner.toggle_tool(Tools.REVERSE_GEAR)
+	assert_eq(planner.tool_id, "")
 
 
 func test_a_ready_gadget_rewrites_the_displayed_conveyor_and_rides_with_the_play():
 	var planner := _planner("..............", 3)
-	planner.dive.run.hand.add(Gadgets.REVERSE_GEAR)
-	planner.toggle_gadget(Gadgets.REVERSE_GEAR)
+	planner.dive.run.hand.add(Tools.REVERSE_GEAR)
+	planner.toggle_tool(Tools.REVERSE_GEAR)
 	assert_eq(planner.display_slots(), [PROPS, REB, SALV, SONAR, TOW] as Array[String])
 	planner.tap_card(1)
 	var report := planner.tap_destination(planner.destinations()[0])
 	assert_true(report.legal, report.reason)
-	assert_false(planner.dive.run.hand.has(Gadgets.REVERSE_GEAR))
+	assert_false(planner.dive.run.hand.has(Tools.REVERSE_GEAR))
 
 
 func test_the_clutch_waits_for_a_slot_tap_before_a_card_is_selected():
 	var planner := _planner()
-	planner.dive.run.hand.add(Gadgets.CONVEYOR_CLUTCH)
-	planner.toggle_gadget(Gadgets.CONVEYOR_CLUTCH)
-	assert_false(planner.gadget_ready())
+	planner.dive.run.hand.add(Tools.CONVEYOR_CLUTCH)
+	planner.toggle_tool(Tools.CONVEYOR_CLUTCH)
+	assert_false(planner.tool_ready())
 	assert_null(planner.tap_card(1))
 	assert_false(planner.has_selection(), "the tap named the target")
-	assert_true(planner.gadget_ready())
+	assert_true(planner.tool_ready())
 	assert_eq(planner.display_slots(), [REB, SALV, TOW, SONAR, PROPS] as Array[String])
 
 
 func test_tile_gadgets_take_the_tapped_tile_by_depth():
 	var planner := _planner("....>.........", 3)
-	planner.dive.run.hand.add(Gadgets.HYDRO_ANCHOR)
-	planner.toggle_gadget(Gadgets.HYDRO_ANCHOR)
+	planner.dive.run.hand.add(Tools.HYDRO_ANCHOR)
+	planner.toggle_tool(Tools.HYDRO_ANCHOR)
 	assert_false(planner.tap_tile(0))
 	assert_false(planner.tap_tile(99))
 	assert_true(planner.tap_tile(5))
-	assert_true(planner.gadget_ready())
+	assert_true(planner.tool_ready())
 	planner.tap_card(2)
 	assert_not_null(planner.tap_card(2))
 	assert_eq(planner.dive.trench.tile_at(5).current_dir, Direction.UP)
@@ -299,29 +300,29 @@ func test_tile_gadgets_take_the_tapped_tile_by_depth():
 func test_treasure_gadgets_take_the_tapped_loot():
 	var planner := _planner()
 	planner.dive.set_carried(Factory.loot(2))
-	planner.dive.run.hand.add(Gadgets.BALLAST_BALLOON)
-	planner.toggle_gadget(Gadgets.BALLAST_BALLOON)
+	planner.dive.run.hand.add(Tools.BALLAST_BALLOON)
+	planner.toggle_tool(Tools.BALLAST_BALLOON)
 	assert_true(planner.tap_treasure(1))
-	assert_true(planner.gadget_ready())
+	assert_true(planner.tool_ready())
 
 
 func test_destinations_wait_until_an_armed_gadget_is_ready():
 	var planner := _planner()
-	planner.dive.run.hand.add(Gadgets.HYDRO_ANCHOR)
-	planner.toggle_gadget(Gadgets.HYDRO_ANCHOR)
+	planner.dive.run.hand.add(Tools.HYDRO_ANCHOR)
+	planner.toggle_tool(Tools.HYDRO_ANCHOR)
 	planner.tap_card(5)
 	assert_eq(planner.destinations().size(), 0)
 
 
 func test_clear_drops_everything():
 	var planner := _planner()
-	planner.dive.conveyor.batteries = 1
-	planner.dive.run.hand.add(Gadgets.REVERSE_GEAR)
+	planner.dive.conveyor.power_cells = 1
+	planner.dive.run.hand.add(Tools.REVERSE_GEAR)
 	planner.tap_card(2)
-	planner.set_batteries(1)
-	planner.toggle_gadget(Gadgets.REVERSE_GEAR)
+	planner.set_power_cells(1)
+	planner.toggle_tool(Tools.REVERSE_GEAR)
 	planner.clear()
-	assert_eq([planner.slot, planner.batteries, planner.gadget_id, planner.flushing], [0, 0, "", false])
+	assert_eq([planner.slot, planner.power_cells, planner.tool_id, planner.flushing], [0, 0, "", false])
 
 
 # --- a three-card belt ---------------------------------------------------------------
@@ -470,10 +471,10 @@ func test_without_a_focused_tile_a_moving_card_is_not_confirmable():
 
 func test_focus_is_dropped_whenever_the_selection_changes():
 	var planner := _planner("..............", 0)
-	planner.dive.conveyor.batteries = 1
+	planner.dive.conveyor.power_cells = 1
 	planner.tap_card(5)
 	planner.focus_destination(planner.destinations()[0])
-	planner.set_batteries(1)
+	planner.set_power_cells(1)
 	assert_null(planner.focus, "its action would have the wrong strength")
 	planner.focus_destination(planner.destinations()[0])
 	planner.tap_card(5)
@@ -526,7 +527,7 @@ func test_a_cycle_flush_confirms_on_the_second_tap_without_a_battery():
 	planner.tap_flush(4)
 	var report := planner.tap_flush(4)
 	assert_true(report.legal)
-	assert_eq(planner.dive.conveyor.batteries, 0)
+	assert_eq(planner.dive.conveyor.power_cells, 0)
 	assert_eq(planner.dive.conveyor.slots[0], SONAR)
 
 
@@ -560,7 +561,7 @@ func _seeded_play(planner: TurnPlanner, rng: RandomNumberGenerator) -> TurnRepor
 		planner.tap_flush(slot)
 	else:
 		planner.tap_card(slot)
-		planner.set_batteries(rng.randi_range(0, planner.dive.conveyor.batteries))
+		planner.set_power_cells(rng.randi_range(0, planner.dive.conveyor.power_cells))
 		if planner.is_targeted():
 			var options := planner.destinations()
 			if not options.is_empty():
@@ -594,8 +595,8 @@ func test_req_ui_003_preview_equals_real_turn_over_seeds():
 			var label := "seed %d turn %d" % [seed_value, compared]
 			assert_true(report.legal, label)
 			assert_eq(
-				[report.depth, report.o2, report.outcome, report.batteries, report.revealed_count, report.o2_drain],
-				[preview.depth, preview.o2, preview.outcome, preview.batteries, preview.revealed_count, preview.o2_drain],
+				[report.depth, report.o2, report.outcome, report.power_cells, report.revealed_count, report.o2_drain],
+				[preview.depth, preview.o2, preview.outcome, preview.power_cells, preview.revealed_count, preview.o2_drain],
 				label)
 			assert_eq([dive.depth, dive.o2, dive.conveyor.slot_names()], [preview.after.depth, preview.after.o2, preview.after.conveyor.slot_names()], label)
 			compared += 1

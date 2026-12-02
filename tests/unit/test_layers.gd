@@ -52,3 +52,7 @@ func test_no_core_script_extends_an_engine_node_or_resource_class():
 func test_no_core_script_loads_files_or_names_the_resource_type():
 	assert_eq(_offenders("\\b(load|preload)\\("), PackedStringArray(), "load( or preload( in core")
 	assert_eq(_offenders("\\bResource\\b"), PackedStringArray(), "Resource in core")
+
+
+func test_the_project_is_named_no_oxygen_included():
+	assert_eq(ProjectSettings.get_setting("application/config/name"), "No Oxygen Included")

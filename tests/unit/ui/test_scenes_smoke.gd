@@ -70,18 +70,18 @@ func test_the_trench_scrolls_with_the_diver_and_keeps_drawing():
 
 func test_every_screen_draws_without_errors():
 	var main := await _main()
-	main.session.run.state.level = LevelConfig.new(3, 99)
+	main.session.run.state.level = StratumConfig.new(3, 99)
 	main.session.resolver().set_carried([Treasure.of_dots(3, 9), Treasure.of_dots(4, 13)] as Array[Treasure])
 	main.session.resolver().extracted = true
 	main.session.finish_dive_if_over()
 	await wait_process_frames(3)
-	assert_true(main.workbench.visible, "a surfaced backpack opens the press")
+	assert_true(main.bench.visible, "a surfaced backpack opens the press")
 	main.session.melt_relic(0)
 	main.session.bank_relic(1)
 	await wait_process_frames(2)
-	_click(main.workbench, _centre(UiMetrics.bench_tray_rect(1)))
+	_click(main.bench, _centre(UiMetrics.bench_tray_rect(1)))
 	await wait_process_frames(2)
-	_click(main.workbench, _centre(UiMetrics.bench_confirm_rect()))
+	_click(main.bench, _centre(UiMetrics.bench_confirm_rect()))
 	await wait_process_frames(2)
 	assert_true(main.game.visible)
 	main.session.resolver().blacked_out = true
@@ -103,14 +103,14 @@ func test_every_screen_draws_without_errors():
 
 func test_the_gadget_offer_dialog_appears_and_resolves_through_the_scene():
 	var main := await _main()
-	main.session.run.state.hand.offer([Gadgets.REVERSE_GEAR, Gadgets.SPARE_O2_CANISTER] as Array[String], 1)
+	main.session.run.state.hand.offer([Tools.REVERSE_GEAR, Tools.SPARE_TANK] as Array[String], 1)
 	await wait_process_frames(3)
 	assert_true(main.offers.visible)
 	_click(main.offers, _centre(UiMetrics.offer_option_rect(0)))
 	_click(main.offers, _centre(UiMetrics.offer_done_rect()))
 	await wait_process_frames(2)
 	assert_false(main.offers.visible)
-	assert_eq(main.session.run.state.hand.gadgets, [Gadgets.REVERSE_GEAR] as Array[String])
+	assert_eq(main.session.run.state.hand.tools, [Tools.REVERSE_GEAR] as Array[String])
 
 
 func test_previews_highlights_gadgets_and_low_oxygen_all_render():
@@ -119,12 +119,12 @@ func test_previews_highlights_gadgets_and_low_oxygen_all_render():
 	s.planner.tap_card(5)
 	s.tap_destination(s.planner.destinations().filter(func(d): return d.depth == 1)[0])
 	await wait_process_frames(3)
-	s.run.state.hand.add(Gadgets.SPARE_O2_CANISTER)
+	s.run.state.hand.add(Tools.SPARE_TANK)
 	s.resolver().o2 = 4 # critical: vignette and heartbeat
-	s.resolver().conveyor.batteries = 3
-	s.planner.toggle_gadget(Gadgets.SPARE_O2_CANISTER)
+	s.resolver().conveyor.power_cells = 3
+	s.planner.toggle_tool(Tools.SPARE_TANK)
 	s.planner.tap_card(2)
-	s.planner.set_batteries(2)
+	s.planner.set_power_cells(2)
 	await wait_process_frames(3)
 	s.planner.tap_flush()
 	await wait_process_frames(2)
@@ -143,7 +143,7 @@ func test_a_scene_turn_triggers_feedback_without_errors():
 	s.tap_flush()
 	s.tap_flush()
 	await wait_process_frames(3)
-	assert_true(s.resolver().conveyor.batteries >= 1)
+	assert_true(s.resolver().conveyor.power_cells >= 1)
 
 
 func test_the_demo_driver_plays_a_run_to_the_result_screen_one_tick_at_a_time():
@@ -164,7 +164,7 @@ func test_the_demo_driver_plays_a_run_to_the_result_screen_one_tick_at_a_time():
 
 func test_every_screen_fills_the_canvas_so_the_gui_can_hit_it():
 	var main := await _main()
-	for screen in [main.game, main.intermission, main.workbench, main.result, main.offers, main.brief]:
+	for screen in [main.game, main.intermission, main.bench, main.result, main.offers, main.brief]:
 		assert_eq(screen.size, Vector2(UiMetrics.SIZE), "%s covers the portrait canvas" % screen.get_class())
 
 
@@ -183,7 +183,7 @@ func test_every_tap_target_on_the_diving_screen_reaches_the_diving_screen():
 	var main := await _main()
 	var targets: Array[Vector2] = [_centre(UiMetrics.slot_rect(1)), _centre(UiMetrics.slot_rect(5)),
 		_centre(UiMetrics.flush_tab_rect()), _centre(UiMetrics.tile_rect(2, 0)),
-		_centre(UiMetrics.gadget_rect(0)), _centre(UiMetrics.battery_button_rect(2)), _centre(UiMetrics.confirm_rect()),
+		_centre(UiMetrics.tool_rect(0)), _centre(UiMetrics.power_cell_button_rect(2)), _centre(UiMetrics.confirm_rect()),
 		_centre(UiMetrics.loot_rect(0))]
 	for pos in targets:
 		assert_eq(_topmost_at(main, pos), main.game, "a click at %s lands on the diving screen" % pos)
@@ -191,7 +191,7 @@ func test_every_tap_target_on_the_diving_screen_reaches_the_diving_screen():
 
 func test_the_intermission_result_and_offer_screens_take_the_clicks_when_they_are_showing():
 	var main := await _main()
-	main.session.run.state.hand.offer([Gadgets.REVERSE_GEAR] as Array[String], 1)
+	main.session.run.state.hand.offer([Tools.REVERSE_GEAR] as Array[String], 1)
 	await wait_process_frames(2)
 	assert_eq(_topmost_at(main, _centre(UiMetrics.offer_done_rect())), main.offers)
 	main.session.choose_offer([0] as Array[int])
@@ -199,7 +199,7 @@ func test_the_intermission_result_and_offer_screens_take_the_clicks_when_they_ar
 	main.session.resolver().extracted = true
 	main.session.finish_dive_if_over()
 	await wait_process_frames(2)
-	assert_eq(_topmost_at(main, _centre(UiMetrics.bench_bank_rect(0, 1))), main.workbench)
+	assert_eq(_topmost_at(main, _centre(UiMetrics.bench_bank_rect(0, 1))), main.bench)
 	main.session.bank_relic(0)
 	main.session.confirm_workbench()
 	main.session.resolver().blacked_out = true
@@ -260,7 +260,7 @@ func test_the_collapse_animation_runs_on_dive_two_and_finishes():
 	assert_gt(main.game._collapse_frames().size(), 0)
 	var paused_at: float = main.game._collapse_time
 	await wait_process_frames(4)
-	assert_eq(main.game._collapse_time, paused_at, "the animation waits behind the gadget offer")
+	assert_eq(main.game._collapse_time, paused_at, "the animation waits behind the tool offer")
 	main.session.choose_offer([0] as Array[int])
 	main.game._collapse_time = CollapseAnimation.DURATION
 	await wait_process_frames(3)
@@ -297,8 +297,8 @@ func _assert_lesson_one_dive_one(main: Control) -> void:
 		assert_false(tile.has_vent, "lesson 1 has no vents")
 	assert_eq(s.tutorial.prompt().step, TutorialCoach.Step.BELT)
 	var hud := HudModel.from(s)
-	assert_false(hud.show_batteries)
-	assert_false(hud.show_gadgets)
+	assert_false(hud.show_power_cells)
+	assert_false(hud.show_tools)
 
 
 func test_main_with_tutorial_flag_starts_lesson_one_even_when_saved_completed():
@@ -404,7 +404,7 @@ func test_lesson_four_shows_the_coral_tooltip_for_propellers_and_then_the_curren
 func test_the_gadget_lesson_dims_the_screen_around_the_tray_and_draws():
 	var main := await _lesson_main(4)
 	var s: GameSession = main.session
-	s.run.state.hand.offer([Gadgets.SPARE_O2_CANISTER] as Array[String], 1)
+	s.run.state.hand.offer([Tools.SPARE_TANK] as Array[String], 1)
 	await wait_process_frames(2)
 	s.choose_offer([0] as Array[int])
 	await wait_process_frames(3)
@@ -415,7 +415,7 @@ func test_the_gadget_lesson_dims_the_screen_around_the_tray_and_draws():
 func test_the_result_screen_names_the_lesson_and_its_button():
 	var main := await _lesson_main(2)
 	var s: GameSession = main.session
-	s.run.state.level = LevelConfig.new(1, 99)
+	s.run.state.level = StratumConfig.new(1, 99)
 	s.resolver().blacked_out = true
 	s.finish_dive_if_over()
 	await wait_process_frames(3)
@@ -445,7 +445,7 @@ func test_a_fork_lesson_draws_the_second_dive_after_the_lane_collapse():
 func test_a_normal_dive_after_the_first_opens_with_the_collapse_animation():
 	var main := await _main()
 	var s: GameSession = main.session
-	s.run.state.level = LevelConfig.new(3, 99)
+	s.run.state.level = StratumConfig.new(3, 99)
 	s.resolver().extracted = true
 	s.finish_dive_if_over()
 	BenchHelper.proceed(s)
@@ -530,28 +530,28 @@ func test_the_air_warning_draws_in_every_state():
 func test_the_workbench_answers_to_the_rectangles_it_is_drawn_in():
 	var main := await _main()
 	var s: GameSession = main.session
-	s.run.state.level = LevelConfig.new(3, 99)
+	s.run.state.level = StratumConfig.new(3, 99)
 	s.resolver().set_carried([Treasure.of_dots(2, 5), Treasure.of_dots(4, 13)] as Array[Treasure])
 	s.resolver().extracted = true
 	s.finish_dive_if_over()
 	await wait_process_frames(30)
-	_click(main.workbench, _centre(UiMetrics.bench_bank_rect(0, 2)))
+	_click(main.bench, _centre(UiMetrics.bench_bank_rect(0, 2)))
 	await wait_process_frames(2)
-	_click(main.workbench, _centre(UiMetrics.bench_melt_rect(1, 2)))
+	_click(main.bench, _centre(UiMetrics.bench_melt_rect(1, 2)))
 	await wait_process_frames(2)
-	_click(main.workbench, _centre(UiMetrics.bench_tray_rect(2)))
+	_click(main.bench, _centre(UiMetrics.bench_tray_rect(2)))
 	await wait_process_frames(2)
-	_click(main.workbench, _centre(UiMetrics.bench_confirm_rect()))
+	_click(main.bench, _centre(UiMetrics.bench_confirm_rect()))
 	await wait_process_frames(3)
 	assert_eq(s.screen, GameSession.SCREEN_DIVING)
-	assert_eq(s.run.state.research_points, 5)
+	assert_eq(s.run.state.archive_points, 5)
 
 
 func test_the_end_screens_draw_and_their_buttons_take_real_clicks():
 	var main := await _main()
 	var s: GameSession = main.session
 	var seed_before := s.seed_value
-	s.run.state.level = LevelConfig.new(1, 99)
+	s.run.state.level = StratumConfig.new(1, 99)
 	s.resolver().set_carried([Treasure.of_dots(3, 8)] as Array[Treasure])
 	s.resolver().blacked_out = true
 	s.finish_dive_if_over()
@@ -574,7 +574,7 @@ func test_real_clicks_on_the_slot_four_tab_cycle_the_belt_without_a_battery():
 	assert_eq(s.planner.slot, 4)
 	_click(main.game, _centre(UiMetrics.confirm_rect()))
 	await wait_process_frames(3)
-	assert_eq(s.resolver().conveyor.batteries, 0)
+	assert_eq(s.resolver().conveyor.power_cells, 0)
 	assert_eq(s.resolver().conveyor.slots[0], ConveyorState.ID_SONAR)
 
 
@@ -584,7 +584,7 @@ func test_the_slot_five_tab_still_earns_the_battery_with_a_real_click():
 	_click(main.game, _centre(UiMetrics.flush_tab_rect(5)))
 	_click(main.game, _centre(UiMetrics.flush_tab_rect(5)))
 	await wait_process_frames(3)
-	assert_eq(s.resolver().conveyor.batteries, 1)
+	assert_eq(s.resolver().conveyor.power_cells, 1)
 
 
 func test_every_flush_state_draws_without_errors():
@@ -593,7 +593,7 @@ func test_every_flush_state_draws_without_errors():
 	for slot in [3, 4, 5]:
 		s.planner.tap_flush(slot)
 		await wait_process_frames(2)
-	s.resolver().conveyor.batteries = 3
+	s.resolver().conveyor.power_cells = 3
 	await wait_process_frames(2)
 	assert_eq(s.screen, GameSession.SCREEN_DIVING)
 
@@ -634,7 +634,7 @@ func test_the_brief_leaves_by_itself_after_about_a_second():
 func test_the_gauge_slams_when_the_press_banks_and_the_result_stamps_a_win():
 	var main := await _main()
 	var s: GameSession = main.session
-	s.run.state.level = LevelConfig.new(1, 5)
+	s.run.state.level = StratumConfig.new(1, 5)
 	s.resolver().set_carried([Treasure.of_dots(3, 8)] as Array[Treasure])
 	s.resolver().extracted = true
 	s.finish_dive_if_over()

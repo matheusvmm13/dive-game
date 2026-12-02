@@ -241,7 +241,7 @@ static func tube_frame(ci: CanvasItem, rect: Rect2, fill: Color = GLASS) -> Rect
 	return inner
 
 
-## A thin brass-rimmed glass recess for small slots (backpack, batteries, gadgets).
+## A thin brass-rimmed glass recess for small slots (backpack, power_cells, tools).
 static func well(ci: CanvasItem, rect: Rect2, fill: Color = GLASS) -> void:
 	ci.draw_rect(rect, BRASS_DARK)
 	ci.draw_rect(rect.grow(-1), fill)
@@ -340,7 +340,7 @@ static func text_width(label: String, size: int) -> float:
 	return font(size).get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, _px(size)).x
 
 
-## A button whose label is followed by a lightning bolt (batteries); the figure is set
+## A button whose label is followed by a lightning bolt (power_cells); the figure is set
 ## in the sans-serif number face.
 static func bolt_button(ci: CanvasItem, rect: Rect2, label: String, enabled: bool = true, active: bool = false, size: int = 9) -> void:
 	_button_face(ci, rect, enabled, active)

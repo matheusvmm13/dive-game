@@ -24,7 +24,7 @@ func test_the_tutorial_level_gives_three_dives_and_a_small_quota():
 	var level := TutorialLevel.level()
 	assert_eq(level.dives, 3)
 	assert_gt(level.quota, 0)
-	assert_lt(level.quota, LevelConfig.quota_for_dives(2))
+	assert_lt(level.quota, StratumConfig.quota_for_dives(2))
 
 
 func test_the_trench_is_scripted_with_a_one_dot_mystery_three_tiles_down():
@@ -98,9 +98,9 @@ func test_the_whole_tutorial_level_can_be_won_with_the_three_card_belt_then_the_
 		guard += 1
 	assert_true(loop.resolver.extracted, "the relic comes home")
 	loop.end_dive()
-	assert_eq(loop.state.research_points, 0, "the points wait for the press")
+	assert_eq(loop.state.archive_points, 0, "the points wait for the press")
 	assert_eq(loop.trench.length(), 3, "sand and the emptied tile collapsed; three richer tiles remain")
 	BenchHelper.bank_all_loop(loop)
-	assert_eq(loop.state.research_points, 3)
+	assert_eq(loop.state.archive_points, 3)
 	loop.begin_dive()
 	assert_eq(loop.resolver.conveyor.slot_names(), ConveyorState.DEFAULT_ORDER, "later dives use the full five-card belt")

@@ -86,7 +86,7 @@ static func _current_flow(ci: CanvasItem, cell: TrenchLayout.Cell, rect: Rect2, 
 	var down := cell.current_dir == Direction.DOWN
 	var accent := DepthPalette.accent(cell.depth)
 	var flow := fposmod(time * 1.4, 1.0)
-	var count := 2 if rect.size.x < 120.0 else 3 + cell.current_strength
+	var count := 2 if rect.size.x < 120.0 else 4
 	for i in count:
 		var x := rect.end.x - 10.0 - i * 9.0
 		var alpha := 0.35 + 0.65 * (1.0 - absf(fposmod(i * 0.25 + flow, 1.0) - 0.5) * 2.0)

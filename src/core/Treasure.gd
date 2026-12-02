@@ -14,6 +14,10 @@ const POINT_RANGES := {
 
 var dots: int
 var points: int
+## Relic identity from RelicTable (empty for ad-hoc test treasures).
+var relic_id: String = ""
+var relic_name: String = ""
+var affinity: String = ""
 
 ## Per-dive effects (Ballast Balloon, Salvage Magnet). Reset when a dive starts.
 var weightless: bool = false
@@ -22,10 +26,10 @@ var o2_free: bool = false
 ## True while the treasure is part of the Abyssal Ruin Stack (one backpack slot).
 var stacked: bool = false
 
-## Its exact points are known to the player (Sonar showed them, it came out of a
-## face-up Ruin Stack, or it lay face-up). Otherwise only the Dot Level is known, so
-## the point range is all the HUD can promise.
+## Exact points known (Sonar, face-up Lost Loot, Bench). Tier alone can show without this.
 var known: bool = false
+## Identity known (Sonar, Ping, Loaded Dice, or a pick-up).
+var known_identity: bool = false
 
 
 static func of_dots(dot_level: int, point_value: int) -> Treasure:
@@ -51,8 +55,12 @@ func reset_dive_effects() -> void:
 
 func clone() -> Treasure:
 	var copy := Treasure.of_dots(dots, points)
+	copy.relic_id = relic_id
+	copy.relic_name = relic_name
+	copy.affinity = affinity
 	copy.weightless = weightless
 	copy.o2_free = o2_free
 	copy.stacked = stacked
 	copy.known = known
+	copy.known_identity = known_identity
 	return copy

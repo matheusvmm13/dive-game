@@ -33,8 +33,8 @@ func test_a_refused_card_says_why():
 
 func test_an_armed_gadget_that_needs_a_target_explains_it():
 	var s := _session()
-	s.run.state.hand.add(Gadgets.CONVEYOR_CLUTCH)
-	s.planner.toggle_gadget(Gadgets.CONVEYOR_CLUTCH)
+	s.run.state.hand.add(Tools.CONVEYOR_CLUTCH)
+	s.planner.toggle_tool(Tools.CONVEYOR_CLUTCH)
 	assert_eq(HintText.for_session(s), "Tap a slot: it jumps 2 right")
 
 

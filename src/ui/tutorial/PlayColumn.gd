@@ -9,8 +9,7 @@ extends Control
 
 signal row_tapped(row: int, column: int)
 
-const TEX_DIVER_IDLE := preload("res://assets/sprites/diving/PNG/player/player-idle.png")
-const TEX_DIVER_SWIM := preload("res://assets/sprites/diving/PNG/player/player-swiming.png")
+const DIVER_PLACEHOLDER_COLOR := Color(0.95, 0.78, 0.25)
 
 const DIVER_IDLE_FRAMES := 6
 const DIVER_SWIM_FRAMES := 7
@@ -72,12 +71,16 @@ var _diver_atlas: AtlasTexture = null
 var _anim_time: float = 0.0
 var _swimming: bool = false
 var _swim_dir: float = 1.0
+var _tex_idle: Texture2D = null
+var _tex_swim: Texture2D = null
 
 
 func _ready() -> void:
 	_style_shaft()
+	_tex_idle = _placeholder_sheet(DIVER_IDLE_FRAMES)
+	_tex_swim = _placeholder_sheet(DIVER_SWIM_FRAMES)
 	_diver_atlas = AtlasTexture.new()
-	_diver_atlas.atlas = TEX_DIVER_IDLE
+	_diver_atlas.atlas = _tex_idle
 	_diver_atlas.region = Rect2(Vector2.ZERO, DIVER_FRAME_SIZE)
 	_diver_sprite.texture = _diver_atlas
 	_style_halo()
@@ -195,10 +198,29 @@ func _process(delta: float) -> void:
 			refresh()
 
 
+## A plain pixel diver (a rounded body and a visor) on a sheet of `frames` equal cells.
+## The sprite sheets were removed from the repo; the art pass of M4 replaces this.
+func _placeholder_sheet(frames: int) -> Texture2D:
+	var cell := Vector2i(DIVER_FRAME_SIZE)
+	var image := Image.create(cell.x * frames, cell.y, false, Image.FORMAT_RGBA8)
+	var visor := Color(0.18, 0.27, 0.36)
+	for frame in frames:
+		var origin := frame * cell.x
+		var bob := int(round(sin(float(frame) / float(frames) * TAU) * 2.0))
+		for y in cell.y:
+			for x in cell.x:
+				var offset := Vector2(x - cell.x * 0.5, y - cell.y * 0.5 - bob)
+				if Vector2(offset.x / 20.0, offset.y / 28.0).length() <= 1.0:
+					image.set_pixel(origin + x, y, DIVER_PLACEHOLDER_COLOR)
+				if Vector2(offset.x / 11.0, (offset.y + 12.0) / 8.0).length() <= 1.0:
+					image.set_pixel(origin + x, y, visor)
+	return ImageTexture.create_from_image(image)
+
+
 func _tick_diver_sprite() -> void:
 	if _diver_atlas == null:
 		return
-	var tex := TEX_DIVER_SWIM if _swimming else TEX_DIVER_IDLE
+	var tex := _tex_swim if _swimming else _tex_idle
 	var count := DIVER_SWIM_FRAMES if _swimming else DIVER_IDLE_FRAMES
 	var fps := 10.0 if _swimming else 6.0
 	if _diver_atlas.atlas != tex:

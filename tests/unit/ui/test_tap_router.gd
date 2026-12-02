@@ -33,7 +33,7 @@ func test_tapping_the_flush_tab_selects_the_flush_then_confirms_it():
 	assert_true(s.planner.flushing)
 	var report := TapRouter.screen_tap(s, _centre(UiMetrics.flush_tab_rect()), 0)
 	assert_true(report.legal)
-	assert_eq(s.resolver().conveyor.batteries, 1)
+	assert_eq(s.resolver().conveyor.power_cells, 1)
 
 
 func test_tapping_the_slot_four_tab_cycles_the_belt_without_a_battery():
@@ -43,7 +43,7 @@ func test_tapping_the_slot_four_tab_cycles_the_belt_without_a_battery():
 	assert_eq(s.planner.slot, 4)
 	var report := TapRouter.screen_tap(s, _centre(UiMetrics.flush_tab_rect(4)), 0)
 	assert_true(report.legal)
-	assert_eq(s.resolver().conveyor.batteries, 0)
+	assert_eq(s.resolver().conveyor.power_cells, 0)
 	assert_eq(s.resolver().conveyor.slots[0], ConveyorState.ID_SONAR)
 
 
@@ -123,22 +123,22 @@ func test_tapping_empty_water_cancels_the_selection():
 
 func test_a_tile_gadget_takes_the_tapped_tile():
 	var s := _session()
-	s.run.state.hand.add(Gadgets.HYDRO_ANCHOR)
-	s.planner.toggle_gadget(Gadgets.HYDRO_ANCHOR)
+	s.run.state.hand.add(Tools.HYDRO_ANCHOR)
+	s.planner.toggle_tool(Tools.HYDRO_ANCHOR)
 	TapRouter.trench_tap(s, 3)
-	assert_eq(s.planner.gadget_tile, 3)
+	assert_eq(s.planner.tool_tile, 3)
 
 
 func test_screen_tap_routes_each_region():
 	var s := _session()
-	s.run.state.hand.add(Gadgets.REVERSE_GEAR)
-	s.resolver().conveyor.batteries = 2
-	TapRouter.screen_tap(s, _centre(UiMetrics.gadget_rect(0)), 0)
-	assert_eq(s.planner.gadget_id, Gadgets.REVERSE_GEAR)
-	TapRouter.screen_tap(s, _centre(UiMetrics.battery_button_rect(2)), 0)
-	assert_eq(s.planner.batteries, 2)
-	TapRouter.screen_tap(s, _centre(UiMetrics.battery_button_rect(2)), 0)
-	assert_eq(s.planner.batteries, 0, "tapping the active spend turns it off")
+	s.run.state.hand.add(Tools.REVERSE_GEAR)
+	s.resolver().conveyor.power_cells = 2
+	TapRouter.screen_tap(s, _centre(UiMetrics.tool_rect(0)), 0)
+	assert_eq(s.planner.tool_id, Tools.REVERSE_GEAR)
+	TapRouter.screen_tap(s, _centre(UiMetrics.power_cell_button_rect(2)), 0)
+	assert_eq(s.planner.power_cells, 2)
+	TapRouter.screen_tap(s, _centre(UiMetrics.power_cell_button_rect(2)), 0)
+	assert_eq(s.planner.power_cells, 0, "tapping the active spend turns it off")
 	TapRouter.screen_tap(s, _centre(UiMetrics.slot_rect(2)), 0)
 	assert_eq(s.planner.slot, 2)
 
@@ -170,10 +170,10 @@ func test_tapping_a_backpack_bubble_names_that_treasure_for_the_gadget():
 	var s := _session()
 	var loot: Array[Treasure] = [Treasure.of_dots(1, 2), Treasure.of_dots(3, 8)]
 	s.resolver().set_carried(loot)
-	s.run.state.hand.add(Gadgets.BALLAST_BALLOON)
-	s.planner.toggle_gadget(Gadgets.BALLAST_BALLOON)
+	s.run.state.hand.add(Tools.BALLAST_BALLOON)
+	s.planner.toggle_tool(Tools.BALLAST_BALLOON)
 	TapRouter.screen_tap(s, _centre(UiMetrics.loot_rect(1)), 0)
-	assert_eq(s.planner.gadget_treasure, 1)
+	assert_eq(s.planner.tool_treasure, 1)
 
 
 func test_a_stack_bubble_names_the_first_treasure_of_the_stack():
@@ -182,10 +182,10 @@ func test_a_stack_bubble_names_the_first_treasure_of_the_stack():
 	loot[1].stacked = true
 	loot[2].stacked = true
 	s.resolver().set_carried(loot)
-	s.run.state.hand.add(Gadgets.BALLAST_BALLOON)
-	s.planner.toggle_gadget(Gadgets.BALLAST_BALLOON)
+	s.run.state.hand.add(Tools.BALLAST_BALLOON)
+	s.planner.toggle_tool(Tools.BALLAST_BALLOON)
 	TapRouter.screen_tap(s, _centre(UiMetrics.loot_rect(1)), 0)
-	assert_eq(s.planner.gadget_treasure, 1)
+	assert_eq(s.planner.tool_treasure, 1)
 
 
 func test_taps_outside_every_control_do_nothing():
@@ -194,11 +194,11 @@ func test_taps_outside_every_control_do_nothing():
 	assert_false(s.planner.has_selection())
 
 
-# --- workbench, intermission, result, offers -----------------------------------------
+# --- bench, intermission, result, offers -----------------------------------------
 
 func _at_bench(loot: Array = [2, 4]) -> GameSession:
 	var s := _session()
-	s.run.state.level = LevelConfig.new(3, 99)
+	s.run.state.level = StratumConfig.new(3, 99)
 	var relics: Array[Treasure] = []
 	for dots in loot:
 		relics.append(Treasure.of_dots(dots, Treasure.POINT_RANGES[dots].x))
@@ -210,69 +210,69 @@ func _at_bench(loot: Array = [2, 4]) -> GameSession:
 
 func test_tapping_bank_and_melt_assigns_a_relic():
 	var s := _at_bench()
-	assert_true(TapRouter.workbench_tap(s, _centre(UiMetrics.bench_bank_rect(0, 2))))
-	assert_eq(s.workbench().choice_of(0), Workbench.Choice.BANK)
-	assert_true(TapRouter.workbench_tap(s, _centre(UiMetrics.bench_melt_rect(1, 2))))
-	assert_eq(s.workbench().choice_of(1), Workbench.Choice.MELT)
+	assert_true(TapRouter.bench_tap(s, _centre(UiMetrics.bench_bank_rect(0, 2))))
+	assert_eq(s.bench().choice_of(0), SortingBench.Choice.BANK)
+	assert_true(TapRouter.bench_tap(s, _centre(UiMetrics.bench_melt_rect(1, 2))))
+	assert_eq(s.bench().choice_of(1), SortingBench.Choice.MELT)
 	assert_eq(s.bench_focus, 1)
 
 
 func test_tapping_a_tray_option_picks_it_for_the_focused_relic():
 	var s := _at_bench()
-	TapRouter.workbench_tap(s, _centre(UiMetrics.bench_melt_rect(1, 2)))
-	assert_true(TapRouter.workbench_tap(s, _centre(UiMetrics.bench_tray_rect(2))))
-	assert_not_null(s.workbench().picked(1))
-	assert_eq(s.workbench().picked(1).key(), s.workbench().tray(1)[2].key())
+	TapRouter.bench_tap(s, _centre(UiMetrics.bench_melt_rect(1, 2)))
+	assert_true(TapRouter.bench_tap(s, _centre(UiMetrics.bench_tray_rect(2))))
+	assert_not_null(s.bench().picked(1))
+	assert_eq(s.bench().picked(1).key(), s.bench().tray(1)[2].key())
 
 
 func test_a_tray_tap_with_nothing_melted_does_nothing():
 	var s := _at_bench()
-	assert_false(TapRouter.workbench_tap(s, _centre(UiMetrics.bench_tray_rect(0))))
+	assert_false(TapRouter.bench_tap(s, _centre(UiMetrics.bench_tray_rect(0))))
 
 
 func test_an_invisible_tray_takes_no_picks():
 	var s := _at_bench()
-	TapRouter.workbench_tap(s, _centre(UiMetrics.bench_melt_rect(0, 2)))
-	TapRouter.workbench_tap(s, _centre(UiMetrics.bench_melt_rect(1, 2)))
-	TapRouter.workbench_tap(s, _centre(UiMetrics.bench_bank_rect(1, 2)))
+	TapRouter.bench_tap(s, _centre(UiMetrics.bench_melt_rect(0, 2)))
+	TapRouter.bench_tap(s, _centre(UiMetrics.bench_melt_rect(1, 2)))
+	TapRouter.bench_tap(s, _centre(UiMetrics.bench_bank_rect(1, 2)))
 	assert_eq(s.bench_focus, -1, "banking the open relic closes the tray")
-	assert_false(TapRouter.workbench_tap(s, _centre(UiMetrics.bench_tray_rect(0))))
-	assert_null(s.workbench().picked(0), "relic 0 is still melting but its tray is not on screen")
+	assert_false(TapRouter.bench_tap(s, _centre(UiMetrics.bench_tray_rect(0))))
+	assert_null(s.bench().picked(0), "relic 0 is still melting but its tray is not on screen")
 
 
 func test_tapping_a_melted_relics_row_reopens_its_tray():
 	var s := _at_bench()
-	TapRouter.workbench_tap(s, _centre(UiMetrics.bench_melt_rect(0, 2)))
-	TapRouter.workbench_tap(s, _centre(UiMetrics.bench_melt_rect(1, 2)))
+	TapRouter.bench_tap(s, _centre(UiMetrics.bench_melt_rect(0, 2)))
+	TapRouter.bench_tap(s, _centre(UiMetrics.bench_melt_rect(1, 2)))
 	assert_eq(s.bench_focus, 1)
-	assert_true(TapRouter.workbench_tap(s, Vector2(UiMetrics.bench_row_rect(0, 2).position.x + 6, UiMetrics.bench_row_rect(0, 2).get_center().y)))
+	assert_true(TapRouter.bench_tap(s, Vector2(UiMetrics.bench_row_rect(0, 2).position.x + 6, UiMetrics.bench_row_rect(0, 2).get_center().y)))
 	assert_eq(s.bench_focus, 0)
 
 
 func test_bank_all_assigns_everything_still_undecided():
 	var s := _at_bench([1, 2, 3])
-	assert_true(TapRouter.workbench_tap(s, _centre(UiMetrics.bench_bank_all_rect())))
-	assert_true(s.workbench().is_complete())
+	assert_true(TapRouter.bench_tap(s, _centre(UiMetrics.bench_bank_all_rect())))
+	assert_true(s.bench().is_complete())
 
 
 func test_confirm_waits_until_the_bench_is_complete():
 	var s := _at_bench()
-	assert_false(TapRouter.workbench_tap(s, _centre(UiMetrics.bench_confirm_rect())))
+	assert_false(TapRouter.bench_tap(s, _centre(UiMetrics.bench_confirm_rect())))
 	assert_eq(s.screen, GameSession.SCREEN_WORKBENCH)
-	TapRouter.workbench_tap(s, _centre(UiMetrics.bench_bank_all_rect()))
-	assert_true(TapRouter.workbench_tap(s, _centre(UiMetrics.bench_confirm_rect())))
+	TapRouter.bench_tap(s, _centre(UiMetrics.bench_bank_all_rect()))
+	assert_true(TapRouter.bench_tap(s, _centre(UiMetrics.bench_confirm_rect())))
 	assert_eq(s.screen, GameSession.SCREEN_DIVING)
 	assert_eq(s.run.state.dive_number, 2)
 
 
 func test_taps_in_empty_space_on_the_bench_do_nothing():
 	var s := _at_bench()
-	assert_false(TapRouter.workbench_tap(s, Vector2(2, 2)))
+	assert_false(TapRouter.bench_tap(s, Vector2(2, 2)))
 
 
 func test_after_a_blackout_the_continue_button_starts_the_next_dive():
 	var s := _session()
-	s.run.state.level = LevelConfig.new(3, 99)
+	s.run.state.level = StratumConfig.new(3, 99)
 	s.resolver().blacked_out = true
 	s.finish_dive_if_over()
 	assert_false(TapRouter.intermission_tap(s, Vector2(2, 2)))
@@ -282,7 +282,7 @@ func test_after_a_blackout_the_continue_button_starts_the_next_dive():
 
 func test_the_result_button_starts_a_new_level():
 	var s := _session()
-	s.run.state.level = LevelConfig.new(1, 99)
+	s.run.state.level = StratumConfig.new(1, 99)
 	s.resolver().blacked_out = true
 	s.finish_dive_if_over()
 	TapRouter.result_tap(s, _centre(UiMetrics.result_button_rect(1, 2)))
@@ -292,7 +292,7 @@ func test_the_result_button_starts_a_new_level():
 
 func test_the_retry_button_replays_the_same_level_and_seed():
 	var s := _session()
-	s.run.state.level = LevelConfig.new(1, 99)
+	s.run.state.level = StratumConfig.new(1, 99)
 	s.resolver().blacked_out = true
 	s.finish_dive_if_over()
 	TapRouter.result_tap(s, _centre(UiMetrics.result_button_rect(0, 2)))
@@ -302,7 +302,7 @@ func test_the_retry_button_replays_the_same_level_and_seed():
 
 func test_a_won_level_has_one_button_in_the_old_place():
 	var s := _session()
-	s.run.state.level = LevelConfig.new(1, 5)
+	s.run.state.level = StratumConfig.new(1, 5)
 	var loot: Array[Treasure] = [Treasure.of_dots(3, 9)]
 	s.resolver().set_carried(loot)
 	s.resolver().extracted = true
@@ -315,15 +315,15 @@ func test_a_won_level_has_one_button_in_the_old_place():
 
 func test_offer_taps_toggle_options_and_finish():
 	var s := _session()
-	s.run.state.hand.add(Gadgets.REVERSE_GEAR)
-	s.run.state.hand.offer([Gadgets.SPARE_O2_CANISTER, Gadgets.EMERGENCY_OVERCLOCK] as Array[String], 1)
+	s.run.state.hand.add(Tools.REVERSE_GEAR)
+	s.run.state.hand.offer([Tools.SPARE_TANK, Tools.EMERGENCY_OVERCLOCK] as Array[String], 1)
 	var model := OfferModel.new(s)
 	assert_false(TapRouter.offer_tap(model, _centre(UiMetrics.offer_option_rect(1))))
 	assert_eq(model.kept, [1] as Array[int])
 	assert_false(TapRouter.offer_tap(model, _centre(UiMetrics.offer_hand_rect(0))))
 	assert_eq(model.discarded, [0] as Array[int])
 	assert_true(TapRouter.offer_tap(model, _centre(UiMetrics.offer_done_rect())))
-	assert_eq(s.run.state.hand.gadgets, [Gadgets.EMERGENCY_OVERCLOCK] as Array[String])
+	assert_eq(s.run.state.hand.tools, [Tools.EMERGENCY_OVERCLOCK] as Array[String])
 
 
 # --- tutorial gating ----------------------------------------------------------------
@@ -347,7 +347,7 @@ func test_the_first_tutorial_step_ignores_every_tap_except_propellers_then_the_t
 	TapRouter.screen_tap(s, _centre(UiMetrics.slot_rect(1)), 0)
 	TapRouter.screen_tap(s, _centre(UiMetrics.slot_rect(2)), 0)
 	TapRouter.screen_tap(s, _centre(UiMetrics.flush_tab_rect()), 0)
-	TapRouter.screen_tap(s, _centre(UiMetrics.battery_button_rect(1)), 0)
+	TapRouter.screen_tap(s, _centre(UiMetrics.power_cell_button_rect(1)), 0)
 	assert_false(s.planner.has_selection(), "nothing but slot 3 can be selected")
 	TapRouter.screen_tap(s, _centre(UiMetrics.slot_rect(3)), 0)
 	assert_eq(s.planner.slot, 3)

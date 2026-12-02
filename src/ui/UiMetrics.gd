@@ -22,11 +22,11 @@ const DIVER_X := 24.0
 const SLOT_WIDTH := 54.0
 
 const BTN_GADGET := 0
-const BTN_BATTERY := 1
+const BTN_POWER_CELL := 1
 const BTN_MODE := 2
 
 const MAX_GADGET_BUTTONS := 3
-const MAX_BATTERY_BUTTONS := 3
+const MAX_POWER_CELL_BUTTONS := 3
 const BACKPACK_BUBBLES := 3
 
 
@@ -36,13 +36,13 @@ static func slot_rect(slot: int) -> Rect2:
 
 ## Slots 3-5 can flush, so each has a tab over its card. Slots 1-2 have none; that
 ## stretch of the rail holds CONFIRM and cancel.
-static func flush_tab_rect(slot: int = ConveyorState.BATTERY_FLUSH_SLOT) -> Rect2:
+static func flush_tab_rect(slot: int = ConveyorState.POWER_CELL_FLUSH_SLOT) -> Rect2:
 	return Rect2((slot - 1) * SLOT_WIDTH + 5, CONVEYOR.position.y + 3, 44, 16)
 
 
 ## The flush slot (3-5) whose tab is under `pos`, or 0.
 static func flush_tab_at(pos: Vector2) -> int:
-	for slot in range(ConveyorState.FIRST_FLUSH_SLOT, ConveyorState.BATTERY_FLUSH_SLOT + 1):
+	for slot in range(ConveyorState.FIRST_FLUSH_SLOT, ConveyorState.POWER_CELL_FLUSH_SLOT + 1):
 		if flush_tab_rect(slot).has_point(pos):
 			return slot
 	return 0
@@ -89,11 +89,11 @@ static func row_at(pos: Vector2, first_row: int) -> int:
 	return row if row < first_row + VISIBLE_ROWS else -1
 
 
-static func gadget_rect(index: int) -> Rect2:
+static func tool_rect(index: int) -> Rect2:
 	return Rect2(6 + index * 34, TRAY.position.y + 13, 30, 35)
 
 
-static func battery_button_rect(spend: int) -> Rect2:
+static func power_cell_button_rect(spend: int) -> Rect2:
 	return Rect2(114 + (spend - 1) * 50, TRAY.position.y + 6, 46, 18)
 
 
@@ -104,11 +104,11 @@ static func mode_button_rect() -> Rect2:
 ## (kind, index) of the tray button under a tap, or (-1, -1).
 static func tray_hit(pos: Vector2) -> Vector2i:
 	for i in MAX_GADGET_BUTTONS:
-		if gadget_rect(i).has_point(pos):
+		if tool_rect(i).has_point(pos):
 			return Vector2i(BTN_GADGET, i)
-	for spend in range(1, MAX_BATTERY_BUTTONS + 1):
-		if battery_button_rect(spend).has_point(pos):
-			return Vector2i(BTN_BATTERY, spend)
+	for spend in range(1, MAX_POWER_CELL_BUTTONS + 1):
+		if power_cell_button_rect(spend).has_point(pos):
+			return Vector2i(BTN_POWER_CELL, spend)
 	if mode_button_rect().has_point(pos):
 		return Vector2i(BTN_MODE, 0)
 	return Vector2i(-1, -1)
@@ -134,7 +134,7 @@ static func confirm_hit(pos: Vector2) -> bool:
 
 
 ## Backpack slot bubbles along the bottom of the HUD (tap one to name its treasure
-## for a gadget or a Salvage drop).
+## for a tool or a Salvage drop).
 static func loot_rect(index: int) -> Rect2:
 	return Rect2(8 + index * 18, 36, 16, 11)
 
@@ -165,9 +165,9 @@ static func prompt_skip_hit(pos: Vector2) -> bool:
 ## Contextual hazard tooltip: in the water under a short trench, above CONFIRM.
 const TOOLTIP := Rect2(10, 224, 250, 36)
 
-## The three gadget slots as one spotlight.
-static func gadget_tray_rect() -> Rect2:
-	return gadget_rect(0).merge(gadget_rect(MAX_GADGET_BUTTONS - 1)).grow(3)
+## The three tool slots as one spotlight.
+static func tool_tray_rect() -> Rect2:
+	return tool_rect(0).merge(tool_rect(MAX_GADGET_BUTTONS - 1)).grow(3)
 
 
 ## The oxygen gauge in the HUD.
@@ -188,7 +188,7 @@ static func submarine_rect(first_row: int) -> Rect2:
 	return Rect2(centre - Vector2(34, 12), Vector2(68, 24))
 
 
-# --- intermission, result, workbench and gadget-offer screens -----------------------
+# --- intermission, result, bench and tool-offer screens -----------------------
 
 static func continue_rect() -> Rect2:
 	return Rect2(45, 432, 180, 32)
@@ -216,7 +216,7 @@ static func result_button_hit(pos: Vector2) -> bool:
 	return result_button_at(pos, 1) >= 0
 
 
-## Salvage Press: relic rows fill the band under the Research Point bar, each with a
+## Salvage Press: relic rows fill the band under the Archive Point bar, each with a
 ## BANK and a MELT button; the focused relic's three-option tray sits under them and
 ## CONFIRM is the same big button as the intermission's.
 const BENCH_ROWS_TOP := 100.0
