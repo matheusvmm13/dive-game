@@ -216,7 +216,8 @@ res://tests/unit/core/test_gadget_hand.gd
 * test_the_deck_can_draw_from_the_common_or_rare_pool_only
 * test_a_level_two_salvage_pickup_feeds_the_hand_through_the_deck
 * test_gadgets_split_into_common_and_rare_tiers_covering_every_gadget
-15/15 passed.
+* test_req_tool_001_twelve_tools_six_common_six_rare
+16/16 passed.
 
 
 res://tests/unit/core/test_gadgets.gd
@@ -246,7 +247,10 @@ res://tests/unit/core/test_gadgets.gd
 * test_overclock_trades_two_oxygen_for_two_batteries
 * test_overclock_needs_at_least_three_oxygen_so_one_remains
 * test_overclock_batteries_respect_the_cap_of_three
-26/26 passed.
+* test_req_tool_004_tools_never_change_turn_rules
+* test_req_tool_016_lift_bag_adds_one_slot
+* test_req_tool_018_charge_pick_clears_coral_and_snag
+29/29 passed.
 
 
 res://tests/unit/core/test_melt_tray.gd
@@ -1335,10 +1339,10 @@ res://tests/unit/ui/test_workbench_model.gd
 Totals
 ------
 Scripts              70
-Tests              1038
-Passing Tests      1038
-Asserts           26886
-Time              34.718s
+Tests              1042
+Passing Tests      1042
+Asserts           26946
+Time              34.706s
 
 
 ---- All tests passed! ----

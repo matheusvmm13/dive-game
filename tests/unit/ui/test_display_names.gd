@@ -49,7 +49,7 @@ func test_every_reward_card_has_a_title_and_detail():
 
 func test_gadget_initials_use_each_word_of_the_name():
 	assert_eq(DisplayNames.tool_initials(Tools.HYDRO_ANCHOR), "HA")
-	assert_eq(DisplayNames.tool_initials(Tools.SPARE_TANK), "SOC")
+	assert_eq(DisplayNames.tool_initials(Tools.SPARE_TANK), "ST")
 	assert_eq(DisplayNames.tool_initials(Tools.REVERSE_GEAR), "RG")
 	assert_eq(DisplayNames.tool_initials(Tools.EMERGENCY_OVERCLOCK), "EO")
 

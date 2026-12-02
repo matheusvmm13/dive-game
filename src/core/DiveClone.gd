@@ -21,6 +21,7 @@ static func of(dive: TurnResolver) -> TurnResolver:
 	copy.turn_number = dive.turn_number
 	copy.tool_used_this_turn = dive.tool_used_this_turn
 	copy.magnet_used = dive.magnet_used
+	copy.backpack_bonus = dive.backpack_bonus
 	for treasure in dive.carried:
 		copy.carried.append(treasure.clone())
 	return copy

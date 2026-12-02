@@ -1,9 +1,8 @@
 class_name Tools
 extends RefCounted
 
-## The one-time Tool Cards. Playing one does not shift the conveyor. The locked
-## rules fix rarity tiers (Common / Rare) but not the catalogue, so the eight
-## tools of the earlier design are kept and split four and four.
+## The 12 one-time Tool Cards (GDD section 5.5). Playing one does not shift the
+## conveyor. Six Common, six Rare. IDs stay String until M3.
 
 const CONVEYOR_CLUTCH := "ConveyorClutch"
 const REVERSE_GEAR := "ReverseGear"
@@ -13,12 +12,20 @@ const THERMAL_SIPHON := "ThermalSiphon"
 const SPARE_TANK := "SpareO2Canister"
 const MAGNETIC_GRAPPLE := "MagneticGrapple"
 const EMERGENCY_OVERCLOCK := "EmergencyOverclock"
+const PING := "Ping"
+const LOADED_DICE := "LoadedDice"
+const LIFT_BAG := "LiftBag"
+const CHARGE_PICK := "ChargePick"
 
-const COMMON: Array[String] = [SPARE_TANK, REVERSE_GEAR, EMERGENCY_OVERCLOCK, THERMAL_SIPHON]
-const RARE: Array[String] = [CONVEYOR_CLUTCH, BALLAST_BALLOON, HYDRO_ANCHOR, MAGNETIC_GRAPPLE]
+const COMMON: Array[String] = [
+	SPARE_TANK, THERMAL_SIPHON, REVERSE_GEAR, EMERGENCY_OVERCLOCK, PING, CHARGE_PICK,
+]
+const RARE: Array[String] = [
+	CONVEYOR_CLUTCH, LOADED_DICE, BALLAST_BALLOON, MAGNETIC_GRAPPLE, LIFT_BAG, HYDRO_ANCHOR,
+]
 const ALL: Array[String] = [
-	SPARE_TANK, REVERSE_GEAR, EMERGENCY_OVERCLOCK, THERMAL_SIPHON,
-	CONVEYOR_CLUTCH, BALLAST_BALLOON, HYDRO_ANCHOR, MAGNETIC_GRAPPLE,
+	SPARE_TANK, THERMAL_SIPHON, REVERSE_GEAR, EMERGENCY_OVERCLOCK, PING, CHARGE_PICK,
+	CONVEYOR_CLUTCH, LOADED_DICE, BALLAST_BALLOON, MAGNETIC_GRAPPLE, LIFT_BAG, HYDRO_ANCHOR,
 ]
 
 const CLUTCH_SLOTS := 2
@@ -29,6 +36,8 @@ const CANISTER_O2 := 5
 const CANISTER_POWER_CELL_O2 := 6
 const OVERCLOCK_COST := 2
 const OVERCLOCK_POWER_CELLS := 2
+const PICK_RANGE := 1
+const DICE_RANGE := 3
 
 
 ## Validates the target first and only then mutates, so a refused use changes nothing.
@@ -68,12 +77,27 @@ static func use(dive: TurnResolver, tool_id: String, target: ToolTarget) -> bool
 			dive.pick_up(target.tile, target.tile.treasures[0])
 			return true
 		EMERGENCY_OVERCLOCK:
-			# Tool oxygen costs must leave at least 1 oxygen behind.
 			if dive.o2 <= OVERCLOCK_COST:
 				return false
 			dive.o2 -= OVERCLOCK_COST
 			dive.conveyor.gain_power_cell(OVERCLOCK_POWER_CELLS)
 			return true
+		LIFT_BAG:
+			dive.backpack_bonus += 1
+			return true
+		CHARGE_PICK:
+			if not _within(dive, target.tile, PICK_RANGE):
+				return false
+			if target.tile.has_coral:
+				target.tile.smash()
+				return true
+			if target.tile.has_cable_snag:
+				target.tile.clear_snag()
+				return true
+			return false
+		PING, LOADED_DICE:
+			## Implemented in S1-09.
+			return false
 	return false
 
 

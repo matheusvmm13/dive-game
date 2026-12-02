@@ -16,6 +16,9 @@ const BACKPACK_SLOTS := 3
 const VENT_OXYGEN := 2
 const TOXIC_OXYGEN := 2
 
+## Lift Bag: extra backpack slots for this dive only.
+var backpack_bonus: int = 0
+
 var run := RunState.new()
 var trench := TrenchGraph.new()
 var conveyor := ConveyorState.new()
@@ -70,6 +73,7 @@ func start_dive() -> void:
 	turn_number = 0
 	tool_used_this_turn = false
 	magnet_used = false
+	backpack_bonus = 0
 	conveyor.reset_to_dive_default(run.belt_order())
 	conveyor.max_power_cells = run.max_power_cells()
 	conveyor.power_cells = mini(conveyor.power_cells, conveyor.max_power_cells)
@@ -149,8 +153,12 @@ func backpack_slots_used() -> int:
 	return slots + (1 if has_stack else 0)
 
 
+func backpack_capacity() -> int:
+	return BACKPACK_SLOTS + backpack_bonus
+
+
 func backpack_has_room() -> bool:
-	return backpack_slots_used() < BACKPACK_SLOTS
+	return backpack_slots_used() < backpack_capacity()
 
 
 func carried_points() -> int:

@@ -248,3 +248,38 @@ func test_overclock_batteries_respect_the_cap_of_three():
 	tr.conveyor.power_cells = 2
 	assert_true(_use(tr, Tools.EMERGENCY_OVERCLOCK))
 	assert_eq(tr.conveyor.power_cells, 3)
+
+
+func test_req_tool_004_tools_never_change_turn_rules():
+	var tr := _holding(Tools.LIFT_BAG)
+	var ap_before := tr.run.archive_points
+	var drain_before := tr.next_turn_drain()
+	assert_true(_use(tr, Tools.LIFT_BAG))
+	assert_eq(tr.run.archive_points, ap_before, "tools never give AP")
+	assert_eq(tr.next_turn_drain(), drain_before, "tools never change the drain")
+	assert_true(tr.tool_used_this_turn)
+
+
+func test_req_tool_016_lift_bag_adds_one_slot():
+	var tr := _holding(Tools.LIFT_BAG, "....", 1)
+	tr.set_carried(Factory.loot(3))
+	assert_false(tr.backpack_has_room())
+	assert_true(_use(tr, Tools.LIFT_BAG))
+	assert_true(tr.backpack_has_room())
+	assert_eq(tr.backpack_capacity(), 4)
+	tr.start_dive()
+	assert_eq(tr.backpack_capacity(), 3, "bonus lasts this dive only")
+
+
+func test_req_tool_018_charge_pick_clears_coral_and_snag():
+	var coral := _holding(Tools.CHARGE_PICK, ".c..", 1)
+	assert_true(_use(coral, Tools.CHARGE_PICK, ToolTarget.of_tile(coral.trench.tile_at(2))))
+	assert_false(coral.trench.tile_at(2).has_coral)
+	assert_true(coral.trench.tile_at(2).is_empty_sand())
+	var snag := _holding(Tools.CHARGE_PICK, "....", 1)
+	snag.trench.tiles[1] = TrenchTile.cable_snag()
+	# mutate segment too for depth_of
+	snag.trench.tile_at(2).has_cable_snag = true
+	snag.trench.tile_at(2).empty_sand = false
+	assert_true(_use(snag, Tools.CHARGE_PICK, ToolTarget.of_tile(snag.trench.tile_at(2))))
+	assert_false(snag.trench.tile_at(2).has_cable_snag)

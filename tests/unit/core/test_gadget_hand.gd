@@ -9,11 +9,11 @@ const D := Tools.HYDRO_ANCHOR
 
 
 func test_there_are_eight_distinct_gadgets():
-	assert_eq(Tools.ALL.size(), 8)
+	assert_eq(Tools.ALL.size(), 12)
 	var seen := {}
 	for id in Tools.ALL:
 		seen[id] = true
-	assert_eq(seen.size(), 8)
+	assert_eq(seen.size(), 12)
 
 
 func test_hand_holds_at_most_three_gadgets():
@@ -145,5 +145,17 @@ func test_gadgets_split_into_common_and_rare_tiers_covering_every_gadget():
 	var expected := Tools.ALL.duplicate()
 	expected.sort()
 	assert_eq(all, expected)
-	assert_eq(Tools.COMMON.size(), 4)
-	assert_eq(Tools.RARE.size(), 4)
+	assert_eq(Tools.COMMON.size(), 6)
+	assert_eq(Tools.RARE.size(), 6)
+
+
+func test_req_tool_001_twelve_tools_six_common_six_rare():
+	assert_eq(Tools.ALL.size(), 12)
+	assert_eq(Tools.COMMON.size(), 6)
+	assert_eq(Tools.RARE.size(), 6)
+	var seen := {}
+	for id in Tools.ALL:
+		assert_false(seen.has(id), id)
+		seen[id] = true
+	for id in Tools.COMMON + Tools.RARE:
+		assert_true(seen.has(id))

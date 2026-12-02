@@ -38,9 +38,13 @@ const GADGET_TITLES := {
 	Tools.BALLAST_BALLOON: "Ballast Balloon",
 	Tools.HYDRO_ANCHOR: "Hydro-Anchor",
 	Tools.THERMAL_SIPHON: "Thermal Siphon",
-	Tools.SPARE_TANK: "Spare O2 Canister",
+	Tools.SPARE_TANK: "Spare Tank",
 	Tools.MAGNETIC_GRAPPLE: "Magnetic Grapple",
 	Tools.EMERGENCY_OVERCLOCK: "Emergency Overclock",
+	Tools.PING: "Ping",
+	Tools.LOADED_DICE: "Loaded Dice",
+	Tools.LIFT_BAG: "Lift Bag",
+	Tools.CHARGE_PICK: "Charge Pick",
 }
 const GADGET_HINTS := {
 	Tools.CONVEYOR_CLUTCH: "Tap a slot: it jumps 2 right",
@@ -51,6 +55,10 @@ const GADGET_HINTS := {
 	Tools.SPARE_TANK: "+5 O2 (+1 Power Cell at 6 or less)",
 	Tools.MAGNETIC_GRAPPLE: "Tap a tile within 2 tiles: pull its loot",
 	Tools.EMERGENCY_OVERCLOCK: "Pay 2 O2 for 2 Power Cells",
+	Tools.PING: "Nearest hidden relic: tier and identity",
+	Tools.LOADED_DICE: "Re-roll a hidden relic within 3 tiles",
+	Tools.LIFT_BAG: "+1 Backpack Slot this dive",
+	Tools.CHARGE_PICK: "Smash coral or clear a snag within 1 tile",
 }
 
 const MODULE_TITLES := {
