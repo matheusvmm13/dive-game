@@ -77,6 +77,8 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-02 | S1-03 | `ConveyorState.BELT_SIZE := 5`; the flush slot is `BELT_SIZE`. Tests `test_req_belt_001...`, `test_req_loop_001...` (tool, card, belt shift and current in order), `test_req_loop_006...` (five plays legal at Depth 0) and a project-name test in `test_layers.gd`. No code locks plays at Depth 0, so no core change was needed for REQ-LOOP-006. | ROADMAP S1-03. | None. |
 | 2026-12-02 | S1-03 | The project name is now "No Oxygen Included", so the `user://` folder changes (ARCHITECTURE open question 9). Accepted. Old saves under the "Trench Shift" folder are not read. | ROADMAP S1-03 risk action. | A tester loses the old tutorial progress once. |
 | 2026-12-02 | S1-03 | `project.godot` also gained `[mcp_toolkit] updates/check_for_updates=false` after the editor saved it (the owner's SETUP step 6 or the toolkit). I did not write it and I left that hunk out of the commit. | Kickoff rule: touch nothing I did not make. | None. |
+| 2026-12-02 | S1-04 | Removed `current_strength`. Currents always push 1 tile (DECISIONS 0005). Added `has_cable_snag` and `has_toxic_pocket` with WalkPlan costs (+1 move / -2 O2). Current push stops before coral and Cable Snag. Lesson-4 `S` mark now places a normal current; its tests expect a 1-tile push. | ROADMAP S1-04. | Lesson 4 feels milder until M4 art. |
+
 
 ### MCP calls
 

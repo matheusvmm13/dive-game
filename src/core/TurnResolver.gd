@@ -14,6 +14,7 @@ const OUTCOME_EXTRACTED := "extracted"
 
 const BACKPACK_SLOTS := 3
 const VENT_OXYGEN := 2
+const TOXIC_OXYGEN := 2
 
 var run := RunState.new()
 var trench := TrenchGraph.new()
@@ -199,6 +200,8 @@ func walk(direction: int, points: int) -> WalkPlan:
 	depth = plan.end_depth
 	for _vent in plan.vents:
 		_trigger_vent()
+	for _toxic in plan.toxics:
+		_trigger_toxic()
 	if plan.surfaced():
 		extracted = true
 	return plan
@@ -209,11 +212,18 @@ func _trigger_vent() -> void:
 	weight_penalty_next += 1
 
 
+func _trigger_toxic() -> void:
+	o2 -= TOXIC_OXYGEN
+	if o2 <= 0:
+		o2 = 0
+		blacked_out = true
+
+
 # --- step 5: tile triggers --------------------------------------------------------
 
-## Resolves end-of-turn terrain. An Ocean Current pushes the diver one tile at a time
-## up to its strength (1 in normal play), never chaining into the next current and
-## stopping before coral or the trench ends. Returns the push direction, or 0.
+## Resolves end-of-turn terrain. An Ocean Current pushes the diver exactly 1 tile
+## (DECISIONS 0005), never chaining into the next current and stopping before coral,
+## a Cable Snag or the trench ends. Returns the push direction, or 0.
 func resolve_tiles() -> int:
 	if is_over():
 		return 0
@@ -221,19 +231,14 @@ func resolve_tiles() -> int:
 	if tile == null or not tile.has_current():
 		return 0
 	var direction := tile.current_dir
-	var pushed := false
-	for _step in tile.current_strength:
-		var next := depth + direction
-		if next < 0 or next > trench.length():
-			break
-		var target := trench.tile_at(next)
-		if target != null and target.has_coral:
-			break
-		walk(direction, 1)
-		pushed = true
-		if extracted:
-			break
-	return direction if pushed else 0
+	var next := depth + direction
+	if next < 0 or next > trench.length():
+		return 0
+	var target := trench.tile_at(next)
+	if target != null and (target.has_coral or target.has_cable_snag):
+		return 0
+	walk(direction, 1)
+	return direction
 
 
 ## Picks a lane of a fork. Allowed until the diver is inside the fork; keeping the

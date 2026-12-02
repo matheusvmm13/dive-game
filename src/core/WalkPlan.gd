@@ -12,6 +12,10 @@ var points_spent: int = 0
 var smashed: Array[int] = []
 ## Depths of Thermal Vents entered on the way.
 var vents: Array[int] = []
+## Depths of Cable Snag tiles entered (each costs one extra point, never clears).
+var snags: Array[int] = []
+## Depths of Toxic Pocket tiles entered (each costs 2 O2 when applied).
+var toxics: Array[int] = []
 
 
 func moved() -> int:
@@ -38,10 +42,19 @@ static func plan(trench: TrenchGraph, start: int, dir: int, points: int) -> Walk
 			result.smashed.append(next)
 			remaining -= 1
 			continue
+		## Cable Snag: entering costs 1 extra movement. Refuse entry if that
+		## extra cannot be paid.
+		if tile != null and tile.has_cable_snag:
+			if remaining < 2:
+				break
+			result.snags.append(next)
+			remaining -= 1
 		depth = next
 		remaining -= 1
 		if tile != null and tile.has_vent:
 			result.vents.append(next)
+		if tile != null and tile.has_toxic_pocket:
+			result.toxics.append(next)
 	result.end_depth = depth
 	result.points_spent = points - remaining
 	return result

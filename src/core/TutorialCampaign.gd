@@ -78,7 +78,8 @@ static func _add_all(graph: TrenchGraph, spec: String) -> void:
 		graph.add(tile)
 
 
-## "." sand, "1".."5" mystery, "c" coral, "S" strength-2 current down.
+## "." sand, "1".."5" mystery, "c" coral, "S" current down (legacy strength mark
+## ignored; every current pushes 1, DECISIONS 0005).
 static func _lane(spec: String) -> Array[TrenchTile]:
 	var lane: Array[TrenchTile] = []
 	for symbol in spec:
@@ -88,7 +89,7 @@ static func _lane(spec: String) -> Array[TrenchTile]:
 			"c":
 				lane.append(TrenchTile.coral())
 			"S":
-				lane.append(TrenchTile.current(Direction.DOWN, 2))
+				lane.append(TrenchTile.current(Direction.DOWN))
 			_:
 				var dots := int(symbol)
 				lane.append(TrenchTile.mystery(Treasure.of_dots(dots, POINTS[dots])))

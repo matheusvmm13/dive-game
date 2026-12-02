@@ -1,21 +1,23 @@
 class_name TrenchTile
 extends RefCounted
 
-## One tile of the trench (locked rules §3): Mystery Treasure, Empty Sand, Ocean
-## Current, Brittle Coral, Thermal Vent, or the Abyssal Ruin Stack.
+## One tile of the trench (locked rules §3 and DECISIONS 0005, 0007): Mystery
+## Treasure, Empty Sand, Ocean Current, Brittle Coral, Thermal Vent, Lost Loot,
+## Cable Snag or Toxic Pocket.
 
 var treasures: Array[Treasure] = []
 var is_lost_loot: bool = false
 var empty_sand: bool = false
 var has_coral: bool = false
 var has_vent: bool = false
-## 0 = no current, otherwise Direction.DOWN or Direction.UP.
+## 0 = no current, otherwise Direction.DOWN or Direction.UP. Push is always 1 tile.
 var current_dir: int = 0
-## Tiles a current pushes at turn end. Locked rules and generated trenches use 1;
-## only the scripted teaching levels place a 2.
-var current_strength: int = 1
 ## A tool flipped this current; it flips back when the next dive starts.
 var current_flipped: bool = false
+## Cable Snag: entering costs 1 extra movement every time. Never clears alone.
+var has_cable_snag: bool = false
+## Toxic Pocket: entering costs 2 O2 once per entry.
+var has_toxic_pocket: bool = false
 ## Sonar showed this tile's exact points. A stack is always face-up.
 var revealed: bool = false
 
@@ -44,10 +46,21 @@ static func vent() -> TrenchTile:
 	return tile
 
 
-static func current(direction: int, strength: int = 1) -> TrenchTile:
+static func current(direction: int) -> TrenchTile:
 	var tile := TrenchTile.new()
 	tile.current_dir = direction
-	tile.current_strength = strength
+	return tile
+
+
+static func cable_snag() -> TrenchTile:
+	var tile := TrenchTile.new()
+	tile.has_cable_snag = true
+	return tile
+
+
+static func toxic_pocket() -> TrenchTile:
+	var tile := TrenchTile.new()
+	tile.has_toxic_pocket = true
 	return tile
 
 
@@ -70,7 +83,8 @@ func is_unrevealed_mystery() -> bool:
 
 
 func is_empty_sand() -> bool:
-	return empty_sand and treasures.is_empty() and not is_lost_loot and not has_coral
+	return empty_sand and treasures.is_empty() and not is_lost_loot and not has_coral \
+		and not has_cable_snag and not has_toxic_pocket
 
 
 func has_current() -> bool:
@@ -117,6 +131,12 @@ func smash() -> void:
 	empty_sand = true
 
 
+## Charge Pick: clears a Cable Snag into Empty Sand.
+func clear_snag() -> void:
+	has_cable_snag = false
+	empty_sand = true
+
+
 func flip_current() -> void:
 	current_dir = -current_dir
 	current_flipped = not current_flipped
@@ -134,8 +154,9 @@ func clone() -> TrenchTile:
 	copy.has_coral = has_coral
 	copy.has_vent = has_vent
 	copy.current_dir = current_dir
-	copy.current_strength = current_strength
 	copy.current_flipped = current_flipped
+	copy.has_cable_snag = has_cable_snag
+	copy.has_toxic_pocket = has_toxic_pocket
 	copy.revealed = revealed
 	for treasure in treasures:
 		copy.treasures.append(treasure.clone())

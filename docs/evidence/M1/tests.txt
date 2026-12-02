@@ -280,14 +280,12 @@ res://tests/unit/core/test_movement.gd
 * test_a_current_can_carry_the_diver_up_to_the_submarine
 * test_a_current_cannot_push_through_brittle_coral
 * test_a_push_onto_a_vent_triggers_it
-* test_a_current_pushes_one_tile_by_default
-* test_a_strength_two_current_pushes_two_tiles
-* test_a_strong_push_stops_before_coral_and_at_the_trench_end
-* test_a_strong_current_can_carry_the_diver_up_to_the_submarine
-* test_a_strong_push_triggers_a_vent_it_passes_over
+* test_req_tile_004_current_pushes_exactly_one_tile
 * test_the_push_distance_is_reported_for_the_turn
-* test_a_flipped_strong_current_keeps_its_strength
-26/26 passed.
+* test_a_flipped_current_keeps_pushing_one_tile
+* test_req_tile_010_cable_snag_costs_extra_movement
+* test_req_tile_011_toxic_pocket_costs_two_oxygen
+24/24 passed.
 
 
 res://tests/unit/core/test_run_loop.gd
@@ -491,9 +489,9 @@ res://tests/unit/core/test_tutorial_campaign.gd
 * test_level_three_uses_the_full_belt_and_adds_no_new_hazards
 * test_both_lanes_of_level_three_can_be_dived_into
 * test_the_safe_lane_gets_to_the_suffix_faster_than_the_relic_lane
-* test_level_four_has_coral_on_the_first_dive_and_a_strength_two_current_further_down
+* test_level_four_has_coral_on_the_first_dive_and_a_current_further_down
 * test_the_level_four_coral_is_in_range_of_a_full_propellers_play
-* test_the_level_four_current_pushes_two_tiles_at_the_end_of_a_turn
+* test_the_level_four_current_pushes_one_tile_at_the_end_of_a_turn
 15/15 passed.
 
 
@@ -537,7 +535,8 @@ res://tests/unit/test_layers.gd
 * test_core_has_scripts_to_check
 * test_no_core_script_extends_an_engine_node_or_resource_class
 * test_no_core_script_loads_files_or_names_the_resource_type
-3/3 passed.
+* test_the_project_is_named_no_oxygen_included
+4/4 passed.
 
 
 res://tests/unit/test_old_names.gd
@@ -1060,19 +1059,20 @@ res://tests/unit/ui/test_tile_badges.gd
 * test_the_five_mystery_tiers_each_have_their_own_silhouette_and_colour
 * test_terrain_has_no_numeral_and_no_pips
 * test_each_terrain_has_its_own_silhouette
-* test_a_strong_current_is_marked_with_a_second_chevron
+* test_a_current_wears_one_chevron
+* test_cable_snag_and_toxic_pocket_have_their_own_silhouettes
 * test_a_ruin_stack_shows_the_numeral_of_its_highest_dot_and_its_relic_count
 * test_the_numeral_converter_covers_one_to_five_and_nothing_else
 * test_a_badge_is_ascii_text_so_the_web_build_never_shows_boxes
 * test_the_badge_colours_read_against_their_plate_ink
 * test_a_revealed_tile_keeps_its_badge_and_gains_nothing_that_changes_the_silhouette
 * test_a_relic_badge_by_dots_matches_the_mystery_tile_badge
-13/13 passed.
+14/14 passed.
 
 
 res://tests/unit/ui/test_tile_labels.gd
 * test_each_terrain_names_itself_and_its_rule
-* test_a_strong_current_says_how_far_it_pushes
+* test_cable_snag_and_toxic_pocket_name_their_costs
 * test_a_face_down_relic_is_hidden_and_a_revealed_one_shows_its_points
 * test_a_ruin_stack_counts_its_relics
 * test_narrow_lane_tiles_get_shorter_labels
@@ -1326,8 +1326,8 @@ Totals
 Scripts              70
 Tests              1027
 Passing Tests      1027
-Asserts           22904
-Time              32.013s
+Asserts           23739
+Time              32.664s
 
 
 ---- All tests passed! ----

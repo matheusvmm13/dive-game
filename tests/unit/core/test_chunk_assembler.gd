@@ -10,9 +10,9 @@ func _signature(graph: TrenchGraph) -> String:
 	var parts: Array[String] = []
 	for placed in graph.placements():
 		var tile := placed.tile
-		parts.append("%d/%d/%d:%d:%d:%d:%d:%d:%d" % [placed.depth, placed.fork_index, placed.lane,
+		parts.append("%d/%d/%d:%d:%d:%d:%d:%d" % [placed.depth, placed.fork_index, placed.lane,
 			tile.highest_dots(), tile.treasures[0].points if tile.is_mystery() else 0,
-			tile.current_dir, 1 if tile.has_vent else 0, 1 if tile.has_coral else 0, tile.current_strength])
+			tile.current_dir, 1 if tile.has_vent else 0, 1 if tile.has_coral else 0])
 	return ",".join(parts)
 
 
@@ -170,8 +170,8 @@ func test_only_locked_tile_kinds_appear_and_generated_currents_push_one():
 		for tile in ChunkAssembler.assemble(seed_value).all_tiles():
 			assert_true(tile.is_mystery() or tile.is_empty_sand() or tile.has_coral or tile.has_vent or tile.has_current())
 			assert_false(tile.is_lost_loot)
-			if tile.has_current():
-				assert_eq(tile.current_strength, 1)
+			assert_false(tile.has_cable_snag)
+			assert_false(tile.has_toxic_pocket)
 
 
 func test_a_whole_generated_level_can_be_played_end_to_end():

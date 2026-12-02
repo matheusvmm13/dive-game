@@ -31,7 +31,8 @@ class Cell:
 	var has_coral: bool = false
 	var has_vent: bool = false
 	var current_dir: int = 0
-	var current_strength: int = 1
+	var has_cable_snag: bool = false
+	var has_toxic_pocket: bool = false
 
 	func _init(tile_ref: TrenchTile, tile_depth: int) -> void:
 		tile = tile_ref
@@ -41,7 +42,8 @@ class Cell:
 		has_coral = tile.has_coral
 		has_vent = tile.has_vent
 		current_dir = tile.current_dir
-		current_strength = tile.current_strength
+		has_cable_snag = tile.has_cable_snag
+		has_toxic_pocket = tile.has_toxic_pocket
 		treasure_count = tile.treasures.size()
 		dots = tile.highest_dots()
 		if tile.revealed and not tile.treasures.is_empty():

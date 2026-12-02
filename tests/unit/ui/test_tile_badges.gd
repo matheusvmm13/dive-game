@@ -18,16 +18,27 @@ func _current_up() -> TileBadges.Badge:
 	return _badge("<")
 
 
-func _strong_current() -> TileBadges.Badge:
-	var dive := Factory.dive(">", 0)
-	dive.trench.tile_at(1).current_strength = 2
+func _snag() -> TileBadges.Badge:
+	var dive := Factory.dive(".", 0)
+	var tile := dive.trench.tile_at(1)
+	tile.empty_sand = false
+	tile.has_cable_snag = true
+	return TileBadges.for_cell(TrenchLayout.cells(dive)[0])
+
+
+func _toxic() -> TileBadges.Badge:
+	var dive := Factory.dive(".", 0)
+	var tile := dive.trench.tile_at(1)
+	tile.empty_sand = false
+	tile.has_toxic_pocket = true
 	return TileBadges.for_cell(TrenchLayout.cells(dive)[0])
 
 
 func _every_kind() -> Dictionary:
 	return {
 		"sand": _badge("."), "coral": _badge("c"), "vent": _badge("v"),
-		"current_down": _badge(">"), "current_up": _current_up(), "current_strong": _strong_current(),
+		"current_down": _badge(">"), "current_up": _current_up(),
+		"snag": _snag(), "toxic": _toxic(),
 		"mystery_1": _badge("1"), "mystery_2": _badge("2"), "mystery_3": _badge("3"),
 		"mystery_4": _badge("4"), "mystery_5": _badge("5"), "stack": _stack_badge(),
 	}
@@ -94,10 +105,14 @@ func test_each_terrain_has_its_own_silhouette():
 	assert_eq(_stack_badge().shape, TileBadges.Shape.CHEST)
 
 
-func test_a_strong_current_is_marked_with_a_second_chevron():
+func test_a_current_wears_one_chevron():
 	assert_eq(_badge(">").chevrons, 1)
-	assert_eq(_strong_current().chevrons, 2)
 	assert_eq(_badge("1").chevrons, 0)
+
+
+func test_cable_snag_and_toxic_pocket_have_their_own_silhouettes():
+	assert_eq(_snag().shape, TileBadges.Shape.LOOP)
+	assert_eq(_toxic().shape, TileBadges.Shape.BUBBLE)
 
 
 func test_a_ruin_stack_shows_the_numeral_of_its_highest_dot_and_its_relic_count():

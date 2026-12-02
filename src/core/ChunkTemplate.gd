@@ -8,7 +8,8 @@ extends RefCounted
 ##
 ## Symbols: `.` sand, `1`-`5` a mystery of that many dots, `c` brittle coral,
 ## `v` thermal vent, `>` current pushing down, `<` current pushing up. Only the
-## locked tile kinds exist; generated currents push 1.
+## locked tile kinds exist; generated currents always push 1 (DECISIONS 0005).
+## Legacy chunk text that marked current strength is ignored.
 
 enum Zone { A, B, C, D }
 

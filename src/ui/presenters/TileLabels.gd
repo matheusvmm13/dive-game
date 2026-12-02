@@ -12,11 +12,12 @@ static func for_cell(cell: TrenchLayout.Cell, narrow: bool = false) -> String:
 		return "CORAL +1" if narrow else "CORAL +1 MOVE"
 	if cell.has_vent:
 		return "VENT +2" if narrow else "VENT +2 O2"
+	if cell.has_cable_snag:
+		return "SNAG +1" if narrow else "SNAG +1 MOVE"
+	if cell.has_toxic_pocket:
+		return "TOXIC -2" if narrow else "TOXIC -2 O2"
 	if cell.current_dir != 0:
-		var strong := cell.current_strength > 1
-		if narrow:
-			return "CURRENT"
-		return "CURRENT x%d" % cell.current_strength if strong else "CURRENT"
+		return "CURRENT"
 	if cell.dots > 0:
 		if cell.points >= 0:
 			return "%d PTS" % cell.points if narrow else "RELIC %d PTS" % cell.points

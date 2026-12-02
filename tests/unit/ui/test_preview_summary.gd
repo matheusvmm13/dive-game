@@ -94,9 +94,8 @@ func test_sonar_shows_how_many_tiles_it_reveals():
 
 func test_a_current_push_is_shown_in_tiles():
 	var dive := Factory.dive("..>.....", 0)
-	dive.trench.tile_at(3).current_strength = 2
 	var chips := _chips_for(dive, TurnAction.propellers(5, 0, Direction.DOWN, 3))
-	assert_true(_texts(chips).has("CURRENT +2"))
+	assert_true(_texts(chips).has("CURRENT +1"))
 
 
 func test_surfacing_and_blackout_lead_the_summary_with_a_clear_outcome():

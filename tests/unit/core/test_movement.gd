@@ -160,67 +160,79 @@ func test_a_push_onto_a_vent_triggers_it():
 	assert_eq(tr.o2, 12)
 
 
-# --- strength-2 currents (teaching levels) -------------------------------------------
+# --- current push is always 1 (DECISIONS 0005) --------------------------------------
 
-func _strong(spec: String, depth: int, strength: int = 2) -> TurnResolver:
-	var tr := _dive(spec, depth)
-	for tile in tr.trench.tiles:
-		if tile.has_current():
-			tile.current_strength = strength
-	return tr
-
-
-func test_a_current_pushes_one_tile_by_default():
-	assert_eq(TrenchTile.current(Direction.DOWN).current_strength, 1)
-
-
-func test_a_strength_two_current_pushes_two_tiles():
-	var tr := _strong("..>.....", 3)
-	tr.depth = 3
-	tr.trench.tile_at(3).current_strength = 2
+func test_req_tile_004_current_pushes_exactly_one_tile():
+	var tr := _dive("..>.....", 3)
 	assert_eq(tr.resolve_tiles(), Direction.DOWN)
-	assert_eq(tr.depth, 5)
-
-
-func test_a_strong_push_stops_before_coral_and_at_the_trench_end():
-	var blocked := _strong("..>c...", 3)
+	assert_eq(tr.depth, 4, "exactly one tile, never more")
+	var blocked := _dive("..>c...", 3)
 	blocked.resolve_tiles()
-	assert_eq(blocked.depth, 3, "coral right behind the current: no push")
-	var coral_second := _strong("..>.c..", 3)
-	coral_second.resolve_tiles()
-	assert_eq(coral_second.depth, 4, "one tile, then the coral stops it")
-	var end := _strong("..>.", 3)
-	end.resolve_tiles()
-	assert_eq(end.depth, 4)
-
-
-func test_a_strong_current_can_carry_the_diver_up_to_the_submarine():
-	var tr := _strong("<...", 1)
-	tr.resolve_tiles()
-	assert_eq(tr.depth, 0)
-	assert_true(tr.extracted)
-
-
-func test_a_strong_push_triggers_a_vent_it_passes_over():
-	var tr := _strong("..>v.", 3)
-	tr.o2 = 10
-	tr.resolve_tiles()
-	assert_eq(tr.depth, 5)
-	assert_eq(tr.o2, 12)
+	assert_eq(blocked.depth, 3, "stops before coral")
+	var snagged := _dive("......", 3)
+	snagged.trench.tiles[2] = TrenchTile.current(Direction.DOWN)
+	snagged.trench.tiles[3] = TrenchTile.cable_snag()
+	snagged.depth = 3
+	snagged.resolve_tiles()
+	assert_eq(snagged.depth, 3, "stops before a Cable Snag")
+	var vented := _dive(">v..", 1)
+	vented.o2 = 10
+	vented.resolve_tiles()
+	assert_eq([vented.depth, vented.o2], [2, 12], "push onto a vent triggers it")
+	var home := _dive("<...", 1)
+	home.resolve_tiles()
+	assert_eq(home.depth, 0)
+	assert_true(home.extracted)
 
 
 func test_the_push_distance_is_reported_for_the_turn():
-	var tr := _strong("..>.....", 3)
-	tr.depth = 2
+	var tr := _dive("..>.....", 2)
 	tr.begin_turn()
 	var report := TurnMachine.simulate(tr, TurnAction.propellers(5, 0, Direction.DOWN, 1))
 	assert_eq(report.depth_after_action, 3)
-	assert_eq(report.pushed_by_current, 2)
-	assert_eq(report.depth, 5)
+	assert_eq(report.pushed_by_current, 1)
+	assert_eq(report.depth, 4)
 
 
-func test_a_flipped_strong_current_keeps_its_strength():
-	var tile := TrenchTile.current(Direction.DOWN, 2)
+func test_a_flipped_current_keeps_pushing_one_tile():
+	var tile := TrenchTile.current(Direction.DOWN)
 	tile.flip_current()
-	assert_eq([tile.current_dir, tile.current_strength], [Direction.UP, 2])
-	assert_eq(tile.clone().current_strength, 2)
+	assert_eq(tile.current_dir, Direction.UP)
+	assert_eq(tile.clone().current_dir, Direction.UP)
+
+
+# --- Cable Snag and Toxic Pocket (DECISIONS 0007) ------------------------------------
+
+func test_req_tile_010_cable_snag_costs_extra_movement():
+	var tr := _dive("......", 1)
+	tr.trench.tiles[1] = TrenchTile.cable_snag()
+	var plan := tr.walk(Direction.DOWN, 2)
+	assert_eq(tr.depth, 2, "two points: one extra for the snag, one to enter")
+	assert_eq(plan.snags, [2])
+	assert_true(tr.trench.tile_at(2).has_cable_snag, "the snag never clears")
+	tr.walk(Direction.UP, 1)
+	assert_eq(tr.depth, 1)
+	var again := tr.walk(Direction.DOWN, 2)
+	assert_eq(tr.depth, 2, "re-entering also pays the extra")
+	assert_eq(again.snags, [2])
+	var short := _dive("......", 1)
+	short.trench.tiles[1] = TrenchTile.cable_snag()
+	short.walk(Direction.DOWN, 1)
+	assert_eq(short.depth, 1, "one point cannot enter a snag")
+
+
+func test_req_tile_011_toxic_pocket_costs_two_oxygen():
+	var tr := _dive("......", 1)
+	tr.trench.tiles[1] = TrenchTile.toxic_pocket()
+	tr.o2 = 10
+	tr.walk(Direction.DOWN, 1)
+	assert_eq(tr.depth, 2)
+	assert_eq(tr.o2, 8, "entering costs 2 O2")
+	tr.walk(Direction.DOWN, 0)
+	assert_eq(tr.o2, 8, "standing still does not trigger it again")
+	var doomed := _dive("......", 1)
+	doomed.trench.tiles[1] = TrenchTile.toxic_pocket()
+	doomed.o2 = 2
+	doomed.walk(Direction.DOWN, 1)
+	assert_eq(doomed.o2, 0)
+	assert_true(doomed.blacked_out)

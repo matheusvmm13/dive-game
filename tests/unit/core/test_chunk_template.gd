@@ -45,7 +45,7 @@ func test_each_symbol_builds_the_right_terrain():
 	assert_true(graph.tile_at(4).has_vent)
 	assert_eq(graph.tile_at(5).current_dir, Direction.DOWN)
 	assert_eq(graph.tile_at(6).current_dir, Direction.UP)
-	assert_eq(graph.tile_at(5).current_strength, 1, "generated currents push 1, as locked")
+	assert_true(graph.tile_at(5).has_current(), "generated currents push 1, as locked")
 
 
 func test_mystery_points_are_rolled_inside_the_tier():
