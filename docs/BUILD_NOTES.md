@@ -36,6 +36,8 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-02 | S0-03 | done: layer test passes (3 new tests, 997 passing, 19 pending). | Slice S0-03. | none |
 | 2026-12-02 | S0-04 | Added 4 core tests, all green, no rule gap found: `test_req_loop_002_lost_loot_relics_count_for_drain` and `test_req_loop_005_dive_two_starts_with_defaults` (`tests/unit/core/test_dive_turns.gd`), `test_req_loop_009_lost_loot_four_placement_cases` (`tests/unit/core/test_trench_graph.gd`), `test_req_loop_013_three_dive_stratum_runs_in_order` (`tests/unit/core/test_run_loop.gd`). The dive-two test uses `TurnResolver.start_dive` twice, because `RunLoop.begin_dive` also runs the turn-1 drain (O2 24 at once, as REQ-LOOP-001 says). | Slice S0-04 clauses. | none |
 | 2026-12-02 | S0-04 | done: the other LOOP rows (003, 004, 007, 008, 010, 011, 014) keep their existing tests, green. | Slice S0-04. | none |
+| 2026-12-02 | S0-05 | Added `test_req_card_015_level_two_name_has_suffix` in `tests/unit/ui/test_display_names.gd`. It passes: `DisplayNames.card_upgrade` already gives "Sonar II" and "Tow Cable II", and a second Sonar upgrade is refused by `MeltTray.apply`. No gap, nothing moved to M1. | Slice S0-05. | none |
+| 2026-12-02 | S0-05 | done: BELT and CARD rows keep their existing tests, green (suite 1002 passing, 19 pending). | Slice S0-05. | none |
 
 ### MCP calls
 

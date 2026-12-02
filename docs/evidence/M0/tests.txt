@@ -694,7 +694,8 @@ res://tests/unit/ui/test_display_names.gd
 * test_every_level_two_card_has_a_plain_title_and_the_locked_effect
 * test_no_card_copy_promises_what_the_locked_rules_do_not_give
 * test_every_card_face_label_fits_a_card_in_the_pixel_font
-[1m9/9 passed.
+* test_req_card_015_level_two_name_has_suffix
+[1m10/10 passed.
 [0m[4m
 
 res://tests/unit/ui/test_feedback_cues.gd
@@ -1485,11 +1486,11 @@ res://tests/unit/ui/test_tutorial_lesson1_scene.gd
 Totals
 ------
 Scripts              69
-Tests              1020
-Passing Tests      1001
+Tests              1021
+Passing Tests      1002
 Risky/Pending        19
-Asserts           20205
-Time              25.974s
+Asserts           20219
+Time              26.019s
 
 
 [33m---- 19 pending/risky tests. ----
