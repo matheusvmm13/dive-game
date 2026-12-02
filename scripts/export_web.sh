@@ -3,10 +3,19 @@
 # server headers). Needs the Godot 4.7.2 export templates (Editor > Manage
 # Export Templates, or unzip templates/web_* from Godot_v4.7.2-stable_export_templates.tpz
 # into ~/.local/share/godot/export_templates/4.7.2.stable/).
+# Exit 2: no Godot binary found (TOOL MISSING line).
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-GODOT="${GODOT:-godot}"
+export GODOT_MCP_RUNTIME=0 # keep the Godot MCP Toolkit runtime autoload off in headless runs
+# Find Godot as scripts/gates.sh does: $GODOT, then godot on PATH, then /Applications/Godot*.app.
+. scripts/gate_lib.sh
+GODOT="$(find_godot)"
+if [ -z "$GODOT" ]; then
+	echo "TOOL MISSING: godot (install Godot 4.7.2 and set GODOT)" >&2
+	exit 2
+fi
+export GODOT
 
 rm -rf build/web
 mkdir -p build/web

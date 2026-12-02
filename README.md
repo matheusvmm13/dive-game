@@ -1,6 +1,17 @@
 # Trench Shift
 
-Single-player turn-based push-your-luck roguelike (Godot **4.7.2**). Working title; project codename **No Oxigen Included**.
+Single-player turn-based push-your-luck roguelike (Godot **4.7.2**). Working title; title **No Oxygen Included**.
+
+## Building v2 (for the AI builder and the owner)
+
+| You are | Start here |
+| :--- | :--- |
+| The AI builder | [AGENTS.md](AGENTS.md). The owner pastes [docs/prompts/00-kickoff.md](docs/prompts/00-kickoff.md) to start. |
+| The owner, first time | [docs/SETUP.md](docs/SETUP.md) (Godot 4.7.2, MCP servers, music files) |
+| The owner, at a demo | [docs/DEMO.md](docs/DEMO.md) |
+| Looking for the design | [docs/GDD.md](docs/GDD.md), [docs/SPEC.md](docs/SPEC.md), [docs/ROADMAP.md](docs/ROADMAP.md), [docs/GATES.md](docs/GATES.md) |
+
+The text below describes the game as it is today (v1). The GDD describes v2. The old snapshot GDD and TDD overview are deleted; git history keeps them.
 
 Rules are locked in [`docs/core-rules-mvp-constraints.md`](docs/core-rules-mvp-constraints.md): no AI opponents, no shop currency (Research Points only). Core loop = a level of X dives (2-4) against a quota, 25 O2 and a 3-slot backpack per dive, oxygen drained at the start of every turn, a 5-slot action conveyor with a soft-cycle flush (Slot 5 earns a battery), batteries (max 3), Ocean Currents, Brittle Coral, Thermal Vents, the Abyssal Ruin Stack, and the Salvage Press after each safe return (Bank a relic for Research Points or Melt it for a gadget or boost).
 
@@ -28,15 +39,13 @@ You do **not** need Visual Studio, Xcode, or a separate language runtime for GDS
 
 The script wraps GUT and also fails on script parse errors or ignored test files (GUT itself exits 0 in those cases).
 
-## TDD workflow
+## Testing
 
-See **[docs/tdd-implementation-overview.md](docs/tdd-implementation-overview.md)**.
-
-Short version: write a failing GUT test in `tests/unit/` → implement the smallest change in `src/core/` → refactor → commit. UI comes after the rule is green.
+Tests are welcome for core logic: `src/core`, `src/data` and saves. There is no TDD requirement. Existing tests stay green. Evidence for scenes, UI, art and audio is an MCP runtime screenshot plus the owner demo. Bot sweeps gate difficulty from milestone M6. See [docs/GATES.md](docs/GATES.md) and [decision 0009](docs/DECISIONS/0009-testing-policy.md).
 
 ## Status
 
-Realigned to the locked core rules (see [docs/tdd-implementation-overview.md](docs/tdd-implementation-overview.md)): core rules plus a playable PC 16:9 shell (base 1280×720). Free play and lessons 2–4 still use the legacy 270×480 `Main` stage. Previews go through `TurnMachine.simulate()`. GUT suite green under Godot **4.7.2** + GUT **9.7.1**.
+Realigned to the locked core rules: core rules plus a playable PC 16:9 shell (base 1280×720). Free play and lessons 2–4 still use the legacy 270×480 `Main` stage. Previews go through `TurnMachine.simulate()`. GUT suite green under Godot **4.7.2** + GUT **9.7.1**.
 
 ```bash
 export PATH="$HOME/.local/bin:$PATH"   # if godot installed there

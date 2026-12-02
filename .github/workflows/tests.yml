@@ -8,6 +8,8 @@ on:
 jobs:
   unit:
     runs-on: ubuntu-latest
+    env:
+      GODOT_MCP_RUNTIME: "0"
     steps:
       - uses: actions/checkout@v4
 

@@ -23,3 +23,13 @@ test_results/
 
 # Web build output
 build/
+
+# Builder scratch output
+.build/
+
+# Owner music files (ansimuz music, license needs credit): local only, never committed (docs/SETUP.md step 8)
+assets/audio/music/*
+!assets/audio/music/README.md
+
+# Local agent scratch
+.superpowers/
