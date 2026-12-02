@@ -32,6 +32,8 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-02 | S0-02 | Audit log method: a readable file `mcp_audit.log` in the toolkit folder of the Godot user data folder, lines `<UTC timestamp>\t<tool>\t<12-hex hash>`; no toolkit tool reads it. `mcp-audit.txt` is the excerpt since the M0 start (2026-12-02T19:13:00Z), made with the `awk` line of SETUP.md section 3. | GATES.md section 6.1 steps 1 and 2. | none |
 | 2026-12-02 | S0-02 | `.mcp.json` was already tracked and holds no token. Wrote `.cursor/mcp.json` as a copy of it (same `godot-mcp-toolkit` entry, no token). `project.godot` (owner's change: plugin enabled, `MCPRuntimeServer` autoload) is committed as found. The toolkit under `addons/godot_mcp_toolkit/` was already committed and is not edited (version 1.1.2). | Slice S0-02 files. | none |
 | 2026-12-02 | S0-02 | done: probe passed with read-only calls (`docs/evidence/M0/mcp-probe.txt`); audit method found; setup files committed; update settings left on (row above). | Slice S0-02. | none |
+| 2026-12-02 | S0-03 | Added `tests/unit/test_layers.gd` with the two M0 core checks (no engine node or `Resource` base in `src/core`; no `load(`, `preload(` or `Resource` in `src/core`). Today's core has no violation. The checks for screens and autoloads come at M3. The sweep header in `scripts/balance_sweep.gd` now shows `GODOT_MCP_RUNTIME=0` in the run command. | ARCHITECTURE.md section 3k and backlog R-03. | none |
+| 2026-12-02 | S0-03 | done: layer test passes (3 new tests, 997 passing, 19 pending). | Slice S0-03. | none |
 
 ### MCP calls
 

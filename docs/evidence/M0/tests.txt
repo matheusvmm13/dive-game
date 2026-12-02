@@ -638,6 +638,13 @@ res://tests/unit/core/test_workbench.gd
 [1m18/18 passed.
 [0m[4m
 
+res://tests/unit/test_layers.gd
+[0m* test_core_has_scripts_to_check
+* test_no_core_script_extends_an_engine_node_or_resource_class
+* test_no_core_script_loads_files_or_names_the_resource_type
+[1m3/3 passed.
+[0m[4m
+
 res://tests/unit/ui/test_collapse_animation.gd
 [0m* test_at_the_start_every_tile_is_where_it_was_and_fully_visible
 * test_empty_sand_fades_out_first_while_the_rest_hold_still
@@ -1473,12 +1480,12 @@ res://tests/unit/ui/test_tutorial_lesson1_scene.gd
 
 Totals
 ------
-Scripts              68
-Tests              1013
-Passing Tests       994
+Scripts              69
+Tests              1016
+Passing Tests       997
 Risky/Pending        19
-Asserts           20176
-Time              26.085s
+Asserts           20180
+Time              26.054s
 
 
 [33m---- 19 pending/risky tests. ----
