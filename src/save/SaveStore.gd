@@ -74,6 +74,15 @@ func remove_document(name: String) -> void:
 		DirAccess.remove_absolute(path)
 
 
+## Parse error, missing field or wrong type. The file is kept as `<name>.json.corrupt`.
+func quarantine(name: String) -> void:
+	_mark_corrupt(name)
+
+
+func quarantined(name: String) -> bool:
+	return FileAccess.file_exists(path_for(name) + ".corrupt")
+
+
 func _version_ok(data: Dictionary) -> bool:
 	if not data.has("version"):
 		return false

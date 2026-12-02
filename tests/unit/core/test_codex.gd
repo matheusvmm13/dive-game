@@ -40,3 +40,21 @@ func test_req_codex_003_stratum_entry_unlocks_on_first_dive():
 	assert_true(loop.state.codex.found_strata["streets"])
 	assert_true(loop.state.codex.new_strata["streets"])
 	assert_false(loop.state.codex.found_strata["shallows"])
+
+
+func test_req_codex_004_codex_persists_across_runs():
+	var directory := OS.get_temp_dir().path_join("noi-codex-%d" % Time.get_ticks_usec())
+	var store := SaveStore.new(directory)
+	var profile := ProfileData.fresh()
+	profile.codex_relics["burned_cd"] = {"found": true, "new": true}
+	profile.codex_strata["vault"] = {"found": true, "new": true}
+	assert_true(ProfileSave.save(store, profile))
+	var loaded: ProfileData = ProfileSave.load(SaveStore.new(directory))["profile"]
+	var next_run := Codex.new()
+	loaded.apply_to_codex(next_run)
+	assert_true(next_run.found_relics["burned_cd"])
+	assert_true(next_run.new_relics["burned_cd"])
+	assert_false(next_run.found_relics["ipod"])
+	assert_true(next_run.found_strata["vault"])
+	assert_true(next_run.new_strata["vault"])
+	assert_false(next_run.found_strata["shallows"])
