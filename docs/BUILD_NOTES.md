@@ -88,6 +88,7 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-02 | S1-10 | done: `grep -rn SuitModules src` is empty; bench tests 002/005/006 green. | Slice S1-10. | None. |
 | 2026-12-02 | S1-11 | Tray pools take an unlocked-tools parameter (affinity → Rare → Common → none). Short trays and empty Scrap when the pool is empty. M1 callers pass all 12 tools. | ROADMAP S1-11. | None. |
 | 2026-12-02 | S1-11 | done: bench tests 004/007/008/009 green; `mcp-audit.txt` written from the toolkit audit log. | Slice S1-11. | None. |
+| 2026-12-02 | S1-11 | Demo: no `tutorial.cfg` in the "No Oxygen Included" user data folder to rename. Headless Main seed-7 and demo-bot runs exit 0 with no script error. G2 passed (sweep and web-export WARNs informational). | DEMO.md 2.1 / G3. | None. |
 
 
 ### MCP calls
@@ -96,6 +97,7 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | :--- | :--- | :--- | :--- | :--- |
 | 2026-12-02 | S1-02 | scene_open, node_manage rename, editor_save_scene | `src/ui/tutorial/SideMeters.tscn`: node `GadgetButtons` renamed `ToolButtons`; the editor also added scene and node UIDs. Reopened `src/ui/Main.tscn` and `src/ui/tutorial/TutorialLesson1.tscn`: they load; no scene references a moved script path, so I did not save them again. | docs/evidence/M1/tests.txt |
 | 2026-12-02 | S1-03 | project_set_setting | `application/config/name` set to "No Oxygen Included" in `project.godot`. | docs/evidence/M1/tests.txt |
+| 2026-12-02 | S1-11 | project_get_settings | Read `application/config/name` = "No Oxygen Included" for the M1 demo builder check. No file changed. | docs/demo/M1.md |
 
 ### Hand-written fallback
 
