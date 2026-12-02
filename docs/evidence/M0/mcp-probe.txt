@@ -1,0 +1,8 @@
+Godot MCP Toolkit probe (read-only), 2026-12-02
+toolkit version (addons/godot_mcp_toolkit/plugin.cfg): 1.1.2
+server package (.mcp.json): @npgamedev/godot-mcp-server@1.1.2
+discover_tools: 28 on-demand groups (none activated): runtime_advanced, signals, animation_authoring, input_map, resource_io, asset_ops, placeholders, cleanup, user_data, scene_advanced, editor_advanced, tilemap, tileset, tileset_edit, theme, layer_naming, path_editing, 3d_tools, procedural, scene_inheritance, audio, spriteframes, particles, navigation, lsp_code_analysis, lsp_code_navigation, debugger, classdb
+project_get_settings: application/run/main_scene = res://src/ui/tutorial/TutorialLesson1.tscn
+editor_get_console: [MCPServer] listening on 127.0.0.1:6550 / [MCP] MCP client connected (1 peer)
+update settings: mcp_toolkit/updates/check_for_updates = true (project_set_setting refuses mcp_toolkit/* keys: code INVALID_PATH, "use the dock UI"); left as found, see BUILD_NOTES M0 Rulings
+audit log: readable file, see docs/SETUP.md section 3
