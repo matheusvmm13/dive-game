@@ -86,6 +86,8 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-02 | S1-10 | Deleted `SuitModules.gd` (+ `.uid`). High-tier Scrap trays no longer offer modules; `ScrapTray.is_unique` is only Level II. Capacitor / Fins / Magnet effects removed from `TurnResolver`. `SortingBench.melt` passes `Tools.ALL` as the unlock list (M2 Codex). | ROADMAP S1-10, R-05. | None. |
 | 2026-12-02 | S1-10 | Left `RewardCard.Kind.MODULE` and empty `DisplayNames` module maps as dead arms so `RewardArt` match stays valid; no tray offers modules. | ROADMAP risk: presenters. | Dead enum until a later UI cleanup. |
 | 2026-12-02 | S1-10 | done: `grep -rn SuitModules src` is empty; bench tests 002/005/006 green. | Slice S1-10. | None. |
+| 2026-12-02 | S1-11 | Tray pools take an unlocked-tools parameter (affinity → Rare → Common → none). Short trays and empty Scrap when the pool is empty. M1 callers pass all 12 tools. | ROADMAP S1-11. | None. |
+| 2026-12-02 | S1-11 | done: bench tests 004/007/008/009 green; `mcp-audit.txt` written from the toolkit audit log. | Slice S1-11. | None. |
 
 
 ### MCP calls

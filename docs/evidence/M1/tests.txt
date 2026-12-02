@@ -268,7 +268,10 @@ res://tests/unit/core/test_melt_tray.gd
 * test_applying_a_gadget_opens_a_keep_one_offer
 * test_applying_suit_boosts_and_upgrades
 * test_lasting_options_are_the_ones_that_cannot_be_taken_twice
-[1m12/12 passed.
+* test_req_bench_007_tray_draws_only_unlocked_tools
+* test_req_bench_008_tool_option_fallback_order
+* test_req_bench_009_short_tray_and_empty_tray
+[1m15/15 passed.
 [0m[4m
 
 res://tests/unit/core/test_movement.gd
@@ -543,8 +546,9 @@ res://tests/unit/core/test_workbench.gd
 * test_the_same_seed_gives_the_same_trays
 * test_the_bench_copies_the_relics_it_is_given
 * test_req_bench_002_lost_loot_one_row_per_relic
+* test_req_bench_004_low_tier_tray_uses_unlocked_commons
 * test_req_bench_006_only_level_two_pick_is_unique
-[1m20/20 passed.
+[1m21/21 passed.
 [0m[4m
 
 res://tests/unit/test_layers.gd
@@ -1342,10 +1346,10 @@ res://tests/unit/ui/test_workbench_model.gd
 Totals
 ------
 Scripts              70
-Tests              1045
-Passing Tests      1045
-Asserts           27125
-Time              34.743s
+Tests              1049
+Passing Tests      1049
+Asserts           27297
+Time              35.123s
 
 
 [32m---- All tests passed! ----

@@ -224,6 +224,17 @@ func test_req_bench_002_lost_loot_one_row_per_relic():
 	assert_eq(bench.relic_count(), 3)
 
 
+func test_req_bench_004_low_tier_tray_uses_unlocked_commons():
+	var unlocked: Array[String] = [Tools.SPARE_TANK, Tools.REVERSE_GEAR, Tools.EMERGENCY_OVERCLOCK]
+	var relic := Treasure.of_dots(2, 4)
+	relic.affinity = Tools.SPARE_TANK
+	var tray := ScrapTray.offer(relic, RunState.new(), ToolDeck.new(1), unlocked)
+	assert_eq(tray.size(), 3)
+	assert_eq(tray[0].id, Tools.SPARE_TANK)
+	for card in tray:
+		assert_true(unlocked.has(card.id), card.id)
+
+
 func test_req_bench_006_only_level_two_pick_is_unique():
 	assert_true(ScrapTray.is_unique(RewardCard.upgrade(ConveyorState.ID_SONAR)))
 	assert_false(ScrapTray.is_unique(RewardCard.suit_o2()))

@@ -111,3 +111,42 @@ func test_lasting_options_are_the_ones_that_cannot_be_taken_twice():
 	assert_true(ScrapTray.is_unique(RewardCard.upgrade(ConveyorState.ID_TOW)))
 	assert_false(ScrapTray.is_unique(RewardCard.suit_o2()))
 	assert_false(ScrapTray.is_unique(RewardCard.tool(Tools.REVERSE_GEAR)))
+
+
+func test_req_bench_007_tray_draws_only_unlocked_tools():
+	var unlocked: Array[String] = [Tools.SPARE_TANK, Tools.REVERSE_GEAR, Tools.EMERGENCY_OVERCLOCK]
+	for seed_value in 40:
+		for card in _offer(2, seed_value, null, unlocked):
+			assert_true(unlocked.has(card.id), card.id)
+		for card in _offer(4, seed_value, null, unlocked):
+			if card.kind == RewardCard.Kind.GADGET:
+				assert_true(unlocked.has(card.id), card.id)
+
+
+func test_req_bench_008_tool_option_fallback_order():
+	var relic := _relic(4, Tools.PING)
+	## Affinity unlocked.
+	var with_aff := ScrapTray.offer(relic, RunState.new(), ToolDeck.new(1), Tools.ALL)
+	assert_eq(with_aff[0].id, Tools.PING)
+	## Affinity locked, Rare unlocked.
+	var rares_only: Array[String] = Tools.RARE.duplicate()
+	var no_aff := ScrapTray.offer(relic, RunState.new(), ToolDeck.new(2), rares_only)
+	assert_true(Tools.RARE.has(no_aff[0].id))
+	## Only Commons unlocked.
+	var commons_only: Array[String] = [Tools.SPARE_TANK, Tools.REVERSE_GEAR]
+	var commons := ScrapTray.offer(relic, RunState.new(), ToolDeck.new(3), commons_only)
+	assert_true(commons_only.has(commons[0].id))
+	## Nothing unlocked: no tool option.
+	var empty := ScrapTray.offer(relic, RunState.new(), ToolDeck.new(4), [] as Array[String])
+	assert_true(empty.filter(func(c: RewardCard) -> bool: return c.kind == RewardCard.Kind.GADGET).is_empty())
+
+
+func test_req_bench_009_short_tray_and_empty_tray():
+	var one: Array[String] = [Tools.SPARE_TANK]
+	assert_eq(_offer(1, 1, null, one).size(), 1)
+	var run := RunState.new()
+	for id in ConveyorState.DEFAULT_ORDER:
+		run.card_levels[id] = RunState.LEVEL_II
+	var high := ScrapTray.offer(_relic(4), run, ToolDeck.new(1), [] as Array[String])
+	assert_eq(high.size(), 2, "two suit boosts, no tool, no Level II")
+	assert_true(ScrapTray.offer(_relic(1), run, ToolDeck.new(1), [] as Array[String]).is_empty())
