@@ -21,6 +21,8 @@ addons/godot_mcp_toolkit/**
 project.godot
 tests/unit/**
 docs/SETUP.md
+docs/Concept/.gdignore
+docs/scope.txt
 # shared
 docs/evidence/**
 docs/demo/**

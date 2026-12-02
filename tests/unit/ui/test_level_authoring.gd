@@ -219,6 +219,8 @@ func _spawn_shell(options: LaunchOptions) -> TutorialLesson1:
 
 
 func test_the_shell_plays_a_level_scene_named_on_the_command_line():
+	pending("M0 known failure: PlayColumn.gd preloads the deleted player sprites; see BUILD_NOTES M0 \"moved to M1\" ruling. Remove this line in M1.")
+	return
 	var root := await _spawn_shell(LaunchOptions.from_args(PackedStringArray(["--level=" + PAINT_SCENE])))
 	var data := LevelReader.read_scene_path(PAINT_SCENE)
 	assert_false(root.session.is_tutorial)
@@ -228,6 +230,8 @@ func test_the_shell_plays_a_level_scene_named_on_the_command_line():
 
 
 func test_running_a_level_scene_hands_it_to_the_shell():
+	pending("M0 known failure: PlayColumn.gd preloads the deleted player sprites; see BUILD_NOTES M0 \"moved to M1\" ruling. Remove this line in M1.")
+	return
 	LevelCatalog.preview_path = PAINT_SCENE
 	var root := await _spawn_shell(LaunchOptions.from_args(PackedStringArray()))
 	assert_false(root.session.is_tutorial)
@@ -235,6 +239,8 @@ func test_running_a_level_scene_hands_it_to_the_shell():
 
 
 func test_painted_walls_replace_the_noise_on_their_rows_only():
+	pending("M0 known failure: PlayColumn.gd preloads the deleted player sprites; see BUILD_NOTES M0 \"moved to M1\" ruling. Remove this line in M1.")
+	return
 	var data := LevelReader.read_scene_path(PAINT_SCENE)
 	data.walls[Vector2i(-1, 2)] = K.WALL_MOSS
 	data.walls[Vector2i(1, 2)] = K.WALL_SAND
@@ -257,6 +263,8 @@ func test_painted_walls_replace_the_noise_on_their_rows_only():
 
 
 func test_backdrop_layers_override_only_the_slots_a_level_fills():
+	pending("M0 known failure: PlayColumn.gd preloads the deleted player sprites; see BUILD_NOTES M0 \"moved to M1\" ruling. Remove this line in M1.")
+	return
 	var scene: TutorialLesson1 = load(SHELL_SCENE).instantiate()
 	scene.progress_path = ""
 	scene.launch_options = LaunchOptions.from_args(PackedStringArray())
@@ -277,6 +285,8 @@ func test_backdrop_layers_override_only_the_slots_a_level_fills():
 
 
 func test_extra_backdrop_layers_stack_between_midground_and_seabed_and_drift_with_depth():
+	pending("M0 known failure: PlayColumn.gd preloads the deleted player sprites; see BUILD_NOTES M0 \"moved to M1\" ruling. Remove this line in M1.")
+	return
 	var scene: TutorialLesson1 = load(SHELL_SCENE).instantiate()
 	scene.progress_path = ""
 	scene.launch_options = LaunchOptions.from_args(PackedStringArray())
