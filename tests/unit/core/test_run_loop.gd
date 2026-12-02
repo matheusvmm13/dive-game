@@ -172,16 +172,44 @@ func test_reaching_the_quota_wins_the_level_even_with_dives_to_spare():
 	assert_false(loop.begin_dive())
 
 
-func test_running_out_of_dives_below_the_quota_loses_the_level():
-	var loop := _loop("....", 2, 50)
+func test_req_loop_015_lost_last_dive_ends_the_run():
+	var blackout := _loop("....", 1, 50)
+	blackout.state.stratum_index = 2
+	blackout.begin_dive()
+	blackout.resolver.blacked_out = true
+	blackout.end_dive()
+	assert_eq(blackout.phase, RunLoop.Phase.LOST)
+	assert_true(blackout.run_over)
+	assert_false(blackout.run_won)
+	assert_false(blackout.advance_stratum())
+	var short := _loop("....", 1, 50)
+	short.state.stratum_index = 2
+	short.begin_dive()
+	_surface_with(short, [Treasure.of_dots(1, 2)] as Array[Treasure])
+	_bank_everything(short)
+	assert_eq(short.phase, RunLoop.Phase.LOST)
+	assert_true(short.run_over)
+	assert_false(short.run_won)
+
+
+func test_req_run_006_winning_stratum_five_wins_the_run():
+	var loop := _loop("....", 1, 5)
+	loop.state.stratum_index = 5
 	loop.begin_dive()
-	_surface_with(loop, [Treasure.of_dots(1, 2)] as Array[Treasure])
+	_surface_with(loop, [Treasure.of_dots(3, 8)] as Array[Treasure])
 	_bank_everything(loop)
-	assert_eq(loop.phase, RunLoop.Phase.BETWEEN)
-	loop.begin_dive()
-	loop.resolver.blacked_out = true
-	loop.end_dive()
-	assert_eq(loop.phase, RunLoop.Phase.LOST)
+	assert_eq(loop.phase, RunLoop.Phase.WON)
+	assert_true(loop.run_over)
+	assert_true(loop.run_won)
+	assert_false(loop.advance_stratum())
+	var earlier := _loop("....", 1, 5)
+	earlier.state.stratum_index = 4
+	earlier.begin_dive()
+	_surface_with(earlier, [Treasure.of_dots(3, 8)] as Array[Treasure])
+	_bank_everything(earlier)
+	assert_eq(earlier.phase, RunLoop.Phase.WON)
+	assert_false(earlier.run_over)
+	assert_true(earlier.advance_stratum())
 
 
 func test_points_accumulate_across_dives_toward_the_quota():
@@ -320,3 +348,46 @@ func test_req_loop_013_three_dive_stratum_runs_in_order():
 	assert_eq(dive_numbers, [1, 2, 3])
 	assert_eq(loop.phase, RunLoop.Phase.LOST)
 	assert_false(loop.begin_dive(), "no fourth dive")
+
+
+func _won_on_stratum(index: int) -> RunLoop:
+	var loop := _loop("....")
+	loop.state.run_seed = 11
+	loop.state.stratum_index = index
+	loop.phase = RunLoop.Phase.WON
+	return loop
+
+
+func test_req_loop_012_new_stratum_has_no_lost_loot():
+	var loop := _won_on_stratum(1)
+	loop.trench.deposit_lost_loot([Treasure.of_dots(2, 5)] as Array[Treasure])
+	assert_true(loop.trench.tile_at(loop.trench.length()).is_lost_loot)
+	assert_true(loop.advance_stratum())
+	for tile in loop.trench.all_tiles():
+		assert_false(tile.is_lost_loot)
+	assert_eq(loop.state.stratum_index, 2)
+	assert_eq(loop.trench.length(), StratumTable.at(2).depth)
+
+
+func test_req_belt_009_power_cells_reset_at_new_stratum():
+	var loop := _won_on_stratum(1)
+	loop.resolver.conveyor.power_cells = 2
+	assert_true(loop.advance_stratum())
+	assert_eq(loop.resolver.conveyor.power_cells, 0)
+	assert_true(loop.begin_dive())
+	assert_eq(loop.resolver.conveyor.power_cells, 0, "dive 1 of the new stratum still has 0")
+
+
+func test_req_run_003_lasting_upgrades_carry_to_next_stratum():
+	var loop := _won_on_stratum(1)
+	loop.state.max_o2_bonus = 3
+	loop.state.power_cell_slot_bonus = 1
+	loop.state.card_levels[ConveyorState.ID_SONAR] = RunState.LEVEL_II
+	loop.state.hand.add(Tools.SPARE_TANK)
+	loop.resolver.conveyor.power_cells = 2
+	assert_true(loop.advance_stratum())
+	assert_eq(loop.state.max_o2(), 28)
+	assert_eq(loop.state.max_power_cells(), ConveyorState.BASE_MAX_POWER_CELLS + 1)
+	assert_eq(loop.state.level_of(ConveyorState.ID_SONAR), RunState.LEVEL_II)
+	assert_eq(loop.state.hand.tools.size(), 0)
+	assert_eq(loop.resolver.conveyor.power_cells, 0)

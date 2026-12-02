@@ -7,12 +7,6 @@ func test_a_level_gives_x_dives_to_reach_a_quota():
 	assert_eq([level.dives, level.quota], [3, 30])
 
 
-func test_the_quota_is_twelve_per_dive_minus_four():
-	assert_eq(StratumConfig.quota_for_dives(2), 20)
-	assert_eq(StratumConfig.quota_for_dives(3), 32)
-	assert_eq(StratumConfig.quota_for_dives(4), 44)
-
-
 func test_more_dives_ask_for_a_strictly_higher_quota():
 	assert_gt(StratumConfig.quota_for_dives(3), StratumConfig.quota_for_dives(2))
 	assert_gt(StratumConfig.quota_for_dives(4), StratumConfig.quota_for_dives(3))
@@ -158,3 +152,60 @@ func test_a_hand_built_level_defaults_to_the_full_depth():
 
 func test_a_negative_level_index_uses_the_first_ramp_step():
 	assert_eq(StratumConfig.depth_for_level(-3), 10)
+
+
+func test_req_run_001_five_strata_in_order():
+	var rows := StratumTable.all()
+	assert_eq(rows.size(), 5)
+	assert_eq(StratumTable.NAMES, ["Shallows", "Streets", "Tunnels", "Foundations", "Vault"])
+	assert_eq(StratumTable.DEPTHS, [10, 14, 18, 18, 18])
+	assert_eq(StratumTable.DIVES, [3, 3, 3, 4, 4])
+	assert_eq(StratumTable.QUOTAS, [27, 32, 32, 44, 44])
+	for i in rows.size():
+		assert_eq(rows[i].stratum_name, StratumTable.NAMES[i])
+		assert_eq([rows[i].index, rows[i].depth, rows[i].dives, rows[i].quota], [i + 1, StratumTable.DEPTHS[i], StratumTable.DIVES[i], StratumTable.QUOTAS[i]])
+		assert_false(rows[i].story_beat.is_empty())
+
+
+func test_req_run_002_quota_is_stratum_data_and_ap_resets():
+	var run := RunState.new()
+	run.run_seed = 7
+	run.begin_stratum(1)
+	assert_eq(run.level.quota, 27)
+	run.archive_points = 15
+	run.begin_stratum(2)
+	assert_eq(run.archive_points, 0, "stratum 2 starts at 0 toward its quota")
+	assert_eq(run.level.quota, 32)
+	assert_eq(run.run_ap, 15)
+	assert_eq(run.total_ap(), 15)
+	assert_eq(run.stratum_index, 2)
+	assert_eq(run.dive_number, 0)
+
+
+func test_req_run_005_run_seed_gives_same_five_trenches():
+	var first := _five_trenches(7)
+	var second := _five_trenches(7)
+	var other := _five_trenches(8)
+	assert_eq(first, second)
+	assert_ne(first[0], other[0])
+	var seeds: Array[int] = []
+	for n in 5:
+		seeds.append(StratumTable.stratum_seed(7, n + 1))
+	assert_eq(seeds, [36, 37, 38, 39, 40])
+
+
+func _five_trenches(run_seed: int) -> Array[String]:
+	var signatures: Array[String] = []
+	for n in StratumTable.count():
+		signatures.append(_trench_signature(StratumTable.trench_for(run_seed, n + 1)))
+	return signatures
+
+
+func _trench_signature(graph: TrenchGraph) -> String:
+	var parts: PackedStringArray = []
+	for tile in graph.all_tiles():
+		var bits: PackedStringArray = []
+		for relic in tile.treasures:
+			bits.append("%s:%d:%d" % [relic.relic_id, relic.dots, relic.points])
+		parts.append("%s|%s|%s|%s" % [str(tile.empty_sand), str(tile.has_coral), str(tile.current_dir), ",".join(bits)])
+	return "\n".join(parts)

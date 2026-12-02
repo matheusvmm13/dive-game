@@ -10,6 +10,13 @@ const LEVEL_I := 1
 const LEVEL_II := 2
 
 var archive_points: int = 0
+## AP already banked in earlier strata of this run. The live stratum total is
+## archive_points. total_ap() is the sum.
+var run_ap: int = 0
+var run_seed: int = 0
+## 0 before the first stratum. 1-5 once begin_stratum has run.
+var stratum_index: int = 0
+var stratum_seed: int = 0
 var level := StratumConfig.new()
 var dive_number: int = 0
 var dive_active: bool = false
@@ -19,11 +26,31 @@ var modules: Array[String] = []
 var max_o2_bonus: int = 0
 var power_cell_slot_bonus: int = 0
 var hand := ToolHand.new()
+var codex := Codex.new()
+## Empty means every tool is offered (free levels and older tests). A profile
+## passes ToolUnlocks.fresh() or the saved unlock list.
+var unlocked_tools: Array[String] = []
 ## Run RNG for Loaded Dice and other seeded rolls (GDD designer's call 20).
 var rng := RandomNumberGenerator.new()
 ## Belt for the next dive when it is not the full five cards (tutorial); empty for
 ## normal play. RunLoop clears it after the first dive.
 var starting_belt: Array[String] = []
+
+
+## Start stratum `stratum_number` (1-5). AP banked so far joins the run total.
+## The new stratum counts from 0 toward its own quota.
+func begin_stratum(stratum_number: int) -> void:
+	run_ap += archive_points
+	archive_points = 0
+	stratum_index = stratum_number
+	stratum_seed = StratumTable.stratum_seed(run_seed, stratum_number)
+	level = StratumTable.at(stratum_number)
+	dive_number = 0
+	dive_active = false
+
+
+func total_ap() -> int:
+	return run_ap + archive_points
 
 
 func max_o2() -> int:
@@ -53,7 +80,11 @@ func has_module(module_id: String) -> bool:
 func clone() -> RunState:
 	var copy := RunState.new()
 	copy.archive_points = archive_points
-	copy.level = StratumConfig.new(level.dives, level.quota)
+	copy.run_ap = run_ap
+	copy.run_seed = run_seed
+	copy.stratum_index = stratum_index
+	copy.stratum_seed = stratum_seed
+	copy.level = level.duplicate_row()
 	copy.dive_number = dive_number
 	copy.dive_active = dive_active
 	copy.card_levels = card_levels.duplicate()
@@ -61,6 +92,8 @@ func clone() -> RunState:
 	copy.max_o2_bonus = max_o2_bonus
 	copy.power_cell_slot_bonus = power_cell_slot_bonus
 	copy.hand = hand.clone()
+	copy.codex = codex.duplicate_state()
+	copy.unlocked_tools = unlocked_tools.duplicate()
 	copy.rng.seed = rng.seed
 	copy.starting_belt = starting_belt.duplicate()
 	return copy

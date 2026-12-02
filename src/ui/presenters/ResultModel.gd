@@ -1,8 +1,8 @@
 class_name ResultModel
 extends RefCounted
 
-## The end-of-level screen: a win, a missed quota, or a blackout on the last dive,
-## with the haul summary and the buttons that apply (retry only after a loss).
+## The end-of-level screen: a win, a missed quota, or a blackout on the last dive.
+## A lost stratum has no retry. A lost lesson still says RETRY LESSON on its one button.
 
 enum Kind { WON, QUOTA_FAILED, BLACKOUT }
 enum Action { NEXT, RETRY }
@@ -52,10 +52,8 @@ static func from(session: GameSession) -> ResultModel:
 	return model
 
 
-static func _buttons(session: GameSession, won: bool) -> Array[ResultButton]:
+static func _buttons(session: GameSession, _won: bool) -> Array[ResultButton]:
 	var found: Array[ResultButton] = []
-	if not won and not session.is_tutorial:
-		found.append(_button("RETRY LEVEL", Action.RETRY))
 	found.append(_button(session.result_label(), Action.NEXT))
 	return found
 

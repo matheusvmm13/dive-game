@@ -139,6 +139,20 @@ func test_a_level_two_salvage_pickup_feeds_the_hand_through_the_deck():
 	assert_eq(tr.run.hand.tools.size(), 1)
 
 
+func test_req_tool_006_salvage_draw_offers_unlocked_tool():
+	var tr := TurnResolver.new()
+	tr.set_trench(Factory.trench("..4"))
+	tr.run.card_levels[ConveyorState.ID_SALVAGE] = 2
+	tr.run.unlocked_tools = ToolUnlocks.fresh()
+	tr.start_dive()
+	tr.depth = 3
+	ToolDeck.new(2).attach(tr)
+	SalvageCard.play_pickup(tr, 2)
+	var offer := tr.run.hand.current_offer()
+	assert_eq(offer.size(), 1)
+	assert_true(tr.run.unlocked_tools.has(offer[0]), offer[0])
+
+
 func test_gadgets_split_into_common_and_rare_tiers_covering_every_gadget():
 	var all := Tools.COMMON + Tools.RARE
 	all.sort()
@@ -159,3 +173,15 @@ func test_req_tool_001_twelve_tools_six_common_six_rare():
 		seen[id] = true
 	for id in Tools.COMMON + Tools.RARE:
 		assert_true(seen.has(id))
+
+
+func test_req_tool_003_hand_clears_at_stratum_end():
+	var fresh := RunLoop.new(Factory.trench("."), StratumConfig.new(), 1)
+	assert_eq(fresh.state.hand.tools.size(), 0, "a run starts with an empty hand")
+	var loop := RunLoop.new(Factory.trench("."), StratumConfig.new(), 4)
+	loop.state.run_seed = 4
+	loop.state.stratum_index = 2
+	assert_true(loop.state.hand.add(Tools.SPARE_TANK))
+	loop.phase = RunLoop.Phase.WON
+	assert_true(loop.advance_stratum())
+	assert_eq(loop.state.hand.tools.size(), 0)

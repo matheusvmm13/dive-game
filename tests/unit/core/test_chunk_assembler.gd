@@ -234,3 +234,56 @@ func test_req_relic_004_identity_is_picked_within_the_tier():
 					break
 			assert_eq(def_tier, treasure.dots, treasure.relic_id)
 	assert_eq(seen.size(), 15, "all 15 identities appear")
+
+
+func test_req_tile_018_signature_hazard_counts_per_stratum():
+	for stratum_number in range(1, 6):
+		var row := StratumTable.at(stratum_number)
+		for seed_value in 300:
+			var graph := ChunkAssembler.assemble(seed_value, row.depth, stratum_number)
+			var silt := 0
+			var snag := 0
+			var toxic := 0
+			for placed in graph.placements():
+				if placed.tile.has_silt_cloud:
+					silt += 1
+				if placed.tile.has_cable_snag:
+					snag += 1
+				if placed.tile.has_toxic_pocket:
+					toxic += 1
+			var expected: Array[int] = [0, 0, 0]
+			match stratum_number:
+				2:
+					expected = [3, 0, 0] as Array[int]
+				3:
+					expected = [0, 2, 0] as Array[int]
+				4:
+					expected = [0, 0, 2] as Array[int]
+				5:
+					expected = [1, 1, 1] as Array[int]
+			assert_eq([silt, snag, toxic], expected, "stratum %d seed %d" % [stratum_number, seed_value])
+			assert_true(_reaches_floor(graph), "stratum %d seed %d has no walk to the floor" % [stratum_number, seed_value])
+
+
+func test_req_relic_006_vault_jackpot_is_five_dot():
+	for seed_value in 100:
+		var graph := ChunkAssembler.assemble(seed_value, 18, 5)
+		var hoard := 0
+		for placed in graph.placements():
+			if placed.depth < 17 or not placed.tile.is_mystery():
+				continue
+			hoard += 1
+			assert_eq(placed.tile.highest_dots(), 5, "seed %d depth %d" % [seed_value, placed.depth])
+		assert_gt(hoard, 0, "seed %d has a Zone D hoard" % seed_value)
+
+
+func _reaches_floor(graph: TrenchGraph) -> bool:
+	var depth := 0
+	for _step in graph.length() + 4:
+		if depth >= graph.length():
+			return true
+		var plan := WalkPlan.plan(graph, depth, Direction.DOWN, 8)
+		if plan.end_depth <= depth:
+			return false
+		depth = plan.end_depth
+	return depth >= graph.length()

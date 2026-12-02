@@ -557,10 +557,10 @@ func test_the_end_screens_draw_and_their_buttons_take_real_clicks():
 	s.finish_dive_if_over()
 	await wait_process_frames(30)
 	assert_true(main.result.visible)
-	_click(main.result, _centre(UiMetrics.result_button_rect(0, 2)))
+	_click(main.result, _centre(UiMetrics.result_button_rect(0, 1)))
 	await wait_process_frames(3)
-	assert_true(main.game.visible, "RETRY LEVEL starts the same level again")
-	assert_eq(s.seed_value, seed_before)
+	assert_true(main.game.visible, "the one result button starts a new level")
+	assert_ne(s.seed_value, seed_before)
 
 
 # --- soft-cycle flush ------------------------------------------------------------------------

@@ -23,6 +23,8 @@ func _init(carried: Array[Treasure], run: RunState, deck: ToolDeck) -> void:
 	_deck = deck
 	for relic in carried:
 		relics.append(relic.clone())
+		if not relic.relic_id.is_empty():
+			run.codex.note_bench(relic.relic_id)
 		_choices.append(Choice.UNDECIDED)
 		_trays.append([] as Array[RewardCard])
 		_picks.append(null)
@@ -52,7 +54,8 @@ func melt(index: int) -> bool:
 	_picks[index] = null
 	if _trays[index].is_empty():
 		## M1: every tool is unlocked until M2 Codex unlocks.
-		_trays[index] = ScrapTray.offer(relics[index], _run, _deck, Tools.ALL, _taken())
+		var unlocked := _run.unlocked_tools if not _run.unlocked_tools.is_empty() else Tools.ALL
+		_trays[index] = ScrapTray.offer(relics[index], _run, _deck, unlocked, _taken())
 	if _trays[index].is_empty():
 		_choices[index] = Choice.UNDECIDED
 		return false

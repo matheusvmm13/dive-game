@@ -34,7 +34,7 @@ func _play(seed_value: int) -> Dictionary:
 	bot.rows_per_turn_home = float(_arg("--rows", str(bot.rows_per_turn_home)))
 	var cumulative: Array[int] = []
 	var outcomes: Array[String] = []
-	var last: GameSession.DiveSummary = null
+	var last: RunSession.DiveSummary = null
 	var steps := 0
 	while session.screen != GameSession.SCREEN_RESULT and steps < MAX_STEPS:
 		if bot.step() == DemoBot.STUCK:

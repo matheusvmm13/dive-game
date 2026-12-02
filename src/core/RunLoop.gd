@@ -15,6 +15,9 @@ var trench: TrenchGraph
 var resolver := TurnResolver.new()
 var deck: ToolDeck
 var phase: Phase = Phase.BETWEEN
+## Set when a stratum loss or a Vault win ends the run. There is no retry.
+var run_over: bool = false
+var run_won: bool = false
 ## The Salvage Press while a surfaced backpack waits to be banked or melted.
 var bench: SortingBench = null
 ## Points the last surfacing carried (before banking or melting).
@@ -45,6 +48,8 @@ func begin_dive() -> bool:
 		return false
 	state.dive_number += 1
 	state.dive_active = true
+	if state.dive_number == 1 and state.stratum_index >= 1:
+		state.codex.note_stratum_start(state.stratum_index)
 	resolver.start_dive()
 	resolver.begin_turn()
 	phase = Phase.DIVING
@@ -90,9 +95,33 @@ func confirm_workbench() -> bool:
 	return true
 
 
+## Won stratum, not the Vault: a new trench, no Lost Loot, empty tool hand,
+## 0 Power Cells. Lasting upgrades and the run AP total stay.
+func advance_stratum() -> bool:
+	if phase != Phase.WON:
+		return false
+	if state.stratum_index < 1 or state.stratum_index >= StratumTable.count():
+		return false
+	var next := state.stratum_index + 1
+	state.begin_stratum(next)
+	trench = StratumTable.trench_for(state.run_seed, next)
+	resolver.set_trench(trench)
+	state.hand = ToolHand.new()
+	resolver.conveyor.power_cells = 0
+	bench = null
+	last_collapse = null
+	phase = Phase.BETWEEN
+	return true
+
+
 func _phase_after_dive() -> Phase:
 	if state.archive_points >= state.level.quota:
+		if state.stratum_index >= StratumTable.count():
+			run_over = true
+			run_won = true
 		return Phase.WON
 	if dives_left() <= 0:
+		run_over = true
+		run_won = false
 		return Phase.LOST
 	return Phase.BETWEEN
