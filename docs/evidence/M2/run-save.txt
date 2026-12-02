@@ -1,0 +1,299 @@
+{
+	"belt": [
+		"TowCable",
+		"Rebreather",
+		"Salvage",
+		"Sonar",
+		"Propellers"
+	],
+	"bench": null,
+	"blacked_out": false,
+	"card_levels": {},
+	"codex_new_this_run": [],
+	"deck_rng_state": "-675120422737357875",
+	"depth": 0,
+	"dives_used": 1,
+	"extracted": false,
+	"found_strata": [],
+	"found_this_run": [],
+	"level": {
+		"depth": 10,
+		"dives": 3,
+		"index": 0,
+		"quota": 27,
+		"signature_hazard": "",
+		"story_beat": "",
+		"stratum_name": ""
+	},
+	"level_index": 0,
+	"lost_loot": [],
+	"max_o2": 25,
+	"modules": [],
+	"new_strata": [],
+	"o2": 24,
+	"picks_earned_this_run": [],
+	"point": "dive_start",
+	"power_cell_cap": 3,
+	"power_cells": 0,
+	"rng_state": "-675120422737357875",
+	"run_ap": 0,
+	"run_over": false,
+	"run_seed": 0,
+	"run_won": false,
+	"seed": 7,
+	"starting_belt": [],
+	"stratum_ap": 0,
+	"stratum_index": 0,
+	"stratum_seed": 0,
+	"tool_hand": [],
+	"training_lesson": 0,
+	"trench": [
+		{
+			"current_dir": 0,
+			"current_flipped": false,
+			"kind": "relic",
+			"points": 4,
+			"points_known": false,
+			"relic_id": "digital_camera",
+			"relics": [
+				{
+					"affinity": "ThermalSiphon",
+					"dots": 2,
+					"known": false,
+					"known_identity": false,
+					"o2_free": false,
+					"points": 4,
+					"relic_id": "digital_camera",
+					"relic_name": "Digital camera",
+					"stacked": false,
+					"weightless": false
+				}
+			],
+			"revealed": false,
+			"tier": 2
+		},
+		{
+			"current_dir": 0,
+			"current_flipped": false,
+			"kind": "sand",
+			"points": 0,
+			"points_known": false,
+			"relic_id": "",
+			"relics": [],
+			"revealed": false,
+			"tier": 0
+		},
+		{
+			"current_dir": 0,
+			"current_flipped": false,
+			"kind": "relic",
+			"points": 3,
+			"points_known": false,
+			"relic_id": "burned_cd",
+			"relics": [
+				{
+					"affinity": "ReverseGear",
+					"dots": 1,
+					"known": false,
+					"known_identity": false,
+					"o2_free": false,
+					"points": 3,
+					"relic_id": "burned_cd",
+					"relic_name": "Burned CD",
+					"stacked": false,
+					"weightless": false
+				}
+			],
+			"revealed": false,
+			"tier": 1
+		},
+		{
+			"current_dir": 0,
+			"current_flipped": false,
+			"kind": "sand",
+			"points": 0,
+			"points_known": false,
+			"relic_id": "",
+			"relics": [],
+			"revealed": false,
+			"tier": 0
+		},
+		{
+			"current_dir": 0,
+			"current_flipped": false,
+			"kind": "relic",
+			"points": 6,
+			"points_known": false,
+			"relic_id": "game_boy_advance",
+			"relics": [
+				{
+					"affinity": "EmergencyOverclock",
+					"dots": 2,
+					"known": false,
+					"known_identity": false,
+					"o2_free": false,
+					"points": 6,
+					"relic_id": "game_boy_advance",
+					"relic_name": "Game Boy Advance",
+					"stacked": false,
+					"weightless": false
+				}
+			],
+			"revealed": false,
+			"tier": 2
+		},
+		{
+			"current_dir": 0,
+			"current_flipped": false,
+			"kind": "coral",
+			"points": 0,
+			"points_known": false,
+			"relic_id": "",
+			"relics": [],
+			"revealed": false,
+			"tier": 0
+		},
+		{
+			"current_dir": 0,
+			"current_flipped": false,
+			"kind": "relic",
+			"points": 10,
+			"points_known": false,
+			"relic_id": "ipod",
+			"relics": [
+				{
+					"affinity": "ConveyorClutch",
+					"dots": 3,
+					"known": false,
+					"known_identity": false,
+					"o2_free": false,
+					"points": 10,
+					"relic_id": "ipod",
+					"relic_name": "iPod",
+					"stacked": false,
+					"weightless": false
+				}
+			],
+			"revealed": false,
+			"tier": 3
+		},
+		{
+			"chosen": 0,
+			"kind": "fork",
+			"lanes": [
+				[
+					{
+						"current_dir": 0,
+						"current_flipped": false,
+						"kind": "sand",
+						"points": 0,
+						"points_known": false,
+						"relic_id": "",
+						"relics": [],
+						"revealed": false,
+						"tier": 0
+					},
+					{
+						"current_dir": 0,
+						"current_flipped": false,
+						"kind": "relic",
+						"points": 7,
+						"points_known": false,
+						"relic_id": "camcorder",
+						"relics": [
+							{
+								"affinity": "LoadedDice",
+								"dots": 3,
+								"known": false,
+								"known_identity": false,
+								"o2_free": false,
+								"points": 7,
+								"relic_id": "camcorder",
+								"relic_name": "Camcorder",
+								"stacked": false,
+								"weightless": false
+							}
+						],
+						"revealed": false,
+						"tier": 3
+					},
+					{
+						"current_dir": 0,
+						"current_flipped": false,
+						"kind": "sand",
+						"points": 0,
+						"points_known": false,
+						"relic_id": "",
+						"relics": [],
+						"revealed": false,
+						"tier": 0
+					}
+				],
+				[
+					{
+						"current_dir": 0,
+						"current_flipped": false,
+						"kind": "relic",
+						"points": 3,
+						"points_known": false,
+						"relic_id": "usb_stick",
+						"relics": [
+							{
+								"affinity": "SpareO2Canister",
+								"dots": 1,
+								"known": false,
+								"known_identity": false,
+								"o2_free": false,
+								"points": 3,
+								"relic_id": "usb_stick",
+								"relic_name": "USB stick",
+								"stacked": false,
+								"weightless": false
+							}
+						],
+						"revealed": false,
+						"tier": 1
+					},
+					{
+						"current_dir": 0,
+						"current_flipped": false,
+						"kind": "coral",
+						"points": 0,
+						"points_known": false,
+						"relic_id": "",
+						"relics": [],
+						"revealed": false,
+						"tier": 0
+					},
+					{
+						"current_dir": 0,
+						"current_flipped": false,
+						"kind": "relic",
+						"points": 8,
+						"points_known": false,
+						"relic_id": "netbook",
+						"relics": [
+							{
+								"affinity": "LiftBag",
+								"dots": 3,
+								"known": false,
+								"known_identity": false,
+								"o2_free": false,
+								"points": 8,
+								"relic_id": "netbook",
+								"relic_name": "Netbook",
+								"stacked": false,
+								"weightless": false
+							}
+						],
+						"revealed": false,
+						"tier": 3
+					}
+				]
+			]
+		}
+	],
+	"turn_number": 0,
+	"unlocked_tools": [],
+	"version": 1
+}
