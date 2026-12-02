@@ -8,10 +8,10 @@ extends RefCounted
 signal turn_resolved(report: TurnReport, cues: Array[int])
 signal screen_changed(screen: int)
 
-const SCREEN_DIVING := 0
-const SCREEN_INTERMISSION := 1
-const SCREEN_RESULT := 2
-const SCREEN_WORKBENCH := 3
+const SCREEN_DIVING := RunFlow.LEGACY_DIVING
+const SCREEN_INTERMISSION := RunFlow.LEGACY_INTERMISSION
+const SCREEN_RESULT := RunFlow.LEGACY_RESULT
+const SCREEN_WORKBENCH := RunFlow.LEGACY_BENCH
 
 
 ## How the last dive ended, for the banner on the intermission screen.
@@ -42,6 +42,7 @@ var progress: TutorialProgress
 var tutorial: TutorialCoach
 var run: RunLoop
 var planner: TurnPlanner
+var flow := RunFlow.new()
 var screen: int = SCREEN_DIVING
 var last_dive: DiveSummary = null
 ## The order slip shown before dive one, and the gold slam at a Salvage Press Confirm.
@@ -294,16 +295,12 @@ func _start_next_dive() -> bool:
 
 
 func _show_after_dive() -> void:
-	match run.phase:
-		RunLoop.Phase.WORKBENCH:
-			_show(SCREEN_WORKBENCH)
-			return
-		RunLoop.Phase.WON, RunLoop.Phase.LOST:
-			if run.phase == RunLoop.Phase.WON and is_tutorial and progress != null:
-				progress.mark_level_done(tutorial_level)
-			_show(SCREEN_RESULT)
-		_:
-			_show(SCREEN_INTERMISSION)
+	if run.phase == RunLoop.Phase.WON and is_tutorial and progress != null:
+		progress.mark_level_done(tutorial_level)
+	flow.apply_phase(run.phase)
+	screen = flow.screen
+	screen_changed.emit(screen)
+	tutorial.on_screen(screen)
 
 
 func _committed(report: TurnReport) -> TurnReport:
@@ -317,7 +314,8 @@ func _committed(report: TurnReport) -> TurnReport:
 
 
 func _show(next_screen: int, notify_coach: bool = true) -> void:
-	screen = next_screen
-	screen_changed.emit(next_screen)
+	flow.show_legacy(next_screen)
+	screen = flow.screen
+	screen_changed.emit(screen)
 	if notify_coach:
-		tutorial.on_screen(next_screen)
+		tutorial.on_screen(screen)
