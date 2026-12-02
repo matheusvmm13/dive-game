@@ -46,7 +46,7 @@ trench-shift/
 
 1. **Unit (most of the effort):** conveyor and flush, drain, backpack, card formulas, coral / vent / current movement, collapse, gadgets, the Salvage Press (Bank / Melt, melt trays).  
 2. **Integration:** a scripted level (surface, Salvage Press, blackout, Ruin Stack recovery, win) through `TurnMachine`, and the demo bot playing whole levels through the UI session.  
-3. **Manual / playtest:** portrait tap flow, juice, balance (Weeks 3–4) — not a substitute for unit tests.
+3. **Manual / playtest:** tap flow, juice, balance (Weeks 3–4) — not a substitute for unit tests.
 
 ## Realignment to the locked rules (current)
 

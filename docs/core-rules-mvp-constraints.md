@@ -4,7 +4,7 @@ Locked 2026-11-30. Sole foundation for design, balancing, UI, and code. Do not a
 
 ## 1. Game Structure & Turn Flow
 
-- **Genre & View:** Single-player, turn-based tactical roguelite; mobile portrait 9:16; 16-bit Celeste-inspired pixel art. No AI opponents in the MVP.
+- **Genre & View:** Single-player, turn-based tactical roguelite; PC 16:9 HD (base 1280×720); 16-bit Celeste-inspired pixel art. No AI opponents in the MVP.
 - **Level Structure:** Each level gives the player X Dives (e.g. 2–4) to reach a Target Research Point Quota.
 - **Starting Stats:** 25 Max Oxygen per dive; 3 Backpack Slots max.
 - **Turn Sequence:**

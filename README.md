@@ -36,7 +36,7 @@ Short version: write a failing GUT test in `tests/unit/` → implement the small
 
 ## Status
 
-Realigned to the locked core rules (see [docs/tdd-implementation-overview.md](docs/tdd-implementation-overview.md)): core rules plus a playable portrait UI, all behind `TurnMachine.simulate()` previews. GUT suite green under Godot **4.7.2** + GUT **9.7.1**.
+Realigned to the locked core rules (see [docs/tdd-implementation-overview.md](docs/tdd-implementation-overview.md)): core rules plus a playable PC 16:9 shell (base 1280×720). Free play and lessons 2–4 still use the legacy 270×480 `Main` stage. Previews go through `TurnMachine.simulate()`. GUT suite green under Godot **4.7.2** + GUT **9.7.1**.
 
 ```bash
 export PATH="$HOME/.local/bin:$PATH"   # if godot installed there
@@ -47,14 +47,18 @@ export PATH="$HOME/.local/bin:$PATH"   # if godot installed there
 
 Needs [Godot 4.7.2](https://godotengine.org/download) (Standard build).
 
+`project.godot` boots `src/ui/tutorial/TutorialLesson1.tscn` (PC 16:9, base 1280×720, stretch `canvas_items` / `expand`).
+
 ```bash
-godot --path .                                           # launch (starts Tutorial Lesson 1 on first run, then free-play Main)
-godot --path . res://src/ui/Main.tscn -- --seed=7        # a fixed free-play trench
-godot --path . res://src/ui/Main.tscn -- --demo --seed=7 # a scripted player plays a full level
-godot --path . res://src/ui/tutorial/TutorialLesson1.tscn -- --tutorial # replay Tutorial Lesson 1
+godot --path .                                              # Lesson 1 in that shell (see Tutorial)
+godot --path . -- --seed=7                                  # free play, fixed trench (hands off to Main)
+godot --path . -- --demo --seed=7                           # DemoDriver plays a full level in Main
+godot --path . -- --level=res://assets/levels/lesson_1.tscn # painted level in the lesson shell, no coach
 ```
 
-Controls (mouse or touch, portrait 9:16): tap a card to select it. For Propellers / Tow Cable the highlighted tiles are your reach: tap one to **preview** it (the strip under the trench shows what it would cost), tap it again or press CONFIRM to go. Other cards preview their own effect; tap the card again or CONFIRM. The red X cancels. The tabs over Slots 3-5 flush that card to Slot 1 without playing it (`CYCLE` on 3 and 4, `+1 BAT` on 5, the only one that earns a battery), `+1` / `+2` / `+3` spend batteries as extra power, a gadget arms a free single-use tool, the Salvage mode button switches pick-up and drop (then tap a backpack slot to choose what to drop). After a safe return, the Salvage Press lets you Bank each relic for Research Points or Melt it into a tool; the level ends when the quota is met or the dives run out.
+`--level=` is read only by `TutorialLesson1` (also set when you press F6 on a level scene). `Main` ignores it. See [`assets/levels/README.md`](assets/levels/README.md).
+
+Controls (mouse or touch): tap a card to select it. For Propellers / Tow Cable the highlighted tiles are your reach: tap one to **preview** it (the preview shows what it would cost), tap it again or press CONFIRM to go. Other cards preview their own effect; tap the card again or CONFIRM. The red X cancels. The controls over Slots 3-5 flush that card to Slot 1 without playing it (cycle on 3 and 4, battery on 5, the only flush that earns a battery), `+1` / `+2` / `+3` spend batteries as extra power, a gadget arms a free single-use tool, the Salvage mode button switches pick-up and drop (then tap a backpack slot to choose what to drop). After a safe return, the Salvage Press lets you Bank each relic for Research Points or Melt it into a tool; the level ends when the quota is met or the dives run out.
 
 ### Web build
 
@@ -67,14 +71,17 @@ The preset is single-threaded (no special server headers) and uses the Compatibi
 
 ### Tutorial
 
-The first launch plays four scripted lessons (GDD sections 5b and 5c): the belt, Sonar on a four-card belt, the first fork with a safe and a relic lane, and hazard tooltips (Brittle Coral, a strength-2 Ocean Current), with the first-gadget prompt wherever it happens. Tap a prompt to dismiss it, SKIP to end the tutorial. Winning a lesson saves it in `user://tutorial.cfg`, so a later launch resumes at the next lesson; delete that file to start over.
+A launch with no `user://tutorial.cfg` plays **Lesson 1** only, in the 16:9 shell (GDD section 5b: the belt). Dismissing the step 5 collapse prompt, SKIP, or the win button **START FREE PLAY** marks lesson 1 done and the whole tutorial completed, then opens free-play `Main.tscn`. A later launch with that completed flag hands off to free play at once. It does not continue into lessons 2–4. Losing lesson 1 offers **RETRY LESSON 1** and does not complete the tutorial.
+
+Lessons 2–4 (Sonar, the fork, hazards; GDD section 5c) run only when `--tutorial-level` is 2, 3, or 4. The boot scene hands off to legacy `Main.tscn` (270×480 stage, letterboxed), which starts that lesson. `--tutorial` and `--tutorial-level=1` stay on Lesson 1 in the new shell. Opening `Main.tscn` directly still hosts the old campaign in that stage: winning offers **NEXT LESSON** until lesson 4, then **NEW LEVEL**. If a save is not marked completed and the next lesson is not 1, a normal launch also hands off to `Main` and resumes there. Delete `user://tutorial.cfg` to see Lesson 1 again.
 
 ```bash
-godot --path . res://src/ui/Main.tscn -- --tutorial               # lessons from lesson 1
-godot --path . res://src/ui/Main.tscn -- --tutorial-level=3       # jump to one lesson (1-4)
-godot --path . res://src/ui/Main.tscn -- --no-tutorial            # a normal level (so do --seed=N and --demo)
+godot --path . -- --tutorial                              # Lesson 1 in the 16:9 shell
+godot --path . -- --tutorial-level=3                      # lesson 3 in legacy Main (clamped 1-4)
+godot --path . -- --no-tutorial                           # free play (also --seed=N and --demo)
+godot --path . res://src/ui/Main.tscn -- --tutorial-level=3  # same lesson, legacy shell directly
 ```
 
 ## Layout
 
-`src/core` rules (no scene code) · `src/ui/presenters` scene-free view-models and the tap router · `src/ui` thin scenes and `draw/` painters · `src/dev` demo driver · `tests/unit` GUT tests · `scripts` test runner and Web export.
+`src/core` rules (no scene code) · `src/ui/presenters` scene-free view-models and the tap router · `src/ui/tutorial` the 16:9 lesson shell · `src/ui` legacy free-play scenes and `draw/` painters · `src/dev` demo driver · `tests/unit` GUT tests · `scripts` test runner and Web export.
