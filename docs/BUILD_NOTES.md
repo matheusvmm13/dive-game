@@ -87,6 +87,7 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-02 | S1-10 | Left `RewardCard.Kind.MODULE` and empty `DisplayNames` module maps as dead arms so `RewardArt` match stays valid; no tray offers modules. | ROADMAP risk: presenters. | Dead enum until a later UI cleanup. |
 | 2026-12-02 | S1-10 | done: `grep -rn SuitModules src` is empty; bench tests 002/005/006 green. | Slice S1-10. | None. |
 | 2026-12-02 | S1-11 | Tray pools take an unlocked-tools parameter (affinity → Rare → Common → none). Short trays and empty Scrap when the pool is empty. M1 callers pass all 12 tools. | ROADMAP S1-11. | None. |
+| 2026-12-02 | S1-11 | The owner replied `contnue` (treated as `continue`) to the M1 demo on 2026-12-02. | Owner reply, relayed by the coordinator. | None. |
 | 2026-12-02 | S1-11 | done: bench tests 004/007/008/009 green; `mcp-audit.txt` written from the toolkit audit log. | Slice S1-11. | None. |
 | 2026-12-02 | S1-11 | Demo: no `tutorial.cfg` in the "No Oxygen Included" user data folder to rename. Headless Main seed-7 and demo-bot runs exit 0 with no script error. G2 passed (sweep and web-export WARNs informational). | DEMO.md 2.1 / G3. | None. |
 
@@ -111,11 +112,17 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 
 | Date | Slice | Ruling | Why | Cost if wrong |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-02 | pre-flight | Godot 4.7.2.stable.official.ed1daf0bf. Node v24.13.1. MCP `discover_tools`, `project_get_settings` and `editor_get_console` each returned data. Main scene is `res://src/ui/tutorial/TutorialLesson1.tscn`. `bash scripts/gates.sh g0 M2` exited 0. Working tree was clean. Branch `m2-run` is cut from `m1-rules` (`ca10e53`) because `origin/main` (`ec7b376`, PR 17) does not contain `m1-rules`. | Kickoff pre-flight. | Rebase onto `main` once PR 18 merges. |
+| 2026-12-02 | pre-flight | Open question 6: the stratum table stays in core for M2 (`StratumTable`). M3 moves it to `StratumDef` files. | ARCHITECTURE section 6 default. | One extra move at M3. |
+| 2026-12-02 | S2-01 | `GameSession` moved to `src/session/RunSession.gd` (`class_name RunSession`). `DemoBot` moved to `src/session/DemoBot.gd`. `src/ui/presenters/GameSession.gd` stays as an empty subclass so UI outside the M2 scope still type-checks. Parked: delete that alias when M5 deletes the legacy UI. The scripts moved with `git mv` (script and `.uid`), the same way S1-02 renamed files. The toolkit has no script-move tool. | `[M2]` does not include `src/ui/tutorial`, `src/ui/draw` or the other legacy screens. Those files name `GameSession`. | M5 must delete the alias with that UI. |
 
 ### MCP calls
 
 | Date | Slice | Tool | What | Evidence file |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-02 | pre-flight | discover_tools | Listed editor tool groups. No group activated. | docs/evidence/M2/tests.txt |
+| 2026-12-02 | pre-flight | project_get_settings | `application/run/main_scene` is `res://src/ui/tutorial/TutorialLesson1.tscn`. | docs/evidence/M2/tests.txt |
+| 2026-12-02 | pre-flight | editor_get_console | Returned the live editor console. | docs/evidence/M2/tests.txt |
 
 ### Hand-written fallback
 

@@ -59,7 +59,7 @@ func _draw() -> void:
 	UiKit.button(self, UiMetrics.continue_rect(), "CONTINUE >>", true, false, 12)
 
 
-static func _lost_line(summary: GameSession.DiveSummary) -> String:
+static func _lost_line(summary: RunSession.DiveSummary) -> String:
 	var relics := "%d RELIC%s" % [summary.relics_lost, "" if summary.relics_lost == 1 else "S"]
 	return "%s, %d PTS DROPPED IN THE RUIN STACK" % [relics, summary.points_lost]
 

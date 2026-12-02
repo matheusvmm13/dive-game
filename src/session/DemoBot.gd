@@ -22,14 +22,14 @@ var depth_cap_step: int = 0
 var return_margin: int = RETURN_MARGIN
 var rows_per_turn_home: float = ROWS_PER_TURN_HOME
 
-var session: GameSession
+var session: RunSession
 
 var _pending := Callable()
 var _label: String = ""
 var _stalled: int = 0
 
 
-func _init(game: GameSession) -> void:
+func _init(game: RunSession) -> void:
 	session = game
 
 
@@ -44,11 +44,11 @@ func step() -> String:
 func plan() -> String:
 	_pending = Callable()
 	match session.screen:
-		GameSession.SCREEN_RESULT:
+		RunSession.SCREEN_RESULT:
 			return DONE
-		GameSession.SCREEN_WORKBENCH:
+		RunSession.SCREEN_WORKBENCH:
 			return _arm(_press, "press")
-		GameSession.SCREEN_INTERMISSION:
+		RunSession.SCREEN_INTERMISSION:
 			return _arm(session.continue_from_intermission, "continue")
 	if session.run.state.hand.has_pending_offer():
 		return _arm(_take_offer, "take tools")
