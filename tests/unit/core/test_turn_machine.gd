@@ -400,3 +400,31 @@ func test_a_three_card_belt_plays_and_shifts_normally():
 	assert_true(report.legal, report.reason)
 	assert_eq(tr.depth, 3)
 	assert_eq(tr.conveyor.slot_names(), [PROPS, REB, SALV])
+
+
+func test_req_loop_001_turn_runs_five_steps_in_order():
+	var tr := _turn(">......", 0)
+	assert_eq(tr.o2, 24, "step 1: the drain is paid before the player acts")
+	tr.o2 = 10
+	tr.run.hand.add(Tools.REVERSE_GEAR)
+	var action := TurnAction.propellers(1, 0, Direction.DOWN, 1).using_tool(Tools.REVERSE_GEAR)
+	var report := TurnMachine.execute(tr, action)
+	assert_true(report.legal, "step 2 swaps the ends, so Propellers sits in slot 1 for step 3: %s" % report.reason)
+	assert_eq(report.depth_after_action, 1, "step 3: the card moved the diver one tile")
+	assert_eq(tr.conveyor.slot_names(), [PROPS, REB, SALV, SONAR, TOW], "step 4: the belt shift")
+	assert_eq(report.pushed_by_current, 1, "step 5: the tile trigger pushes after the action")
+	assert_eq([tr.depth, tr.o2, tr.turn_number], [2, 10 - 1, 1], "then the next turn's drain")
+
+
+func test_req_loop_006_any_legal_play_at_depth_zero():
+	var actions := [
+		TurnAction.propellers(5, 0, Direction.DOWN, 1),
+		TurnAction.rebreather(2, 0),
+		TurnAction.sonar(4, 0),
+		TurnAction.flush(5),
+		TurnAction.flush(3),
+	]
+	for action in actions:
+		var tr := _turn("......", 0)
+		var report := TurnMachine.execute(tr, action)
+		assert_true(report.legal, "%s at depth 0: %s" % [action.kind, report.reason])

@@ -74,12 +74,16 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-02 | S1-02 | Renamed the nine files and classes of the ROADMAP table with `git mv` (the `.uid` files moved with them). Also renamed the same words everywhere in `src`, `scripts`, `tests`: `gadget` to `tool`, `workbench` to `bench`, `melt_tray` to `scrap_tray`, `level_config` to `stratum_config`, `ruin_stack` to `lost_loot`. The melt verb names (`melt_relic`, `pick_melt`) and the uppercase enum members `GADGET` stay. Test function names stay (SPEC.md rows cite them). | ROADMAP S1-02 rename table. The verbs and enums belong to M2 and M5. | None. |
 | 2026-12-02 | S1-02 | `confirm_workbench()` keeps its name in `RunLoop`, `GameSession` and callers, because `src/dev/Lesson1Stills.gd` calls it and `src/dev` is outside the `[M1]` scope. The same holds for the gadget comment in `ChromeButton.gd`. | Scope guard. M2 reshapes the run flow and renames it. | None. |
 | 2026-12-02 | S1-02 | `tests/unit/test_old_names.gd` greps every `src` script for the eight old names. Closes R-04. | ROADMAP S1-02. | None. |
+| 2026-12-02 | S1-03 | `ConveyorState.BELT_SIZE := 5`; the flush slot is `BELT_SIZE`. Tests `test_req_belt_001...`, `test_req_loop_001...` (tool, card, belt shift and current in order), `test_req_loop_006...` (five plays legal at Depth 0) and a project-name test in `test_layers.gd`. No code locks plays at Depth 0, so no core change was needed for REQ-LOOP-006. | ROADMAP S1-03. | None. |
+| 2026-12-02 | S1-03 | The project name is now "No Oxygen Included", so the `user://` folder changes (ARCHITECTURE open question 9). Accepted. Old saves under the "Trench Shift" folder are not read. | ROADMAP S1-03 risk action. | A tester loses the old tutorial progress once. |
+| 2026-12-02 | S1-03 | `project.godot` also gained `[mcp_toolkit] updates/check_for_updates=false` after the editor saved it (the owner's SETUP step 6 or the toolkit). I did not write it and I left that hunk out of the commit. | Kickoff rule: touch nothing I did not make. | None. |
 
 ### MCP calls
 
 | Date | Slice | Tool | What | Evidence file |
 | :--- | :--- | :--- | :--- | :--- |
 | 2026-12-02 | S1-02 | scene_open, node_manage rename, editor_save_scene | `src/ui/tutorial/SideMeters.tscn`: node `GadgetButtons` renamed `ToolButtons`; the editor also added scene and node UIDs. Reopened `src/ui/Main.tscn` and `src/ui/tutorial/TutorialLesson1.tscn`: they load; no scene references a moved script path, so I did not save them again. | docs/evidence/M1/tests.txt |
+| 2026-12-02 | S1-03 | project_set_setting | `application/config/name` set to "No Oxygen Included" in `project.godot`. | docs/evidence/M1/tests.txt |
 
 ### Hand-written fallback
 

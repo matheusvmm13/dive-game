@@ -178,3 +178,9 @@ func test_the_default_flush_is_still_slot_five():
 	c.flush()
 	assert_eq(c.slots[0], ConveyorState.ID_PROPELLERS)
 	assert_eq(c.power_cells, 1)
+
+
+func test_req_belt_001_belt_size_constant_is_five():
+	assert_eq(ConveyorState.BELT_SIZE, 5)
+	assert_eq(ConveyorState.DEFAULT_ORDER.size(), ConveyorState.BELT_SIZE)
+	assert_eq(ConveyorState.POWER_CELL_FLUSH_SLOT, ConveyorState.BELT_SIZE)

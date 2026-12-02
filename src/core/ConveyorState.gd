@@ -1,9 +1,10 @@
 class_name ConveyorState
 extends RefCounted
 
-## The 5-slot action conveyor and the power_cell tokens. Slot indices are 1-based;
+## The BELT_SIZE-slot (5) action conveyor and the power_cell tokens. Slot indices are 1-based;
 ## the slot a card sits in is its Strength X (plus power_cells spent).
 
+const BELT_SIZE := 5
 const BASE_MAX_POWER_CELLS := 3
 
 const ID_TOW := "TowCable"
@@ -27,7 +28,7 @@ const TUTORIAL_ORDER_SONAR: Array[String] = [ID_REBREATHER, ID_SALVAGE, ID_PROPE
 ## only the Slot 5 flush earns a Power Cell (3 and 4 just cycle the belt). Slots
 ## 1-2 cannot flush; a shorter tutorial belt flushes only the slots it has.
 const FIRST_FLUSH_SLOT := 3
-const POWER_CELL_FLUSH_SLOT := 5
+const POWER_CELL_FLUSH_SLOT := BELT_SIZE
 
 var slots: Array[String] = []
 var power_cells: int = 0
