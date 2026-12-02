@@ -2,7 +2,7 @@
 
 Zero `Node` dependencies. Game rules live here so GUT can unit-test them headlessly. The rules are the locked ones in `docs/core-rules-mvp-constraints.md`.
 
-**Rule:** no production logic in `src/ui/` without a failing test in `tests/unit/` first.
+**Rule:** tests are welcome for core logic. There is no TDD requirement, and existing tests stay green (see [GATES.md](../../docs/GATES.md)).
 
 | File | Responsibility |
 | :--- | :--- |

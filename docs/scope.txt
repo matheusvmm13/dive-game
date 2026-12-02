@@ -1,0 +1,181 @@
+# Milestone scope for scripts/scope_guard.sh.
+# One section per milestone: [M0] to [M7]. One glob per line. Blank lines and lines that start with # are ignored.
+# Glob rules: "*" matches any characters except "/". "**" matches any characters, "/" included.
+# A path that ends in .uid or .import is checked as the file that it belongs to (Godot makes these files).
+# Each section lists the paths of the "Files" lines of that milestone slices in docs/ROADMAP.md
+# (the "proposed:" prefix is removed), plus the shared lines at the end of the section.
+# The locked rules file docs/core-rules-mvp-constraints.md and its hash file never match,
+# whatever this file says (scope_guard.sh refuses them first).
+# Every section must end with the shared lines. scripts/test_guardrails.sh checks this.
+# docs/SPEC.md is a shared line: a slice may change only the "Test or evidence" cell of a row.
+# scope_guard.sh fails when another cell (ID, Rule, Status, Milestone) changes, or a row is added or removed.
+# scope_guard.sh skips assets/audio/music/ (the owner's local music files; .gitignore keeps them out of git).
+
+[M0]
+scripts/*.sh
+scripts/balance_sweep.gd
+.github/workflows/tests.yml
+.mcp.json
+.cursor/mcp.json
+addons/godot_mcp_toolkit/**
+project.godot
+tests/unit/**
+docs/SETUP.md
+# shared
+docs/evidence/**
+docs/demo/**
+docs/BUILD_NOTES.md
+docs/SPRITE_FUSION_LEDGER.md
+docs/ASSETS.md
+docs/SPEC.md
+
+[M1]
+src/core/**
+src/ui/*.gd
+src/ui/Main.tscn
+src/ui/presenters/**
+src/ui/draw/*.gd
+src/ui/tutorial/*.gd
+src/ui/tutorial/*.tscn
+scripts/balance_sweep.gd
+project.godot
+tests/**
+# shared
+docs/evidence/**
+docs/demo/**
+docs/BUILD_NOTES.md
+docs/SPRITE_FUSION_LEDGER.md
+docs/ASSETS.md
+docs/SPEC.md
+
+[M2]
+src/core/**
+src/save/**
+src/session/**
+src/ui/presenters/**
+src/ui/Main.gd
+src/ui/ResultScreen.gd
+src/ui/IntermissionScreen.gd
+src/dev/DemoDriver.gd
+scripts/balance_sweep.gd
+tests/**
+# shared
+docs/evidence/**
+docs/demo/**
+docs/BUILD_NOTES.md
+docs/SPRITE_FUSION_LEDGER.md
+docs/ASSETS.md
+docs/SPEC.md
+
+[M3]
+src/core/**
+src/data/**
+src/save/**
+src/audio/**
+src/session/**
+src/ui/presenters/**
+src/ui/screens/**
+src/ui/tutorial/**
+src/ui/BriefOverlay.gd
+assets/data/**
+assets/levels/**
+project.godot
+tests/**
+# shared
+docs/evidence/**
+docs/demo/**
+docs/BUILD_NOTES.md
+docs/SPRITE_FUSION_LEDGER.md
+docs/ASSETS.md
+docs/SPEC.md
+
+[M4]
+assets/sprites/**
+assets/data/relics/**
+assets/data/tiles/**
+assets/data/strata/**
+assets/tiles/trench_tileset.tres
+src/ui/theme/**
+src/ui/draw/UiKit.gd
+src/ui/tutorial/chrome/ChromeStyle.gd
+src/ui/tutorial/CoachOverlay.tscn
+src/ui/tutorial/PlayColumn.tscn
+src/ui/tutorial/SubmarineArt.gd
+src/ui/tutorial/AbyssBackdrop.tscn
+src/ui/presenters/StratumView.gd
+src/ui/screens/Shell.gd
+project.godot
+tests/**
+# shared
+docs/evidence/**
+docs/demo/**
+docs/BUILD_NOTES.md
+docs/SPRITE_FUSION_LEDGER.md
+docs/ASSETS.md
+docs/SPEC.md
+
+[M5]
+src/ui/components/**
+src/ui/screens/**
+src/ui/presenters/**
+src/ui/draw/**
+src/ui/tutorial/**
+src/ui/*.gd
+src/ui/Main.tscn
+src/dev/DemoDriver.gd
+tests/**
+# shared
+docs/evidence/**
+docs/demo/**
+docs/BUILD_NOTES.md
+docs/SPRITE_FUSION_LEDGER.md
+docs/ASSETS.md
+docs/SPEC.md
+
+[M6]
+scripts/balance_sweep.gd
+src/session/DemoBot.gd
+src/core/TutorialCampaign.gd
+src/core/TutorialLevel.gd
+src/ui/presenters/TutorialCoach.gd
+assets/data/strata/**
+assets/data/zone_odds.tres
+assets/data/start_values.tres
+assets/data/relics/**
+assets/levels/**
+assets/sprites/**
+tests/**
+# shared
+docs/evidence/**
+docs/demo/**
+docs/BUILD_NOTES.md
+docs/SPRITE_FUSION_LEDGER.md
+docs/ASSETS.md
+docs/SPEC.md
+
+[M7]
+src/audio/**
+src/save/ProfileSave.gd
+src/ui/Feedback.gd
+src/ui/audio/**
+src/ui/presenters/FeedbackCues.gd
+src/ui/presenters/LaunchOptions.gd
+src/ui/screens/**
+src/ui/components/LedgerGauge.tscn
+src/ui/tutorial/AbyssBackdrop.tscn
+src/dev/DemoDriver.gd
+assets/data/sfx/**
+assets/data/audio_bus_layout.tres
+assets/data/strata/**
+assets/audio/**
+export_presets.cfg
+project.godot
+scripts/export_web.sh
+tests/**
+# shared
+docs/evidence/**
+docs/demo/**
+docs/BUILD_NOTES.md
+docs/SPRITE_FUSION_LEDGER.md
+docs/ASSETS.md
+docs/SPEC.md
