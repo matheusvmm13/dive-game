@@ -139,3 +139,32 @@ func test_collapse_reports_where_every_tile_goes():
 
 func test_collapsing_an_empty_trench_reports_nothing():
 	assert_eq(TrenchGraph.new().collapse().entries.size(), 0)
+
+
+func test_req_loop_009_lost_loot_four_placement_cases():
+	var pile := func() -> Array[Treasure]:
+		return [Treasure.of_dots(2, 5)] as Array[Treasure]
+
+	var plain := Factory.sand_trench(3)
+	plain.deposit_ruin_stack(pile.call())
+	assert_eq([plain.length(), plain.tile_at(3).is_ruin_stack], [3, true], "plain bottom")
+
+	var hazard := Factory.trench("..v")
+	hazard.deposit_ruin_stack(pile.call())
+	assert_eq(hazard.length(), 4, "a hazard bottom keeps its hazard and the loot sits one tile below")
+	assert_true(hazard.tile_at(3).has_vent)
+	assert_true(hazard.tile_at(4).is_ruin_stack)
+
+	var forked := TrenchGraph.new()
+	forked.add(TrenchTile.sand())
+	forked.add_fork([TrenchTile.sand()] as Array[TrenchTile], [TrenchTile.sand()] as Array[TrenchTile])
+	var length_before := forked.length()
+	forked.deposit_ruin_stack(pile.call())
+	assert_eq(forked.length(), length_before + 1, "a fork bottom puts the loot below the fork")
+	assert_true(forked.tile_at(forked.length()).is_ruin_stack)
+
+	var twice := Factory.sand_trench(3)
+	twice.deposit_ruin_stack(pile.call())
+	twice.deposit_ruin_stack(pile.call())
+	assert_eq(twice.tile_at(3).treasures.size(), 2, "two blackouts in a row share one stack")
+	assert_eq(twice.length(), 3)

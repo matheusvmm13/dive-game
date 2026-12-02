@@ -1,0 +1,13 @@
+2026-12-02T19:25:54Z	meta.set_limits	44136fa355b3
+2026-12-02T19:25:54Z	editor.set_lsp_status	8ea2a52edb34
+2026-12-02T19:26:30Z	project.get_settings	44136fa355b3
+2026-12-02T19:26:30Z	editor.get_console	44136fa355b3
+2026-12-02T19:36:36Z	project.set_setting	f643648a683f
+2026-12-02T19:36:37Z	project.get_settings	52115093bfbc
+2026-12-02T19:55:31Z	game.start	e9e69b4a0f1d
+2026-12-02T19:55:32Z	debug.state	44136fa355b3
+2026-12-02T19:55:32Z	debug.state	44136fa355b3
+2026-12-02T19:55:33Z	debug.state	44136fa355b3
+2026-12-02T19:55:33Z	debug.state	44136fa355b3
+2026-12-02T19:55:34Z	debugger.get_log	44136fa355b3
+2026-12-02T19:55:35Z	game.stop	44136fa355b3

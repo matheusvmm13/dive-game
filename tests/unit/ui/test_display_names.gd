@@ -76,3 +76,14 @@ func test_every_card_face_label_fits_a_card_in_the_pixel_font():
 	for id in ConveyorState.DEFAULT_ORDER:
 		assert_ne(DisplayNames.card_label(id), "", id)
 		assert_lte(UiKit.text_width(DisplayNames.card_label(id), 8), 44.0, id)
+
+
+func test_req_card_015_level_two_name_has_suffix():
+	assert_eq(DisplayNames.card_upgrade(ConveyorState.ID_SONAR), "Sonar II")
+	assert_eq(DisplayNames.card_upgrade(ConveyorState.ID_TOW), "Tow Cable II")
+	for id in ConveyorState.DEFAULT_ORDER:
+		assert_true(DisplayNames.card_upgrade(id).ends_with(" II"), id)
+		assert_ne(DisplayNames.card_level_two(id), "", id)
+	var run := RunState.new()
+	assert_true(MeltTray.apply(RewardCard.upgrade(ConveyorState.ID_SONAR), run))
+	assert_false(MeltTray.apply(RewardCard.upgrade(ConveyorState.ID_SONAR), run), "no second upgrade of Sonar")

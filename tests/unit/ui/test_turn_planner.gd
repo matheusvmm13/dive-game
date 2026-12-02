@@ -551,3 +551,52 @@ func test_a_short_belt_flushes_only_its_own_slots():
 	assert_false(planner.has_selection())
 	planner.tap_flush(4)
 	assert_eq(planner.slot, 4)
+
+
+func _seeded_play(planner: TurnPlanner, rng: RandomNumberGenerator) -> TurnReport:
+	var preview: TurnReport = null
+	var slot := rng.randi_range(1, ConveyorState.DEFAULT_ORDER.size())
+	if slot >= 3 and rng.randf() < 0.3:
+		planner.tap_flush(slot)
+	else:
+		planner.tap_card(slot)
+		planner.set_batteries(rng.randi_range(0, planner.dive.conveyor.batteries))
+		if planner.is_targeted():
+			var options := planner.destinations()
+			if not options.is_empty():
+				planner.focus_destination(options[rng.randi_range(0, options.size() - 1)])
+	if not planner.is_confirmable():
+		planner.clear()
+		return null
+	preview = planner.preview()
+	var report := planner.confirm()
+	report.set_meta("preview", preview)
+	return report
+
+
+func test_req_ui_003_preview_equals_real_turn_over_seeds():
+	var compared := 0
+	for seed_value in 50:
+		var rng := RandomNumberGenerator.new()
+		rng.seed = seed_value
+		var dive := TurnResolver.new()
+		dive.set_trench(TrenchGenerator.generate(seed_value))
+		dive.start_dive()
+		dive.begin_turn()
+		var planner := TurnPlanner.new(dive)
+		for _turn in 12:
+			if dive.is_over():
+				break
+			var report := _seeded_play(planner, rng)
+			if report == null:
+				continue
+			var preview: TurnReport = report.get_meta("preview")
+			var label := "seed %d turn %d" % [seed_value, compared]
+			assert_true(report.legal, label)
+			assert_eq(
+				[report.depth, report.o2, report.outcome, report.batteries, report.revealed_count, report.o2_drain],
+				[preview.depth, preview.o2, preview.outcome, preview.batteries, preview.revealed_count, preview.o2_drain],
+				label)
+			assert_eq([dive.depth, dive.o2, dive.conveyor.slot_names()], [preview.after.depth, preview.after.o2, preview.after.conveyor.slot_names()], label)
+			compared += 1
+	assert_gt(compared, 50, "enough turns were compared")

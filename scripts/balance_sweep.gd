@@ -5,7 +5,8 @@ extends SceneTree
 ## dive k is what a k-dive level asks for, so the win rate of any quota follows from it.
 ## `--level=N` plays free level N (its real trench depth, so the ramp is included); the
 ## report ends with the win rate at that level's real dive count and quota.
-## Run: godot --headless -s scripts/balance_sweep.gd -- --seeds=300 [--level=0] [--out=/tmp/sweep.json]
+## Run: GODOT_MCP_RUNTIME=0 godot --headless -s scripts/balance_sweep.gd -- --seeds=300 [--level=0] [--out=/tmp/sweep.json]
+## GODOT_MCP_RUNTIME=0 keeps the Godot MCP Toolkit runtime autoload off, so the run does not take a playtest port.
 
 const MAX_STEPS := 3000
 

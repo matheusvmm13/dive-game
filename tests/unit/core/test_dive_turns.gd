@@ -138,3 +138,30 @@ func test_carried_weight_counts_every_treasure_and_honours_ballast():
 	loot[0].weightless = true
 	tr.set_carried(loot)
 	assert_eq(tr.carried_weight(), 2)
+
+
+func test_req_loop_002_lost_loot_relics_count_for_drain():
+	var tr := _dive()
+	var pile := Factory.loot(2)
+	for relic in pile:
+		relic.stacked = true
+	tr.set_carried(pile)
+	assert_eq(tr.next_turn_drain(), 3, "a carried stack of 2 relics drains 2 on top of the base 1")
+	var drains: Array[int] = []
+	for count in [0, 1, 3]:
+		tr.set_carried(Factory.loot(count))
+		drains.append(tr.next_turn_drain())
+	assert_eq(drains, [1, 2, 4])
+
+
+func test_req_loop_005_dive_two_starts_with_defaults():
+	var tr := _dive()
+	for dive in [1, 2]:
+		assert_eq([tr.depth, tr.o2, tr.extracted, tr.blacked_out], [0, 25, false, false], "dive %d" % dive)
+		assert_eq(tr.backpack_slots_used(), 0, "dive %d" % dive)
+		assert_eq(tr.conveyor.slot_names(), ConveyorState.DEFAULT_ORDER, "dive %d" % dive)
+		tr.set_carried(Factory.loot(2))
+		tr.o2 = 3
+		tr.depth = 4
+		tr.blacked_out = true
+		tr.start_dive()
