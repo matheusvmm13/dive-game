@@ -1,8 +1,9 @@
 class_name SonarCard
 extends RefCounted
 
-## Sonar. Reveals the exact points of the X nearest face-down mystery tiles ahead
-## (deeper). L2 reveals X+2 and pays a power_cell when a 4- or 5-dot tile shows.
+## Sonar. Reveals the tier, identity and exact points of the X nearest face-down
+## mystery tiles ahead (deeper). L2 reveals X+2 and pays a power_cell when a 4- or
+## 5-dot tile shows. Silt Cloud tiles are handled in S1-07.
 
 const LEVEL_TWO_BONUS := 2
 const POWER_CELL_DOT_THRESHOLD := 4
@@ -28,6 +29,9 @@ static func play(dive: TurnResolver, strength: int) -> void:
 	var rich_find := false
 	for entry in targets(dive, strength):
 		revealed.append(entry.tile)
+		for treasure in entry.tile.treasures:
+			treasure.known = true
+			treasure.known_identity = true
 		if entry.tile.highest_dots() >= POWER_CELL_DOT_THRESHOLD:
 			rich_find = true
 	if revealed.is_empty():

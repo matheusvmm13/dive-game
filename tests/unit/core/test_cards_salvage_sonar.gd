@@ -20,11 +20,17 @@ func _dive(spec: String, depth: int, level: int = 1, card: String = "") -> TurnR
 	return tr
 
 
+func _fingerprint(tr: TurnResolver) -> Array:
+	return [tr.depth, tr.o2, tr.conveyor.slot_names(), tr.conveyor.power_cells, tr.carried.size(),
+		tr.extracted, tr.blacked_out, tr.trench.tile_at(tr.depth).revealed if tr.current_tile() else false]
+
+
 # --- Salvage: picking up ---------------------------------------------------------
 
 func test_salvage_picks_up_treasure_up_to_the_strength_in_dots():
 	var tr := _dive("..3..", 3)
-	assert_ne(SalvageCard.pickup_check(tr, 2), "", "a 3-dot treasure needs strength 3")
+	tr.trench.tile_at(3).revealed = true
+	assert_ne(SalvageCard.pickup_check(tr, 2), "", "a revealed 3-dot treasure needs strength 3")
 	assert_eq(SalvageCard.pickup_check(tr, 3), "")
 	SalvageCard.play_pickup(tr, 3)
 	assert_eq(tr.carried.size(), 1)
@@ -34,6 +40,7 @@ func test_salvage_picks_up_treasure_up_to_the_strength_in_dots():
 
 func test_level_two_salvage_reaches_two_dots_higher():
 	var tr := _dive("..5..", 3, 2, ConveyorState.ID_SALVAGE)
+	tr.trench.tile_at(3).revealed = true
 	assert_ne(SalvageCard.pickup_check(tr, 2), "")
 	assert_eq(SalvageCard.pickup_check(tr, 3), "")
 
@@ -235,3 +242,57 @@ func test_sonar_with_nothing_to_reveal_is_legal_and_silent():
 	SonarCard.play(tr, 3)
 	assert_eq(_revealed, [])
 	assert_eq(SonarCard.targets(tr, 3).size(), 0)
+
+
+func test_req_card_003_salvage_takes_relic_within_strength():
+	var tr := _dive("..2...", 3)
+	tr.trench.tile_at(3).revealed = true
+	assert_eq(SalvageCard.pickup_check(tr, 2), "")
+	SalvageCard.play_pickup(tr, 2)
+	assert_eq(tr.carried.size(), 1)
+	assert_true(tr.trench.tile_at(3).is_empty_sand())
+	assert_true(tr.carried[0].known_identity)
+
+
+func test_req_card_004_failed_salvage_reveals_tier_spends_turn():
+	var tr := _dive("..4...", 3)
+	assert_false(tr.trench.tile_at(3).revealed)
+	assert_eq(SalvageCard.pickup_check(tr, 2), "")
+	var before := tr.conveyor.slot_names()
+	var report := TurnMachine.execute(tr, TurnAction.salvage(3, 0, true))
+	assert_true(report.legal, report.reason)
+	assert_true(tr.trench.tile_at(3).revealed, "tier shows")
+	assert_true(tr.trench.tile_at(3).is_mystery(), "relic stays")
+	assert_eq(tr.carried.size(), 0)
+	assert_false(tr.trench.tile_at(3).treasures[0].known, "points stay hidden")
+	assert_false(tr.trench.tile_at(3).treasures[0].known_identity)
+	assert_ne(tr.conveyor.slot_names(), before, "belt shifted: the turn was spent")
+
+
+func test_req_card_005_salvage_refusal_cases_spend_no_turn():
+	var heavy := _dive("..4...", 3)
+	heavy.trench.tile_at(3).revealed = true
+	var before := _fingerprint(heavy)
+	var report := TurnMachine.execute(heavy, TurnAction.salvage(3, 0, true))
+	assert_false(report.legal)
+	assert_true(report.detail.contains("cannot lift") or report.reason == TurnReport.REASON_CARD)
+	assert_eq(_fingerprint(heavy), before)
+	var full := _dive("..2...", 3)
+	full.set_carried(Factory.loot(3))
+	before = _fingerprint(full)
+	report = TurnMachine.execute(full, TurnAction.salvage(3, 0, true))
+	assert_false(report.legal)
+	assert_eq(report.detail, "Backpack is full")
+	assert_false(full.trench.tile_at(3).revealed, "hidden stays hidden when refused for a full pack")
+	assert_eq(_fingerprint(full), before)
+
+
+func test_req_card_010_sonar_reveals_tier_identity_and_points():
+	var tr := _dive("1.2.3....", 0)
+	SonarCard.play(tr, 2)
+	assert_true(tr.trench.tile_at(1).revealed)
+	assert_true(tr.trench.tile_at(3).revealed)
+	assert_false(tr.trench.tile_at(5).revealed)
+	assert_true(tr.trench.tile_at(1).treasures[0].known)
+	assert_true(tr.trench.tile_at(1).treasures[0].known_identity)
+	assert_true(tr.trench.tile_at(3).treasures[0].known)

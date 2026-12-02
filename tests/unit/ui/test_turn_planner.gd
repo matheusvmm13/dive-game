@@ -211,6 +211,7 @@ func test_salvage_picks_up_by_default():
 
 func test_salvage_pickup_is_refused_when_the_treasure_is_too_deep_for_the_slot():
 	var planner := _planner("..5....", 3)
+	planner.dive.trench.tile_at(3).revealed = true
 	planner.tap_card(3)
 	assert_false(planner.is_confirmable())
 

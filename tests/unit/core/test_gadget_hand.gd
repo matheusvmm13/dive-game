@@ -133,7 +133,7 @@ func test_a_level_two_salvage_pickup_feeds_the_hand_through_the_deck():
 	tr.start_dive()
 	tr.depth = 3
 	ToolDeck.new(2).attach(tr)
-	SalvageCard.play_pickup(tr, 1)
+	SalvageCard.play_pickup(tr, 2)
 	assert_eq(tr.run.hand.current_offer().size(), 1)
 	assert_true(tr.run.hand.choose([0] as Array[int]))
 	assert_eq(tr.run.hand.tools.size(), 1)

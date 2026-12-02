@@ -58,7 +58,11 @@ res://tests/unit/core/test_cards_salvage_sonar.gd
 * test_level_two_sonar_without_a_high_dot_gives_no_battery
 * test_level_one_sonar_never_awards_batteries
 * test_sonar_with_nothing_to_reveal_is_legal_and_silent
-25/25 passed.
+* test_req_card_003_salvage_takes_relic_within_strength
+* test_req_card_004_failed_salvage_reveals_tier_spends_turn
+* test_req_card_005_salvage_refusal_cases_spend_no_turn
+* test_req_card_010_sonar_reveals_tier_identity_and_points
+29/29 passed.
 
 
 res://tests/unit/core/test_chunk_assembler.gd
@@ -364,7 +368,8 @@ res://tests/unit/core/test_treasure_known.gd
 * test_a_ruin_stack_pickup_is_known
 * test_a_dropped_relic_lies_face_up_and_is_known_when_lifted_again
 * test_known_survives_a_clone
-6/6 passed.
+* test_req_relic_005_reveal_flags_per_source
+7/7 passed.
 
 
 res://tests/unit/core/test_trench_fork.gd
@@ -1328,15 +1333,15 @@ res://tests/unit/ui/test_workbench_model.gd
 Totals
 ------
 Scripts              70
-Tests              1031
-Passing Tests      1031
-Asserts           26837
-Time              35.959s
+Tests              1036
+Passing Tests      1036
+Asserts           26878
+Time              34.235s
 
 
 ---- All tests passed! ----
 
-WARNING: 14757 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 14758 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 25 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)

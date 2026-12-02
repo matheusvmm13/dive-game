@@ -119,8 +119,10 @@ func take_stack() -> Array[Treasure]:
 	return taken
 
 
-## A dropped treasure lies face-up on the (empty) tile.
+## A dropped treasure lies face-up on the (empty) tile with its points shown.
 func put(treasure: Treasure) -> void:
+	treasure.known = true
+	treasure.known_identity = true
 	treasures.append(treasure)
 	empty_sand = false
 	revealed = true

@@ -275,6 +275,7 @@ func test_salvage_pickup_and_drop_run_through_a_turn():
 
 func test_salvage_that_cannot_lift_or_drop_is_refused_atomically():
 	var tr := _turn("..5....", 3)
+	tr.trench.tile_at(3).revealed = true
 	var before := _fingerprint(tr)
 	var report := TurnMachine.execute(tr, TurnAction.salvage(3, 0, true))
 	assert_false(report.legal)

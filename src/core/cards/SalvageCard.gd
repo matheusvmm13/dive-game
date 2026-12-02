@@ -1,9 +1,13 @@
 class_name SalvageCard
 extends RefCounted
 
-## Salvage. Either pick up the treasure (or Ruin Stack) on the current tile whose
+## Salvage. Either pick up the treasure (or Lost Loot) on the current tile whose
 ## highest Dot Level is within reach, or drop one carried treasure on Empty Sand
 ## for oxygen. L2 reaches 2 dots higher and restores 2 more oxygen.
+##
+## Hidden relics (DECISIONS 0002): a too-weak Salvage reveals the tier, keeps the
+## tile and spends the turn. A revealed relic that is too heavy, or any relic with
+## a full backpack, is refused with no turn spent.
 
 const LEVEL_TWO_BONUS := 2
 const GADGET_DOT_THRESHOLD := 4
@@ -21,16 +25,22 @@ static func pickup_check(dive: TurnResolver, strength: int) -> String:
 	var tile := dive.current_tile()
 	if tile == null or tile.treasures.is_empty():
 		return "Nothing to salvage here"
-	if tile.highest_dots() > reach(dive, strength):
-		return "Salvage strength %d cannot lift %d dots" % [reach(dive, strength), tile.highest_dots()]
+	## Full backpack refuses before a hidden reveal (designer's call on CARD-005).
 	if not dive.backpack_has_room():
 		return "Backpack is full"
+	var too_heavy := tile.highest_dots() > reach(dive, strength)
+	if too_heavy and (tile.revealed or tile.is_lost_loot):
+		return "Salvage strength %d cannot lift %d dots" % [reach(dive, strength), tile.highest_dots()]
+	## Hidden and too heavy: legal play that reveals the tier (CARD-004).
 	return ""
 
 
 static func play_pickup(dive: TurnResolver, strength: int) -> void:
 	var tile := dive.current_tile()
 	var highest := tile.highest_dots()
+	if highest > reach(dive, strength) and tile.is_unrevealed_mystery():
+		tile.revealed = true
+		return
 	if tile.is_lost_loot:
 		dive.pick_up_stack(tile)
 	else:
