@@ -36,8 +36,8 @@ func test_smashed_coral_becomes_empty_sand_for_good():
 
 
 func test_a_ruin_stack_holds_many_treasures_and_reports_its_highest_dot():
-	var tile := TrenchTile.ruin_stack([Treasure.of_dots(2, 5), Treasure.of_dots(5, 20), Treasure.of_dots(1, 2)] as Array[Treasure])
-	assert_true(tile.is_ruin_stack)
+	var tile := TrenchTile.lost_loot([Treasure.of_dots(2, 5), Treasure.of_dots(5, 20), Treasure.of_dots(1, 2)] as Array[Treasure])
+	assert_true(tile.is_lost_loot)
 	assert_true(tile.revealed, "a stack is face-up")
 	assert_eq(tile.highest_dots(), 5)
 	assert_false(tile.is_mystery())
@@ -46,10 +46,10 @@ func test_a_ruin_stack_holds_many_treasures_and_reports_its_highest_dot():
 
 func test_taking_the_whole_stack_leaves_empty_sand():
 	var loot: Array[Treasure] = [Treasure.of_dots(2, 5), Treasure.of_dots(3, 8)]
-	var tile := TrenchTile.ruin_stack(loot)
+	var tile := TrenchTile.lost_loot(loot)
 	var taken := tile.take_stack()
 	assert_eq(taken.size(), 2)
-	assert_false(tile.is_ruin_stack)
+	assert_false(tile.is_lost_loot)
 	assert_true(tile.is_empty_sand())
 
 

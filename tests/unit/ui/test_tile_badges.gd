@@ -10,7 +10,7 @@ func _badge(spec: String, depth: int = 1) -> TileBadges.Badge:
 func _stack_badge() -> TileBadges.Badge:
 	var dive := Factory.dive("..", 0)
 	var loot: Array[Treasure] = [Treasure.of_dots(2, 5), Treasure.of_dots(4, 13)]
-	dive.trench.deposit_ruin_stack(loot)
+	dive.trench.deposit_lost_loot(loot)
 	return TileBadges.for_cell(TrenchLayout.cells(dive)[1])
 
 

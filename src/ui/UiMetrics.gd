@@ -89,7 +89,7 @@ static func row_at(pos: Vector2, first_row: int) -> int:
 	return row if row < first_row + VISIBLE_ROWS else -1
 
 
-static func gadget_rect(index: int) -> Rect2:
+static func tool_rect(index: int) -> Rect2:
 	return Rect2(6 + index * 34, TRAY.position.y + 13, 30, 35)
 
 
@@ -104,7 +104,7 @@ static func mode_button_rect() -> Rect2:
 ## (kind, index) of the tray button under a tap, or (-1, -1).
 static func tray_hit(pos: Vector2) -> Vector2i:
 	for i in MAX_GADGET_BUTTONS:
-		if gadget_rect(i).has_point(pos):
+		if tool_rect(i).has_point(pos):
 			return Vector2i(BTN_GADGET, i)
 	for spend in range(1, MAX_POWER_CELL_BUTTONS + 1):
 		if power_cell_button_rect(spend).has_point(pos):
@@ -134,7 +134,7 @@ static func confirm_hit(pos: Vector2) -> bool:
 
 
 ## Backpack slot bubbles along the bottom of the HUD (tap one to name its treasure
-## for a gadget or a Salvage drop).
+## for a tool or a Salvage drop).
 static func loot_rect(index: int) -> Rect2:
 	return Rect2(8 + index * 18, 36, 16, 11)
 
@@ -165,9 +165,9 @@ static func prompt_skip_hit(pos: Vector2) -> bool:
 ## Contextual hazard tooltip: in the water under a short trench, above CONFIRM.
 const TOOLTIP := Rect2(10, 224, 250, 36)
 
-## The three gadget slots as one spotlight.
-static func gadget_tray_rect() -> Rect2:
-	return gadget_rect(0).merge(gadget_rect(MAX_GADGET_BUTTONS - 1)).grow(3)
+## The three tool slots as one spotlight.
+static func tool_tray_rect() -> Rect2:
+	return tool_rect(0).merge(tool_rect(MAX_GADGET_BUTTONS - 1)).grow(3)
 
 
 ## The oxygen gauge in the HUD.
@@ -188,7 +188,7 @@ static func submarine_rect(first_row: int) -> Rect2:
 	return Rect2(centre - Vector2(34, 12), Vector2(68, 24))
 
 
-# --- intermission, result, workbench and gadget-offer screens -----------------------
+# --- intermission, result, bench and tool-offer screens -----------------------
 
 static func continue_rect() -> Rect2:
 	return Rect2(45, 432, 180, 32)

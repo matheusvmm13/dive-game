@@ -47,9 +47,9 @@ static func for_turn(action: TurnAction, report: TurnReport, depth_before: int) 
 				cues.append(BATTERY)
 	if report.pushed_by_current != 0:
 		cues.append(CURRENT)
-	if action.gadget_id != "":
+	if action.tool_id != "":
 		cues.append(GADGET)
-	if not report.gadget_draws.is_empty():
+	if not report.tool_draws.is_empty():
 		cues.append(DRAW)
 	match report.outcome:
 		TurnResolver.OUTCOME_EXTRACTED:

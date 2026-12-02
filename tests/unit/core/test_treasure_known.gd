@@ -27,7 +27,7 @@ func test_a_sonar_revealed_pickup_is_known():
 func test_a_ruin_stack_pickup_is_known():
 	var dive := Factory.dive("..", 2)
 	var loot: Array[Treasure] = [Treasure.of_dots(2, 5), Treasure.of_dots(4, 13)]
-	dive.trench.deposit_ruin_stack(loot)
+	dive.trench.deposit_lost_loot(loot)
 	SalvageCard.play_pickup(dive, 4)
 	assert_eq(dive.carried.size(), 2)
 	for treasure in dive.carried:

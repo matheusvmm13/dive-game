@@ -169,13 +169,13 @@ func test_only_locked_tile_kinds_appear_and_generated_currents_push_one():
 	for seed_value in 20:
 		for tile in ChunkAssembler.assemble(seed_value).all_tiles():
 			assert_true(tile.is_mystery() or tile.is_empty_sand() or tile.has_coral or tile.has_vent or tile.has_current())
-			assert_false(tile.is_ruin_stack)
+			assert_false(tile.is_lost_loot)
 			if tile.has_current():
 				assert_eq(tile.current_strength, 1)
 
 
 func test_a_whole_generated_level_can_be_played_end_to_end():
-	var loop := RunLoop.new(ChunkAssembler.assemble(3), LevelConfig.for_level(0), 3)
+	var loop := RunLoop.new(ChunkAssembler.assemble(3), StratumConfig.for_level(0), 3)
 	loop.begin_dive()
 	var report := TurnMachine.execute(loop.resolver, TurnAction.propellers(5, 0, Direction.DOWN, 4))
 	assert_true(report.legal, report.detail)

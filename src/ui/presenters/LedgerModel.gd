@@ -62,7 +62,7 @@ static func for_dive(session: GameSession) -> LedgerModel:
 ## The Salvage Press: gold plus the Banks chosen so far, all exact.
 static func for_press(session: GameSession) -> LedgerModel:
 	var model := _base(session)
-	var bench := session.workbench()
+	var bench := session.bench()
 	if bench != null:
 		model.ghost_known = bench.banked_points()
 		model.ghost_min = model.ghost_known

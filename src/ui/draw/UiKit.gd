@@ -241,7 +241,7 @@ static func tube_frame(ci: CanvasItem, rect: Rect2, fill: Color = GLASS) -> Rect
 	return inner
 
 
-## A thin brass-rimmed glass recess for small slots (backpack, power_cells, gadgets).
+## A thin brass-rimmed glass recess for small slots (backpack, power_cells, tools).
 static func well(ci: CanvasItem, rect: Rect2, fill: Color = GLASS) -> void:
 	ci.draw_rect(rect, BRASS_DARK)
 	ci.draw_rect(rect.grow(-1), fill)

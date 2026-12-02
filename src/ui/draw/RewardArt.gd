@@ -1,7 +1,7 @@
 class_name RewardArt
 extends RefCounted
 
-## Small drawn icons for the Salvage Press melt tray options: a gadget is a bolt in a
+## Small drawn icons for the Salvage Press melt tray options: a tool is a bolt in a
 ## box, an air tank or a Power Cell slot are suit boosts, an upgrade is a card with an up
 ## arrow, a module is a chip.
 

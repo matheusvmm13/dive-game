@@ -21,7 +21,7 @@ func _play(loop: RunLoop, action: TurnAction, label: String) -> TurnReport:
 
 
 func test_a_level_from_first_descent_to_quota():
-	var loop := RunLoop.new(Factory.trench(".3.<.4"), LevelConfig.new(3, 18), 1)
+	var loop := RunLoop.new(Factory.trench(".3.<.4"), StratumConfig.new(3, 18), 1)
 
 	# Dive 1: take the 3-dot treasure at depth 2 and winch it home.
 	assert_true(loop.begin_dive())
@@ -51,8 +51,8 @@ func test_a_level_from_first_descent_to_quota():
 	assert_eq(report.outcome, TurnResolver.OUTCOME_BLACKOUT)
 	loop.end_dive()
 	assert_eq(loop.state.archive_points, Treasure.POINT_RANGES[3].x, "a blackout banks nothing")
-	assert_eq(loop.phase, RunLoop.Phase.BETWEEN, "and opens no workbench")
-	assert_true(loop.trench.tile_at(loop.trench.length()).is_ruin_stack)
+	assert_eq(loop.phase, RunLoop.Phase.BETWEEN, "and opens no bench")
+	assert_true(loop.trench.tile_at(loop.trench.length()).is_lost_loot)
 
 	# Dive 3: recover the Ruin Stack and winch it home to meet the quota.
 	loop.resolver.conveyor.power_cells = 1

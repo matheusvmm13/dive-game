@@ -46,4 +46,4 @@ func test_cell_kinds_map_to_tiles():
 	assert_eq(TrenchTileset.kind_for(_cell(TrenchTile.mystery(Treasure.of_dots(2, 5)))), TrenchTileset.Kind.RELIC_2)
 	assert_eq(TrenchTileset.kind_for(_cell(TrenchTile.mystery(Treasure.of_dots(3, 8)))), TrenchTileset.Kind.RELIC_3)
 	var loot: Array[Treasure] = [Treasure.of_dots(2, 5)]
-	assert_eq(TrenchTileset.kind_for(_cell(TrenchTile.ruin_stack(loot))), TrenchTileset.Kind.RUIN_STACK)
+	assert_eq(TrenchTileset.kind_for(_cell(TrenchTile.lost_loot(loot))), TrenchTileset.Kind.RUIN_STACK)

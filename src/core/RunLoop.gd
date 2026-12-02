@@ -6,17 +6,17 @@ extends RefCounted
 ##
 ## BETWEEN -> DIVING -> (surfaced with relics) WORKBENCH -> BETWEEN, or (surfaced
 ## empty-handed, or blackout) -> BETWEEN, ending in WON once the quota is met or LOST
-## when the dives run out. A blackout never opens the workbench.
+## when the dives run out. A blackout never opens the bench.
 
 enum Phase { BETWEEN, DIVING, WORKBENCH, WON, LOST }
 
 var state := RunState.new()
 var trench: TrenchGraph
 var resolver := TurnResolver.new()
-var deck: GadgetDeck
+var deck: ToolDeck
 var phase: Phase = Phase.BETWEEN
 ## The Salvage Press while a surfaced backpack waits to be banked or melted.
-var workbench: Workbench = null
+var bench: SortingBench = null
 ## Points the last surfacing carried (before banking or melting).
 var last_dive_points: int = 0
 var last_banked_points: int = 0
@@ -26,10 +26,10 @@ var last_outcome: String = ""
 var last_collapse: CollapsePlan = null
 
 
-func _init(graph: TrenchGraph, level: LevelConfig = LevelConfig.new(), seed_value: int = 0) -> void:
+func _init(graph: TrenchGraph, level: StratumConfig = StratumConfig.new(), seed_value: int = 0) -> void:
 	trench = graph
 	state.level = level
-	deck = GadgetDeck.new(seed_value)
+	deck = ToolDeck.new(seed_value)
 	resolver.run = state
 	resolver.set_trench(trench)
 	deck.attach(resolver)
@@ -69,22 +69,22 @@ func end_dive() -> void:
 		if haul.is_empty():
 			phase = _phase_after_dive()
 			return
-		workbench = Workbench.new(haul, state, deck)
+		bench = SortingBench.new(haul, state, deck)
 		phase = Phase.WORKBENCH
 		return
 	last_dive_points = 0
-	trench.deposit_ruin_stack(resolver.carried)
+	trench.deposit_lost_loot(resolver.carried)
 	resolver.set_carried([] as Array[Treasure])
 	phase = _phase_after_dive()
 
 
 ## Confirms the Salvage Press once every relic is banked or melted.
 func confirm_workbench() -> bool:
-	if phase != Phase.WORKBENCH or not workbench.confirm():
+	if phase != Phase.WORKBENCH or not bench.confirm():
 		return false
-	last_banked_points = workbench.banked_points()
-	last_melted_count = workbench.melt_count()
-	workbench = null
+	last_banked_points = bench.banked_points()
+	last_melted_count = bench.melt_count()
+	bench = null
 	phase = _phase_after_dive()
 	return true
 

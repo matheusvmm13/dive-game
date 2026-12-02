@@ -58,8 +58,8 @@ func length() -> int:
 	return path_kinds.size()
 
 
-func to_config() -> LevelConfig:
-	return LevelConfig.new(dives, quota)
+func to_config() -> StratumConfig:
+	return StratumConfig.new(dives, quota)
 
 
 ## A fresh trench each call, so a replay starts clean.
@@ -107,8 +107,8 @@ func problems() -> PackedStringArray:
 	var out := PackedStringArray(read_issues)
 	if path_kinds.is_empty():
 		out.append("The Path layer is empty: paint at least one tile below the submarine.")
-	if dives < LevelConfig.MIN_DIVES or dives > LevelConfig.MAX_DIVES:
-		out.append("Dives must be between %d and %d." % [LevelConfig.MIN_DIVES, LevelConfig.MAX_DIVES])
+	if dives < StratumConfig.MIN_DIVES or dives > StratumConfig.MAX_DIVES:
+		out.append("Dives must be between %d and %d." % [StratumConfig.MIN_DIVES, StratumConfig.MAX_DIVES])
 	if quota > loot_points():
 		out.append("Quota %d is higher than all the loot on the path (%d points): unwinnable." % [quota, loot_points()])
 	return out

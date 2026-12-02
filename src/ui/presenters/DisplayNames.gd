@@ -33,24 +33,24 @@ const CARD_LEVEL_TWO := {
 }
 
 const GADGET_TITLES := {
-	Gadgets.CONVEYOR_CLUTCH: "Conveyor Clutch",
-	Gadgets.REVERSE_GEAR: "Reverse Gear",
-	Gadgets.BALLAST_BALLOON: "Ballast Balloon",
-	Gadgets.HYDRO_ANCHOR: "Hydro-Anchor",
-	Gadgets.THERMAL_SIPHON: "Thermal Siphon",
-	Gadgets.SPARE_O2_CANISTER: "Spare O2 Canister",
-	Gadgets.MAGNETIC_GRAPPLE: "Magnetic Grapple",
-	Gadgets.EMERGENCY_OVERCLOCK: "Emergency Overclock",
+	Tools.CONVEYOR_CLUTCH: "Conveyor Clutch",
+	Tools.REVERSE_GEAR: "Reverse Gear",
+	Tools.BALLAST_BALLOON: "Ballast Balloon",
+	Tools.HYDRO_ANCHOR: "Hydro-Anchor",
+	Tools.THERMAL_SIPHON: "Thermal Siphon",
+	Tools.SPARE_TANK: "Spare O2 Canister",
+	Tools.MAGNETIC_GRAPPLE: "Magnetic Grapple",
+	Tools.EMERGENCY_OVERCLOCK: "Emergency Overclock",
 }
 const GADGET_HINTS := {
-	Gadgets.CONVEYOR_CLUTCH: "Tap a slot: it jumps 2 right",
-	Gadgets.REVERSE_GEAR: "Swap slot 1 and slot 5",
-	Gadgets.BALLAST_BALLOON: "Tap loot: weight and O2 drain 0",
-	Gadgets.HYDRO_ANCHOR: "Tap a current within 4 tiles: flip it",
-	Gadgets.THERMAL_SIPHON: "Next to a vent: +4 O2",
-	Gadgets.SPARE_O2_CANISTER: "+5 O2 (+1 Power Cell at 6 or less)",
-	Gadgets.MAGNETIC_GRAPPLE: "Tap a tile within 2 tiles: pull its loot",
-	Gadgets.EMERGENCY_OVERCLOCK: "Pay 2 O2 for 2 Power Cells",
+	Tools.CONVEYOR_CLUTCH: "Tap a slot: it jumps 2 right",
+	Tools.REVERSE_GEAR: "Swap slot 1 and slot 5",
+	Tools.BALLAST_BALLOON: "Tap loot: weight and O2 drain 0",
+	Tools.HYDRO_ANCHOR: "Tap a current within 4 tiles: flip it",
+	Tools.THERMAL_SIPHON: "Next to a vent: +4 O2",
+	Tools.SPARE_TANK: "+5 O2 (+1 Power Cell at 6 or less)",
+	Tools.MAGNETIC_GRAPPLE: "Tap a tile within 2 tiles: pull its loot",
+	Tools.EMERGENCY_OVERCLOCK: "Pay 2 O2 for 2 Power Cells",
 }
 
 const MODULE_TITLES := {
@@ -66,7 +66,7 @@ const MODULE_EFFECTS := {
 
 const REASONS := {
 	TurnReport.REASON_DIVE_OVER: "This dive is over",
-	TurnReport.REASON_GADGET: "That gadget can't be used now",
+	TurnReport.REASON_GADGET: "That tool can't be used now",
 	TurnReport.REASON_CARD: "Can't play that card now",
 	TurnReport.REASON_TARGET: "Pick a valid target",
 	TurnReport.REASON_POWER_CELLS: "Not enough Power Cells",
@@ -101,19 +101,19 @@ static func card_level_two(id: String) -> String:
 	return CARD_LEVEL_TWO.get(id, "")
 
 
-static func gadget(id: String) -> String:
+static func tool(id: String) -> String:
 	return GADGET_TITLES.get(id, "")
 
 
 ## "Hydro-Anchor" -> "HA": the first letter of each word, for the tray buttons.
-static func gadget_initials(id: String) -> String:
+static func tool_initials(id: String) -> String:
 	var initials := ""
-	for word in gadget(id).replace("-", " ").split(" "):
+	for word in tool(id).replace("-", " ").split(" "):
 		initials += word.substr(0, 1)
 	return initials
 
 
-static func gadget_hint(id: String) -> String:
+static func tool_hint(id: String) -> String:
 	return GADGET_HINTS.get(id, "")
 
 
@@ -128,7 +128,7 @@ static func module_effect(id: String) -> String:
 static func reward_title(reward: RewardCard) -> String:
 	match reward.kind:
 		RewardCard.Kind.GADGET:
-			return gadget(reward.id)
+			return tool(reward.id)
 		RewardCard.Kind.SUIT_O2:
 			return "Oxygen Tank +3"
 		RewardCard.Kind.SUIT_POWER_CELL:
@@ -143,7 +143,7 @@ static func reward_title(reward: RewardCard) -> String:
 static func reward_detail(reward: RewardCard) -> String:
 	match reward.kind:
 		RewardCard.Kind.GADGET:
-			return gadget_hint(reward.id)
+			return tool_hint(reward.id)
 		RewardCard.Kind.SUIT_O2:
 			return "Permanent: +3 Max O2"
 		RewardCard.Kind.SUIT_POWER_CELL:

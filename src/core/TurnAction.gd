@@ -1,7 +1,7 @@
 class_name TurnAction
 extends RefCounted
 
-## One turn as data: an optional gadget (step 2) and one card play or flush (step
+## One turn as data: an optional tool (step 2) and one card play or flush (step
 ## 3). Treasures are named by their position in `carried` and tiles by depth, so
 ## the same action can be previewed on a clone and then run on the real dive.
 
@@ -22,10 +22,10 @@ var drop_index: int = -1
 var fork_index: int = -1
 var fork_lane: int = 0
 
-var gadget_id: String = ""
-var gadget_slot: int = 0
-var gadget_treasure: int = -1
-var gadget_tile: int = -1
+var tool_id: String = ""
+var tool_slot: int = 0
+var tool_treasure: int = -1
+var tool_tile: int = -1
 
 
 static func propellers(slot_index: int, power_cells_spent: int, move_direction: int, move_spaces: int) -> TurnAction:
@@ -80,12 +80,12 @@ static func flush(slot_index: int) -> TurnAction:
 	return action
 
 
-## Adds the step 2 gadget; returns self so it chains onto a factory call.
-func using_gadget(id: String, target_slot: int = 0, treasure_index: int = -1, tile_depth: int = -1) -> TurnAction:
-	gadget_id = id
-	gadget_slot = target_slot
-	gadget_treasure = treasure_index
-	gadget_tile = tile_depth
+## Adds the step 2 tool; returns self so it chains onto a factory call.
+func using_tool(id: String, target_slot: int = 0, treasure_index: int = -1, tile_depth: int = -1) -> TurnAction:
+	tool_id = id
+	tool_slot = target_slot
+	tool_treasure = treasure_index
+	tool_tile = tile_depth
 	return self
 
 

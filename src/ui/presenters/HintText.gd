@@ -6,8 +6,8 @@ extends RefCounted
 
 static func for_session(session: GameSession) -> String:
 	var planner := session.planner
-	if planner.gadget_id != "" and not planner.gadget_ready():
-		return DisplayNames.gadget_hint(planner.gadget_id)
+	if planner.tool_id != "" and not planner.tool_ready():
+		return DisplayNames.tool_hint(planner.tool_id)
 	if not planner.has_selection():
 		return ""
 	if planner.is_targeted():

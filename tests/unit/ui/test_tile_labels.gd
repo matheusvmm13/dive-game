@@ -30,7 +30,7 @@ func test_a_face_down_relic_is_hidden_and_a_revealed_one_shows_its_points():
 func test_a_ruin_stack_counts_its_relics():
 	var dive := Factory.dive("..", 0)
 	var loot: Array[Treasure] = [Treasure.of_dots(2, 5), Treasure.of_dots(4, 13)]
-	dive.trench.deposit_ruin_stack(loot)
+	dive.trench.deposit_lost_loot(loot)
 	assert_eq(TileLabels.for_cell(TrenchLayout.cells(dive)[1]), "RUIN STACK x2 18 PTS")
 
 

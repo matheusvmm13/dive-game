@@ -51,7 +51,7 @@ func plan() -> String:
 		GameSession.SCREEN_INTERMISSION:
 			return _arm(session.continue_from_intermission, "continue")
 	if session.run.state.hand.has_pending_offer():
-		return _arm(_take_offer, "take gadgets")
+		return _arm(_take_offer, "take tools")
 	return _plan_dive()
 
 
@@ -91,8 +91,8 @@ func _prepare() -> void:
 	var planner := session.planner
 	planner.clear()
 	var dive := session.resolver()
-	if dive.o2 <= 8 and session.run.state.hand.has(Gadgets.SPARE_O2_CANISTER):
-		planner.toggle_gadget(Gadgets.SPARE_O2_CANISTER)
+	if dive.o2 <= 8 and session.run.state.hand.has(Tools.SPARE_TANK):
+		planner.toggle_tool(Tools.SPARE_TANK)
 
 
 func _plan_recovery(dive: TurnResolver) -> String:
@@ -200,7 +200,7 @@ func _select(slot: int) -> void:
 		planner.tap_card(slot)
 
 
-# --- the Salvage Press and gadget offers -----------------------------------------------------
+# --- the Salvage Press and tool offers -----------------------------------------------------
 
 const REWARD_PRIORITY := [
 	RewardCard.Kind.UPGRADE, RewardCard.Kind.MODULE, RewardCard.Kind.SUIT_O2,
@@ -211,7 +211,7 @@ const REWARD_PRIORITY := [
 ## Banks the most valuable relics until the quota is on pace for this dive (all of
 ## it on the last), melts the surplus for the best option on each tray, and confirms.
 func _press() -> void:
-	var bench := session.workbench()
+	var bench := session.bench()
 	var state := session.run.state
 	var target := ceili(float(state.level.quota) * state.dive_number / maxf(state.level.dives, 1))
 	var order: Array[int] = []
@@ -229,7 +229,7 @@ func _press() -> void:
 	session.confirm_workbench()
 
 
-func _pick_best(bench: Workbench, relic: int) -> void:
+func _pick_best(bench: SortingBench, relic: int) -> void:
 	var options := bench.tray(relic)
 	var ranked: Array[int] = []
 	for i in options.size():
@@ -242,7 +242,7 @@ func _pick_best(bench: Workbench, relic: int) -> void:
 
 func _take_offer() -> void:
 	var hand := session.run.state.hand
-	var room := GadgetHand.LIMIT - hand.gadgets.size()
+	var room := ToolHand.LIMIT - hand.tools.size()
 	var keep: Array[int] = []
 	for i in mini(mini(hand.current_keep_count(), session.pending_offer().size()), room):
 		keep.append(i)
@@ -256,4 +256,4 @@ func _progress() -> String:
 	var dive := session.resolver()
 	return "%d|%d|%d|%d|%d|%d|%d|%d" % [session.screen, dive.depth, dive.o2, dive.turn_number,
 		session.run.state.dive_number, session.run.state.archive_points,
-		session.run.state.hand.gadgets.size(), session.run.state.hand.pending_offer_count()]
+		session.run.state.hand.tools.size(), session.run.state.hand.pending_offer_count()]

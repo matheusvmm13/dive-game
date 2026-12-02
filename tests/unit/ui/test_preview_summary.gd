@@ -146,7 +146,7 @@ func test_when_everything_happens_at_once_the_most_important_chips_win():
 	report.power_cells = before.conveyor.power_cells + 1
 	report.revealed_count = 3
 	report.pushed_by_current = 2
-	report.gadget_draws.append(Vector2i(1, 1))
+	report.tool_draws.append(Vector2i(1, 1))
 	var chips := PreviewSummary.chips(before, report)
 	assert_eq(_texts(chips), ["DEPTH 0>3", "O2 24>20", "RELIC +1", "POWER CELL +1"])
 

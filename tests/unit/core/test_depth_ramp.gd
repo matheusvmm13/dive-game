@@ -119,7 +119,7 @@ func test_a_depth_off_the_ramp_snaps_to_the_nearest_step_down():
 func test_every_depth_can_be_dived_and_the_bottom_tile_holds_loot_or_a_stack_tile():
 	for length in [10, 14, 18]:
 		var graph := ChunkAssembler.assemble(3, length)
-		var loop := RunLoop.new(graph, LevelConfig.new(3, 32, length), 3)
+		var loop := RunLoop.new(graph, StratumConfig.new(3, 32, length), 3)
 		loop.begin_dive()
 		var report := TurnMachine.execute(loop.resolver, TurnAction.propellers(5, 0, Direction.DOWN, 3))
 		assert_true(report.legal, report.reason)
@@ -138,7 +138,7 @@ func _loot(graph: TrenchGraph) -> int:
 
 func test_every_seed_of_every_free_level_holds_more_loot_than_its_quota():
 	for index in 6:
-		var level := LevelConfig.for_level(index)
+		var level := StratumConfig.for_level(index)
 		var worst := 999
 		for seed_value in 300:
 			worst = mini(worst, _loot(ChunkAssembler.assemble(seed_value, level.depth)))
@@ -150,7 +150,7 @@ func test_the_quota_cap_of_each_depth_is_at_most_three_quarters_of_its_mean_loot
 		var total := 0
 		for seed_value in 300:
 			total += _loot(ChunkAssembler.assemble(seed_value, depth))
-		assert_lte(LevelConfig.DEPTH_QUOTA_CAP[depth], int(0.75 * total / 300.0) + 1, "depth %d" % depth)
+		assert_lte(StratumConfig.DEPTH_QUOTA_CAP[depth], int(0.75 * total / 300.0) + 1, "depth %d" % depth)
 
 
 func test_the_ten_tile_levels_structural_loot_floor_is_exactly_the_cap():
@@ -171,4 +171,4 @@ func test_the_ten_tile_levels_structural_loot_floor_is_exactly_the_cap():
 	for value in best_by_pool:
 		floor_loot += value
 	assert_eq(floor_loot, 27, "the least loot a ten-tile trench can hold")
-	assert_lte(LevelConfig.DEPTH_QUOTA_CAP[10], floor_loot)
+	assert_lte(StratumConfig.DEPTH_QUOTA_CAP[10], floor_loot)

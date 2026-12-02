@@ -5,7 +5,7 @@ extends RefCounted
 ## after the turn; for a preview that is the clone.
 
 const REASON_DIVE_OVER := "dive_over"
-const REASON_GADGET := "gadget"
+const REASON_GADGET := "tool"
 const REASON_CARD := "card"
 const REASON_POWER_CELLS := "power_cells"
 const REASON_FLUSH := "flush"
@@ -29,7 +29,7 @@ var o2_drain: int = 0
 var outcome: String = TurnResolver.OUTCOME_OK
 var power_cells: int = 0
 var revealed_count: int = 0
-var gadget_draws: Array[Vector2i] = []
+var tool_draws: Array[Vector2i] = []
 
 var after: TurnResolver = null
 

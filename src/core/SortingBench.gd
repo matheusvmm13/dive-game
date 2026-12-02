@@ -1,9 +1,9 @@
-class_name Workbench
+class_name SortingBench
 extends RefCounted
 
 ## The Salvage Press (locked rules §4): after a safe surface every relic in the
 ## backpack is either Banked (its points go to the level quota) or Melted (it
-## becomes one pick from a three-option tray, see MeltTray). Confirm is allowed once
+## becomes one pick from a three-option tray, see ScrapTray). Confirm is allowed once
 ## every relic is assigned; only banked relics add Archive Points.
 
 enum Choice { UNDECIDED, BANK, MELT }
@@ -12,13 +12,13 @@ var relics: Array[Treasure] = []
 var confirmed: bool = false
 
 var _run: RunState
-var _deck: GadgetDeck
+var _deck: ToolDeck
 var _choices: Array[Choice] = []
 var _trays: Array = []
 var _picks: Array = []
 
 
-func _init(carried: Array[Treasure], run: RunState, deck: GadgetDeck) -> void:
+func _init(carried: Array[Treasure], run: RunState, deck: ToolDeck) -> void:
 	_run = run
 	_deck = deck
 	for relic in carried:
@@ -51,7 +51,7 @@ func melt(index: int) -> bool:
 	_choices[index] = Choice.MELT
 	_picks[index] = null
 	if _trays[index].is_empty():
-		_trays[index] = MeltTray.offer(relics[index].dots, _run, _deck, _taken())
+		_trays[index] = ScrapTray.offer(relics[index].dots, _run, _deck, _taken())
 	return true
 
 
@@ -62,7 +62,7 @@ func tray(index: int) -> Array[RewardCard]:
 
 
 func is_better_tray(index: int) -> bool:
-	return _valid(index) and MeltTray.is_better(relics[index].dots)
+	return _valid(index) and ScrapTray.is_better(relics[index].dots)
 
 
 ## Chooses option `option` of a melted relic's tray. A lasting option another relic
@@ -74,7 +74,7 @@ func pick(index: int, option: int) -> bool:
 	if option < 0 or option >= options.size():
 		return false
 	var card := options[option]
-	if MeltTray.is_unique(card):
+	if ScrapTray.is_unique(card):
 		for other in _picks.size():
 			if other != index and _picks[other] != null and _picks[other].key() == card.key():
 				return false
@@ -121,7 +121,7 @@ func confirm() -> bool:
 	_run.archive_points += banked_points()
 	for i in relics.size():
 		if _choices[i] == Choice.MELT:
-			MeltTray.apply(_picks[i], _run)
+			ScrapTray.apply(_picks[i], _run)
 	confirmed = true
 	return true
 

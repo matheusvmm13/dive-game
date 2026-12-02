@@ -6,12 +6,12 @@ extends RefCounted
 enum Kind { GADGET, SUIT_O2, SUIT_POWER_CELL, UPGRADE, MODULE }
 
 var kind: Kind
-## Gadget id, card id (upgrade) or module id; empty for suit boosts.
+## Tool id, card id (upgrade) or module id; empty for suit boosts.
 var id: String = ""
 
 
-static func gadget(gadget_id: String) -> RewardCard:
-	return _make(Kind.GADGET, gadget_id)
+static func tool(tool_id: String) -> RewardCard:
+	return _make(Kind.GADGET, tool_id)
 
 
 static func suit_o2() -> RewardCard:
@@ -45,7 +45,7 @@ func key() -> String:
 func label() -> String:
 	match kind:
 		Kind.GADGET:
-			return "Gadget: " + humanize(id)
+			return "Tool: " + humanize(id)
 		Kind.SUIT_O2:
 			return "Suit: +3 Max O2"
 		Kind.SUIT_POWER_CELL:

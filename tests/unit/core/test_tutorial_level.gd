@@ -24,7 +24,7 @@ func test_the_tutorial_level_gives_three_dives_and_a_small_quota():
 	var level := TutorialLevel.level()
 	assert_eq(level.dives, 3)
 	assert_gt(level.quota, 0)
-	assert_lt(level.quota, LevelConfig.quota_for_dives(2))
+	assert_lt(level.quota, StratumConfig.quota_for_dives(2))
 
 
 func test_the_trench_is_scripted_with_a_one_dot_mystery_three_tiles_down():

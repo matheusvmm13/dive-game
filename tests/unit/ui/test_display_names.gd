@@ -5,9 +5,9 @@ func test_every_card_gadget_and_module_item_has_a_title():
 	for id in ConveyorState.DEFAULT_ORDER:
 		assert_ne(DisplayNames.card(id), "", id)
 		assert_ne(DisplayNames.card_short(id), "", id)
-	for id in Gadgets.ALL:
-		assert_ne(DisplayNames.gadget(id), "", id)
-		assert_ne(DisplayNames.gadget_hint(id), "", id)
+	for id in Tools.ALL:
+		assert_ne(DisplayNames.tool(id), "", id)
+		assert_ne(DisplayNames.tool_hint(id), "", id)
 	for id in SuitModules.ALL:
 		assert_ne(DisplayNames.module(id), "", id)
 		assert_ne(DisplayNames.module_effect(id), "", id)
@@ -15,7 +15,7 @@ func test_every_card_gadget_and_module_item_has_a_title():
 
 func test_titles_match_the_gdd_wording():
 	assert_eq(DisplayNames.card(ConveyorState.ID_TOW), "Tow Cable")
-	assert_eq(DisplayNames.gadget(Gadgets.MAGNETIC_GRAPPLE), "Magnetic Grapple")
+	assert_eq(DisplayNames.tool(Tools.MAGNETIC_GRAPPLE), "Magnetic Grapple")
 	assert_eq(DisplayNames.module(SuitModules.TITANIUM_FINS), "Titanium Fins")
 	assert_eq(DisplayNames.card_short(ConveyorState.ID_PROPELLERS), "PRP")
 	assert_eq(DisplayNames.card_short(ConveyorState.ID_REBREATHER), "O2")
@@ -36,8 +36,8 @@ func test_every_refusal_reason_reads_as_a_hint():
 
 func test_every_reward_card_has_a_title_and_detail():
 	var cards: Array[RewardCard] = [RewardCard.suit_o2(), RewardCard.suit_power_cell()]
-	for id in Gadgets.ALL:
-		cards.append(RewardCard.gadget(id))
+	for id in Tools.ALL:
+		cards.append(RewardCard.tool(id))
 	for id in ConveyorState.DEFAULT_ORDER:
 		cards.append(RewardCard.upgrade(id))
 	for id in SuitModules.ALL:
@@ -48,10 +48,10 @@ func test_every_reward_card_has_a_title_and_detail():
 
 
 func test_gadget_initials_use_each_word_of_the_name():
-	assert_eq(DisplayNames.gadget_initials(Gadgets.HYDRO_ANCHOR), "HA")
-	assert_eq(DisplayNames.gadget_initials(Gadgets.SPARE_O2_CANISTER), "SOC")
-	assert_eq(DisplayNames.gadget_initials(Gadgets.REVERSE_GEAR), "RG")
-	assert_eq(DisplayNames.gadget_initials(Gadgets.EMERGENCY_OVERCLOCK), "EO")
+	assert_eq(DisplayNames.tool_initials(Tools.HYDRO_ANCHOR), "HA")
+	assert_eq(DisplayNames.tool_initials(Tools.SPARE_TANK), "SOC")
+	assert_eq(DisplayNames.tool_initials(Tools.REVERSE_GEAR), "RG")
+	assert_eq(DisplayNames.tool_initials(Tools.EMERGENCY_OVERCLOCK), "EO")
 
 
 func test_every_level_two_card_has_a_plain_title_and_the_locked_effect():
@@ -68,8 +68,8 @@ func test_every_level_two_card_has_a_plain_title_and_the_locked_effect():
 func test_no_card_copy_promises_what_the_locked_rules_do_not_give():
 	for id in ConveyorState.DEFAULT_ORDER:
 		assert_false(DisplayNames.card_level_two(id).to_lower().contains("winch"))
-	assert_false(DisplayNames.card_level_two(ConveyorState.ID_SONAR).to_lower().contains("gadget"))
-	assert_false(TutorialCoach.TEXT[TutorialCoach.Step.SONAR].to_lower().contains("gadget"))
+	assert_false(DisplayNames.card_level_two(ConveyorState.ID_SONAR).to_lower().contains("tool"))
+	assert_false(TutorialCoach.TEXT[TutorialCoach.Step.SONAR].to_lower().contains("tool"))
 
 
 func test_every_card_face_label_fits_a_card_in_the_pixel_font():
@@ -85,5 +85,5 @@ func test_req_card_015_level_two_name_has_suffix():
 		assert_true(DisplayNames.card_upgrade(id).ends_with(" II"), id)
 		assert_ne(DisplayNames.card_level_two(id), "", id)
 	var run := RunState.new()
-	assert_true(MeltTray.apply(RewardCard.upgrade(ConveyorState.ID_SONAR), run))
-	assert_false(MeltTray.apply(RewardCard.upgrade(ConveyorState.ID_SONAR), run), "no second upgrade of Sonar")
+	assert_true(ScrapTray.apply(RewardCard.upgrade(ConveyorState.ID_SONAR), run))
+	assert_false(ScrapTray.apply(RewardCard.upgrade(ConveyorState.ID_SONAR), run), "no second upgrade of Sonar")

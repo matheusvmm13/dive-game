@@ -1,9 +1,9 @@
-class_name MeltTray
+class_name ScrapTray
 extends RefCounted
 
 ## What melting a relic at the Salvage Press offers: three options, pick one.
-##   1-2 dots  three different Common Gadgets
-##   3-5 dots  three better options: Rare Gadgets, +3 Max O2, +1 Power Cell Slot, a
+##   1-2 dots  three different Common Tools
+##   3-5 dots  three better options: Rare Tools, +3 Max O2, +1 Power Cell Slot, a
 ##             Level II flip for a card still at I, or a Suit Module. At least one
 ##             of the three is a lasting boost when any is left to offer.
 ## Lasting options already in the run, or already picked for another relic on the
@@ -24,14 +24,14 @@ static func is_unique(card: RewardCard) -> bool:
 	return card.kind == RewardCard.Kind.UPGRADE or card.kind == RewardCard.Kind.MODULE
 
 
-static func offer(dots: int, run: RunState, deck: GadgetDeck, taken: Array[RewardCard] = []) -> Array[RewardCard]:
+static func offer(dots: int, run: RunState, deck: ToolDeck, taken: Array[RewardCard] = []) -> Array[RewardCard]:
 	if not is_better(dots):
-		return deck.pick(_gadgets(Gadgets.COMMON), TRAY_SIZE)
+		return deck.pick(_tools(Tools.COMMON), TRAY_SIZE)
 	var lasting := _lasting(run, taken)
 	var cards: Array[RewardCard] = []
 	if not lasting.is_empty():
 		cards = deck.pick(lasting, 1)
-	var rest: Array[RewardCard] = _gadgets(Gadgets.RARE)
+	var rest: Array[RewardCard] = _tools(Tools.RARE)
 	for card in lasting:
 		if card.key() != cards[0].key():
 			rest.append(card)
@@ -39,7 +39,7 @@ static func offer(dots: int, run: RunState, deck: GadgetDeck, taken: Array[Rewar
 	return cards
 
 
-## Applies a chosen option to the run. A gadget becomes a keep-one offer so a full
+## Applies a chosen option to the run. A tool becomes a keep-one offer so a full
 ## hand can swap. Returns false when the run already has the lasting option.
 static func apply(card: RewardCard, run: RunState) -> bool:
 	match card.kind:
@@ -74,8 +74,8 @@ static func _lasting(run: RunState, taken: Array[RewardCard]) -> Array[RewardCar
 	return found.filter(func(card: RewardCard) -> bool: return not held.has(card.key()))
 
 
-static func _gadgets(ids: Array[String]) -> Array[RewardCard]:
+static func _tools(ids: Array[String]) -> Array[RewardCard]:
 	var cards: Array[RewardCard] = []
-	for gadget_id in ids:
-		cards.append(RewardCard.gadget(gadget_id))
+	for tool_id in ids:
+		cards.append(RewardCard.tool(tool_id))
 	return cards

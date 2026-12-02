@@ -6,7 +6,7 @@ extends GutTest
 
 func _session(dives: int = 3, quota: int = 27) -> GameSession:
 	var s := GameSession.new(3)
-	s.run.state.level = LevelConfig.new(dives, quota)
+	s.run.state.level = StratumConfig.new(dives, quota)
 	return s
 
 
@@ -72,9 +72,9 @@ func test_the_range_ignores_the_stored_points_of_an_unknown_relic():
 
 func test_a_ruin_stack_in_the_pack_is_exact():
 	var s := _session()
-	s.run.state.level = LevelConfig.new(3, 99)
+	s.run.state.level = StratumConfig.new(3, 99)
 	var loot: Array[Treasure] = [Treasure.of_dots(2, 5), Treasure.of_dots(4, 13)]
-	s.run.trench.deposit_ruin_stack(loot)
+	s.run.trench.deposit_lost_loot(loot)
 	var dive := s.resolver()
 	dive.depth = s.run.trench.length()
 	SalvageCard.play_pickup(dive, 4)

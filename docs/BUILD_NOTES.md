@@ -71,11 +71,15 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-02 | S1-01 | Renamed identifiers and comments (`batteries`/`battery` to `power_cells`/`power_cell`, `research_points` to `archive_points`). UI text changed for Battery Slot to Power Cell Slot and RP to AP in HUD and tutorial strings. Test function names are NOT renamed, because SPEC.md rows cite them. | ROADMAP S1-01, DECISIONS 0006. | None. |
 | 2026-12-02 | S1-01 | `FeedbackCues.BATTERY` and the battery comments in `SfxBank.gd`, `ChromeButton.gd`, `ChromeGlyph.gd` keep the old name. | Those three files are outside the `[M1]` scope; M5 rebuilds the cue and audio layer. | None. |
 | 2026-12-02 | S1-01 | parked: real diver art (replaces the generated placeholder) in M4. `LevelConfig.gd` comments still say RP; they are rewritten with the file in S1-02. | Focus rule. | None. |
+| 2026-12-02 | S1-02 | Renamed the nine files and classes of the ROADMAP table with `git mv` (the `.uid` files moved with them). Also renamed the same words everywhere in `src`, `scripts`, `tests`: `gadget` to `tool`, `workbench` to `bench`, `melt_tray` to `scrap_tray`, `level_config` to `stratum_config`, `ruin_stack` to `lost_loot`. The melt verb names (`melt_relic`, `pick_melt`) and the uppercase enum members `GADGET` stay. Test function names stay (SPEC.md rows cite them). | ROADMAP S1-02 rename table. The verbs and enums belong to M2 and M5. | None. |
+| 2026-12-02 | S1-02 | `confirm_workbench()` keeps its name in `RunLoop`, `GameSession` and callers, because `src/dev/Lesson1Stills.gd` calls it and `src/dev` is outside the `[M1]` scope. The same holds for the gadget comment in `ChromeButton.gd`. | Scope guard. M2 reshapes the run flow and renames it. | None. |
+| 2026-12-02 | S1-02 | `tests/unit/test_old_names.gd` greps every `src` script for the eight old names. Closes R-04. | ROADMAP S1-02. | None. |
 
 ### MCP calls
 
 | Date | Slice | Tool | What | Evidence file |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-02 | S1-02 | scene_open, node_manage rename, editor_save_scene | `src/ui/tutorial/SideMeters.tscn`: node `GadgetButtons` renamed `ToolButtons`; the editor also added scene and node UIDs. Reopened `src/ui/Main.tscn` and `src/ui/tutorial/TutorialLesson1.tscn`: they load; no scene references a moved script path, so I did not save them again. | docs/evidence/M1/tests.txt |
 
 ### Hand-written fallback
 

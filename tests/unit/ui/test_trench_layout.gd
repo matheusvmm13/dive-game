@@ -39,7 +39,7 @@ func test_terrain_flags_come_through():
 func test_a_ruin_stack_is_face_up_with_its_combined_points():
 	var dive := Factory.dive("...", 0)
 	var loot: Array[Treasure] = [Treasure.of_dots(2, 5), Treasure.of_dots(4, 13)]
-	dive.trench.deposit_ruin_stack(loot)
+	dive.trench.deposit_lost_loot(loot)
 	var cell := TrenchLayout.cells(dive)[2]
 	assert_true(cell.is_stack)
 	assert_eq([cell.dots, cell.points, cell.treasure_count], [4, 18, 2])

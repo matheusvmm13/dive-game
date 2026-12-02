@@ -16,7 +16,7 @@ func _dive(spec: String, depth: int, level: int = 1, card: String = "") -> TurnR
 	_revealed = []
 	_draws = []
 	tr.tiles_revealed.connect(func(tiles: Array[TrenchTile]) -> void: _revealed.append(tiles.size()))
-	tr.gadgets_drawn.connect(func(draw: int, keep: int) -> void: _draws.append([draw, keep]))
+	tr.tools_drawn.connect(func(draw: int, keep: int) -> void: _draws.append([draw, keep]))
 	return tr
 
 
@@ -80,7 +80,7 @@ func test_the_salvage_magnet_makes_only_the_first_pickup_weightless():
 func _stack_dive(strength_level: int = 1) -> TurnResolver:
 	var tr := _dive("..", 2, strength_level, ConveyorState.ID_SALVAGE)
 	var loot: Array[Treasure] = [Treasure.of_dots(2, 5), Treasure.of_dots(4, 13), Treasure.of_dots(1, 2)]
-	tr.trench.deposit_ruin_stack(loot)
+	tr.trench.deposit_lost_loot(loot)
 	return tr
 
 

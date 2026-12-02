@@ -9,7 +9,7 @@ const SONAR := ConveyorState.ID_SONAR
 
 const SONAR_TEXT := "Sonar reveals the exact point values of hidden relics ahead."
 const FORK_TEXT := "The trench splits! Choose the safe fast lane or the risky relic lane."
-const GADGET_TEXT := "Gadgets are free single-use tools. Play them anytime without shifting your belt."
+const GADGET_TEXT := "Tools are free single-use tools. Play them anytime without shifting your belt."
 
 var _progress: TutorialProgress
 
@@ -35,7 +35,7 @@ func _step(s: GameSession) -> int:
 
 
 func _win(s: GameSession) -> void:
-	s.run.state.level = LevelConfig.new(3, 1)
+	s.run.state.level = StratumConfig.new(3, 1)
 	s.resolver().set_carried([Treasure.of_dots(2, 5)] as Array[Treasure])
 	s.resolver().extracted = true
 	s.finish_dive_if_over()
@@ -43,7 +43,7 @@ func _win(s: GameSession) -> void:
 
 
 func _lose(s: GameSession) -> void:
-	s.run.state.level = LevelConfig.new(1, 99)
+	s.run.state.level = StratumConfig.new(1, 99)
 	s.resolver().blacked_out = true
 	s.finish_dive_if_over()
 
@@ -141,16 +141,16 @@ func test_other_levels_have_no_fork_prompt():
 	assert_ne(_step(_lesson(4)), TutorialCoach.Step.FORK)
 
 
-# --- the first gadget -----------------------------------------------------------------------------
+# --- the first tool -----------------------------------------------------------------------------
 
-func _gain_gadget(s: GameSession, gadget: String = Gadgets.SPARE_O2_CANISTER) -> void:
-	s.run.state.hand.offer([gadget] as Array[String], 1)
+func _gain_tool(s: GameSession, tool: String = Tools.SPARE_TANK) -> void:
+	s.run.state.hand.offer([tool] as Array[String], 1)
 	s.choose_offer([0] as Array[int])
 
 
 func test_gaining_the_first_gadget_spotlights_the_tray():
 	var s := _lesson(4)
-	_gain_gadget(s)
+	_gain_tool(s)
 	var prompt := s.tutorial.prompt()
 	assert_eq(prompt.step, TutorialCoach.Step.GADGET)
 	assert_eq(prompt.text, GADGET_TEXT)
@@ -161,38 +161,38 @@ func test_gaining_the_first_gadget_spotlights_the_tray():
 
 func test_only_the_first_gadget_triggers_the_lesson():
 	var s := _lesson(4)
-	_gain_gadget(s)
+	_gain_tool(s)
 	s.tutorial.dismiss()
-	_gain_gadget(s, Gadgets.REVERSE_GEAR)
+	_gain_tool(s, Tools.REVERSE_GEAR)
 	assert_eq(_step(s), TutorialCoach.Step.NONE)
 
 
 func test_gaining_a_gadget_again_after_using_the_first_does_not_repeat_the_lesson():
 	var s := _lesson(4)
-	_gain_gadget(s)
+	_gain_tool(s)
 	s.tutorial.dismiss()
-	s.run.state.hand.remove(Gadgets.SPARE_O2_CANISTER)
-	_gain_gadget(s)
+	s.run.state.hand.remove(Tools.SPARE_TANK)
+	_gain_tool(s)
 	assert_eq(_step(s), TutorialCoach.Step.NONE)
 
 
 func test_a_gadget_already_in_the_hand_does_not_count_as_the_first():
 	var s := _lesson(4)
-	s.run.state.hand.add(Gadgets.REVERSE_GEAR)
-	_gain_gadget(s)
+	s.run.state.hand.add(Tools.REVERSE_GEAR)
+	_gain_tool(s)
 	assert_eq(_step(s), TutorialCoach.Step.NONE)
 
 
 func test_a_refused_choice_is_not_a_gain():
 	var s := _lesson(4)
-	s.run.state.hand.offer([Gadgets.REVERSE_GEAR] as Array[String], 1)
+	s.run.state.hand.offer([Tools.REVERSE_GEAR] as Array[String], 1)
 	assert_false(s.choose_offer([5] as Array[int]))
 	assert_eq(_step(s), TutorialCoach.Step.NONE)
 
 
 func test_choosing_nothing_from_an_offer_teaches_nothing():
 	var s := _lesson(4)
-	s.run.state.hand.offer([Gadgets.REVERSE_GEAR] as Array[String], 1)
+	s.run.state.hand.offer([Tools.REVERSE_GEAR] as Array[String], 1)
 	assert_true(s.choose_offer([] as Array[int]))
 	assert_eq(_step(s), TutorialCoach.Step.NONE)
 
@@ -200,7 +200,7 @@ func test_choosing_nothing_from_an_offer_teaches_nothing():
 func test_the_gadget_lesson_waits_behind_a_prompt_that_is_already_showing():
 	var s := _lesson(3)
 	assert_eq(_step(s), TutorialCoach.Step.FORK)
-	_gain_gadget(s)
+	_gain_tool(s)
 	assert_eq(_step(s), TutorialCoach.Step.FORK)
 	s.tutorial.dismiss()
 	assert_eq(_step(s), TutorialCoach.Step.GADGET)
@@ -210,11 +210,11 @@ func test_the_gadget_lesson_waits_behind_a_prompt_that_is_already_showing():
 
 func test_normal_play_and_skipped_tutorials_never_show_the_gadget_lesson():
 	var normal := GameSession.new(3, _progress)
-	_gain_gadget(normal)
+	_gain_tool(normal)
 	assert_null(normal.tutorial.prompt())
 	var skipped := _lesson(4)
 	skipped.tutorial.skip()
-	_gain_gadget(skipped)
+	_gain_tool(skipped)
 	assert_null(skipped.tutorial.prompt())
 
 
@@ -237,14 +237,14 @@ func test_melting_the_relic_after_dive_one_of_level_one_delivers_the_gadget_less
 
 func test_the_gadget_lesson_is_only_taught_once_across_the_whole_campaign():
 	var s := _lesson(1)
-	_gain_gadget(s)
+	_gain_tool(s)
 	s.tutorial.dismiss()
-	s.run.state.level = LevelConfig.new(3, 1)
+	s.run.state.level = StratumConfig.new(3, 1)
 	_win(s)
 	s.new_run()
 	assert_eq(s.tutorial_level, 2)
-	s.run.state.hand.gadgets.clear()
-	_gain_gadget(s)
+	s.run.state.hand.tools.clear()
+	_gain_tool(s)
 	assert_ne(_step(s), TutorialCoach.Step.GADGET)
 
 
@@ -312,7 +312,7 @@ func test_skipping_the_tutorial_makes_the_next_level_a_normal_one():
 
 func test_a_normal_levels_button_says_new_level():
 	var s := GameSession.new(3, _progress)
-	s.run.state.level = LevelConfig.new(1, 99)
+	s.run.state.level = StratumConfig.new(1, 99)
 	s.resolver().blacked_out = true
 	s.finish_dive_if_over()
 	assert_eq(s.result_label(), "NEW LEVEL >>")

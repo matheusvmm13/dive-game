@@ -1,4 +1,4 @@
-class_name LevelConfig
+class_name StratumConfig
 extends RefCounted
 
 ## A level: X dives (2-4) to reach a Target Archive Point Quota (locked rules §1).
@@ -52,10 +52,10 @@ static func quota_for_level(dive_count: int, trench_depth: int) -> int:
 
 
 ## The `index`-th free level of a session (0 is the first).
-static func for_level(index: int) -> LevelConfig:
+static func for_level(index: int) -> StratumConfig:
 	var dive_count := DIVE_CYCLE[posmod(index, DIVE_CYCLE.size())]
 	var trench_depth := depth_for_level(index)
-	return LevelConfig.new(dive_count, quota_for_level(dive_count, trench_depth), trench_depth)
+	return StratumConfig.new(dive_count, quota_for_level(dive_count, trench_depth), trench_depth)
 
 
 ## 10, 14, then 18 from the third free level on.

@@ -1,4 +1,4 @@
-class_name WorkbenchModel
+class_name BenchModel
 extends RefCounted
 
 ## Everything the Salvage Press screen shows: a row per relic (badge, points, bank or
@@ -43,9 +43,9 @@ var can_confirm: bool = false
 var status: String = ""
 
 
-static func from(session: GameSession) -> WorkbenchModel:
-	var model := WorkbenchModel.new()
-	var bench := session.workbench()
+static func from(session: GameSession) -> BenchModel:
+	var model := BenchModel.new()
+	var bench := session.bench()
 	model.quota = session.run.state.level.quota
 	model.current = session.run.state.archive_points
 	if bench == null:
@@ -55,10 +55,10 @@ static func from(session: GameSession) -> WorkbenchModel:
 	model.projected = bench.projected_points()
 	model.reaches_quota = model.projected >= model.quota
 	model.can_confirm = bench.is_complete()
-	model.focus = session.bench_focus if bench.choice_of(session.bench_focus) == Workbench.Choice.MELT else -1
+	model.focus = session.bench_focus if bench.choice_of(session.bench_focus) == SortingBench.Choice.MELT else -1
 	for i in bench.relic_count():
 		var choice := bench.choice_of(i)
-		var unfinished := choice == Workbench.Choice.UNDECIDED or (choice == Workbench.Choice.MELT and bench.picked(i) == null)
+		var unfinished := choice == SortingBench.Choice.UNDECIDED or (choice == SortingBench.Choice.MELT and bench.picked(i) == null)
 		if unfinished:
 			model.remaining += 1
 		if i >= MAX_ROWS:
@@ -72,7 +72,7 @@ static func from(session: GameSession) -> WorkbenchModel:
 	return model
 
 
-static func _row(bench: Workbench, index: int, focus: int, choice: int, unfinished: bool) -> Row:
+static func _row(bench: SortingBench, index: int, focus: int, choice: int, unfinished: bool) -> Row:
 	var row := Row.new()
 	var relic := bench.relics[index]
 	row.index = index
@@ -82,13 +82,13 @@ static func _row(bench: Workbench, index: int, focus: int, choice: int, unfinish
 	row.badge = TileBadges.for_dots(relic.dots)
 	row.choice = choice
 	row.focused = index == focus
-	row.needs_pick = choice == Workbench.Choice.MELT and bench.picked(index) == null
+	row.needs_pick = choice == SortingBench.Choice.MELT and bench.picked(index) == null
 	if bench.picked(index) != null:
 		row.pick_title = DisplayNames.reward_title(bench.picked(index))
 	return row
 
 
-static func _options(bench: Workbench, index: int) -> Array[Option]:
+static func _options(bench: SortingBench, index: int) -> Array[Option]:
 	var options: Array[Option] = []
 	var chosen := bench.picked(index)
 	for card in bench.tray(index):
@@ -101,12 +101,12 @@ static func _options(bench: Workbench, index: int) -> Array[Option]:
 	return options
 
 
-static func _status(bench: Workbench, model: WorkbenchModel) -> String:
+static func _status(bench: SortingBench, model: BenchModel) -> String:
 	if bench.is_complete():
 		return "READY: CONFIRM"
 	var undecided := 0
 	for i in bench.relic_count():
-		if bench.choice_of(i) == Workbench.Choice.UNDECIDED:
+		if bench.choice_of(i) == SortingBench.Choice.UNDECIDED:
 			undecided += 1
 	if undecided > 0:
 		return "%d RELIC%s LEFT TO CHOOSE" % [undecided, "" if undecided == 1 else "S"]

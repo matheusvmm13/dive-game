@@ -23,8 +23,8 @@ const LAYOUT: Array[int] = [0, 0, 1, 0, 2, 0, 2, 3]
 const POINTS := {1: 3, 2: 5, 3: 8}
 
 
-static func level() -> LevelConfig:
-	return LevelConfig.new(DIVES, QUOTA)
+static func level() -> StratumConfig:
+	return StratumConfig.new(DIVES, QUOTA)
 
 
 static func trench() -> TrenchGraph:

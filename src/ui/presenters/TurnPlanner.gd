@@ -2,12 +2,12 @@ class_name TurnPlanner
 extends RefCounted
 
 ## Tap-to-Preview / Tap-to-Confirm as a scene-free model. It holds what the player
-## has selected (a card or the flush, Power Cell spend, an armed gadget, card options)
+## has selected (a card or the flush, Power Cell spend, an armed tool, card options)
 ## and turns it into TurnActions. Every preview is TurnMachine.simulate() and every
 ## commit is TurnMachine.execute(), so the screen can never disagree with the
 ## rules. Scenes only forward taps here and draw what it returns.
 
-## Emitted whenever the selection, options or armed gadget change, so views can
+## Emitted whenever the selection, options or armed tool change, so views can
 ## refresh their previews without polling.
 signal changed
 
@@ -45,11 +45,11 @@ var salvage_drop: bool = false
 ## Carried treasure the Salvage drop gives up, or -1 for the cheapest one.
 var drop_index: int = -1
 
-var gadget_id: String = ""
-var gadget_slot: int = 0
-## Depth of the tile a gadget targets, or -1.
-var gadget_tile: int = -1
-var gadget_treasure: int = -1
+var tool_id: String = ""
+var tool_slot: int = 0
+## Depth of the tile a tool targets, or -1.
+var tool_tile: int = -1
+var tool_treasure: int = -1
 
 ## The most recently committed play and where the diver was before it, for feedback.
 ## The tile the player tapped once to preview; a second tap (or CONFIRM) commits it.
@@ -77,10 +77,10 @@ func has_selection() -> bool:
 	return slot != 0
 
 
-## The card in the selected slot as the turn will see it: after an armed gadget
+## The card in the selected slot as the turn will see it: after an armed tool
 ## (Clutch, Reverse Gear) has rearranged the belt.
 func selected_card_id() -> String:
-	var slots := display_slots() if gadget_id != "" else dive.conveyor.slots
+	var slots := display_slots() if tool_id != "" else dive.conveyor.slots
 	if slot < 1 or slot > slots.size():
 		return ""
 	return slots[slot - 1]
@@ -98,7 +98,7 @@ func clear() -> void:
 	power_cells = 0
 	salvage_drop = false
 	drop_index = -1
-	_disarm_gadget()
+	_disarm_tool()
 	changed.emit()
 
 
@@ -106,9 +106,9 @@ func clear() -> void:
 func tap_card(slot_index: int) -> TurnReport:
 	if slot_index < 1 or slot_index > dive.conveyor.slots.size():
 		return null
-	if gadget_needs() == NEED_SLOT and gadget_slot == 0:
+	if tool_needs() == NEED_SLOT and tool_slot == 0:
 		if slot_index >= 1 and slot_index <= dive.conveyor.slots.size():
-			gadget_slot = slot_index
+			tool_slot = slot_index
 			changed.emit()
 		return null
 	if slot == slot_index and not flushing:
@@ -174,64 +174,64 @@ func drop_target() -> int:
 	return cheapest
 
 
-# --- gadgets --------------------------------------------------------------------------
+# --- tools --------------------------------------------------------------------------
 
-## Arms a gadget from the hand (or disarms it if it is already armed) and says
+## Arms a tool from the hand (or disarms it if it is already armed) and says
 ## what it still needs the player to tap.
-func toggle_gadget(id: String) -> int:
+func toggle_tool(id: String) -> int:
 	focus = null
-	if gadget_id == id:
-		_disarm_gadget()
+	if tool_id == id:
+		_disarm_tool()
 		changed.emit()
 		return NEED_NOTHING
 	if not dive.run.hand.has(id):
 		return NEED_NOTHING
-	_disarm_gadget()
-	gadget_id = id
+	_disarm_tool()
+	tool_id = id
 	changed.emit()
-	return gadget_needs()
+	return tool_needs()
 
 
-func gadget_needs() -> int:
-	match gadget_id:
-		Gadgets.CONVEYOR_CLUTCH:
+func tool_needs() -> int:
+	match tool_id:
+		Tools.CONVEYOR_CLUTCH:
 			return NEED_SLOT
-		Gadgets.HYDRO_ANCHOR, Gadgets.MAGNETIC_GRAPPLE:
+		Tools.HYDRO_ANCHOR, Tools.MAGNETIC_GRAPPLE:
 			return NEED_TILE
-		Gadgets.BALLAST_BALLOON:
+		Tools.BALLAST_BALLOON:
 			return NEED_TREASURE
 	return NEED_NOTHING
 
 
-func gadget_ready() -> bool:
-	if gadget_id == "":
+func tool_ready() -> bool:
+	if tool_id == "":
 		return false
-	match gadget_needs():
+	match tool_needs():
 		NEED_SLOT:
-			return gadget_slot >= 1
+			return tool_slot >= 1
 		NEED_TILE:
-			return gadget_tile >= 1
+			return tool_tile >= 1
 		NEED_TREASURE:
-			return gadget_treasure >= 0
+			return tool_treasure >= 0
 	return true
 
 
-## A tap on trench row `depth` while a tile-targeting gadget is armed.
+## A tap on trench row `depth` while a tile-targeting tool is armed.
 func tap_tile(depth: int) -> bool:
-	if gadget_needs() != NEED_TILE or depth < 1 or depth > dive.trench.length():
+	if tool_needs() != NEED_TILE or depth < 1 or depth > dive.trench.length():
 		return false
-	gadget_tile = depth
+	tool_tile = depth
 	changed.emit()
 	return true
 
 
-## A tap on a carried treasure: names it for an armed gadget, or picks which
+## A tap on a carried treasure: names it for an armed tool, or picks which
 ## treasure a Salvage drop gives up.
 func tap_treasure(index: int) -> bool:
 	if index < 0 or index >= dive.carried.size():
 		return false
-	if gadget_needs() == NEED_TREASURE:
-		gadget_treasure = index
+	if tool_needs() == NEED_TREASURE:
+		tool_treasure = index
 	elif selected_card_id() == ConveyorState.ID_SALVAGE and salvage_drop and not flushing:
 		drop_index = index
 	else:
@@ -240,13 +240,13 @@ func tap_treasure(index: int) -> bool:
 	return true
 
 
-## The conveyor as the player should see it: rearranged when the armed gadget
+## The conveyor as the player should see it: rearranged when the armed tool
 ## (Clutch, Reverse Gear) is ready.
 func display_slots() -> Array[String]:
-	if not gadget_ready():
+	if not tool_ready():
 		return dive.conveyor.slot_names()
 	var scratch := DiveClone.of(dive)
-	if not scratch.use_gadget(gadget_id, _gadget_target(scratch)):
+	if not scratch.use_tool(tool_id, _tool_target(scratch)):
 		return dive.conveyor.slot_names()
 	return scratch.conveyor.slot_names()
 
@@ -297,7 +297,7 @@ func confirm() -> TurnReport:
 ## A tile in the lane of a fork not yet taken is reached by choosing that lane.
 func destinations() -> Array[Destination]:
 	var found: Array[Destination] = []
-	if not is_targeted() or (gadget_id != "" and not gadget_ready()):
+	if not is_targeted() or (tool_id != "" and not tool_ready()):
 		return found
 	var home := _evaluate(null)
 	if home != null:
@@ -354,26 +354,26 @@ func _deselect() -> void:
 	changed.emit()
 
 
-func _disarm_gadget() -> void:
-	gadget_id = ""
-	gadget_slot = 0
-	gadget_tile = -1
-	gadget_treasure = -1
+func _disarm_tool() -> void:
+	tool_id = ""
+	tool_slot = 0
+	tool_tile = -1
+	tool_treasure = -1
 
 
-func _gadget_target(on: TurnResolver) -> GadgetTarget:
-	var target := GadgetTarget.new()
-	target.slot = gadget_slot
-	if gadget_treasure >= 0 and gadget_treasure < on.carried.size():
-		target.treasure = on.carried[gadget_treasure]
-	target.tile = on.trench.tile_at(gadget_tile)
+func _tool_target(on: TurnResolver) -> ToolTarget:
+	var target := ToolTarget.new()
+	target.slot = tool_slot
+	if tool_treasure >= 0 and tool_treasure < on.carried.size():
+		target.treasure = on.carried[tool_treasure]
+	target.tile = on.trench.tile_at(tool_tile)
 	return target
 
 
-## The action for the current selection, or null while an armed gadget still
+## The action for the current selection, or null while an armed tool still
 ## needs a target. Targeted cards take a direction and a number of movement points.
 func _build_action(direction: int, spaces: int) -> TurnAction:
-	if gadget_id != "" and not gadget_ready():
+	if tool_id != "" and not tool_ready():
 		return null
 	var action: TurnAction
 	if flushing:
@@ -392,8 +392,8 @@ func _build_action(direction: int, spaces: int) -> TurnAction:
 				action = TurnAction.sonar(slot, power_cells)
 			_:
 				return null
-	if gadget_id != "":
-		action.using_gadget(gadget_id, gadget_slot, gadget_treasure, gadget_tile)
+	if tool_id != "":
+		action.using_tool(tool_id, tool_slot, tool_treasure, tool_tile)
 	return action
 
 

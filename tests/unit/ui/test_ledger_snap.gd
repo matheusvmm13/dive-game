@@ -85,7 +85,7 @@ func _surface(s: GameSession, relics: Array[Treasure]) -> void:
 
 func test_confirming_banked_points_starts_a_snap_from_the_old_total():
 	var s := GameSession.new(3)
-	s.run.state.level = LevelConfig.new(3, 99)
+	s.run.state.level = StratumConfig.new(3, 99)
 	s.run.state.archive_points = 4
 	_surface(s, [Treasure.of_dots(3, 8), Treasure.of_dots(2, 5)] as Array[Treasure])
 	var serial := s.ledger_snap.serial
@@ -99,7 +99,7 @@ func test_confirming_banked_points_starts_a_snap_from_the_old_total():
 
 func test_a_melt_only_confirm_starts_no_snap():
 	var s := GameSession.new(3)
-	s.run.state.level = LevelConfig.new(3, 99)
+	s.run.state.level = StratumConfig.new(3, 99)
 	_surface(s, [Treasure.of_dots(1, 2)] as Array[Treasure])
 	var serial := s.ledger_snap.serial
 	s.melt_relic(0)
@@ -110,7 +110,7 @@ func test_a_melt_only_confirm_starts_no_snap():
 
 func test_the_snap_records_whether_the_confirm_crossed_the_quota():
 	var s := GameSession.new(3)
-	s.run.state.level = LevelConfig.new(3, 10)
+	s.run.state.level = StratumConfig.new(3, 10)
 	s.run.state.archive_points = 4
 	_surface(s, [Treasure.of_dots(3, 8)] as Array[Treasure])
 	s.bank_relic(0)
@@ -121,7 +121,7 @@ func test_the_snap_records_whether_the_confirm_crossed_the_quota():
 
 func test_exactly_meeting_the_quota_counts_as_crossing_and_already_being_over_does_not_apply():
 	var s := GameSession.new(3)
-	s.run.state.level = LevelConfig.new(3, 8)
+	s.run.state.level = StratumConfig.new(3, 8)
 	_surface(s, [Treasure.of_dots(3, 8)] as Array[Treasure])
 	s.bank_relic(0)
 	s.confirm_workbench()
@@ -130,7 +130,7 @@ func test_exactly_meeting_the_quota_counts_as_crossing_and_already_being_over_do
 
 func test_a_new_level_resets_the_snap():
 	var s := GameSession.new(3)
-	s.run.state.level = LevelConfig.new(1, 5)
+	s.run.state.level = StratumConfig.new(1, 5)
 	_surface(s, [Treasure.of_dots(3, 8)] as Array[Treasure])
 	s.bank_relic(0)
 	s.confirm_workbench()

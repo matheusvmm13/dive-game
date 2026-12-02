@@ -31,12 +31,12 @@ static func pickup_check(dive: TurnResolver, strength: int) -> String:
 static func play_pickup(dive: TurnResolver, strength: int) -> void:
 	var tile := dive.current_tile()
 	var highest := tile.highest_dots()
-	if tile.is_ruin_stack:
+	if tile.is_lost_loot:
 		dive.pick_up_stack(tile)
 	else:
 		dive.pick_up(tile, tile.treasures[0])
 	if is_level_two(dive) and highest >= GADGET_DOT_THRESHOLD:
-		dive.draw_gadgets(1, 1)
+		dive.draw_tools(1, 1)
 
 
 static func drop_check(dive: TurnResolver, treasure_index: int) -> String:

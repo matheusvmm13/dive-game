@@ -1,23 +1,23 @@
-class_name Gadgets
+class_name Tools
 extends RefCounted
 
-## The one-time Gadget Cards. Playing one does not shift the conveyor. The locked
+## The one-time Tool Cards. Playing one does not shift the conveyor. The locked
 ## rules fix rarity tiers (Common / Rare) but not the catalogue, so the eight
-## gadgets of the earlier design are kept and split four and four.
+## tools of the earlier design are kept and split four and four.
 
 const CONVEYOR_CLUTCH := "ConveyorClutch"
 const REVERSE_GEAR := "ReverseGear"
 const BALLAST_BALLOON := "BallastBalloon"
 const HYDRO_ANCHOR := "HydroAnchor"
 const THERMAL_SIPHON := "ThermalSiphon"
-const SPARE_O2_CANISTER := "SpareO2Canister"
+const SPARE_TANK := "SpareO2Canister"
 const MAGNETIC_GRAPPLE := "MagneticGrapple"
 const EMERGENCY_OVERCLOCK := "EmergencyOverclock"
 
-const COMMON: Array[String] = [SPARE_O2_CANISTER, REVERSE_GEAR, EMERGENCY_OVERCLOCK, THERMAL_SIPHON]
+const COMMON: Array[String] = [SPARE_TANK, REVERSE_GEAR, EMERGENCY_OVERCLOCK, THERMAL_SIPHON]
 const RARE: Array[String] = [CONVEYOR_CLUTCH, BALLAST_BALLOON, HYDRO_ANCHOR, MAGNETIC_GRAPPLE]
 const ALL: Array[String] = [
-	SPARE_O2_CANISTER, REVERSE_GEAR, EMERGENCY_OVERCLOCK, THERMAL_SIPHON,
+	SPARE_TANK, REVERSE_GEAR, EMERGENCY_OVERCLOCK, THERMAL_SIPHON,
 	CONVEYOR_CLUTCH, BALLAST_BALLOON, HYDRO_ANCHOR, MAGNETIC_GRAPPLE,
 ]
 
@@ -32,8 +32,8 @@ const OVERCLOCK_POWER_CELLS := 2
 
 
 ## Validates the target first and only then mutates, so a refused use changes nothing.
-static func use(dive: TurnResolver, gadget_id: String, target: GadgetTarget) -> bool:
-	match gadget_id:
+static func use(dive: TurnResolver, tool_id: String, target: ToolTarget) -> bool:
+	match tool_id:
 		CONVEYOR_CLUTCH:
 			return dive.conveyor.slide_right(target.slot, CLUTCH_SLOTS)
 		REVERSE_GEAR:
@@ -55,7 +55,7 @@ static func use(dive: TurnResolver, gadget_id: String, target: GadgetTarget) -> 
 				return false
 			dive.o2 = mini(dive.max_o2(), dive.o2 + SIPHON_O2)
 			return true
-		SPARE_O2_CANISTER:
+		SPARE_TANK:
 			if dive.o2 <= CANISTER_POWER_CELL_O2:
 				dive.conveyor.gain_power_cell()
 			dive.o2 = mini(dive.max_o2(), dive.o2 + CANISTER_O2)
@@ -68,7 +68,7 @@ static func use(dive: TurnResolver, gadget_id: String, target: GadgetTarget) -> 
 			dive.pick_up(target.tile, target.tile.treasures[0])
 			return true
 		EMERGENCY_OVERCLOCK:
-			# Gadget oxygen costs must leave at least 1 oxygen behind.
+			# Tool oxygen costs must leave at least 1 oxygen behind.
 			if dive.o2 <= OVERCLOCK_COST:
 				return false
 			dive.o2 -= OVERCLOCK_COST

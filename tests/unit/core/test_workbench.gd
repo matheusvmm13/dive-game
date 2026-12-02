@@ -10,9 +10,9 @@ func _relics(dots_list: Array) -> Array[Treasure]:
 	return relics
 
 
-func _bench(dots_list: Array, run: RunState = null, seed_value: int = 1) -> Workbench:
+func _bench(dots_list: Array, run: RunState = null, seed_value: int = 1) -> SortingBench:
 	var state := run if run != null else RunState.new()
-	return Workbench.new(_relics(dots_list), state, GadgetDeck.new(seed_value))
+	return SortingBench.new(_relics(dots_list), state, ToolDeck.new(seed_value))
 
 
 func test_an_empty_backpack_is_already_complete_and_banks_nothing():
@@ -25,7 +25,7 @@ func test_an_empty_backpack_is_already_complete_and_banks_nothing():
 func test_every_relic_starts_undecided_and_blocks_confirm():
 	var bench := _bench([2, 4])
 	assert_eq(bench.relic_count(), 2)
-	assert_eq(bench.choice_of(0), Workbench.Choice.UNDECIDED)
+	assert_eq(bench.choice_of(0), SortingBench.Choice.UNDECIDED)
 	assert_false(bench.is_complete())
 	assert_false(bench.confirm())
 
@@ -79,7 +79,7 @@ func test_a_melted_one_or_two_dot_relic_offers_three_commons():
 		assert_eq(tray.size(), 3)
 		assert_false(bench.is_better_tray(0))
 		for card in tray:
-			assert_true(Gadgets.COMMON.has(card.id))
+			assert_true(Tools.COMMON.has(card.id))
 
 
 func test_a_melted_three_to_five_dot_relic_offers_three_better_options():
@@ -139,18 +139,18 @@ func test_re_melting_clears_the_old_pick():
 func test_the_same_lasting_option_cannot_be_picked_for_two_relics():
 	var run := RunState.new()
 	for seed_value in 40:
-		var bench := Workbench.new(_relics([5, 5]), run, GadgetDeck.new(seed_value))
+		var bench := SortingBench.new(_relics([5, 5]), run, ToolDeck.new(seed_value))
 		bench.melt(0)
 		bench.melt(1)
 		var keys := {}
 		for relic in 2:
 			for option in 3:
 				var card := bench.tray(relic)[option]
-				if MeltTray.is_unique(card) and keys.has(card.key()):
+				if ScrapTray.is_unique(card) and keys.has(card.key()):
 					assert_false(bench.pick(relic, option), "duplicate lasting pick refused")
 				else:
 					assert_true(bench.pick(relic, option))
-					if MeltTray.is_unique(card):
+					if ScrapTray.is_unique(card):
 						keys[card.key()] = true
 					break
 
@@ -208,6 +208,6 @@ func test_the_same_seed_gives_the_same_trays():
 
 func test_the_bench_copies_the_relics_it_is_given():
 	var relics := _relics([2])
-	var bench := Workbench.new(relics, RunState.new(), GadgetDeck.new(1))
+	var bench := SortingBench.new(relics, RunState.new(), ToolDeck.new(1))
 	relics.clear()
 	assert_eq(bench.relic_count(), 1)

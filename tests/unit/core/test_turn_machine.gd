@@ -21,7 +21,7 @@ func _turn(spec: String = "..............", depth: int = 0) -> TurnResolver:
 
 func _fingerprint(tr: TurnResolver) -> Array:
 	return [tr.depth, tr.o2, tr.conveyor.slot_names(), tr.conveyor.power_cells, tr.carried.size(),
-		tr.extracted, tr.blacked_out, tr.run.hand.gadgets.size(), tr.turn_number]
+		tr.extracted, tr.blacked_out, tr.run.hand.tools.size(), tr.turn_number]
 
 
 # --- a card play: power_cells, effect, belt shift, tiles, next drain ------------------
@@ -281,23 +281,23 @@ func test_salvage_that_cannot_lift_or_drop_is_refused_atomically():
 	assert_eq(_fingerprint(tr), before)
 
 
-# --- gadgets before the action --------------------------------------------------------
+# --- tools before the action --------------------------------------------------------
 
 func test_a_gadget_is_played_before_the_action_and_does_not_shift_the_belt():
 	var tr := _turn()
 	tr.o2 = 10
-	tr.run.hand.add(Gadgets.SPARE_O2_CANISTER)
-	var action := TurnAction.rebreather(2, 0).using_gadget(Gadgets.SPARE_O2_CANISTER)
+	tr.run.hand.add(Tools.SPARE_TANK)
+	var action := TurnAction.rebreather(2, 0).using_tool(Tools.SPARE_TANK)
 	var report := TurnMachine.execute(tr, action)
 	assert_true(report.legal, report.reason)
 	assert_eq(tr.o2, 10 + 5 + 2 - 1)
-	assert_false(tr.run.hand.has(Gadgets.SPARE_O2_CANISTER))
+	assert_false(tr.run.hand.has(Tools.SPARE_TANK))
 
 
 func test_gadget_batteries_can_be_spent_on_the_same_turns_action():
 	var tr := _turn()
-	tr.run.hand.add(Gadgets.EMERGENCY_OVERCLOCK)
-	var action := TurnAction.propellers(5, 2, Direction.DOWN, 7).using_gadget(Gadgets.EMERGENCY_OVERCLOCK)
+	tr.run.hand.add(Tools.EMERGENCY_OVERCLOCK)
+	var action := TurnAction.propellers(5, 2, Direction.DOWN, 7).using_tool(Tools.EMERGENCY_OVERCLOCK)
 	var report := TurnMachine.execute(tr, action)
 	assert_true(report.legal, report.reason)
 	assert_eq(tr.depth, 7)
@@ -305,18 +305,18 @@ func test_gadget_batteries_can_be_spent_on_the_same_turns_action():
 
 func test_a_refused_card_after_a_gadget_leaves_the_whole_dive_untouched():
 	var tr := _turn()
-	tr.run.hand.add(Gadgets.REVERSE_GEAR)
+	tr.run.hand.add(Tools.REVERSE_GEAR)
 	var before := _fingerprint(tr)
-	var action := TurnAction.rebreather(5, 0).using_gadget(Gadgets.REVERSE_GEAR)
+	var action := TurnAction.rebreather(5, 0).using_tool(Tools.REVERSE_GEAR)
 	var report := TurnMachine.execute(tr, action)
 	assert_false(report.legal)
 	assert_eq(_fingerprint(tr), before)
-	assert_true(tr.run.hand.has(Gadgets.REVERSE_GEAR))
+	assert_true(tr.run.hand.has(Tools.REVERSE_GEAR))
 
 
 func test_a_gadget_that_is_not_held_refuses_the_turn():
 	var tr := _turn()
-	var action := TurnAction.propellers(5, 0, Direction.DOWN, 1).using_gadget(Gadgets.REVERSE_GEAR)
+	var action := TurnAction.propellers(5, 0, Direction.DOWN, 1).using_tool(Tools.REVERSE_GEAR)
 	var report := TurnMachine.execute(tr, action)
 	assert_false(report.legal)
 	assert_eq(report.reason, TurnReport.REASON_GADGET)
@@ -324,11 +324,11 @@ func test_a_gadget_that_is_not_held_refuses_the_turn():
 
 func test_gadget_targets_name_treasures_and_tiles_by_index_and_depth():
 	var tr := _turn("....5.....", 3)
-	tr.run.hand.add(Gadgets.MAGNETIC_GRAPPLE)
-	var action := TurnAction.propellers(5, 0, Direction.DOWN, 0).using_gadget(Gadgets.MAGNETIC_GRAPPLE, 0, -1, 5)
+	tr.run.hand.add(Tools.MAGNETIC_GRAPPLE)
+	var action := TurnAction.propellers(5, 0, Direction.DOWN, 0).using_tool(Tools.MAGNETIC_GRAPPLE, 0, -1, 5)
 	assert_true(TurnMachine.execute(tr, action).legal)
 	assert_eq(tr.carried.size(), 1)
-	var bad := TurnAction.propellers(1, 0, Direction.DOWN, 0).using_gadget(Gadgets.MAGNETIC_GRAPPLE, 0, -1, 99)
+	var bad := TurnAction.propellers(1, 0, Direction.DOWN, 0).using_tool(Tools.MAGNETIC_GRAPPLE, 0, -1, 99)
 	assert_eq(TurnMachine.execute(tr, bad).reason, TurnReport.REASON_TARGET)
 
 
@@ -342,7 +342,7 @@ func test_the_report_counts_sonar_reveals_and_gadget_draws():
 	salvage.run.card_levels[SALV] = 2
 	salvage.conveyor.slots = [PROPS, TOW, REB, SONAR, SALV] as Array[String]
 	var report := TurnMachine.execute(salvage, TurnAction.salvage(5, 0, true))
-	assert_eq(report.gadget_draws, [Vector2i(1, 1)] as Array[Vector2i])
+	assert_eq(report.tool_draws, [Vector2i(1, 1)] as Array[Vector2i])
 
 
 func test_simulating_a_turn_never_touches_the_dive():

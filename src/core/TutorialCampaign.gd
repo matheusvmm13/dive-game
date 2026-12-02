@@ -37,14 +37,14 @@ static func title(level_number: int) -> String:
 	return TITLES.get(level_number, "")
 
 
-static func level(level_number: int) -> LevelConfig:
+static func level(level_number: int) -> StratumConfig:
 	match level_number:
 		2:
-			return LevelConfig.new(3, 12)
+			return StratumConfig.new(3, 12)
 		3:
-			return LevelConfig.new(3, 14)
+			return StratumConfig.new(3, 14)
 		4:
-			return LevelConfig.new(3, 10)
+			return StratumConfig.new(3, 10)
 	return TutorialLevel.level()
 
 

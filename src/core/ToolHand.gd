@@ -1,9 +1,9 @@
-class_name GadgetHand
+class_name ToolHand
 extends RefCounted
 
-## The player's gadgets: at most LIMIT, kept between dives. Draws (from Sonar or
-## a Gadget Cache) arrive as offers: pick up to `keep_count` of the options,
-## discarding hand gadgets if the hand would overflow.
+## The player's tools: at most LIMIT, kept between dives. Draws (from Sonar or
+## a Tool Cache) arrive as offers: pick up to `keep_count` of the options,
+## discarding hand tools if the hand would overflow.
 
 const LIMIT := 3
 
@@ -17,27 +17,27 @@ class Offer:
 		keep_count = keep
 
 
-var gadgets: Array[String] = []
+var tools: Array[String] = []
 var _offers: Array[Offer] = []
 
 
-func add(gadget_id: String) -> bool:
-	if gadgets.size() >= LIMIT:
+func add(tool_id: String) -> bool:
+	if tools.size() >= LIMIT:
 		return false
-	gadgets.append(gadget_id)
+	tools.append(tool_id)
 	return true
 
 
-func has(gadget_id: String) -> bool:
-	return gadgets.has(gadget_id)
+func has(tool_id: String) -> bool:
+	return tools.has(tool_id)
 
 
 ## Burns one copy.
-func remove(gadget_id: String) -> bool:
-	var index := gadgets.find(gadget_id)
+func remove(tool_id: String) -> bool:
+	var index := tools.find(tool_id)
 	if index == -1:
 		return false
-	gadgets.remove_at(index)
+	tools.remove_at(index)
 	return true
 
 
@@ -68,19 +68,19 @@ func choose(keep: Array[int], discard_from_hand: Array[int] = []) -> bool:
 	var current := _offers[0]
 	if keep.size() > current.keep_count or not _distinct_in_range(keep, current.options.size()):
 		return false
-	if not _distinct_in_range(discard_from_hand, gadgets.size()):
+	if not _distinct_in_range(discard_from_hand, tools.size()):
 		return false
-	if gadgets.size() - discard_from_hand.size() + keep.size() > LIMIT:
+	if tools.size() - discard_from_hand.size() + keep.size() > LIMIT:
 		return false
 	var doomed := discard_from_hand.duplicate()
 	doomed.sort()
 	doomed.reverse()
 	for index in doomed:
-		gadgets.remove_at(index)
+		tools.remove_at(index)
 	var kept := keep.duplicate()
 	kept.sort()
 	for index in kept:
-		gadgets.append(current.options[index])
+		tools.append(current.options[index])
 	_offers.pop_front()
 	return true
 
@@ -94,9 +94,9 @@ func _distinct_in_range(indices: Array[int], size: int) -> bool:
 	return true
 
 
-func clone() -> GadgetHand:
-	var copy := GadgetHand.new()
-	copy.gadgets = gadgets.duplicate()
+func clone() -> ToolHand:
+	var copy := ToolHand.new()
+	copy.tools = tools.duplicate()
 	for pending in _offers:
 		copy._offers.append(Offer.new(pending.options.duplicate(), pending.keep_count))
 	return copy

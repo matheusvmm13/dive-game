@@ -74,7 +74,7 @@ static func for_cell(cell: TrenchLayout.Cell) -> Badge:
 	return badge
 
 
-## The badge of a relic of `dots` (1-5), as on a mystery tile or a workbench token.
+## The badge of a relic of `dots` (1-5), as on a mystery tile or a bench token.
 static func for_dots(dots: int) -> Badge:
 	var badge := Badge.new()
 	badge.shape = MYSTERY_SHAPES[dots]

@@ -36,7 +36,7 @@ class Cell:
 	func _init(tile_ref: TrenchTile, tile_depth: int) -> void:
 		tile = tile_ref
 		depth = tile_depth
-		is_stack = tile.is_ruin_stack
+		is_stack = tile.is_lost_loot
 		is_sand = tile.is_empty_sand()
 		has_coral = tile.has_coral
 		has_vent = tile.has_vent

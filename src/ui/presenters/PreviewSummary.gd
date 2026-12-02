@@ -56,7 +56,7 @@ static func chips(before: TurnResolver, report: TurnReport, action: TurnAction =
 		found.append(Chip.new("REVEAL %d" % report.revealed_count, INFO))
 	if report.pushed_by_current > 0:
 		found.append(Chip.new("CURRENT +%d" % report.pushed_by_current, INFO))
-	if not report.gadget_draws.is_empty():
+	if not report.tool_draws.is_empty():
 		found.append(Chip.new("DRAW GADGET", GOOD))
 	return found.slice(0, MAX_CHIPS)
 

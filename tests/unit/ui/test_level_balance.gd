@@ -23,7 +23,7 @@ func _play(seed_value: int, index: int) -> Dictionary:
 	while session.screen != GameSession.SCREEN_RESULT and steps < MAX_STEPS:
 		if bot.step() == DemoBot.STUCK:
 			break
-		if first_dive < 0 and session.last_dive != null and not session.has_workbench():
+		if first_dive < 0 and session.last_dive != null and not session.has_bench():
 			first_dive = session.run.state.archive_points
 		steps += 1
 	return {"won": session.won(), "dives_used": session.run.state.dive_number, "first_dive": maxi(first_dive, 0)}
@@ -46,7 +46,7 @@ func _rate(index: int) -> float:
 
 func test_no_level_is_ever_won_on_its_first_dive():
 	for index in LEVELS:
-		var quota := LevelConfig.for_level(index).quota
+		var quota := StratumConfig.for_level(index).quota
 		for run in _runs[index]:
 			assert_lt(run.first_dive, quota, "level %d" % index)
 			if run.won:
@@ -67,4 +67,4 @@ func test_the_opening_level_is_no_harder_than_the_next_one():
 func test_every_level_the_bot_plays_ends_in_a_result_it_did_not_get_stuck():
 	for index in LEVELS:
 		for run in _runs[index]:
-			assert_lte(run.dives_used, LevelConfig.for_level(index).dives)
+			assert_lte(run.dives_used, StratumConfig.for_level(index).dives)

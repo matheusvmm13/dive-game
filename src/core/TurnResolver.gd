@@ -1,12 +1,12 @@
 class_name TurnResolver
 extends RefCounted
 
-## The live state of one dive and the rules every card and gadget acts through:
+## The live state of one dive and the rules every card and tool acts through:
 ## oxygen, depth, backpack, walking, and end-of-turn tile triggers. Higher-level
 ## turn sequencing lives in TurnMachine; card effects live in `cards/`.
 
 signal tiles_revealed(revealed: Array[TrenchTile])
-signal gadgets_drawn(draw_count: int, keep_count: int)
+signal tools_drawn(draw_count: int, keep_count: int)
 
 const OUTCOME_OK := "ok"
 const OUTCOME_BLACKOUT := "blackout"
@@ -32,7 +32,7 @@ var weight_penalty_next: int = 0
 var ignore_drain_next: bool = false
 
 var turn_number: int = 0
-var gadget_used_this_turn: bool = false
+var tool_used_this_turn: bool = false
 ## Salvage Magnet module: only the first pickup of a dive is made weightless.
 var magnet_used: bool = false
 
@@ -67,7 +67,7 @@ func start_dive() -> void:
 	weight_penalty_next = 0
 	ignore_drain_next = false
 	turn_number = 0
-	gadget_used_this_turn = false
+	tool_used_this_turn = false
 	magnet_used = false
 	conveyor.reset_to_dive_default(run.belt_order())
 	conveyor.max_power_cells = run.max_power_cells()
@@ -99,7 +99,7 @@ func next_turn_drain() -> int:
 
 
 ## Starts a turn: drain oxygen (blackout at 0), rotate the vent weight, and make
-## gadgets playable again.
+## tools playable again.
 func begin_turn() -> String:
 	if is_over():
 		return outcome()
@@ -107,7 +107,7 @@ func begin_turn() -> String:
 	ignore_drain_next = false
 	weight_penalty = weight_penalty_next
 	weight_penalty_next = 0
-	gadget_used_this_turn = false
+	tool_used_this_turn = false
 	o2 -= drain
 	if o2 <= 0:
 		o2 = 0
@@ -172,17 +172,17 @@ func adjacent_tiles() -> Array[TrenchTile]:
 	return tiles
 
 
-# --- gadgets (step 2) --------------------------------------------------------------
+# --- tools (step 2) --------------------------------------------------------------
 
-## Plays a held gadget: one per turn, never once the dive is over. A refused use
-## burns nothing and does not count as the turn's gadget.
-func use_gadget(gadget_id: String, target: GadgetTarget) -> bool:
-	if is_over() or gadget_used_this_turn or not run.hand.has(gadget_id):
+## Plays a held tool: one per turn, never once the dive is over. A refused use
+## burns nothing and does not count as the turn's tool.
+func use_tool(tool_id: String, target: ToolTarget) -> bool:
+	if is_over() or tool_used_this_turn or not run.hand.has(tool_id):
 		return false
-	if not Gadgets.use(self, gadget_id, target):
+	if not Tools.use(self, tool_id, target):
 		return false
-	run.hand.remove(gadget_id)
-	gadget_used_this_turn = true
+	run.hand.remove(tool_id)
+	tool_used_this_turn = true
 	return true
 
 
@@ -282,5 +282,5 @@ func reveal_tiles(revealed: Array[TrenchTile]) -> void:
 	tiles_revealed.emit(revealed)
 
 
-func draw_gadgets(draw_count: int, keep_count: int) -> void:
-	gadgets_drawn.emit(draw_count, keep_count)
+func draw_tools(draw_count: int, keep_count: int) -> void:
+	tools_drawn.emit(draw_count, keep_count)
