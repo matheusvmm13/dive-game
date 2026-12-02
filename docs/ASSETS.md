@@ -135,7 +135,7 @@ The step has two parts. (REQ-ART-002)
 
 ## 5. Sprite Fusion
 
-Source: the Sprite Fusion "AI Agents" documentation page, read by the owner on 2026-12-02. The doc pages for each tool are under <https://www.spritefusion.com/docs/>. The builder checks at the pre-flight (section 5.3) that the tools exist in its MCP client.
+Source: the Sprite Fusion "AI Agents" documentation page, read by the owner on 2026-12-02. The doc pages for each tool are under <https://www.spritefusion.com/docs/ai-agents>. The builder checks at the pre-flight (section 5.3) that the tools exist in its MCP client.
 
 ### 5.1 What it is used for
 
