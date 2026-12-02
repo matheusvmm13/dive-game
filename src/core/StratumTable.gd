@@ -49,4 +49,4 @@ static func stratum_seed(run_seed: int, stratum_number: int) -> int:
 
 static func trench_for(run_seed: int, stratum_number: int) -> TrenchGraph:
 	var row := at(stratum_number)
-	return TrenchGenerator.generate(stratum_seed(run_seed, stratum_number), row.depth)
+	return TrenchGenerator.generate(stratum_seed(run_seed, stratum_number), row.depth, stratum_number)

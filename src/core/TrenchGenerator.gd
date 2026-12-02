@@ -11,5 +11,5 @@ const SHALLOW_END := ChunkAssembler.ZONE_A_END
 const MID_END := ChunkAssembler.ZONE_C_END
 
 
-static func generate(seed_value: int, length: int = LENGTH) -> TrenchGraph:
-	return ChunkAssembler.assemble(seed_value, length)
+static func generate(seed_value: int, length: int = LENGTH, stratum_number: int = 0) -> TrenchGraph:
+	return ChunkAssembler.assemble(seed_value, length, stratum_number)
