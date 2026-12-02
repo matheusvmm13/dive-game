@@ -805,7 +805,8 @@ res://tests/unit/ui/test_hud_model.gd
 * test_the_hud_lists_the_drain_the_next_turn_will_take_and_the_dive_pips
 * test_short_tutorial_belt_hides_battery_and_gadget_ui_until_unlocked
 * test_full_five_card_belt_shows_battery_and_gadget_ui
-[1m9/9 passed.
+* test_req_relic_003_hud_shows_drain_per_turn
+[1m10/10 passed.
 [0m[4m
 
 res://tests/unit/ui/test_launch_options.gd
@@ -1486,16 +1487,16 @@ res://tests/unit/ui/test_tutorial_lesson1_scene.gd
 Totals
 ------
 Scripts              69
-Tests              1021
-Passing Tests      1002
+Tests              1022
+Passing Tests      1003
 Risky/Pending        19
-Asserts           20219
-Time              26.019s
+Asserts           20222
+Time              25.977s
 
 
 [33m---- 19 pending/risky tests. ----
 [0m
-WARNING: 14043 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 14082 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 25 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)

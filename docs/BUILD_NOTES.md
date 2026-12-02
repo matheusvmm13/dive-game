@@ -38,6 +38,8 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-02 | S0-04 | done: the other LOOP rows (003, 004, 007, 008, 010, 011, 014) keep their existing tests, green. | Slice S0-04. | none |
 | 2026-12-02 | S0-05 | Added `test_req_card_015_level_two_name_has_suffix` in `tests/unit/ui/test_display_names.gd`. It passes: `DisplayNames.card_upgrade` already gives "Sonar II" and "Tow Cable II", and a second Sonar upgrade is refused by `MeltTray.apply`. No gap, nothing moved to M1. | Slice S0-05. | none |
 | 2026-12-02 | S0-05 | done: BELT and CARD rows keep their existing tests, green (suite 1002 passing, 19 pending). | Slice S0-05. | none |
+| 2026-12-02 | S0-06 | Added `test_req_relic_003_hud_shows_drain_per_turn` in `tests/unit/ui/test_hud_model.gd` (HUD text `-1`, `-2`, `-4 O2/TURN` for 0, 1, 3 relics). No gap found. | Slice S0-06. | none |
+| 2026-12-02 | S0-06 | done: TILE and RELIC rows keep their existing tests, green. | Slice S0-06. | none |
 
 ### MCP calls
 

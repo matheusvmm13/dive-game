@@ -99,3 +99,12 @@ func test_full_five_card_belt_shows_battery_and_gadget_ui():
 	assert_true(hud.show_batteries)
 	assert_true(hud.show_gadgets)
 
+
+
+func test_req_relic_003_hud_shows_drain_per_turn():
+	var session := _session()
+	assert_eq(HudModel.from(session).drain_label(), "-1 O2/TURN")
+	session.resolver().set_carried(Factory.loot(1))
+	assert_eq(HudModel.from(session).drain_label(), "-2 O2/TURN")
+	session.resolver().set_carried(Factory.loot(3))
+	assert_eq(HudModel.from(session).drain_label(), "-4 O2/TURN")
