@@ -172,16 +172,44 @@ func test_reaching_the_quota_wins_the_level_even_with_dives_to_spare():
 	assert_false(loop.begin_dive())
 
 
-func test_running_out_of_dives_below_the_quota_loses_the_level():
-	var loop := _loop("....", 2, 50)
+func test_req_loop_015_lost_last_dive_ends_the_run():
+	var blackout := _loop("....", 1, 50)
+	blackout.state.stratum_index = 2
+	blackout.begin_dive()
+	blackout.resolver.blacked_out = true
+	blackout.end_dive()
+	assert_eq(blackout.phase, RunLoop.Phase.LOST)
+	assert_true(blackout.run_over)
+	assert_false(blackout.run_won)
+	assert_false(blackout.advance_stratum())
+	var short := _loop("....", 1, 50)
+	short.state.stratum_index = 2
+	short.begin_dive()
+	_surface_with(short, [Treasure.of_dots(1, 2)] as Array[Treasure])
+	_bank_everything(short)
+	assert_eq(short.phase, RunLoop.Phase.LOST)
+	assert_true(short.run_over)
+	assert_false(short.run_won)
+
+
+func test_req_run_006_winning_stratum_five_wins_the_run():
+	var loop := _loop("....", 1, 5)
+	loop.state.stratum_index = 5
 	loop.begin_dive()
-	_surface_with(loop, [Treasure.of_dots(1, 2)] as Array[Treasure])
+	_surface_with(loop, [Treasure.of_dots(3, 8)] as Array[Treasure])
 	_bank_everything(loop)
-	assert_eq(loop.phase, RunLoop.Phase.BETWEEN)
-	loop.begin_dive()
-	loop.resolver.blacked_out = true
-	loop.end_dive()
-	assert_eq(loop.phase, RunLoop.Phase.LOST)
+	assert_eq(loop.phase, RunLoop.Phase.WON)
+	assert_true(loop.run_over)
+	assert_true(loop.run_won)
+	assert_false(loop.advance_stratum())
+	var earlier := _loop("....", 1, 5)
+	earlier.state.stratum_index = 4
+	earlier.begin_dive()
+	_surface_with(earlier, [Treasure.of_dots(3, 8)] as Array[Treasure])
+	_bank_everything(earlier)
+	assert_eq(earlier.phase, RunLoop.Phase.WON)
+	assert_false(earlier.run_over)
+	assert_true(earlier.advance_stratum())
 
 
 func test_points_accumulate_across_dives_toward_the_quota():

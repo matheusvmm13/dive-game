@@ -43,13 +43,13 @@ func show_legacy(next_screen: int) -> void:
 
 ## After a dive or a bench confirm. A loss is Run End. A win stays Stratum Result
 ## until the stratum number can end the run (S2-05).
-func apply_phase(phase: int) -> void:
+func apply_phase(phase: int, stratum_index: int = 0) -> void:
 	match phase:
 		RunLoop.Phase.WORKBENCH:
 			show_legacy(LEGACY_BENCH)
 		RunLoop.Phase.WON:
 			show_legacy(LEGACY_RESULT)
-			state = State.STRATUM_RESULT
+			state = State.RUN_END if stratum_index >= StratumTable.count() else State.STRATUM_RESULT
 		RunLoop.Phase.LOST:
 			show_legacy(LEGACY_RESULT)
 			state = State.RUN_END

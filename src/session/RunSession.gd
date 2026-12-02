@@ -297,7 +297,7 @@ func _start_next_dive() -> bool:
 func _show_after_dive() -> void:
 	if run.phase == RunLoop.Phase.WON and is_tutorial and progress != null:
 		progress.mark_level_done(tutorial_level)
-	flow.apply_phase(run.phase)
+	flow.apply_phase(run.phase, run.state.stratum_index)
 	screen = flow.screen
 	screen_changed.emit(screen)
 	tutorial.on_screen(screen)

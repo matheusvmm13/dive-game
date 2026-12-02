@@ -285,19 +285,20 @@ func test_the_result_button_starts_a_new_level():
 	s.run.state.level = StratumConfig.new(1, 99)
 	s.resolver().blacked_out = true
 	s.finish_dive_if_over()
-	TapRouter.result_tap(s, _centre(UiMetrics.result_button_rect(1, 2)))
+	TapRouter.result_tap(s, _centre(UiMetrics.result_button_rect(0, 1)))
 	assert_eq(s.screen, GameSession.SCREEN_DIVING)
 	assert_eq(s.seed_value, 4)
 
 
-func test_the_retry_button_replays_the_same_level_and_seed():
+func test_a_lost_level_has_one_button_and_it_starts_a_new_level():
 	var s := _session()
 	s.run.state.level = StratumConfig.new(1, 99)
 	s.resolver().blacked_out = true
 	s.finish_dive_if_over()
-	TapRouter.result_tap(s, _centre(UiMetrics.result_button_rect(0, 2)))
+	assert_eq(ResultModel.from(s).buttons.size(), 1)
+	TapRouter.result_tap(s, _centre(UiMetrics.result_button_rect(0, 1)))
 	assert_eq(s.screen, GameSession.SCREEN_DIVING)
-	assert_eq(s.seed_value, 3)
+	assert_eq(s.seed_value, 4)
 
 
 func test_a_won_level_has_one_button_in_the_old_place():

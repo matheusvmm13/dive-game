@@ -67,11 +67,20 @@ func test_meeting_the_quota_is_a_win_with_one_button():
 	assert_eq(model.buttons[0].label, "NEW LEVEL >>")
 
 
-func test_a_lost_free_level_offers_retry_and_new_level():
-	var model := ResultModel.from(_lost_by_blackout())
-	assert_eq(model.buttons.size(), 2)
-	assert_eq([model.buttons[0].action, model.buttons[0].label], [ResultModel.Action.RETRY, "RETRY LEVEL"])
-	assert_eq([model.buttons[1].action, model.buttons[1].label], [ResultModel.Action.NEXT, "NEW LEVEL >>"])
+func test_req_run_004_lost_stratum_ends_run_without_retry():
+	var s := GameSession.new(3)
+	s.run.state.stratum_index = 2
+	s.run.state.level = StratumConfig.new(1, 50)
+	s.resolver().blacked_out = true
+	s.finish_dive_if_over()
+	assert_true(s.run.run_over)
+	assert_false(s.run.run_won)
+	var model := ResultModel.from(s)
+	assert_eq(model.buttons.size(), 1)
+	assert_eq(model.buttons[0].action, ResultModel.Action.NEXT)
+	assert_ne(model.buttons[0].label, "RETRY LEVEL")
+	for button in model.buttons:
+		assert_ne(button.action, ResultModel.Action.RETRY)
 
 
 func test_a_lost_lesson_offers_only_retry_lesson():

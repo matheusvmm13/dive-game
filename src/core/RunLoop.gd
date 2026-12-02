@@ -15,6 +15,9 @@ var trench: TrenchGraph
 var resolver := TurnResolver.new()
 var deck: ToolDeck
 var phase: Phase = Phase.BETWEEN
+## Set when a stratum loss or a Vault win ends the run. There is no retry.
+var run_over: bool = false
+var run_won: bool = false
 ## The Salvage Press while a surfaced backpack waits to be banked or melted.
 var bench: SortingBench = null
 ## Points the last surfacing carried (before banking or melting).
@@ -111,7 +114,12 @@ func advance_stratum() -> bool:
 
 func _phase_after_dive() -> Phase:
 	if state.archive_points >= state.level.quota:
+		if state.stratum_index >= StratumTable.count():
+			run_over = true
+			run_won = true
 		return Phase.WON
 	if dives_left() <= 0:
+		run_over = true
+		run_won = false
 		return Phase.LOST
 	return Phase.BETWEEN
