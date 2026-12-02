@@ -283,3 +283,28 @@ func test_req_tool_018_charge_pick_clears_coral_and_snag():
 	snag.trench.tile_at(2).empty_sand = false
 	assert_true(_use(snag, Tools.CHARGE_PICK, ToolTarget.of_tile(snag.trench.tile_at(2))))
 	assert_false(snag.trench.tile_at(2).has_cable_snag)
+
+
+func test_req_tool_012_ping_reveals_tier_and_identity_only():
+	var tr := _holding(Tools.PING, "1.2.3....", 0)
+	tr.trench.tile_at(1).has_silt_cloud = true
+	assert_true(_use(tr, Tools.PING))
+	assert_true(tr.trench.tile_at(1).revealed, "silt does not block Ping")
+	assert_true(tr.trench.tile_at(1).treasures[0].known_identity)
+	assert_false(tr.trench.tile_at(1).treasures[0].known, "points stay hidden")
+	assert_false(tr.trench.tile_at(3).revealed, "only the nearest")
+
+
+func test_req_tool_013_loaded_dice_rerolls_and_reveals():
+	var tr := _holding(Tools.LOADED_DICE, "....4....", 3)
+	tr.run.rng.seed = 42
+	var tile := tr.trench.tile_at(5)
+	var before_id := tile.treasures[0].relic_id
+	assert_true(_use(tr, Tools.LOADED_DICE, ToolTarget.of_tile(tile)))
+	assert_true(tile.revealed)
+	assert_true(tile.treasures[0].known_identity)
+	assert_false(tile.treasures[0].known)
+	assert_false(tile.treasures[0].relic_id.is_empty())
+	## Far tile is refused.
+	var far := _holding(Tools.LOADED_DICE, "........4", 1)
+	assert_false(_use(far, Tools.LOADED_DICE, ToolTarget.of_tile(far.trench.tile_at(9))))

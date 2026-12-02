@@ -82,6 +82,7 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-02 | S1-06 | Salvage on a hidden relic below strength reveals the tier and spends the turn (CARD-004). Revealed-too-heavy and full-backpack refuse with no turn (CARD-005; hidden+full stays hidden). Sonar marks `known` and `known_identity`. Pick-up shows identity; points only if already known. | DECISIONS 0002. | DemoBot may fail more Salvage plays until M6. |
 | 2026-12-02 | S1-07 | Sealed Case (Salvage X>=2 -> +1 Power Cell, Empty Sand) and Silt Cloud (counts toward Sonar X, stays hidden). No atlas art yet (M4). | DECISIONS 0007. | Cases/clouds only appear when tests place them until M2 stratum hazards. |
 | 2026-12-02 | S1-08 | Tools catalogue is 12 (6 Common, 6 Rare). Lift Bag adds `backpack_bonus` for the dive. Charge Pick smashes coral or clears a Cable Snag within 1. Ping and Loaded Dice are stubbed until S1-09. | ROADMAP S1-08. | None. |
+| 2026-12-02 | S1-09 | Ping reveals nearest hidden relic's tier+identity (Silt does not block). Loaded Dice re-rolls via `RunState.rng` within 3 tiles, then reveals tier+identity only. | ROADMAP S1-09. | None. |
 
 
 ### MCP calls

@@ -30,6 +30,7 @@ func _init(graph: TrenchGraph, level: StratumConfig = StratumConfig.new(), seed_
 	trench = graph
 	state.level = level
 	deck = ToolDeck.new(seed_value)
+	state.rng.seed = seed_value
 	resolver.run = state
 	resolver.set_trench(trench)
 	deck.attach(resolver)

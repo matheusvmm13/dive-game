@@ -95,10 +95,40 @@ static func use(dive: TurnResolver, tool_id: String, target: ToolTarget) -> bool
 				target.tile.clear_snag()
 				return true
 			return false
-		PING, LOADED_DICE:
-			## Implemented in S1-09.
-			return false
+		PING:
+			return _ping(dive)
+		LOADED_DICE:
+			return _loaded_dice(dive, target)
 	return false
+
+
+## Nearest hidden relic ahead: tier and identity only. Silt Cloud does not block.
+static func _ping(dive: TurnResolver) -> bool:
+	for entry in dive.trench.tiles_below(dive.depth):
+		if not entry.tile.is_unrevealed_mystery():
+			continue
+		entry.tile.revealed = true
+		for treasure in entry.tile.treasures:
+			treasure.known_identity = true
+			treasure.known = false
+		return true
+	return false
+
+
+## Re-roll a hidden relic within 3 tiles, then reveal tier and identity only.
+static func _loaded_dice(dive: TurnResolver, target: ToolTarget) -> bool:
+	if target.tile == null or not target.tile.is_unrevealed_mystery():
+		return false
+	if not _within(dive, target.tile, DICE_RANGE):
+		return false
+	var depth := dive.trench.depth_of(target.tile)
+	var zone := ChunkAssembler.zone_of_depth(depth)
+	var rolled := RelicTable.roll_treasure(zone, dive.run.rng)
+	rolled.known_identity = true
+	rolled.known = false
+	target.tile.treasures = [rolled] as Array[Treasure]
+	target.tile.revealed = true
+	return true
 
 
 static func _within(dive: TurnResolver, tile: TrenchTile, rows: int) -> bool:

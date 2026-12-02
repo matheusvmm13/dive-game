@@ -250,7 +250,9 @@ res://tests/unit/core/test_gadgets.gd
 * test_req_tool_004_tools_never_change_turn_rules
 * test_req_tool_016_lift_bag_adds_one_slot
 * test_req_tool_018_charge_pick_clears_coral_and_snag
-29/29 passed.
+* test_req_tool_012_ping_reveals_tier_and_identity_only
+* test_req_tool_013_loaded_dice_rerolls_and_reveals
+31/31 passed.
 
 
 res://tests/unit/core/test_melt_tray.gd
@@ -1339,15 +1341,15 @@ res://tests/unit/ui/test_workbench_model.gd
 Totals
 ------
 Scripts              70
-Tests              1042
-Passing Tests      1042
-Asserts           26946
-Time              34.706s
+Tests              1044
+Passing Tests      1044
+Asserts           26957
+Time              34.966s
 
 
 ---- All tests passed! ----
 
-WARNING: 14758 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 15154 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 25 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)
