@@ -3,7 +3,7 @@ extends Control
 
 ## The pause between dives when there is nothing to press: a blackout (the relics
 ## wait in the Ruin Stack) or a safe return with an empty backpack. Shows what
-## happened, the Research Point gauge, the dives left, and CONTINUE. A surfaced
+## happened, the Archive Point gauge, the dives left, and CONTINUE. A surfaced
 ## backpack goes to the Salvage Press instead, and a blackout on the last dive is the
 ## end-of-run result screen.
 

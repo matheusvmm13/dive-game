@@ -125,8 +125,8 @@ static func tray_tap(session: GameSession, kind: int, index: int) -> void:
 			var hand := session.run.state.hand.gadgets
 			if index >= 0 and index < hand.size():
 				planner.toggle_gadget(hand[index])
-		UiMetrics.BTN_BATTERY:
-			planner.set_batteries(0 if planner.batteries == index else index)
+		UiMetrics.BTN_POWER_CELL:
+			planner.set_power_cells(0 if planner.power_cells == index else index)
 		UiMetrics.BTN_MODE:
 			_cycle_mode(planner)
 

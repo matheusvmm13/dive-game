@@ -1,7 +1,7 @@
 class_name LevelConfig
 extends RefCounted
 
-## A level: X dives (2-4) to reach a Target Research Point Quota (locked rules §1).
+## A level: X dives (2-4) to reach a Target Archive Point Quota (locked rules §1).
 ## The rules leave both numbers open; these are the MVP values, set from a sweep of the
 ## demo bot (scripts/balance_sweep.gd) against a model of the chunk pool.
 ##

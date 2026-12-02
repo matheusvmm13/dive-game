@@ -2,10 +2,10 @@ class_name SonarCard
 extends RefCounted
 
 ## Sonar. Reveals the exact points of the X nearest face-down mystery tiles ahead
-## (deeper). L2 reveals X+2 and pays a battery when a 4- or 5-dot tile shows.
+## (deeper). L2 reveals X+2 and pays a power_cell when a 4- or 5-dot tile shows.
 
 const LEVEL_TWO_BONUS := 2
-const BATTERY_DOT_THRESHOLD := 4
+const POWER_CELL_DOT_THRESHOLD := 4
 
 
 static func count(dive: TurnResolver, strength: int) -> int:
@@ -28,10 +28,10 @@ static func play(dive: TurnResolver, strength: int) -> void:
 	var rich_find := false
 	for entry in targets(dive, strength):
 		revealed.append(entry.tile)
-		if entry.tile.highest_dots() >= BATTERY_DOT_THRESHOLD:
+		if entry.tile.highest_dots() >= POWER_CELL_DOT_THRESHOLD:
 			rich_find = true
 	if revealed.is_empty():
 		return
 	dive.reveal_tiles(revealed)
 	if rich_find and dive.run.level_of(ConveyorState.ID_SONAR) >= RunState.LEVEL_II:
-		dive.conveyor.gain_battery()
+		dive.conveyor.gain_power_cell()

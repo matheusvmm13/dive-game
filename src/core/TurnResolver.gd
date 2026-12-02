@@ -70,10 +70,10 @@ func start_dive() -> void:
 	gadget_used_this_turn = false
 	magnet_used = false
 	conveyor.reset_to_dive_default(run.belt_order())
-	conveyor.max_batteries = run.max_batteries()
-	conveyor.batteries = mini(conveyor.batteries, conveyor.max_batteries)
+	conveyor.max_power_cells = run.max_power_cells()
+	conveyor.power_cells = mini(conveyor.power_cells, conveyor.max_power_cells)
 	if run.has_module(SuitModules.CAPACITOR_HARNESS):
-		conveyor.batteries = maxi(conveyor.batteries, mini(SuitModules.CAPACITOR_START_BATTERIES, conveyor.max_batteries))
+		conveyor.power_cells = maxi(conveyor.power_cells, mini(SuitModules.CAPACITOR_START_POWER_CELLS, conveyor.max_power_cells))
 
 
 func is_over() -> bool:

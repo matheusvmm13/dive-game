@@ -7,7 +7,7 @@ extends RefCounted
 const REASON_DIVE_OVER := "dive_over"
 const REASON_GADGET := "gadget"
 const REASON_CARD := "card"
-const REASON_BATTERIES := "batteries"
+const REASON_POWER_CELLS := "power_cells"
 const REASON_FLUSH := "flush"
 const REASON_TARGET := "bad_target"
 
@@ -27,7 +27,7 @@ var o2_restored: int = 0
 ## Oxygen the next turn's drain took at the end of this turn.
 var o2_drain: int = 0
 var outcome: String = TurnResolver.OUTCOME_OK
-var batteries: int = 0
+var power_cells: int = 0
 var revealed_count: int = 0
 var gadget_draws: Array[Vector2i] = []
 

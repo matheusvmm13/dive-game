@@ -1,7 +1,7 @@
 class_name RunLoop
 extends RefCounted
 
-## One level: X dives to reach the Research Point quota. Owns the persistent
+## One level: X dives to reach the Archive Point quota. Owns the persistent
 ## RunState, the trench that changes between dives, and the Salvage Press.
 ##
 ## BETWEEN -> DIVING -> (surfaced with relics) WORKBENCH -> BETWEEN, or (surfaced
@@ -90,7 +90,7 @@ func confirm_workbench() -> bool:
 
 
 func _phase_after_dive() -> Phase:
-	if state.research_points >= state.level.quota:
+	if state.archive_points >= state.level.quota:
 		return Phase.WON
 	if dives_left() <= 0:
 		return Phase.LOST

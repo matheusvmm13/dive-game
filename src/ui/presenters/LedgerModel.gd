@@ -139,7 +139,7 @@ func _share(points: float) -> float:
 
 static func _base(session: GameSession) -> LedgerModel:
 	var model := LedgerModel.new()
-	model.banked = session.run.state.research_points
+	model.banked = session.run.state.archive_points
 	model.quota = session.run.state.level.quota
 	model.pace_ticks = pace_ticks_for(model.quota, session.run.state.level.dives)
 	return model

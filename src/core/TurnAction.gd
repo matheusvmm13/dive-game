@@ -9,7 +9,7 @@ enum Kind { PROPELLERS, TOW_CABLE, SALVAGE, REBREATHER, SONAR, FLUSH }
 
 var kind: Kind = Kind.PROPELLERS
 var slot: int = 0
-var batteries: int = 0
+var power_cells: int = 0
 
 var direction: int = Direction.DOWN
 var spaces: int = 0
@@ -28,48 +28,48 @@ var gadget_treasure: int = -1
 var gadget_tile: int = -1
 
 
-static func propellers(slot_index: int, batteries_spent: int, move_direction: int, move_spaces: int) -> TurnAction:
+static func propellers(slot_index: int, power_cells_spent: int, move_direction: int, move_spaces: int) -> TurnAction:
 	var action := TurnAction.new()
 	action.kind = Kind.PROPELLERS
 	action.slot = slot_index
-	action.batteries = batteries_spent
+	action.power_cells = power_cells_spent
 	action.direction = move_direction
 	action.spaces = move_spaces
 	return action
 
 
-static func tow_cable(slot_index: int, batteries_spent: int, pull: int) -> TurnAction:
+static func tow_cable(slot_index: int, power_cells_spent: int, pull: int) -> TurnAction:
 	var action := TurnAction.new()
 	action.kind = Kind.TOW_CABLE
 	action.slot = slot_index
-	action.batteries = batteries_spent
+	action.power_cells = power_cells_spent
 	action.spaces = pull
 	return action
 
 
-static func salvage(slot_index: int, batteries_spent: int, pick: bool, drop: int = -1) -> TurnAction:
+static func salvage(slot_index: int, power_cells_spent: int, pick: bool, drop: int = -1) -> TurnAction:
 	var action := TurnAction.new()
 	action.kind = Kind.SALVAGE
 	action.slot = slot_index
-	action.batteries = batteries_spent
+	action.power_cells = power_cells_spent
 	action.pick_up = pick
 	action.drop_index = drop
 	return action
 
 
-static func rebreather(slot_index: int, batteries_spent: int) -> TurnAction:
+static func rebreather(slot_index: int, power_cells_spent: int) -> TurnAction:
 	var action := TurnAction.new()
 	action.kind = Kind.REBREATHER
 	action.slot = slot_index
-	action.batteries = batteries_spent
+	action.power_cells = power_cells_spent
 	return action
 
 
-static func sonar(slot_index: int, batteries_spent: int) -> TurnAction:
+static func sonar(slot_index: int, power_cells_spent: int) -> TurnAction:
 	var action := TurnAction.new()
 	action.kind = Kind.SONAR
 	action.slot = slot_index
-	action.batteries = batteries_spent
+	action.power_cells = power_cells_spent
 	return action
 
 

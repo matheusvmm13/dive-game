@@ -67,7 +67,7 @@ func test_surfacing_with_relics_opens_the_salvage_press_and_banks_nothing_yet():
 	assert_eq(s.screen, GameSession.SCREEN_WORKBENCH)
 	assert_eq(s.last_dive.outcome, TurnResolver.OUTCOME_EXTRACTED)
 	assert_eq([s.last_dive.points_hauled, s.last_dive.points_banked, s.last_dive.points_lost], [8, 0, 0])
-	assert_eq(s.run.state.research_points, 0)
+	assert_eq(s.run.state.archive_points, 0)
 	assert_true(s.has_workbench())
 	assert_eq(s.workbench().relic_count(), 2)
 
@@ -94,7 +94,7 @@ func test_confirming_the_press_banks_and_starts_the_next_dive():
 	assert_eq(s.screen, GameSession.SCREEN_DIVING)
 	assert_eq([s.run.state.dive_number, s.resolver().o2, s.resolver().depth], [2, 24, 0])
 	assert_eq([s.last_dive.points_banked, s.last_dive.relics_melted, s.level_melted], [5, 1, 1])
-	assert_eq(s.run.state.research_points, 5)
+	assert_eq(s.run.state.archive_points, 5)
 	assert_false(s.confirm_workbench(), "the press is closed")
 
 
@@ -183,7 +183,7 @@ func test_a_new_run_starts_the_next_seed_fresh():
 	_blackout(s)
 	s.new_run()
 	assert_eq(s.seed_value, 4)
-	assert_eq([s.screen, s.run.state.dive_number, s.run.state.research_points], [GameSession.SCREEN_DIVING, 1, 0])
+	assert_eq([s.screen, s.run.state.dive_number, s.run.state.archive_points], [GameSession.SCREEN_DIVING, 1, 0])
 
 
 func test_the_screen_changes_are_announced():

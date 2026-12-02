@@ -1,10 +1,10 @@
 class_name ConveyorState
 extends RefCounted
 
-## The 5-slot action conveyor and the battery tokens. Slot indices are 1-based;
-## the slot a card sits in is its Strength X (plus batteries spent).
+## The 5-slot action conveyor and the power_cell tokens. Slot indices are 1-based;
+## the slot a card sits in is its Strength X (plus power_cells spent).
 
-const BASE_MAX_BATTERIES := 3
+const BASE_MAX_POWER_CELLS := 3
 
 const ID_TOW := "TowCable"
 const ID_REBREATHER := "Rebreather"
@@ -24,14 +24,14 @@ const TUTORIAL_ORDER: Array[String] = [ID_REBREATHER, ID_SALVAGE, ID_PROPELLERS]
 const TUTORIAL_ORDER_SONAR: Array[String] = [ID_REBREATHER, ID_SALVAGE, ID_PROPELLERS, ID_SONAR]
 
 ## Soft-cycle flush: the cards in Slots 3-5 can be flushed to Slot 1 unplayed, but
-## only the Slot 5 flush earns a Battery Token (3 and 4 just cycle the belt). Slots
+## only the Slot 5 flush earns a Power Cell (3 and 4 just cycle the belt). Slots
 ## 1-2 cannot flush; a shorter tutorial belt flushes only the slots it has.
 const FIRST_FLUSH_SLOT := 3
-const BATTERY_FLUSH_SLOT := 5
+const POWER_CELL_FLUSH_SLOT := 5
 
 var slots: Array[String] = []
-var batteries: int = 0
-var max_batteries: int = BASE_MAX_BATTERIES
+var power_cells: int = 0
+var max_power_cells: int = BASE_MAX_POWER_CELLS
 
 
 func reset_to_dive_default(order: Array[String] = DEFAULT_ORDER) -> void:
@@ -54,42 +54,42 @@ func play_card(slot_index: int) -> String:
 	return played
 
 
-static func earns_battery(slot_index: int) -> bool:
-	return slot_index == BATTERY_FLUSH_SLOT
+static func earns_power_cell(slot_index: int) -> bool:
+	return slot_index == POWER_CELL_FLUSH_SLOT
 
 
 func can_flush(slot_index: int) -> bool:
-	return slot_index >= FIRST_FLUSH_SLOT and slot_index <= mini(slots.size(), BATTERY_FLUSH_SLOT)
+	return slot_index >= FIRST_FLUSH_SLOT and slot_index <= mini(slots.size(), POWER_CELL_FLUSH_SLOT)
 
 
 ## Flush: the card in `slot_index` (3-5) goes to Slot 1 unplayed and the cards to its
-## left shift right. Slot 5 also gains a battery (lost at the cap). Returns false,
+## left shift right. Slot 5 also gains a power_cell (lost at the cap). Returns false,
 ## changing nothing, for a slot that cannot flush.
-func flush(slot_index: int = BATTERY_FLUSH_SLOT) -> bool:
+func flush(slot_index: int = POWER_CELL_FLUSH_SLOT) -> bool:
 	if not can_flush(slot_index):
 		return false
 	play_card(slot_index)
-	if earns_battery(slot_index):
-		gain_battery()
+	if earns_power_cell(slot_index):
+		gain_power_cell()
 	return true
 
 
-func effective_strength(slot_index: int, batteries_spent: int) -> int:
-	return slot_index + maxi(batteries_spent, 0)
+func effective_strength(slot_index: int, power_cells_spent: int) -> int:
+	return slot_index + maxi(power_cells_spent, 0)
 
 
-func gain_battery(amount: int = 1) -> void:
-	batteries = mini(batteries + amount, max_batteries)
+func gain_power_cell(amount: int = 1) -> void:
+	power_cells = mini(power_cells + amount, max_power_cells)
 
 
-func can_spend_batteries(amount: int) -> bool:
-	return amount >= 0 and amount <= batteries
+func can_spend_power_cells(amount: int) -> bool:
+	return amount >= 0 and amount <= power_cells
 
 
-func try_spend_batteries(amount: int) -> bool:
-	if not can_spend_batteries(amount):
+func try_spend_power_cells(amount: int) -> bool:
+	if not can_spend_power_cells(amount):
 		return false
-	batteries -= amount
+	power_cells -= amount
 	return true
 
 
@@ -114,6 +114,6 @@ func swap_ends() -> void:
 func clone() -> ConveyorState:
 	var copy := ConveyorState.new()
 	copy.slots = slots.duplicate()
-	copy.batteries = batteries
-	copy.max_batteries = max_batteries
+	copy.power_cells = power_cells
+	copy.max_power_cells = max_power_cells
 	return copy

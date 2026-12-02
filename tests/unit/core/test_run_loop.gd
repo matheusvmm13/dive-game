@@ -23,7 +23,7 @@ func _bank_everything(loop: RunLoop) -> void:
 func test_a_new_run_waits_between_dives_with_nothing_banked():
 	var loop := _loop("....")
 	assert_eq(loop.phase, RunLoop.Phase.BETWEEN)
-	assert_eq([loop.state.research_points, loop.state.dive_number, loop.dives_left()], [0, 0, 3])
+	assert_eq([loop.state.archive_points, loop.state.dive_number, loop.dives_left()], [0, 0, 3])
 
 
 func test_beginning_a_dive_starts_turn_one_with_its_oxygen_drain():
@@ -45,7 +45,7 @@ func test_surfacing_with_relics_opens_the_salvage_press_and_banks_nothing_yet():
 	var loot: Array[Treasure] = [Treasure.of_dots(2, 5), Treasure.of_dots(1, 3)]
 	_surface_with(loop, loot)
 	assert_eq(loop.phase, RunLoop.Phase.WORKBENCH)
-	assert_eq(loop.state.research_points, 0, "points wait for Bank")
+	assert_eq(loop.state.archive_points, 0, "points wait for Bank")
 	assert_eq(loop.last_dive_points, 8)
 	assert_eq(loop.workbench.relic_count(), 2)
 	assert_true(loop.resolver.carried.is_empty(), "the backpack is on the bench")
@@ -73,7 +73,7 @@ func test_confirming_banks_the_banked_relics_and_returns_to_between_dives():
 	assert_true(loop.confirm_workbench())
 	assert_eq(loop.phase, RunLoop.Phase.BETWEEN)
 	assert_null(loop.workbench)
-	assert_eq([loop.state.research_points, loop.last_banked_points, loop.last_melted_count], [5, 5, 1])
+	assert_eq([loop.state.archive_points, loop.last_banked_points, loop.last_melted_count], [5, 5, 1])
 	assert_eq(loop.state.hand.current_offer(), [card.id] as Array[String])
 
 
@@ -100,7 +100,7 @@ func test_a_blackout_banks_nothing_and_skips_the_workbench():
 	loop.resolver.set_carried([Treasure.of_dots(3, 8)] as Array[Treasure])
 	loop.resolver.blacked_out = true
 	loop.end_dive()
-	assert_eq(loop.state.research_points, 0)
+	assert_eq(loop.state.archive_points, 0)
 	assert_eq(loop.phase, RunLoop.Phase.BETWEEN)
 	assert_null(loop.workbench)
 
@@ -114,7 +114,7 @@ func test_blackout_loot_waits_in_a_ruin_stack_on_the_bottom_tile():
 	var bottom := loop.trench.tile_at(loop.trench.length())
 	assert_true(bottom.is_ruin_stack)
 	assert_eq(bottom.treasures.size(), 3, "the bottom mystery joined the stack")
-	assert_eq(loop.state.research_points, 0)
+	assert_eq(loop.state.archive_points, 0)
 
 
 func test_empty_sand_vanishes_between_dives_and_the_rest_slides_up():
@@ -137,12 +137,12 @@ func test_coral_that_was_smashed_stays_smashed_and_then_vanishes_as_sand():
 func test_batteries_the_hand_and_upgrades_carry_to_the_next_dive():
 	var loop := _loop("....")
 	loop.begin_dive()
-	loop.resolver.conveyor.batteries = 2
+	loop.resolver.conveyor.power_cells = 2
 	loop.state.card_levels[ConveyorState.ID_TOW] = 2
 	loop.state.hand.add(Gadgets.REVERSE_GEAR)
 	_surface_with(loop, [] as Array[Treasure])
 	loop.begin_dive()
-	assert_eq(loop.resolver.conveyor.batteries, 2)
+	assert_eq(loop.resolver.conveyor.power_cells, 2)
 	assert_eq(loop.state.level_of(ConveyorState.ID_TOW), 2)
 	assert_true(loop.state.hand.has(Gadgets.REVERSE_GEAR))
 
@@ -192,7 +192,7 @@ func test_points_accumulate_across_dives_toward_the_quota():
 	loop.begin_dive()
 	_surface_with(loop, [Treasure.of_dots(2, 6)] as Array[Treasure])
 	_bank_everything(loop)
-	assert_eq(loop.state.research_points, 10)
+	assert_eq(loop.state.archive_points, 10)
 	assert_eq(loop.phase, RunLoop.Phase.WON)
 
 
@@ -201,7 +201,7 @@ func test_a_dive_must_be_over_before_it_is_ended():
 	loop.begin_dive()
 	loop.end_dive()
 	assert_eq(loop.phase, RunLoop.Phase.DIVING)
-	assert_eq(loop.state.research_points, 0)
+	assert_eq(loop.state.archive_points, 0)
 
 
 func test_gadgets_drawn_during_a_dive_reach_the_hand_through_the_runs_deck():
@@ -260,7 +260,7 @@ func test_the_last_dive_short_of_the_quota_loses_and_exactly_at_it_wins():
 	loop.begin_dive()
 	_surface_with(loop, [Treasure.of_dots(5, 9)] as Array[Treasure])
 	_bank_everything(loop)
-	assert_eq(loop.state.research_points, 19)
+	assert_eq(loop.state.archive_points, 19)
 	assert_eq(loop.phase, RunLoop.Phase.LOST, "19 of 20 on the last dive")
 
 
@@ -273,7 +273,7 @@ func test_melting_the_only_relic_on_the_last_dive_can_lose_the_level():
 	loop.workbench.melt(0)
 	loop.workbench.pick(0, 0)
 	assert_true(loop.confirm_workbench())
-	assert_eq(loop.state.research_points, 0)
+	assert_eq(loop.state.archive_points, 0)
 	assert_eq(loop.phase, RunLoop.Phase.LOST)
 
 

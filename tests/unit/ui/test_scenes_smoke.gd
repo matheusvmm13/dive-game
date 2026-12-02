@@ -121,10 +121,10 @@ func test_previews_highlights_gadgets_and_low_oxygen_all_render():
 	await wait_process_frames(3)
 	s.run.state.hand.add(Gadgets.SPARE_O2_CANISTER)
 	s.resolver().o2 = 4 # critical: vignette and heartbeat
-	s.resolver().conveyor.batteries = 3
+	s.resolver().conveyor.power_cells = 3
 	s.planner.toggle_gadget(Gadgets.SPARE_O2_CANISTER)
 	s.planner.tap_card(2)
-	s.planner.set_batteries(2)
+	s.planner.set_power_cells(2)
 	await wait_process_frames(3)
 	s.planner.tap_flush()
 	await wait_process_frames(2)
@@ -143,7 +143,7 @@ func test_a_scene_turn_triggers_feedback_without_errors():
 	s.tap_flush()
 	s.tap_flush()
 	await wait_process_frames(3)
-	assert_true(s.resolver().conveyor.batteries >= 1)
+	assert_true(s.resolver().conveyor.power_cells >= 1)
 
 
 func test_the_demo_driver_plays_a_run_to_the_result_screen_one_tick_at_a_time():
@@ -183,7 +183,7 @@ func test_every_tap_target_on_the_diving_screen_reaches_the_diving_screen():
 	var main := await _main()
 	var targets: Array[Vector2] = [_centre(UiMetrics.slot_rect(1)), _centre(UiMetrics.slot_rect(5)),
 		_centre(UiMetrics.flush_tab_rect()), _centre(UiMetrics.tile_rect(2, 0)),
-		_centre(UiMetrics.gadget_rect(0)), _centre(UiMetrics.battery_button_rect(2)), _centre(UiMetrics.confirm_rect()),
+		_centre(UiMetrics.gadget_rect(0)), _centre(UiMetrics.power_cell_button_rect(2)), _centre(UiMetrics.confirm_rect()),
 		_centre(UiMetrics.loot_rect(0))]
 	for pos in targets:
 		assert_eq(_topmost_at(main, pos), main.game, "a click at %s lands on the diving screen" % pos)
@@ -297,7 +297,7 @@ func _assert_lesson_one_dive_one(main: Control) -> void:
 		assert_false(tile.has_vent, "lesson 1 has no vents")
 	assert_eq(s.tutorial.prompt().step, TutorialCoach.Step.BELT)
 	var hud := HudModel.from(s)
-	assert_false(hud.show_batteries)
+	assert_false(hud.show_power_cells)
 	assert_false(hud.show_gadgets)
 
 
@@ -544,7 +544,7 @@ func test_the_workbench_answers_to_the_rectangles_it_is_drawn_in():
 	_click(main.workbench, _centre(UiMetrics.bench_confirm_rect()))
 	await wait_process_frames(3)
 	assert_eq(s.screen, GameSession.SCREEN_DIVING)
-	assert_eq(s.run.state.research_points, 5)
+	assert_eq(s.run.state.archive_points, 5)
 
 
 func test_the_end_screens_draw_and_their_buttons_take_real_clicks():
@@ -574,7 +574,7 @@ func test_real_clicks_on_the_slot_four_tab_cycle_the_belt_without_a_battery():
 	assert_eq(s.planner.slot, 4)
 	_click(main.game, _centre(UiMetrics.confirm_rect()))
 	await wait_process_frames(3)
-	assert_eq(s.resolver().conveyor.batteries, 0)
+	assert_eq(s.resolver().conveyor.power_cells, 0)
 	assert_eq(s.resolver().conveyor.slots[0], ConveyorState.ID_SONAR)
 
 
@@ -584,7 +584,7 @@ func test_the_slot_five_tab_still_earns_the_battery_with_a_real_click():
 	_click(main.game, _centre(UiMetrics.flush_tab_rect(5)))
 	_click(main.game, _centre(UiMetrics.flush_tab_rect(5)))
 	await wait_process_frames(3)
-	assert_eq(s.resolver().conveyor.batteries, 1)
+	assert_eq(s.resolver().conveyor.power_cells, 1)
 
 
 func test_every_flush_state_draws_without_errors():
@@ -593,7 +593,7 @@ func test_every_flush_state_draws_without_errors():
 	for slot in [3, 4, 5]:
 		s.planner.tap_flush(slot)
 		await wait_process_frames(2)
-	s.resolver().conveyor.batteries = 3
+	s.resolver().conveyor.power_cells = 3
 	await wait_process_frames(2)
 	assert_eq(s.screen, GameSession.SCREEN_DIVING)
 

@@ -3,7 +3,7 @@ extends RefCounted
 
 ## What melting a relic at the Salvage Press offers: three options, pick one.
 ##   1-2 dots  three different Common Gadgets
-##   3-5 dots  three better options: Rare Gadgets, +3 Max O2, +1 Battery Slot, a
+##   3-5 dots  three better options: Rare Gadgets, +3 Max O2, +1 Power Cell Slot, a
 ##             Level II flip for a card still at I, or a Suit Module. At least one
 ##             of the three is a lasting boost when any is left to offer.
 ## Lasting options already in the run, or already picked for another relic on the
@@ -12,7 +12,7 @@ extends RefCounted
 const TRAY_SIZE := 3
 const BETTER_FROM_DOTS := 3
 const O2_BOOST := 3
-const BATTERY_BOOST := 1
+const POWER_CELL_BOOST := 1
 
 
 static func is_better(dots: int) -> bool:
@@ -47,8 +47,8 @@ static func apply(card: RewardCard, run: RunState) -> bool:
 			run.hand.offer([card.id] as Array[String], 1)
 		RewardCard.Kind.SUIT_O2:
 			run.max_o2_bonus += O2_BOOST
-		RewardCard.Kind.SUIT_BATTERY:
-			run.battery_slot_bonus += BATTERY_BOOST
+		RewardCard.Kind.SUIT_POWER_CELL:
+			run.power_cell_slot_bonus += POWER_CELL_BOOST
 		RewardCard.Kind.UPGRADE:
 			if run.level_of(card.id) >= RunState.LEVEL_II:
 				return false
@@ -64,7 +64,7 @@ static func _lasting(run: RunState, taken: Array[RewardCard]) -> Array[RewardCar
 	var held := {}
 	for card in taken:
 		held[card.key()] = true
-	var found: Array[RewardCard] = [RewardCard.suit_o2(), RewardCard.suit_battery()]
+	var found: Array[RewardCard] = [RewardCard.suit_o2(), RewardCard.suit_power_cell()]
 	for card_id in ConveyorState.DEFAULT_ORDER:
 		if run.level_of(card_id) < RunState.LEVEL_II:
 			found.append(RewardCard.upgrade(card_id))

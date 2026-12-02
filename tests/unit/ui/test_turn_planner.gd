@@ -122,9 +122,9 @@ func test_weight_shrinks_the_level_one_range():
 
 func test_batteries_extend_the_range():
 	var planner := _planner("..............", 0)
-	planner.dive.conveyor.batteries = 2
+	planner.dive.conveyor.power_cells = 2
 	planner.tap_card(5)
-	planner.set_batteries(2)
+	planner.set_power_cells(2)
 	assert_eq(_depths(planner).back(), 7)
 
 
@@ -157,16 +157,16 @@ func test_tapping_a_destination_commits_and_clears():
 	assert_false(planner.has_selection())
 
 
-# --- batteries and flush ---------------------------------------------------------------------
+# --- power_cells and flush ---------------------------------------------------------------------
 
 func test_batteries_are_limited_to_what_is_held():
 	var planner := _planner()
-	planner.dive.conveyor.batteries = 2
+	planner.dive.conveyor.power_cells = 2
 	planner.tap_card(2)
-	planner.set_batteries(3)
-	assert_eq(planner.batteries, 2)
-	planner.set_batteries(-1)
-	assert_eq(planner.batteries, 0)
+	planner.set_power_cells(3)
+	assert_eq(planner.power_cells, 2)
+	planner.set_power_cells(-1)
+	assert_eq(planner.power_cells, 0)
 
 
 func test_flush_selects_slot_five_and_a_second_tap_confirms():
@@ -178,16 +178,16 @@ func test_flush_selects_slot_five_and_a_second_tap_confirms():
 	assert_false(planner.is_targeted())
 	var report := planner.tap_flush()
 	assert_true(report.legal)
-	assert_eq(planner.dive.conveyor.batteries, 1)
+	assert_eq(planner.dive.conveyor.power_cells, 1)
 	assert_eq(planner.dive.conveyor.slots[0], PROPS)
 
 
 func test_a_flush_spends_no_batteries():
 	var planner := _planner()
-	planner.dive.conveyor.batteries = 2
+	planner.dive.conveyor.power_cells = 2
 	planner.tap_flush()
-	planner.set_batteries(2)
-	assert_eq(planner.batteries, 0)
+	planner.set_power_cells(2)
+	assert_eq(planner.power_cells, 0)
 
 
 func test_selecting_a_card_after_a_flush_leaves_flush_mode():
@@ -315,13 +315,13 @@ func test_destinations_wait_until_an_armed_gadget_is_ready():
 
 func test_clear_drops_everything():
 	var planner := _planner()
-	planner.dive.conveyor.batteries = 1
+	planner.dive.conveyor.power_cells = 1
 	planner.dive.run.hand.add(Gadgets.REVERSE_GEAR)
 	planner.tap_card(2)
-	planner.set_batteries(1)
+	planner.set_power_cells(1)
 	planner.toggle_gadget(Gadgets.REVERSE_GEAR)
 	planner.clear()
-	assert_eq([planner.slot, planner.batteries, planner.gadget_id, planner.flushing], [0, 0, "", false])
+	assert_eq([planner.slot, planner.power_cells, planner.gadget_id, planner.flushing], [0, 0, "", false])
 
 
 # --- a three-card belt ---------------------------------------------------------------
@@ -470,10 +470,10 @@ func test_without_a_focused_tile_a_moving_card_is_not_confirmable():
 
 func test_focus_is_dropped_whenever_the_selection_changes():
 	var planner := _planner("..............", 0)
-	planner.dive.conveyor.batteries = 1
+	planner.dive.conveyor.power_cells = 1
 	planner.tap_card(5)
 	planner.focus_destination(planner.destinations()[0])
-	planner.set_batteries(1)
+	planner.set_power_cells(1)
 	assert_null(planner.focus, "its action would have the wrong strength")
 	planner.focus_destination(planner.destinations()[0])
 	planner.tap_card(5)
@@ -526,7 +526,7 @@ func test_a_cycle_flush_confirms_on_the_second_tap_without_a_battery():
 	planner.tap_flush(4)
 	var report := planner.tap_flush(4)
 	assert_true(report.legal)
-	assert_eq(planner.dive.conveyor.batteries, 0)
+	assert_eq(planner.dive.conveyor.power_cells, 0)
 	assert_eq(planner.dive.conveyor.slots[0], SONAR)
 
 
@@ -560,7 +560,7 @@ func _seeded_play(planner: TurnPlanner, rng: RandomNumberGenerator) -> TurnRepor
 		planner.tap_flush(slot)
 	else:
 		planner.tap_card(slot)
-		planner.set_batteries(rng.randi_range(0, planner.dive.conveyor.batteries))
+		planner.set_power_cells(rng.randi_range(0, planner.dive.conveyor.power_cells))
 		if planner.is_targeted():
 			var options := planner.destinations()
 			if not options.is_empty():
@@ -594,8 +594,8 @@ func test_req_ui_003_preview_equals_real_turn_over_seeds():
 			var label := "seed %d turn %d" % [seed_value, compared]
 			assert_true(report.legal, label)
 			assert_eq(
-				[report.depth, report.o2, report.outcome, report.batteries, report.revealed_count, report.o2_drain],
-				[preview.depth, preview.o2, preview.outcome, preview.batteries, preview.revealed_count, preview.o2_drain],
+				[report.depth, report.o2, report.outcome, report.power_cells, report.revealed_count, report.o2_drain],
+				[preview.depth, preview.o2, preview.outcome, preview.power_cells, preview.revealed_count, preview.o2_drain],
 				label)
 			assert_eq([dive.depth, dive.o2, dive.conveyor.slot_names()], [preview.after.depth, preview.after.o2, preview.after.conveyor.slot_names()], label)
 			compared += 1

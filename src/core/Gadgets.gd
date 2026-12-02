@@ -26,9 +26,9 @@ const HYDRO_RANGE := 4
 const GRAPPLE_RANGE := 2
 const SIPHON_O2 := 4
 const CANISTER_O2 := 5
-const CANISTER_BATTERY_O2 := 6
+const CANISTER_POWER_CELL_O2 := 6
 const OVERCLOCK_COST := 2
-const OVERCLOCK_BATTERIES := 2
+const OVERCLOCK_POWER_CELLS := 2
 
 
 ## Validates the target first and only then mutates, so a refused use changes nothing.
@@ -56,8 +56,8 @@ static func use(dive: TurnResolver, gadget_id: String, target: GadgetTarget) -> 
 			dive.o2 = mini(dive.max_o2(), dive.o2 + SIPHON_O2)
 			return true
 		SPARE_O2_CANISTER:
-			if dive.o2 <= CANISTER_BATTERY_O2:
-				dive.conveyor.gain_battery()
+			if dive.o2 <= CANISTER_POWER_CELL_O2:
+				dive.conveyor.gain_power_cell()
 			dive.o2 = mini(dive.max_o2(), dive.o2 + CANISTER_O2)
 			return true
 		MAGNETIC_GRAPPLE:
@@ -72,7 +72,7 @@ static func use(dive: TurnResolver, gadget_id: String, target: GadgetTarget) -> 
 			if dive.o2 <= OVERCLOCK_COST:
 				return false
 			dive.o2 -= OVERCLOCK_COST
-			dive.conveyor.gain_battery(OVERCLOCK_BATTERIES)
+			dive.conveyor.gain_power_cell(OVERCLOCK_POWER_CELLS)
 			return true
 	return false
 

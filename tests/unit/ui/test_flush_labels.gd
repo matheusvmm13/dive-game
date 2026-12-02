@@ -26,16 +26,16 @@ func test_a_shorter_belt_offers_only_the_slots_it_has():
 
 func test_the_battery_tab_is_marked_wasted_only_at_the_cap():
 	var c := _belt()
-	assert_false(FlushLabels.battery_wasted(5, c))
-	c.batteries = c.max_batteries
-	assert_true(FlushLabels.battery_wasted(5, c))
-	assert_false(FlushLabels.battery_wasted(4, c), "a cycle never had a battery to waste")
+	assert_false(FlushLabels.power_cell_wasted(5, c))
+	c.power_cells = c.max_power_cells
+	assert_true(FlushLabels.power_cell_wasted(5, c))
+	assert_false(FlushLabels.power_cell_wasted(4, c), "a cycle never had a Power Cell to waste")
 
 
 func test_each_flush_has_a_plain_one_line_hint():
-	assert_eq(FlushLabels.hint(5), "FLUSH SLOT 5: +1 BATTERY")
-	assert_eq(FlushLabels.hint(4), "FLUSH SLOT 4: CYCLE, NO BATTERY")
-	assert_eq(FlushLabels.hint(3), "FLUSH SLOT 3: CYCLE, NO BATTERY")
+	assert_eq(FlushLabels.hint(5), "FLUSH SLOT 5: +1 POWER CELL")
+	assert_eq(FlushLabels.hint(4), "FLUSH SLOT 4: CYCLE, NO POWER CELL")
+	assert_eq(FlushLabels.hint(3), "FLUSH SLOT 3: CYCLE, NO POWER CELL")
 	for slot in [3, 4, 5]:
 		assert_lte(UiKit.text_width(FlushLabels.hint(slot), 8), 150.0 * 1.6, "wraps into two lines of the tray hint")
 

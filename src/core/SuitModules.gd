@@ -10,5 +10,5 @@ const SALVAGE_MAGNET := "SalvageMagnet"
 
 const ALL: Array[String] = [TITANIUM_FINS, CAPACITOR_HARNESS, SALVAGE_MAGNET]
 
-## Capacitor Harness: every dive starts with at least this many batteries.
-const CAPACITOR_START_BATTERIES := 2
+## Capacitor Harness: every dive starts with at least this many power_cells.
+const CAPACITOR_START_POWER_CELLS := 2

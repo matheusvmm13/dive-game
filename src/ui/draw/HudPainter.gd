@@ -1,9 +1,9 @@
 class_name HudPainter
 extends RefCounted
 
-## Top HUD in three rows: depth / dive / research points; the oxygen gauge drawn as
+## Top HUD in three rows: depth / dive / archive points; the oxygen gauge drawn as
 ## one cell per breath (with the preview drain flashing and the air warning pulsing
-## the frame); the 3-slot backpack, the next turn's drain, and battery tokens.
+## the frame); the 3-slot backpack, the next turn's drain, and power_cell tokens.
 
 const FRAME := Rect2(6, 17, 258, 14)
 ## The Brass Ledger Gauge on the first row: gold banked, ghost carried, pace ticks.
@@ -18,8 +18,8 @@ static func paint(ci: CanvasItem, hud: HudModel, bar: O2BarModel, time: float, l
 	_oxygen(ci, hud, bar, time)
 	_backpack(ci, hud)
 	_status(ci, hud, time)
-	if hud.show_batteries:
-		_batteries(ci, hud)
+	if hud.show_power_cells:
+		_power_cells(ci, hud)
 
 
 ## The first row: the depth in caps and sans, the ledger tube and the dive bells.
@@ -98,10 +98,10 @@ static func _status(ci: CanvasItem, hud: HudModel, time: float) -> void:
 		UiKit.text(ci, Vector2(left + UiKit.number_width(figure, 10) + 3, y), "O2/TURN", 8, colour)
 
 
-static func _batteries(ci: CanvasItem, hud: HudModel) -> void:
-	for i in hud.max_batteries:
+static func _power_cells(ci: CanvasItem, hud: HudModel) -> void:
+	for i in hud.max_power_cells:
 		var rect := Rect2(263.0 - (i + 1) * 11.0, 36.0, 9, 10)
 		UiKit.well(ci, rect)
-		if i < hud.batteries:
+		if i < hud.power_cells:
 			ci.draw_rect(Rect2(rect.position + Vector2(1, 1), rect.size - Vector2(2, 2)), UiKit.GOLD)
 			UiKit.bolt(ci, rect.get_center(), 3.2, UiKit.BRASS_SHADOW)

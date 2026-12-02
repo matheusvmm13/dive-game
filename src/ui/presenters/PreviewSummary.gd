@@ -34,10 +34,10 @@ static func chips(before: TurnResolver, report: TurnReport, action: TurnAction =
 		TurnResolver.OUTCOME_BLACKOUT:
 			found.append(Chip.new("BLACKOUT", BAD))
 	if action != null and action.kind == TurnAction.Kind.FLUSH:
-		if not ConveyorState.earns_battery(action.slot):
+		if not ConveyorState.earns_power_cell(action.slot):
 			found.append(Chip.new("CYCLE", INFO))
-		elif FlushLabels.battery_wasted(action.slot, before.conveyor):
-			found.append(Chip.new("BATTERIES FULL", WARN))
+		elif FlushLabels.power_cell_wasted(action.slot, before.conveyor):
+			found.append(Chip.new("POWER CELLS FULL", WARN))
 	if report.depth != before.depth and report.outcome != TurnResolver.OUTCOME_EXTRACTED:
 		found.append(Chip.new("DEPTH %d>%d" % [before.depth, report.depth], INFO))
 	if report.outcome != TurnResolver.OUTCOME_EXTRACTED and action != null and action.kind == TurnAction.Kind.REBREATHER:
@@ -49,9 +49,9 @@ static func chips(before: TurnResolver, report: TurnReport, action: TurnAction =
 	var relics := report.after.carried.size() - before.carried.size()
 	if relics != 0:
 		found.append(Chip.new("RELIC %s%d" % ["+" if relics > 0 else "-", absi(relics)], GOOD if relics > 0 else INFO))
-	var batteries := report.batteries - before.conveyor.batteries
-	if batteries != 0:
-		found.append(Chip.new("BATTERY %s%d" % ["+" if batteries > 0 else "-", absi(batteries)], INFO))
+	var power_cells := report.power_cells - before.conveyor.power_cells
+	if power_cells != 0:
+		found.append(Chip.new("POWER CELL %s%d" % ["+" if power_cells > 0 else "-", absi(power_cells)], INFO))
 	if report.revealed_count > 0:
 		found.append(Chip.new("REVEAL %d" % report.revealed_count, INFO))
 	if report.pushed_by_current > 0:

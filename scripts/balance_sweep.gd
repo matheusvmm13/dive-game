@@ -42,7 +42,7 @@ func _play(seed_value: int) -> Dictionary:
 		if session.last_dive != null and session.last_dive != last and not session.has_workbench():
 			last = session.last_dive
 			outcomes.append(last.outcome)
-			cumulative.append(session.run.state.research_points)
+			cumulative.append(session.run.state.archive_points)
 		steps += 1
 	return {"seed": seed_value, "cumulative": cumulative, "outcomes": outcomes, "steps": steps}
 

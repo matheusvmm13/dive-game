@@ -2,7 +2,7 @@ class_name WorkbenchModel
 extends RefCounted
 
 ## Everything the Salvage Press screen shows: a row per relic (badge, points, bank or
-## melt, the pick), the focused relic's three-option tray, the live Research Point
+## melt, the pick), the focused relic's three-option tray, the live Archive Point
 ## preview against the quota, and what is left to do before CONFIRM.
 
 ## Rows that fit the screen; Bank All covers any beyond them.
@@ -47,7 +47,7 @@ static func from(session: GameSession) -> WorkbenchModel:
 	var model := WorkbenchModel.new()
 	var bench := session.workbench()
 	model.quota = session.run.state.level.quota
-	model.current = session.run.state.research_points
+	model.current = session.run.state.archive_points
 	if bench == null:
 		model.projected = model.current
 		return model

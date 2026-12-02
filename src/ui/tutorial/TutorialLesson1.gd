@@ -93,7 +93,7 @@ func _wire_children() -> void:
 	conveyor_strip.cancel_tapped.connect(_on_cancel_tapped)
 	conveyor_strip.mode_tapped.connect(_on_mode_tapped)
 	side_meters.loot_tapped.connect(_on_loot_tapped)
-	side_meters.battery_tapped.connect(_on_battery_tapped)
+	side_meters.power_cell_tapped.connect(_on_power_cell_tapped)
 	side_meters.gadget_tapped.connect(_on_gadget_tapped)
 	coach_overlay.dismiss_pressed.connect(_on_coach_dismiss)
 	coach_overlay.skip_pressed.connect(_on_coach_skip)
@@ -143,9 +143,9 @@ func _on_loot_tapped(index: int) -> void:
 		TapRouter.loot_tap(session, index)
 
 
-func _on_battery_tapped(spend: int) -> void:
+func _on_power_cell_tapped(spend: int) -> void:
 	if session.tutorial.permits_tray():
-		TapRouter.tray_tap(session, UiMetrics.BTN_BATTERY, spend)
+		TapRouter.tray_tap(session, UiMetrics.BTN_POWER_CELL, spend)
 
 
 func _on_gadget_tapped(index: int) -> void:
@@ -269,7 +269,7 @@ func _show_workbench_modal() -> void:
 	_clear_modal_content()
 	var model := WorkbenchModel.from(session)
 	modal_title.text = "SALVAGE PRESS"
-	modal_subtitle.text = "BANK = SCORE  |  MELT = TOOL   (%d / %d RP)" % [model.projected, model.quota]
+	modal_subtitle.text = "BANK = SCORE  |  MELT = TOOL   (%d / %d AP)" % [model.projected, model.quota]
 	for row in model.rows:
 		var hbox := HBoxContainer.new()
 		hbox.add_theme_constant_override("separation", 8)

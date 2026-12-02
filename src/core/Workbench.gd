@@ -4,7 +4,7 @@ extends RefCounted
 ## The Salvage Press (locked rules §4): after a safe surface every relic in the
 ## backpack is either Banked (its points go to the level quota) or Melted (it
 ## becomes one pick from a three-option tray, see MeltTray). Confirm is allowed once
-## every relic is assigned; only banked relics add Research Points.
+## every relic is assigned; only banked relics add Archive Points.
 
 enum Choice { UNDECIDED, BANK, MELT }
 
@@ -102,9 +102,9 @@ func banked_points() -> int:
 	return total
 
 
-## Research Points the run would hold if the bench were confirmed now.
+## Archive Points the run would hold if the bench were confirmed now.
 func projected_points() -> int:
-	return _run.research_points + banked_points()
+	return _run.archive_points + banked_points()
 
 
 func is_complete() -> bool:
@@ -118,7 +118,7 @@ func is_complete() -> bool:
 func confirm() -> bool:
 	if confirmed or not is_complete():
 		return false
-	_run.research_points += banked_points()
+	_run.archive_points += banked_points()
 	for i in relics.size():
 		if _choices[i] == Choice.MELT:
 			MeltTray.apply(_picks[i], _run)

@@ -65,6 +65,12 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 
 | Date | Slice | Ruling | Why | Cost if wrong |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-02 | S1-01 | The owner replied `continue` to the M0 demo on 2026-12-02 (relayed by the coordinator). M1 starts on branch `m1-rules`, cut from the head of `m0-tooling` because PR 17 is not merged. | Kickoff milestone loop. | Rebase onto `main` once PR 17 merges. |
+| 2026-12-02 | S1-01 | moved to M1, fixed: `PlayColumn.gd` no longer preloads the deleted player PNGs. It draws a generated placeholder diver (`_placeholder_sheet`). The 19 `pending()` lines of the M0 ruling are removed from the three test files, and those tests pass. | The M0 gap row. Real diver art comes in M4. | A placeholder diver shows in the legacy tutorial until M4. |
+| 2026-12-02 | S1-01 | Left the known-pending allowlist in `scripts/run_tests.sh` in place. It is dead code now (0 pending tests). | `scripts/*.sh` is only in the `[M0]` scope; changing it in M1 fails `scope_guard`. | None: the allowlist accepts only exact "M0 known failure" tests. |
+| 2026-12-02 | S1-01 | Renamed identifiers and comments (`batteries`/`battery` to `power_cells`/`power_cell`, `research_points` to `archive_points`). UI text changed for Battery Slot to Power Cell Slot and RP to AP in HUD and tutorial strings. Test function names are NOT renamed, because SPEC.md rows cite them. | ROADMAP S1-01, DECISIONS 0006. | None. |
+| 2026-12-02 | S1-01 | `FeedbackCues.BATTERY` and the battery comments in `SfxBank.gd`, `ChromeButton.gd`, `ChromeGlyph.gd` keep the old name. | Those three files are outside the `[M1]` scope; M5 rebuilds the cue and audio layer. | None. |
+| 2026-12-02 | S1-01 | parked: real diver art (replaces the generated placeholder) in M4. `LevelConfig.gd` comments still say RP; they are rewritten with the file in S1-02. | Focus rule. | None. |
 
 ### MCP calls
 

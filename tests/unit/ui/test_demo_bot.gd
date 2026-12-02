@@ -39,7 +39,7 @@ func test_the_bot_scores_points_and_uses_the_press_somewhere():
 	var presses := 0
 	for seed_value in SEEDS:
 		var result := _play(seed_value)
-		points += result.session.run.state.research_points
+		points += result.session.run.state.archive_points
 		presses += result.presses
 	assert_gt(points, 0)
 	assert_gt(presses, 0)
@@ -82,7 +82,7 @@ func test_the_bot_banks_the_biggest_relics_until_the_dive_is_on_pace_and_melts_t
 	var label := DemoBot.new(session).step()
 	assert_eq(label, "press")
 	assert_eq(session.screen, GameSession.SCREEN_DIVING, "the press confirmed and the next dive began")
-	assert_eq(session.run.state.research_points, 13, "the 13 clears the pace of 10 for dive 1 of 2")
+	assert_eq(session.run.state.archive_points, 13, "the 13 clears the pace of 10 for dive 1 of 2")
 	assert_eq(bench.melt_count(), 3)
 	assert_eq(bench.bank_count(), 1)
 
@@ -92,7 +92,7 @@ func test_on_the_last_dive_the_bot_banks_whatever_it_needs_for_the_quota():
 	session.run.state.level = LevelConfig.new(1, 20)
 	_bench_with(session, [Vector2i(5, 19), Vector2i(1, 2), Vector2i(2, 5)])
 	DemoBot.new(session).step()
-	assert_eq(session.run.state.research_points, 24, "the 19 is short of 20, so the 5 is banked too and the 2 melted")
+	assert_eq(session.run.state.archive_points, 24, "the 19 is short of 20, so the 5 is banked too and the 2 melted")
 	assert_true(session.won())
 
 
@@ -103,7 +103,7 @@ func test_the_bot_never_melts_when_it_is_behind_the_pace():
 	var bench := session.workbench()
 	DemoBot.new(session).step()
 	assert_eq(bench.melt_count(), 0)
-	assert_eq(session.run.state.research_points, 7)
+	assert_eq(session.run.state.archive_points, 7)
 
 
 func test_the_bot_prefers_lasting_picks_over_gadgets_when_it_melts():

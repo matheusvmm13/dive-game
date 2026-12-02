@@ -86,7 +86,7 @@ func _surface(s: GameSession, relics: Array[Treasure]) -> void:
 func test_confirming_banked_points_starts_a_snap_from_the_old_total():
 	var s := GameSession.new(3)
 	s.run.state.level = LevelConfig.new(3, 99)
-	s.run.state.research_points = 4
+	s.run.state.archive_points = 4
 	_surface(s, [Treasure.of_dots(3, 8), Treasure.of_dots(2, 5)] as Array[Treasure])
 	var serial := s.ledger_snap.serial
 	s.bank_relic(0)
@@ -111,7 +111,7 @@ func test_a_melt_only_confirm_starts_no_snap():
 func test_the_snap_records_whether_the_confirm_crossed_the_quota():
 	var s := GameSession.new(3)
 	s.run.state.level = LevelConfig.new(3, 10)
-	s.run.state.research_points = 4
+	s.run.state.archive_points = 4
 	_surface(s, [Treasure.of_dots(3, 8)] as Array[Treasure])
 	s.bank_relic(0)
 	s.confirm_workbench()

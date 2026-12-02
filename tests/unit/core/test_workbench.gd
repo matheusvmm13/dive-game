@@ -38,7 +38,7 @@ func test_banking_every_relic_adds_all_its_points_to_the_run():
 	assert_true(bench.is_complete())
 	assert_eq(bench.banked_points(), 2 + 7 + 18)
 	assert_true(bench.confirm())
-	assert_eq(run.research_points, 27)
+	assert_eq(run.archive_points, 27)
 
 
 func test_melting_every_relic_banks_no_points_but_needs_a_pick_each():
@@ -52,12 +52,12 @@ func test_melting_every_relic_banks_no_points_but_needs_a_pick_each():
 	assert_true(bench.is_complete())
 	assert_eq(bench.banked_points(), 0)
 	assert_true(bench.confirm())
-	assert_eq(run.research_points, 0)
+	assert_eq(run.archive_points, 0)
 
 
 func test_a_mixed_bench_banks_only_the_banked_relics():
 	var run := RunState.new()
-	run.research_points = 5
+	run.archive_points = 5
 	var bench := _bench([3, 2, 5], run)
 	bench.bank(0)
 	bench.melt(1)
@@ -68,7 +68,7 @@ func test_a_mixed_bench_banks_only_the_banked_relics():
 	assert_eq(bench.bank_count(), 2)
 	assert_eq(bench.melt_count(), 1)
 	assert_true(bench.confirm())
-	assert_eq(run.research_points, 30)
+	assert_eq(run.archive_points, 30)
 
 
 func test_a_melted_one_or_two_dot_relic_offers_three_commons():
@@ -169,8 +169,8 @@ func test_confirm_applies_the_picks_and_only_once():
 			assert_true(run.hand.has_pending_offer())
 		RewardCard.Kind.SUIT_O2:
 			assert_eq(run.max_o2_bonus, 3)
-		RewardCard.Kind.SUIT_BATTERY:
-			assert_eq(run.battery_slot_bonus, 1)
+		RewardCard.Kind.SUIT_POWER_CELL:
+			assert_eq(run.power_cell_slot_bonus, 1)
 		RewardCard.Kind.UPGRADE:
 			assert_eq(run.level_of(choice.id), RunState.LEVEL_II)
 		RewardCard.Kind.MODULE:

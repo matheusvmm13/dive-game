@@ -63,7 +63,7 @@ func _draw() -> void:
 
 ## "NEEDS 13 MORE" or "QUOTA REACHED" under the gauge: the preview in words.
 func _quota_line(model: WorkbenchModel, ledger_pips: int) -> void:
-	var text := "QUOTA REACHED WITH THIS BANK" if model.reaches_quota else "%d MORE RP TO THE QUOTA" % (model.quota - model.projected)
+	var text := "QUOTA REACHED WITH THIS BANK" if model.reaches_quota else "%d MORE AP TO THE QUOTA" % (model.quota - model.projected)
 	UiKit.text(self, Vector2(10 + ledger_pips * LedgerPainter.BELL_PITCH + 6.0, 86), text, 8, UiKit.GOOD if model.reaches_quota else UiKit.DIM)
 
 

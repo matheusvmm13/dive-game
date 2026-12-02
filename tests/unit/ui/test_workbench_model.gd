@@ -27,7 +27,7 @@ func test_each_relic_is_a_row_with_its_badge_and_points():
 
 func test_the_live_preview_counts_only_banked_points_against_the_quota():
 	var s := _session_at_bench([3, 5], 20)
-	s.run.state.research_points = 4
+	s.run.state.archive_points = 4
 	var model := WorkbenchModel.from(s)
 	assert_eq([model.current, model.banked, model.projected, model.quota], [4, 0, 4, 20])
 	assert_false(model.reaches_quota)

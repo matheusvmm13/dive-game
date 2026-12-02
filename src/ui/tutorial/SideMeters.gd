@@ -8,7 +8,7 @@ extends Control
 ## across 1152x648, 1280x720, and 1920x1080.
 
 signal loot_tapped(index: int)
-signal battery_tapped(spend: int)
+signal power_cell_tapped(spend: int)
 signal gadget_tapped(index: int)
 
 @onready var _left_column: VBoxContainer = $Margin/Row/LeftColumn
@@ -92,16 +92,16 @@ func _update_backpack(hud: HudModel) -> void:
 
 
 func _update_tools(hud: HudModel) -> void:
-	_tools_panel.visible = hud.show_batteries or hud.show_gadgets
+	_tools_panel.visible = hud.show_power_cells or hud.show_gadgets
 	if not _tools_panel.visible:
 		return
 	var planner := _session.planner
-	_bat_row.visible = hud.show_batteries
+	_bat_row.visible = hud.show_power_cells
 	for i in _bat_buttons.size():
 		var spend := i + 1
 		var btn := _bat_buttons[i]
-		btn.disabled = spend > hud.batteries
-		btn.set_look(ChromeButton.Kind.BOLT, UiKit.GOLD, "%d" % spend, planner.batteries == spend)
+		btn.disabled = spend > hud.power_cells
+		btn.set_look(ChromeButton.Kind.BOLT, UiKit.GOLD, "%d" % spend, planner.power_cells == spend)
 	var hand := _session.run.state.hand.gadgets
 	_gadget_row.visible = hud.show_gadgets and not hand.is_empty()
 	for i in _gadget_buttons.size():
@@ -121,9 +121,9 @@ func _build_slot_buttons() -> void:
 	for i in UiMetrics.BACKPACK_BUBBLES:
 		var idx := i
 		_pack_buttons.append(_add_chip(_pack_box, Vector2(44, 40), func() -> void: loot_tapped.emit(idx)))
-	for spend in range(1, UiMetrics.MAX_BATTERY_BUTTONS + 1):
+	for spend in range(1, UiMetrics.MAX_POWER_CELL_BUTTONS + 1):
 		var s := spend
-		_bat_buttons.append(_add_chip(_bat_row, Vector2(44, 30), func() -> void: battery_tapped.emit(s)))
+		_bat_buttons.append(_add_chip(_bat_row, Vector2(44, 30), func() -> void: power_cell_tapped.emit(s)))
 	for i in UiMetrics.MAX_GADGET_BUTTONS:
 		var idx := i
 		_gadget_buttons.append(_add_chip(_gadget_row, Vector2(44, 30), func() -> void: gadget_tapped.emit(idx)))

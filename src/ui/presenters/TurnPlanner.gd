@@ -2,7 +2,7 @@ class_name TurnPlanner
 extends RefCounted
 
 ## Tap-to-Preview / Tap-to-Confirm as a scene-free model. It holds what the player
-## has selected (a card or the flush, battery spend, an armed gadget, card options)
+## has selected (a card or the flush, Power Cell spend, an armed gadget, card options)
 ## and turns it into TurnActions. Every preview is TurnMachine.simulate() and every
 ## commit is TurnMachine.execute(), so the screen can never disagree with the
 ## rules. Scenes only forward taps here and draw what it returns.
@@ -39,7 +39,7 @@ var dive: TurnResolver
 
 var slot: int = 0
 var flushing: bool = false
-var batteries: int = 0
+var power_cells: int = 0
 
 var salvage_drop: bool = false
 ## Carried treasure the Salvage drop gives up, or -1 for the cheapest one.
@@ -95,7 +95,7 @@ func clear() -> void:
 	focus = null
 	slot = 0
 	flushing = false
-	batteries = 0
+	power_cells = 0
 	salvage_drop = false
 	drop_index = -1
 	_disarm_gadget()
@@ -120,9 +120,9 @@ func tap_card(slot_index: int) -> TurnReport:
 	return null
 
 
-## Flush Slot 3, 4 or 5 (5 earns a battery, 3 and 4 only cycle); a second tap on the
+## Flush Slot 3, 4 or 5 (5 earns a power_cell, 3 and 4 only cycle); a second tap on the
 ## same slot confirms. Slots 1-2, or slots the belt lacks, are ignored.
-func tap_flush(slot_index: int = ConveyorState.BATTERY_FLUSH_SLOT) -> TurnReport:
+func tap_flush(slot_index: int = ConveyorState.POWER_CELL_FLUSH_SLOT) -> TurnReport:
 	if not dive.conveyor.can_flush(slot_index):
 		return null
 	if slot == slot_index and flushing:
@@ -131,10 +131,10 @@ func tap_flush(slot_index: int = ConveyorState.BATTERY_FLUSH_SLOT) -> TurnReport
 	return null
 
 
-## Batteries to spend this turn, up to what is held. A flush spends none.
-func set_batteries(spend: int) -> void:
+## Power Cells to spend this turn, up to what is held. A flush spends none.
+func set_power_cells(spend: int) -> void:
 	focus = null
-	batteries = 0 if flushing else clampi(spend, 0, dive.conveyor.batteries)
+	power_cells = 0 if flushing else clampi(spend, 0, dive.conveyor.power_cells)
 	changed.emit()
 
 
@@ -341,7 +341,7 @@ func _select(slot_index: int, flush: bool) -> void:
 	slot = slot_index
 	flushing = flush
 	if flush:
-		batteries = 0
+		power_cells = 0
 	salvage_drop = false
 	drop_index = -1
 	changed.emit()
@@ -381,15 +381,15 @@ func _build_action(direction: int, spaces: int) -> TurnAction:
 	else:
 		match selected_card_id():
 			ConveyorState.ID_PROPELLERS:
-				action = TurnAction.propellers(slot, batteries, direction, spaces)
+				action = TurnAction.propellers(slot, power_cells, direction, spaces)
 			ConveyorState.ID_TOW:
-				action = TurnAction.tow_cable(slot, batteries, spaces)
+				action = TurnAction.tow_cable(slot, power_cells, spaces)
 			ConveyorState.ID_SALVAGE:
-				action = TurnAction.salvage(slot, batteries, not salvage_drop, drop_target() if salvage_drop else -1)
+				action = TurnAction.salvage(slot, power_cells, not salvage_drop, drop_target() if salvage_drop else -1)
 			ConveyorState.ID_REBREATHER:
-				action = TurnAction.rebreather(slot, batteries)
+				action = TurnAction.rebreather(slot, power_cells)
 			ConveyorState.ID_SONAR:
-				action = TurnAction.sonar(slot, batteries)
+				action = TurnAction.sonar(slot, power_cells)
 			_:
 				return null
 	if gadget_id != "":

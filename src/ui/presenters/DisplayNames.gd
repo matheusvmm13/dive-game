@@ -28,7 +28,7 @@ const CARD_LEVEL_TWO := {
 	ConveyorState.ID_TOW: "Pull X+2 tiles up, 1 O2 per 2 tiles",
 	ConveyorState.ID_REBREATHER: "+X O2 and skip relic drain next turn",
 	ConveyorState.ID_SALVAGE: "Lift X+2 dots, or drop for +X+2 O2",
-	ConveyorState.ID_SONAR: "Reveal X+2 tiles; +1 battery on a 4 or 5 dot",
+	ConveyorState.ID_SONAR: "Reveal X+2 tiles; +1 Power Cell on a 4 or 5 dot",
 	ConveyorState.ID_PROPELLERS: "Ignore weight: move up to X",
 }
 
@@ -48,9 +48,9 @@ const GADGET_HINTS := {
 	Gadgets.BALLAST_BALLOON: "Tap loot: weight and O2 drain 0",
 	Gadgets.HYDRO_ANCHOR: "Tap a current within 4 tiles: flip it",
 	Gadgets.THERMAL_SIPHON: "Next to a vent: +4 O2",
-	Gadgets.SPARE_O2_CANISTER: "+5 O2 (+1 battery at 6 or less)",
+	Gadgets.SPARE_O2_CANISTER: "+5 O2 (+1 Power Cell at 6 or less)",
 	Gadgets.MAGNETIC_GRAPPLE: "Tap a tile within 2 tiles: pull its loot",
-	Gadgets.EMERGENCY_OVERCLOCK: "Pay 2 O2 for 2 batteries",
+	Gadgets.EMERGENCY_OVERCLOCK: "Pay 2 O2 for 2 Power Cells",
 }
 
 const MODULE_TITLES := {
@@ -60,7 +60,7 @@ const MODULE_TITLES := {
 }
 const MODULE_EFFECTS := {
 	SuitModules.TITANIUM_FINS: "-1 weight for Propellers",
-	SuitModules.CAPACITOR_HARNESS: "Start dives with 2 batteries",
+	SuitModules.CAPACITOR_HARNESS: "Start dives with 2 Power Cells",
 	SuitModules.SALVAGE_MAGNET: "First pickup each dive is weightless",
 }
 
@@ -69,7 +69,7 @@ const REASONS := {
 	TurnReport.REASON_GADGET: "That gadget can't be used now",
 	TurnReport.REASON_CARD: "Can't play that card now",
 	TurnReport.REASON_TARGET: "Pick a valid target",
-	TurnReport.REASON_BATTERIES: "Not enough batteries",
+	TurnReport.REASON_POWER_CELLS: "Not enough Power Cells",
 	TurnReport.REASON_FLUSH: "Only slots 3-5 can be flushed",
 }
 
@@ -131,8 +131,8 @@ static func reward_title(reward: RewardCard) -> String:
 			return gadget(reward.id)
 		RewardCard.Kind.SUIT_O2:
 			return "Oxygen Tank +3"
-		RewardCard.Kind.SUIT_BATTERY:
-			return "Battery Slot +1"
+		RewardCard.Kind.SUIT_POWER_CELL:
+			return "Power Cell Slot +1"
 		RewardCard.Kind.UPGRADE:
 			return card_upgrade(reward.id)
 		RewardCard.Kind.MODULE:
@@ -146,8 +146,8 @@ static func reward_detail(reward: RewardCard) -> String:
 			return gadget_hint(reward.id)
 		RewardCard.Kind.SUIT_O2:
 			return "Permanent: +3 Max O2"
-		RewardCard.Kind.SUIT_BATTERY:
-			return "Permanent: hold 1 more battery"
+		RewardCard.Kind.SUIT_POWER_CELL:
+			return "Permanent: hold 1 more Power Cell"
 		RewardCard.Kind.UPGRADE:
 			return card_level_two(reward.id)
 		RewardCard.Kind.MODULE:

@@ -181,11 +181,11 @@ func test_spare_canister_clutch_bonus_gives_a_battery_at_six_oxygen_or_less():
 	var low := _holding(Gadgets.SPARE_O2_CANISTER)
 	low.o2 = 6
 	assert_true(_use(low, Gadgets.SPARE_O2_CANISTER))
-	assert_eq(low.conveyor.batteries, 1)
+	assert_eq(low.conveyor.power_cells, 1)
 	var safe := _holding(Gadgets.SPARE_O2_CANISTER)
 	safe.o2 = 7
 	assert_true(_use(safe, Gadgets.SPARE_O2_CANISTER))
-	assert_eq(safe.conveyor.batteries, 0)
+	assert_eq(safe.conveyor.power_cells, 0)
 
 
 # --- Magnetic Grapple --------------------------------------------------------
@@ -230,14 +230,14 @@ func test_overclock_trades_two_oxygen_for_two_batteries():
 	var tr := _holding(Gadgets.EMERGENCY_OVERCLOCK)
 	tr.o2 = 10
 	assert_true(_use(tr, Gadgets.EMERGENCY_OVERCLOCK))
-	assert_eq([tr.o2, tr.conveyor.batteries], [8, 2])
+	assert_eq([tr.o2, tr.conveyor.power_cells], [8, 2])
 
 
 func test_overclock_needs_at_least_three_oxygen_so_one_remains():
 	var tr := _holding(Gadgets.EMERGENCY_OVERCLOCK)
 	tr.o2 = 2
 	assert_false(_use(tr, Gadgets.EMERGENCY_OVERCLOCK))
-	assert_eq([tr.o2, tr.conveyor.batteries], [2, 0])
+	assert_eq([tr.o2, tr.conveyor.power_cells], [2, 0])
 	tr.o2 = 3
 	assert_true(_use(tr, Gadgets.EMERGENCY_OVERCLOCK))
 	assert_eq(tr.o2, 1)
@@ -245,6 +245,6 @@ func test_overclock_needs_at_least_three_oxygen_so_one_remains():
 
 func test_overclock_batteries_respect_the_cap_of_three():
 	var tr := _holding(Gadgets.EMERGENCY_OVERCLOCK)
-	tr.conveyor.batteries = 2
+	tr.conveyor.power_cells = 2
 	assert_true(_use(tr, Gadgets.EMERGENCY_OVERCLOCK))
-	assert_eq(tr.conveyor.batteries, 3)
+	assert_eq(tr.conveyor.power_cells, 3)

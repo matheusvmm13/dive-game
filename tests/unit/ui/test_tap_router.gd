@@ -33,7 +33,7 @@ func test_tapping_the_flush_tab_selects_the_flush_then_confirms_it():
 	assert_true(s.planner.flushing)
 	var report := TapRouter.screen_tap(s, _centre(UiMetrics.flush_tab_rect()), 0)
 	assert_true(report.legal)
-	assert_eq(s.resolver().conveyor.batteries, 1)
+	assert_eq(s.resolver().conveyor.power_cells, 1)
 
 
 func test_tapping_the_slot_four_tab_cycles_the_belt_without_a_battery():
@@ -43,7 +43,7 @@ func test_tapping_the_slot_four_tab_cycles_the_belt_without_a_battery():
 	assert_eq(s.planner.slot, 4)
 	var report := TapRouter.screen_tap(s, _centre(UiMetrics.flush_tab_rect(4)), 0)
 	assert_true(report.legal)
-	assert_eq(s.resolver().conveyor.batteries, 0)
+	assert_eq(s.resolver().conveyor.power_cells, 0)
 	assert_eq(s.resolver().conveyor.slots[0], ConveyorState.ID_SONAR)
 
 
@@ -132,13 +132,13 @@ func test_a_tile_gadget_takes_the_tapped_tile():
 func test_screen_tap_routes_each_region():
 	var s := _session()
 	s.run.state.hand.add(Gadgets.REVERSE_GEAR)
-	s.resolver().conveyor.batteries = 2
+	s.resolver().conveyor.power_cells = 2
 	TapRouter.screen_tap(s, _centre(UiMetrics.gadget_rect(0)), 0)
 	assert_eq(s.planner.gadget_id, Gadgets.REVERSE_GEAR)
-	TapRouter.screen_tap(s, _centre(UiMetrics.battery_button_rect(2)), 0)
-	assert_eq(s.planner.batteries, 2)
-	TapRouter.screen_tap(s, _centre(UiMetrics.battery_button_rect(2)), 0)
-	assert_eq(s.planner.batteries, 0, "tapping the active spend turns it off")
+	TapRouter.screen_tap(s, _centre(UiMetrics.power_cell_button_rect(2)), 0)
+	assert_eq(s.planner.power_cells, 2)
+	TapRouter.screen_tap(s, _centre(UiMetrics.power_cell_button_rect(2)), 0)
+	assert_eq(s.planner.power_cells, 0, "tapping the active spend turns it off")
 	TapRouter.screen_tap(s, _centre(UiMetrics.slot_rect(2)), 0)
 	assert_eq(s.planner.slot, 2)
 
@@ -347,7 +347,7 @@ func test_the_first_tutorial_step_ignores_every_tap_except_propellers_then_the_t
 	TapRouter.screen_tap(s, _centre(UiMetrics.slot_rect(1)), 0)
 	TapRouter.screen_tap(s, _centre(UiMetrics.slot_rect(2)), 0)
 	TapRouter.screen_tap(s, _centre(UiMetrics.flush_tab_rect()), 0)
-	TapRouter.screen_tap(s, _centre(UiMetrics.battery_button_rect(1)), 0)
+	TapRouter.screen_tap(s, _centre(UiMetrics.power_cell_button_rect(1)), 0)
 	assert_false(s.planner.has_selection(), "nothing but slot 3 can be selected")
 	TapRouter.screen_tap(s, _centre(UiMetrics.slot_rect(3)), 0)
 	assert_eq(s.planner.slot, 3)

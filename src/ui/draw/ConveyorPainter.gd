@@ -58,7 +58,7 @@ static func _card(ci: CanvasItem, session: GameSession, card_id: String, rect: R
 	ci.draw_rect(art, band.darkened(0.45))
 	ci.draw_rect(art, UiKit.BRASS_DARK, false, 1.0)
 	CardArt.paint(ci, card_id, art, body.lightened(0.45), time, selected)
-	var strength := slot + (session.planner.batteries if selected else 0)
+	var strength := slot + (session.planner.power_cells if selected else 0)
 	UiKit.number_in(ci, Rect2(rect.position + Vector2(0, 49), Vector2(rect.size.x, 20)), "%d" % strength, 20, UiKit.PARCHMENT_INK)
 	UiKit.text_in(ci, Rect2(rect.position + Vector2(0, 68), Vector2(rect.size.x, 10)), "POWER", 8, UiKit.PARCHMENT_INK)
 	if level >= RunState.LEVEL_II:
@@ -72,16 +72,16 @@ static func _card(ci: CanvasItem, session: GameSession, card_id: String, rect: R
 		UiKit.number_in(ci, chip, "%d>%d" % [slot, grows_to], 9, UiKit.GOLD)
 
 
-## One flush tab: gold for the Slot 5 battery flush, blue for the 3 and 4 cycles.
+## One flush tab: gold for the Slot 5 power_cell flush, blue for the 3 and 4 cycles.
 static func _flush_tab(ci: CanvasItem, planner: TurnPlanner, conveyor: ConveyorState, slot: int) -> void:
 	var rect := UiMetrics.flush_tab_rect(slot)
 	var active := planner.flushing and planner.slot == slot
-	var battery := ConveyorState.earns_battery(slot)
-	var fill := UiKit.BRASS_DARK if battery else UiKit.ACTIVE_FILL.darkened(0.2)
+	var power_cell := ConveyorState.earns_power_cell(slot)
+	var fill := UiKit.BRASS_DARK if power_cell else UiKit.ACTIVE_FILL.darkened(0.2)
 	if active:
-		fill = UiKit.BRASS if battery else UiKit.ACTIVE_FILL
+		fill = UiKit.BRASS if power_cell else UiKit.ACTIVE_FILL
 	UiKit.bevel(ci, rect, fill)
-	ci.draw_rect(rect, UiKit.GOLD if battery else UiKit.GOOD, false, 1.0)
-	UiKit.text_in(ci, rect, FlushLabels.for_slot(slot), 8, (UiKit.PARCHMENT_INK if active else UiKit.GOLD) if battery else UiKit.INK)
-	if FlushLabels.battery_wasted(slot, conveyor):
+	ci.draw_rect(rect, UiKit.GOLD if power_cell else UiKit.GOOD, false, 1.0)
+	UiKit.text_in(ci, rect, FlushLabels.for_slot(slot), 8, (UiKit.PARCHMENT_INK if active else UiKit.GOLD) if power_cell else UiKit.INK)
+	if FlushLabels.power_cell_wasted(slot, conveyor):
 		ci.draw_line(rect.position + Vector2(2, rect.size.y - 2), rect.end - Vector2(2, 2), Color(UiKit.WARN, 0.8), 1.0)

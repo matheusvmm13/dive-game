@@ -41,12 +41,12 @@ static func from(session: GameSession) -> ResultModel:
 		model.kind = Kind.QUOTA_FAILED
 		model.title = "QUOTA FAILED"
 		model.subtitle = "OUT OF DIVES BELOW THE QUOTA"
-	model.progress = "%d / %d" % [state.research_points, state.level.quota]
-	model.share = clampf(float(state.research_points) / maxf(state.level.quota, 1.0), 0.0, 1.0)
+	model.progress = "%d / %d" % [state.archive_points, state.level.quota]
+	model.share = clampf(float(state.archive_points) / maxf(state.level.quota, 1.0), 0.0, 1.0)
 	if model.kind == Kind.BLACKOUT:
 		model.lines.append("%d PTS LOST IN THE RUIN STACK" % session.last_dive.points_lost)
 	model.lines.append("%d OF %d DIVES USED" % [state.dive_number, state.level.dives])
-	model.lines.append("%d PTS BANKED" % state.research_points)
+	model.lines.append("%d PTS BANKED" % state.archive_points)
 	model.lines.append("%d RELIC%s MELTED" % [session.level_melted, "" if session.level_melted == 1 else "S"])
 	model.buttons = _buttons(session, won)
 	return model

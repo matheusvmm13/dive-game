@@ -43,7 +43,7 @@ static func for_turn(action: TurnAction, report: TurnReport, depth_before: int) 
 		TurnAction.Kind.SONAR:
 			cues.append(SCAN)
 		TurnAction.Kind.FLUSH:
-			if ConveyorState.earns_battery(action.slot):
+			if ConveyorState.earns_power_cell(action.slot):
 				cues.append(BATTERY)
 	if report.pushed_by_current != 0:
 		cues.append(CURRENT)

@@ -28,14 +28,14 @@ func test_level_results_read_plainly():
 
 func test_every_refusal_reason_reads_as_a_hint():
 	for reason in [TurnReport.REASON_DIVE_OVER, TurnReport.REASON_GADGET, TurnReport.REASON_CARD,
-			TurnReport.REASON_TARGET, TurnReport.REASON_BATTERIES, TurnReport.REASON_FLUSH]:
+			TurnReport.REASON_TARGET, TurnReport.REASON_POWER_CELLS, TurnReport.REASON_FLUSH]:
 		assert_ne(DisplayNames.reason(reason), "", reason)
 	assert_eq(DisplayNames.reason(TurnReport.REASON_FLUSH), "Only slots 3-5 can be flushed")
 	assert_eq(DisplayNames.reason("something unexpected"), "Can't do that now")
 
 
 func test_every_reward_card_has_a_title_and_detail():
-	var cards: Array[RewardCard] = [RewardCard.suit_o2(), RewardCard.suit_battery()]
+	var cards: Array[RewardCard] = [RewardCard.suit_o2(), RewardCard.suit_power_cell()]
 	for id in Gadgets.ALL:
 		cards.append(RewardCard.gadget(id))
 	for id in ConveyorState.DEFAULT_ORDER:
@@ -59,7 +59,7 @@ func test_every_level_two_card_has_a_plain_title_and_the_locked_effect():
 		assert_eq(DisplayNames.card_upgrade(id), DisplayNames.card(id) + " II")
 		assert_ne(DisplayNames.card_level_two(id), "")
 	assert_eq(DisplayNames.card_level_two(ConveyorState.ID_TOW), "Pull X+2 tiles up, 1 O2 per 2 tiles")
-	assert_eq(DisplayNames.card_level_two(ConveyorState.ID_SONAR), "Reveal X+2 tiles; +1 battery on a 4 or 5 dot")
+	assert_eq(DisplayNames.card_level_two(ConveyorState.ID_SONAR), "Reveal X+2 tiles; +1 Power Cell on a 4 or 5 dot")
 	assert_eq(DisplayNames.card_level_two(ConveyorState.ID_REBREATHER), "+X O2 and skip relic drain next turn")
 	assert_eq(DisplayNames.card_level_two(ConveyorState.ID_SALVAGE), "Lift X+2 dots, or drop for +X+2 O2")
 	assert_eq(DisplayNames.card_level_two(ConveyorState.ID_PROPELLERS), "Ignore weight: move up to X")

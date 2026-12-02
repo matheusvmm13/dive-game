@@ -77,14 +77,14 @@ func test_other_cards_keep_the_single_air_chip():
 
 func test_a_flush_shows_the_battery():
 	var dive := Factory.dive("....", 2)
-	assert_true(_texts(_chips_for(dive, TurnAction.flush(5))).has("BATTERY +1"))
+	assert_true(_texts(_chips_for(dive, TurnAction.flush(5))).has("POWER CELL +1"))
 
 
 func test_spending_batteries_shows_them_leaving():
 	var dive := Factory.dive("..........", 0)
-	dive.conveyor.batteries = 2
+	dive.conveyor.power_cells = 2
 	var chips := _chips_for(dive, TurnAction.propellers(5, 2, Direction.DOWN, 7))
-	assert_true(_texts(chips).has("BATTERY -2"))
+	assert_true(_texts(chips).has("POWER CELL -2"))
 
 
 func test_sonar_shows_how_many_tiles_it_reveals():
@@ -123,7 +123,7 @@ func test_air_is_toned_by_how_much_is_left():
 
 func test_a_summary_never_has_more_than_four_chips():
 	var dive := Factory.dive("..>.2....", 0)
-	dive.conveyor.batteries = 2
+	dive.conveyor.power_cells = 2
 	var chips := _chips_for(dive, TurnAction.propellers(5, 2, Direction.DOWN, 3))
 	assert_lte(chips.size(), PreviewSummary.MAX_CHIPS)
 
@@ -143,12 +143,12 @@ func test_when_everything_happens_at_once_the_most_important_chips_win():
 	report.after = after
 	report.depth = 3
 	report.o2 = 20
-	report.batteries = before.conveyor.batteries + 1
+	report.power_cells = before.conveyor.power_cells + 1
 	report.revealed_count = 3
 	report.pushed_by_current = 2
 	report.gadget_draws.append(Vector2i(1, 1))
 	var chips := PreviewSummary.chips(before, report)
-	assert_eq(_texts(chips), ["DEPTH 0>3", "O2 24>20", "RELIC +1", "BATTERY +1"])
+	assert_eq(_texts(chips), ["DEPTH 0>3", "O2 24>20", "RELIC +1", "POWER CELL +1"])
 
 
 func test_a_cycle_flush_says_it_only_cycles_and_earns_no_battery():
@@ -156,20 +156,20 @@ func test_a_cycle_flush_says_it_only_cycles_and_earns_no_battery():
 	var action := TurnAction.flush(4)
 	var chips := PreviewSummary.chips(dive, TurnMachine.simulate(dive, action), action)
 	assert_true(_texts(chips).has("CYCLE"))
-	assert_false(_texts(chips).has("BATTERY +1"))
+	assert_false(_texts(chips).has("POWER CELL +1"))
 
 
 func test_the_slot_five_flush_shows_the_battery_and_no_cycle_chip():
 	var dive := Factory.dive("....", 2)
 	var action := TurnAction.flush(5)
 	var chips := PreviewSummary.chips(dive, TurnMachine.simulate(dive, action), action)
-	assert_true(_texts(chips).has("BATTERY +1"))
+	assert_true(_texts(chips).has("POWER CELL +1"))
 	assert_false(_texts(chips).has("CYCLE"))
 
 
 func test_a_battery_flush_at_the_cap_says_the_battery_is_wasted():
 	var dive := Factory.dive("....", 2)
-	dive.conveyor.batteries = 3
+	dive.conveyor.power_cells = 3
 	var action := TurnAction.flush(5)
 	var chips := PreviewSummary.chips(dive, TurnMachine.simulate(dive, action), action)
-	assert_true(_texts(chips).has("BATTERIES FULL"))
+	assert_true(_texts(chips).has("POWER CELLS FULL"))

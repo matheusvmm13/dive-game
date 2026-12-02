@@ -28,8 +28,6 @@ func _spawn(options: LaunchOptions = null) -> TutorialLesson1:
 
 
 func test_scene_composes_the_five_child_scenes_and_injects_lesson_one_core():
-	pending("M0 known failure: PlayColumn.gd preloads the deleted player sprites; see BUILD_NOTES M0 \"moved to M1\" ruling. Remove this line in M1.")
-	return
 	var root := await _spawn()
 	assert_not_null(root.backdrop)
 	assert_not_null(root.play_column)
@@ -45,8 +43,6 @@ func test_scene_composes_the_five_child_scenes_and_injects_lesson_one_core():
 
 
 func test_full_five_step_lesson_one_flow_collapses_on_dive_two_and_hands_off_to_main():
-	pending("M0 known failure: PlayColumn.gd preloads the deleted player sprites; see BUILD_NOTES M0 \"moved to M1\" ruling. Remove this line in M1.")
-	return
 	var root := await _spawn()
 	var handed_off: Array[String] = []
 	var completed := [false]
@@ -119,8 +115,6 @@ func test_full_five_step_lesson_one_flow_collapses_on_dive_two_and_hands_off_to_
 
 
 func test_skip_marks_progress_completed_and_hands_off_to_main():
-	pending("M0 known failure: PlayColumn.gd preloads the deleted player sprites; see BUILD_NOTES M0 \"moved to M1\" ruling. Remove this line in M1.")
-	return
 	var root := await _spawn()
 	var handed_off: Array[String] = []
 	root.handoff_requested.connect(func(path: String) -> void: handed_off.append(path))
@@ -131,8 +125,6 @@ func test_skip_marks_progress_completed_and_hands_off_to_main():
 
 
 func test_returning_launch_with_saved_completion_hands_off_immediately_to_main():
-	pending("M0 known failure: PlayColumn.gd preloads the deleted player sprites; see BUILD_NOTES M0 \"moved to M1\" ruling. Remove this line in M1.")
-	return
 	TutorialProgress.new(PROGRESS_PATH).mark_completed()
 	var scene: TutorialLesson1 = load(SCENE_PATH).instantiate()
 	scene.progress_path = PROGRESS_PATH
@@ -185,8 +177,6 @@ func _assert_no_overlap_and_on_screen(root: TutorialLesson1, viewport_size: Vect
 
 
 func test_layout_has_centered_column_side_meters_and_zero_overlaps_across_resolutions():
-	pending("M0 known failure: PlayColumn.gd preloads the deleted player sprites; see BUILD_NOTES M0 \"moved to M1\" ruling. Remove this line in M1.")
-	return
 	var sizes: Array[Vector2] = [Vector2(1280, 720), Vector2(1920, 1080), Vector2(1152, 648)]
 	for target_size in sizes:
 		var root := await _spawn()

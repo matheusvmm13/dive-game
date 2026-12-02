@@ -115,7 +115,7 @@ func test_melted_relics_are_counted_in_the_haul():
 func test_the_retry_button_restarts_the_same_level():
 	var s := _lost_by_blackout()
 	s.retry_level()
-	assert_eq([s.seed_value, s.level_index, s.screen, s.run.state.research_points], [3, 0, GameSession.SCREEN_DIVING, 0])
+	assert_eq([s.seed_value, s.level_index, s.screen, s.run.state.archive_points], [3, 0, GameSession.SCREEN_DIVING, 0])
 
 
 func test_retrying_a_lesson_restarts_that_lesson():

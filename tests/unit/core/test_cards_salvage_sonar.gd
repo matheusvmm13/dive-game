@@ -212,22 +212,22 @@ func test_level_two_sonar_reveals_two_more_tiles():
 func test_level_two_sonar_awards_a_battery_for_a_four_or_five_dot_reveal():
 	var tr := _dive("14", 0, 2, ConveyorState.ID_SONAR)
 	SonarCard.play(tr, 1)
-	assert_eq(tr.conveyor.batteries, 1)
+	assert_eq(tr.conveyor.power_cells, 1)
 	var five := _dive("15", 0, 2, ConveyorState.ID_SONAR)
 	SonarCard.play(five, 1)
-	assert_eq(five.conveyor.batteries, 1)
+	assert_eq(five.conveyor.power_cells, 1)
 
 
 func test_level_two_sonar_without_a_high_dot_gives_no_battery():
 	var tr := _dive("13", 0, 2, ConveyorState.ID_SONAR)
 	SonarCard.play(tr, 1)
-	assert_eq(tr.conveyor.batteries, 0)
+	assert_eq(tr.conveyor.power_cells, 0)
 
 
 func test_level_one_sonar_never_awards_batteries():
 	var tr := _dive("55", 0)
 	SonarCard.play(tr, 2)
-	assert_eq(tr.conveyor.batteries, 0)
+	assert_eq(tr.conveyor.power_cells, 0)
 
 
 func test_sonar_with_nothing_to_reveal_is_legal_and_silent():

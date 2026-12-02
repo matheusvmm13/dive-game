@@ -17,7 +17,7 @@ const SCREEN_WORKBENCH := 3
 ## How the last dive ended, for the banner on the intermission screen.
 class DiveSummary:
 	var outcome: String
-	## Research Points the dive's relics were worth when it surfaced.
+	## Archive Points the dive's relics were worth when it surfaced.
 	var points_hauled: int
 	## Points actually banked once the Salvage Press was confirmed.
 	var points_banked: int
@@ -165,7 +165,7 @@ func tap_card(slot: int) -> TurnReport:
 	return _committed(planner.tap_card(slot))
 
 
-func tap_flush(slot: int = ConveyorState.BATTERY_FLUSH_SLOT) -> TurnReport:
+func tap_flush(slot: int = ConveyorState.POWER_CELL_FLUSH_SLOT) -> TurnReport:
 	return _committed(planner.tap_flush(slot))
 
 
@@ -243,10 +243,10 @@ func pick_melt(index: int, option: int) -> bool:
 func confirm_workbench() -> bool:
 	if not has_workbench():
 		return false
-	var gold_before := run.state.research_points
+	var gold_before := run.state.archive_points
 	if not run.confirm_workbench():
 		return false
-	var gold_after := run.state.research_points
+	var gold_after := run.state.archive_points
 	if gold_after > gold_before:
 		var quota := run.state.level.quota
 		ledger_snap.begin(gold_before, gold_after, gold_before < quota and gold_after >= quota)

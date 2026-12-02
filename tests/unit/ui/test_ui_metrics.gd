@@ -63,13 +63,13 @@ func test_tray_buttons_are_distinct_hit_targets_inside_the_tray():
 		assert_true(UiMetrics.TRAY.encloses(UiMetrics.gadget_rect(i)))
 		assert_eq(UiMetrics.tray_hit(UiMetrics.gadget_rect(i).get_center()), Vector2i(UiMetrics.BTN_GADGET, i))
 	for spend in [1, 2, 3]:
-		assert_true(UiMetrics.TRAY.encloses(UiMetrics.battery_button_rect(spend)))
-		assert_eq(UiMetrics.tray_hit(UiMetrics.battery_button_rect(spend).get_center()), Vector2i(UiMetrics.BTN_BATTERY, spend))
+		assert_true(UiMetrics.TRAY.encloses(UiMetrics.power_cell_button_rect(spend)))
+		assert_eq(UiMetrics.tray_hit(UiMetrics.power_cell_button_rect(spend).get_center()), Vector2i(UiMetrics.BTN_POWER_CELL, spend))
 	assert_true(UiMetrics.TRAY.encloses(UiMetrics.mode_button_rect()))
 	assert_eq(UiMetrics.tray_hit(UiMetrics.mode_button_rect().get_center()), Vector2i(UiMetrics.BTN_MODE, 0))
 	assert_eq(UiMetrics.tray_hit(Vector2(1, 1)), Vector2i(-1, -1))
-	assert_false(UiMetrics.battery_button_rect(3).intersects(UiMetrics.battery_button_rect(2)))
-	assert_false(UiMetrics.gadget_rect(2).intersects(UiMetrics.battery_button_rect(1)))
+	assert_false(UiMetrics.power_cell_button_rect(3).intersects(UiMetrics.power_cell_button_rect(2)))
+	assert_false(UiMetrics.gadget_rect(2).intersects(UiMetrics.power_cell_button_rect(1)))
 
 
 func test_confirm_sits_on_the_conveyor_rail_clear_of_the_trench_the_flush_tab_and_the_lifted_card():
@@ -176,7 +176,7 @@ func test_the_gadget_tray_spotlight_covers_all_three_gadget_slots_and_stays_in_t
 	for i in 3:
 		assert_true(tray.encloses(UiMetrics.gadget_rect(i)))
 	assert_true(UiMetrics.TRAY.grow(2).encloses(tray))
-	assert_false(tray.intersects(UiMetrics.battery_button_rect(1)))
+	assert_false(tray.intersects(UiMetrics.power_cell_button_rect(1)))
 
 
 func test_the_cancel_button_sits_beside_confirm_without_overlapping_it():
