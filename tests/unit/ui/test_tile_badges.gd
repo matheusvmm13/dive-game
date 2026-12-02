@@ -34,13 +34,19 @@ func _toxic() -> TileBadges.Badge:
 	return TileBadges.for_cell(TrenchLayout.cells(dive)[0])
 
 
+func _revealed(spec: String) -> TileBadges.Badge:
+	var dive := Factory.dive(spec, 0)
+	dive.trench.tile_at(1).revealed = true
+	return TileBadges.for_cell(TrenchLayout.cells(dive)[0])
+
+
 func _every_kind() -> Dictionary:
 	return {
 		"sand": _badge("."), "coral": _badge("c"), "vent": _badge("v"),
 		"current_down": _badge(">"), "current_up": _current_up(),
-		"snag": _snag(), "toxic": _toxic(),
-		"mystery_1": _badge("1"), "mystery_2": _badge("2"), "mystery_3": _badge("3"),
-		"mystery_4": _badge("4"), "mystery_5": _badge("5"), "stack": _stack_badge(),
+		"snag": _snag(), "toxic": _toxic(), "hidden": _badge("3"),
+		"mystery_1": _revealed("1"), "mystery_2": _revealed("2"), "mystery_3": _revealed("3"),
+		"mystery_4": _revealed("4"), "mystery_5": _revealed("5"), "stack": _stack_badge(),
 	}
 
 
@@ -72,7 +78,7 @@ func test_every_kind_differs_from_every_other_by_silhouette_or_colour_and_most_b
 func test_mystery_tiles_wear_a_roman_numeral_and_that_many_pips():
 	var numerals := ["I", "II", "III", "IV", "V"]
 	for dots in range(1, 6):
-		var badge := _badge(str(dots))
+		var badge := _revealed(str(dots))
 		assert_eq(badge.numeral, numerals[dots - 1])
 		assert_eq(badge.pips, dots)
 		assert_eq(badge.shape, TileBadges.MYSTERY_SHAPES[dots])
@@ -82,11 +88,25 @@ func test_the_five_mystery_tiers_each_have_their_own_silhouette_and_colour():
 	var shapes := {}
 	var colours := {}
 	for dots in range(1, 6):
-		var badge := _badge(str(dots))
+		var badge := _revealed(str(dots))
 		shapes[badge.shape] = true
 		colours[badge.colour.to_html(false)] = true
 	assert_eq(shapes.size(), 5)
 	assert_eq(colours.size(), 5)
+
+
+func test_req_ui_006_hidden_relics_share_one_badge():
+	var shapes := {}
+	var colours := {}
+	for dots in range(1, 6):
+		var badge := _badge(str(dots))
+		shapes[badge.shape] = true
+		colours[badge.colour.to_html(false)] = true
+		assert_eq(badge.numeral, "")
+		assert_eq(badge.pips, 0)
+	assert_eq(shapes.size(), 1)
+	assert_eq(colours.size(), 1)
+	assert_eq(_badge("1").shape, TileBadges.Shape.ROCK)
 
 
 func test_terrain_has_no_numeral_and_no_pips():
@@ -141,16 +161,18 @@ func test_the_badge_colours_read_against_their_plate_ink():
 		assert_gte(UiKit.contrast(badge.colour, UiKit.PARCHMENT_INK) if badge.numeral != "" else 4.5, 3.0)
 
 
-func test_a_revealed_tile_keeps_its_badge_and_gains_nothing_that_changes_the_silhouette():
+func test_revealing_a_tile_swaps_the_shared_hidden_badge_for_its_tier():
 	var dive := Factory.dive("3", 0)
 	var hidden := TileBadges.for_cell(TrenchLayout.cells(dive)[0])
+	assert_eq(hidden.shape, TileBadges.Shape.ROCK)
 	dive.trench.tile_at(1).revealed = true
 	var shown := TileBadges.for_cell(TrenchLayout.cells(dive)[0])
-	assert_eq([shown.shape, shown.numeral, shown.pips], [hidden.shape, hidden.numeral, hidden.pips])
+	assert_eq(shown.shape, TileBadges.MYSTERY_SHAPES[3])
+	assert_eq(shown.numeral, "III")
 
 
-func test_a_relic_badge_by_dots_matches_the_mystery_tile_badge():
+func test_a_relic_badge_by_dots_matches_the_revealed_mystery_tile_badge():
 	for dots in range(1, 6):
 		var by_dots := TileBadges.for_dots(dots)
-		var by_cell := _badge(str(dots))
+		var by_cell := _revealed(str(dots))
 		assert_eq([by_dots.shape, by_dots.colour, by_dots.numeral, by_dots.pips], [by_cell.shape, by_cell.colour, by_cell.numeral, by_cell.pips])

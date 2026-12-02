@@ -17,6 +17,16 @@ func test_a_face_down_mystery_shows_only_its_dots():
 	assert_eq(cell.dots, 3)
 	assert_eq(cell.points, -1)
 	assert_eq(cell.treasure_count, 1)
+	assert_false(cell.revealed)
+
+
+func test_req_tile_001_hidden_relics_share_one_badge():
+	var badges := {}
+	for dots in range(1, 6):
+		var dive := Factory.dive(str(dots), 0)
+		var badge := TileBadges.for_cell(TrenchLayout.cells(dive)[0])
+		badges["%d|%s" % [badge.shape, badge.colour.to_html(false)]] = true
+	assert_eq(badges.size(), 1)
 
 
 func test_sonar_reveals_the_points():

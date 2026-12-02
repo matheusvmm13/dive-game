@@ -109,7 +109,7 @@ func test_the_shallows_hold_no_hazard_and_the_abyss_floor_ends_on_a_guarded_jack
 			assert_false(tile.has_coral or tile.has_vent or tile.has_current(), "seed %d depth %d" % [seed_value, depth])
 		var bottom := graph.tile_at(18)
 		assert_true(bottom.is_mystery())
-		assert_between(bottom.highest_dots(), 4, 5)
+		assert_between(bottom.highest_dots(), 3, 5, "zone D odds: 3/4/5-dot")
 		assert_true(graph.tile_at(17).has_current(), "a current guards the hoard")
 		assert_eq(graph.tile_at(17).current_dir, Direction.UP)
 
@@ -183,3 +183,54 @@ func test_a_whole_generated_level_can_be_played_end_to_end():
 	loop.end_dive()
 	assert_gt(loop.trench.length(), 0)
 	assert_lt(loop.trench.length(), 18, "collapse removed the emptied sand")
+
+
+func test_req_tile_002_tier_rolls_follow_zone_odds():
+	var a := ChunkAssembler.assemble(7)
+	var b := ChunkAssembler.assemble(7)
+	var tiers_a: Array[int] = []
+	var tiers_b: Array[int] = []
+	for depth in range(1, a.length() + 1):
+		var tile_a := a.tile_at(depth)
+		var tile_b := b.tile_at(depth)
+		if tile_a != null and tile_a.is_mystery():
+			tiers_a.append(tile_a.highest_dots())
+			tiers_b.append(tile_b.highest_dots())
+	assert_eq(tiers_a, tiers_b, "same seed, same tiers")
+	for zone in [ChunkTemplate.Zone.A, ChunkTemplate.Zone.B, ChunkTemplate.Zone.C, ChunkTemplate.Zone.D]:
+		var counts := [0, 0, 0, 0, 0]
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 42 + zone
+		for _i in 10000:
+			counts[RelicTable.roll_tier(zone, rng) - 1] += 1
+		var odds: Array = RelicTable.ZONE_ODDS[zone]
+		for index in 5:
+			var expected: float = float(odds[index])
+			if expected == 0.0:
+				assert_eq(counts[index], 0, "zone %d tier %d" % [zone, index + 1])
+			else:
+				var actual: float = 100.0 * float(counts[index]) / 10000.0
+				assert_lt(absf(actual - expected), 2.0, "zone %d tier %d: %.2f vs %.0f" % [zone, index + 1, actual, expected])
+
+
+func test_req_relic_004_identity_is_picked_within_the_tier():
+	assert_eq(RelicTable.all_relics().size(), 15)
+	for tier in range(1, 6):
+		assert_eq(RelicTable.of_tier(tier).size(), 3)
+	var seen := {}
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 99
+	for tier in range(1, 6):
+		for _i in 200:
+			var def := RelicTable.pick_def(tier, rng)
+			assert_eq(def.tier, tier)
+			seen[def.id] = true
+			var treasure := RelicTable.roll_treasure(ChunkTemplate.Zone.B, rng)
+			assert_false(treasure.relic_id.is_empty())
+			var def_tier := -1
+			for relic in RelicTable.all_relics():
+				if relic.id == treasure.relic_id:
+					def_tier = relic.tier
+					break
+			assert_eq(def_tier, treasure.dots, treasure.relic_id)
+	assert_eq(seen.size(), 15, "all 15 identities appear")

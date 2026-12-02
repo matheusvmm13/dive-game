@@ -40,7 +40,8 @@ func test_each_symbol_builds_the_right_terrain():
 	var graph := TrenchGraph.new()
 	_chunk([".1cv><"]).build_into(graph, _rng())
 	assert_true(graph.tile_at(1).is_empty_sand())
-	assert_eq(graph.tile_at(2).highest_dots(), 1)
+	assert_true(graph.tile_at(2).is_mystery(), "digit marks a relic slot; zone odds set the tier")
+	assert_false(graph.tile_at(2).treasures[0].relic_id.is_empty())
 	assert_true(graph.tile_at(3).has_coral)
 	assert_true(graph.tile_at(4).has_vent)
 	assert_eq(graph.tile_at(5).current_dir, Direction.DOWN)
@@ -53,8 +54,9 @@ func test_mystery_points_are_rolled_inside_the_tier():
 		var graph := TrenchGraph.new()
 		_chunk(["12345"]).build_into(graph, _rng(seed_value))
 		for depth in range(1, 6):
-			var range_: Vector2i = Treasure.POINT_RANGES[depth]
-			assert_between(graph.tile_at(depth).treasures[0].points, range_.x, range_.y)
+			var treasure := graph.tile_at(depth).treasures[0]
+			var range_: Vector2i = Treasure.POINT_RANGES[treasure.dots]
+			assert_between(treasure.points, range_.x, range_.y)
 
 
 func test_the_same_rng_state_rolls_the_same_loot():
@@ -77,6 +79,6 @@ func test_a_fork_part_builds_two_lanes_a_playable_branch_and_merge():
 	assert_eq(graph.length(), 5)
 	graph.choose_lane(0, 1)
 	assert_eq(graph.length(), 5, "either lane reaches the same merge depth")
-	assert_eq(graph.tile_at(2).highest_dots(), 3)
+	assert_true(graph.tile_at(2).is_mystery(), "digit marks a relic slot; zone odds set the tier")
 	assert_true(graph.tile_at(3).has_coral)
-	assert_eq(graph.tile_at(5).highest_dots(), 4)
+	assert_true(graph.tile_at(5).is_mystery())

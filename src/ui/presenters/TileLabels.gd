@@ -19,7 +19,9 @@ static func for_cell(cell: TrenchLayout.Cell, narrow: bool = false) -> String:
 	if cell.current_dir != 0:
 		return "CURRENT"
 	if cell.dots > 0:
+		if not cell.revealed:
+			return "" if narrow else "HIDDEN RELIC"
 		if cell.points >= 0:
 			return "%d PTS" % cell.points if narrow else "RELIC %d PTS" % cell.points
-		return "" if narrow else "HIDDEN RELIC"
+		return "" if narrow else "RELIC %s" % TileBadges.roman(cell.dots)
 	return "" if narrow else "SAND"

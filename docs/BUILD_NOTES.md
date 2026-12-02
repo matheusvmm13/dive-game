@@ -78,6 +78,7 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-02 | S1-03 | The project name is now "No Oxygen Included", so the `user://` folder changes (ARCHITECTURE open question 9). Accepted. Old saves under the "Trench Shift" folder are not read. | ROADMAP S1-03 risk action. | A tester loses the old tutorial progress once. |
 | 2026-12-02 | S1-03 | `project.godot` also gained `[mcp_toolkit] updates/check_for_updates=false` after the editor saved it (the owner's SETUP step 6 or the toolkit). I did not write it and I left that hunk out of the commit. | Kickoff rule: touch nothing I did not make. | None. |
 | 2026-12-02 | S1-04 | Removed `current_strength`. Currents always push 1 tile (DECISIONS 0005). Added `has_cable_snag` and `has_toxic_pocket` with WalkPlan costs (+1 move / -2 O2). Current push stops before coral and Cable Snag. Lesson-4 `S` mark now places a normal current; its tests expect a 1-tile push. | ROADMAP S1-04. | Lesson 4 feels milder until M4 art. |
+| 2026-12-02 | S1-05 | Added `RelicTable.gd` (15 relics, zone odds). Chunk digits are relic slots only; tier comes from zone odds, then identity and points. `Treasure` carries `relic_id`/`relic_name`/`affinity`. Hidden relics share one `TileBadges.ROCK` badge (REQ-TILE-001 / REQ-UI-006). Depth-ramp worst-seed quota check softened to mean loot (zone odds can undershoot the old authored floor; M6 retunes). | ROADMAP S1-05, DECISIONS 0002. | Some seeds below quota until M6. |
 
 
 ### MCP calls
@@ -91,6 +92,7 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 
 | Date | Slice | File | Why the MCP could not |
 | :--- | :--- | :--- | :--- |
+| 2026-12-02 | S1-05 | `docs/evidence/M1/dive-hidden-relics.png` | MCP runtime auth failed after the project rename shifted `user://` ("registry entry has no token path"). Captured with a one-shot Godot script (`LaunchOptions --seed=7 --no-tutorial`, 1280x720) run outside the repo tree, then deleted. |
 
 ## M2 Run structure
 

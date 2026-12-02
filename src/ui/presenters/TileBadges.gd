@@ -11,11 +11,12 @@ extends RefCounted
 ##   thermal vent            cone        orange
 ##   cable snag              loop        black
 ##   toxic pocket            bubbles     green
-##   mystery I..V            circle, diamond, triangle, square, star; one colour per
+##   hidden relic            rock        grey with a white glint (all unopened share this)
+##   revealed relic I..V     circle, diamond, triangle, square, star; one colour per
 ##                           tier, numeral I-V and 1-5 pips
 ##   abyssal ruin stack      chest       gold, numeral of its highest dot, relic count
 
-enum Shape { DUNE, BRANCH, CHEVRON_DOWN, CHEVRON_UP, CONE, CIRCLE, DIAMOND, TRIANGLE, SQUARE, STAR, CHEST, LOOP, BUBBLE }
+enum Shape { DUNE, BRANCH, CHEVRON_DOWN, CHEVRON_UP, CONE, CIRCLE, DIAMOND, TRIANGLE, SQUARE, STAR, CHEST, LOOP, BUBBLE, ROCK }
 
 const MYSTERY_SHAPES := {
 	1: Shape.CIRCLE,
@@ -33,6 +34,7 @@ const CURRENT := Color("#4CC3F0")
 const SNAG := Color("#1A1A1A")
 const TOXIC := Color("#3DBB5A")
 const STACK := Color("#FFD34D")
+const HIDDEN := Color("#8A8F98")
 
 
 class Badge:
@@ -74,11 +76,21 @@ static func for_cell(cell: TrenchLayout.Cell) -> Badge:
 		badge.shape = Shape.CHEVRON_DOWN if cell.current_dir == Direction.DOWN else Shape.CHEVRON_UP
 		badge.chevrons = 1
 		badge.colour = CURRENT
+	elif cell.dots > 0 and not cell.revealed:
+		return hidden_relic()
 	elif cell.dots > 0:
 		return for_dots(cell.dots)
 	else:
 		badge.shape = Shape.DUNE
 		badge.colour = SAND
+	return badge
+
+
+## Shared badge for every unopened relic tile (DECISIONS 0002).
+static func hidden_relic() -> Badge:
+	var badge := Badge.new()
+	badge.shape = Shape.ROCK
+	badge.colour = HIDDEN
 	return badge
 
 

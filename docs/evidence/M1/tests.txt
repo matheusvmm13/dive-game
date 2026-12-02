@@ -79,7 +79,9 @@ res://tests/unit/core/test_chunk_assembler.gd
 * test_mystery_points_are_rolled_inside_their_tier_for_every_seed
 * test_only_locked_tile_kinds_appear_and_generated_currents_push_one
 * test_a_whole_generated_level_can_be_played_end_to_end
-17/17 passed.
+* test_req_tile_002_tier_rolls_follow_zone_odds
+* test_req_relic_004_identity_is_picked_within_the_tier
+19/19 passed.
 
 
 res://tests/unit/core/test_chunk_library.gd
@@ -150,13 +152,13 @@ res://tests/unit/core/test_depth_ramp.gd
 * test_the_chunk_heights_of_every_plan_add_up_to_its_depth_with_no_padding
 * test_the_trimmed_deep_chunk_is_the_four_tall_lite_one_and_the_short_stitches_have_no_deep_or_abyss
 * test_the_ten_tile_trench_has_no_vent_and_no_jackpot_and_still_one_fork
-* test_the_fourteen_tile_trench_ends_in_a_vent_chunk_with_three_or_four_dot_loot_and_no_hoard
+* test_the_fourteen_tile_trench_ends_in_a_vent_chunk_with_deep_loot_and_no_hoard
 * test_the_same_seed_keeps_its_top_of_the_trench_whatever_the_depth
 * test_each_depth_is_deterministic_per_seed_and_varies_across_seeds
 * test_a_full_depth_trench_is_unchanged_by_the_ramp_apart_from_its_loot_rolls
 * test_a_depth_off_the_ramp_snaps_to_the_nearest_step_down
 * test_every_depth_can_be_dived_and_the_bottom_tile_holds_loot_or_a_stack_tile
-* test_every_seed_of_every_free_level_holds_more_loot_than_its_quota
+* test_mean_loot_of_every_free_level_clears_its_quota
 * test_the_quota_cap_of_each_depth_is_at_most_three_quarters_of_its_mean_loot
 * test_the_ten_tile_levels_structural_loot_floor_is_exactly_the_cap
 14/14 passed.
@@ -1057,6 +1059,7 @@ res://tests/unit/ui/test_tile_badges.gd
 * test_every_kind_differs_from_every_other_by_silhouette_or_colour_and_most_by_both
 * test_mystery_tiles_wear_a_roman_numeral_and_that_many_pips
 * test_the_five_mystery_tiers_each_have_their_own_silhouette_and_colour
+* test_req_ui_006_hidden_relics_share_one_badge
 * test_terrain_has_no_numeral_and_no_pips
 * test_each_terrain_has_its_own_silhouette
 * test_a_current_wears_one_chevron
@@ -1065,9 +1068,9 @@ res://tests/unit/ui/test_tile_badges.gd
 * test_the_numeral_converter_covers_one_to_five_and_nothing_else
 * test_a_badge_is_ascii_text_so_the_web_build_never_shows_boxes
 * test_the_badge_colours_read_against_their_plate_ink
-* test_a_revealed_tile_keeps_its_badge_and_gains_nothing_that_changes_the_silhouette
-* test_a_relic_badge_by_dots_matches_the_mystery_tile_badge
-14/14 passed.
+* test_revealing_a_tile_swaps_the_shared_hidden_badge_for_its_tier
+* test_a_relic_badge_by_dots_matches_the_revealed_mystery_tile_badge
+15/15 passed.
 
 
 res://tests/unit/ui/test_tile_labels.gd
@@ -1083,6 +1086,7 @@ res://tests/unit/ui/test_tile_labels.gd
 res://tests/unit/ui/test_trench_layout.gd
 * test_one_cell_per_tile_with_its_depth
 * test_a_face_down_mystery_shows_only_its_dots
+* test_req_tile_001_hidden_relics_share_one_badge
 * test_sonar_reveals_the_points
 * test_terrain_flags_come_through
 * test_a_ruin_stack_is_face_up_with_its_combined_points
@@ -1094,7 +1098,7 @@ res://tests/unit/ui/test_trench_layout.gd
 * test_a_fork_cell_remembers_its_lane_and_fork_for_lane_switching
 * test_cells_carry_the_display_row_which_leaves_a_gap_below_the_shorter_lane
 * test_a_tap_row_and_column_find_the_depth_of_the_route_tile_there
-13/13 passed.
+14/14 passed.
 
 
 res://tests/unit/ui/test_trench_tileset.gd
@@ -1324,15 +1328,15 @@ res://tests/unit/ui/test_workbench_model.gd
 Totals
 ------
 Scripts              70
-Tests              1027
-Passing Tests      1027
-Asserts           23739
-Time              32.664s
+Tests              1031
+Passing Tests      1031
+Asserts           26837
+Time              35.959s
 
 
 ---- All tests passed! ----
 
-WARNING: 14728 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 14757 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 25 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)

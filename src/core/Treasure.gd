@@ -14,6 +14,10 @@ const POINT_RANGES := {
 
 var dots: int
 var points: int
+## Relic identity from RelicTable (empty for ad-hoc test treasures).
+var relic_id: String = ""
+var relic_name: String = ""
+var affinity: String = ""
 
 ## Per-dive effects (Ballast Balloon, Salvage Magnet). Reset when a dive starts.
 var weightless: bool = false
@@ -51,6 +55,9 @@ func reset_dive_effects() -> void:
 
 func clone() -> Treasure:
 	var copy := Treasure.of_dots(dots, points)
+	copy.relic_id = relic_id
+	copy.relic_name = relic_name
+	copy.affinity = affinity
 	copy.weightless = weightless
 	copy.o2_free = o2_free
 	copy.stacked = stacked

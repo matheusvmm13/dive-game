@@ -33,6 +33,8 @@ class Cell:
 	var current_dir: int = 0
 	var has_cable_snag: bool = false
 	var has_toxic_pocket: bool = false
+	## True once the tier is shown (Sonar, failed Salvage, pick-up, Lost Loot).
+	var revealed: bool = false
 
 	func _init(tile_ref: TrenchTile, tile_depth: int) -> void:
 		tile = tile_ref
@@ -44,6 +46,7 @@ class Cell:
 		current_dir = tile.current_dir
 		has_cable_snag = tile.has_cable_snag
 		has_toxic_pocket = tile.has_toxic_pocket
+		revealed = tile.revealed or tile.is_lost_loot
 		treasure_count = tile.treasures.size()
 		dots = tile.highest_dots()
 		if tile.revealed and not tile.treasures.is_empty():

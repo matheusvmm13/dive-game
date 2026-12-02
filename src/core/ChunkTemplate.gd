@@ -6,10 +6,9 @@ extends RefCounted
 ## strings, the left and right lane of a fork. Equal lanes mean the chunk is as tall
 ## on either route, so the zone depths always add up exactly.
 ##
-## Symbols: `.` sand, `1`-`5` a mystery of that many dots, `c` brittle coral,
-## `v` thermal vent, `>` current pushing down, `<` current pushing up. Only the
-## locked tile kinds exist; generated currents always push 1 (DECISIONS 0005).
-## Legacy chunk text that marked current strength is ignored.
+## Symbols: `.` sand, `1`-`5` a relic slot (digit ignored; zone odds set the tier),
+## `c` brittle coral, `v` thermal vent, `>` current pushing down, `<` current pushing
+## up. Generated currents always push 1 (DECISIONS 0005).
 
 enum Zone { A, B, C, D }
 
@@ -73,15 +72,16 @@ func is_valid() -> bool:
 	return true
 
 
-## Adds the chunk's tiles to the end of `graph`, rolling each mystery's points inside
-## its tier after the topology is fixed.
+## Adds the chunk's tiles to the end of `graph`, rolling each relic's tier from the
+## zone odds, then identity and points (GDD section 5.7).
 func build_into(graph: TrenchGraph, rng: RandomNumberGenerator) -> void:
 	for part in parts:
 		if part is String:
-			for tile in _tiles(part, rng):
+			for tile in _tiles(part, rng, graph.length()):
 				graph.add(tile)
 		else:
-			graph.add_fork(_tiles(part[0], rng), _tiles(part[1], rng))
+			var start := graph.length()
+			graph.add_fork(_tiles(part[0], rng, start), _tiles(part[1], rng, start))
 
 
 func _all_symbols(text: String) -> bool:
@@ -91,8 +91,9 @@ func _all_symbols(text: String) -> bool:
 	return true
 
 
-static func _tiles(text: String, rng: RandomNumberGenerator) -> Array[TrenchTile]:
+static func _tiles(text: String, rng: RandomNumberGenerator, depth_before: int) -> Array[TrenchTile]:
 	var lane: Array[TrenchTile] = []
+	var index := 0
 	for symbol in text:
 		match symbol:
 			".":
@@ -106,7 +107,8 @@ static func _tiles(text: String, rng: RandomNumberGenerator) -> Array[TrenchTile
 			"<":
 				lane.append(TrenchTile.current(Direction.UP))
 			_:
-				var dots := int(symbol)
-				var tier: Vector2i = Treasure.POINT_RANGES[dots]
-				lane.append(TrenchTile.mystery(Treasure.of_dots(dots, rng.randi_range(tier.x, tier.y))))
+				var depth := depth_before + index + 1
+				var zone := ChunkAssembler.zone_of_depth(depth)
+				lane.append(TrenchTile.mystery(RelicTable.roll_treasure(zone, rng)))
+		index += 1
 	return lane
