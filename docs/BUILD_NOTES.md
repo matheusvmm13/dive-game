@@ -43,6 +43,8 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-02 | S0-07 | done: BENCH and TOOL rows keep their existing tests (`test_run_loop.gd`, `test_workbench.gd`, `test_gadget_hand.gd`, `test_gadgets.gd`, `test_game_session.gd`), green. The Salvage II draw clause (only unlocked tools) waits for S2-06, as the ROADMAP says. | Slice S0-07. | none |
 | 2026-12-02 | S0-08 | Added `test_req_ui_003_preview_equals_real_turn_over_seeds` in `tests/unit/ui/test_turn_planner.gd`: 50 seeded dives on generated trenches, up to 12 random legal plays each (cards, flushes, batteries, tile targets); the planner preview equals the executed turn in depth, O2, outcome, batteries, revealed tiles, drain, belt order. It passes, so preview and turn do not differ on any of the 50 seeds. Nothing moved to M1. The test uses `ConveyorState.DEFAULT_ORDER.size()` for the belt size because `BELT_SIZE` does not exist before M1 (REQ-BELT-001). | Slice S0-08. | The test needs the belt size constant swapped at M1. |
 | 2026-12-02 | S0-08 | done: UI and ART rows keep their existing tests (`test_preview_highlights`, `test_tap_router`, `test_ledger_model`, `test_ledger_snap`, `test_turnaround_warning`, `test_hint_text`, `test_ui_text_is_font_safe`), green. | Slice S0-08. | none |
+| 2026-12-02 | S0-08 | Demo run: the builder renamed `tutorial.cfg` in the Godot user data folder (`Trench Shift`) to `tutorial.cfg.demo-bak` before its run of the demo steps, and renamed it back after (the run made no new `tutorial.cfg`). Nothing was deleted. | DEMO.md section 2.1, builder rule. | none |
+| 2026-12-02 | S0-08 | Demo step 4 (F5, Lesson 1 opens) FAILS as found, because of the accepted red state: `game_start` of the main scene pauses at `Parser Error: Preload file "res://assets/sprites/diving/PNG/player/player-idle.png" does not exist, at res://src/ui/tutorial/PlayColumn.gd:12`. Written into the demo file as a known issue (moved to M1). Demo step 8 reads "All tests passed" in `tests.txt`; the last line now reads `NOTE: 19 known pending tests accepted (M0 ruling, removed in M1)`. Also in the demo file as known issues. | Owner accepted the red state (pre-flight rulings). | The owner may reply that step 4 and 8 failed; the fix is the sprite restore, owner's call. |
 
 ### MCP calls
 
@@ -50,6 +52,7 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | :--- | :--- | :--- | :--- | :--- |
 | 2026-12-02 | pre-flight | project_get_settings, editor_get_console, discover_tools | Read-only probe (`application/run/main_scene`, console, tool groups). No file changed. | `docs/evidence/M0/mcp-probe.txt` |
 | 2026-12-02 | S0-02 | project_set_setting | Tried `mcp_toolkit/updates/check_for_updates` = false; refused by the toolkit (`INVALID_PATH`). No file changed. | `docs/evidence/M0/mcp-probe.txt` |
+| 2026-12-02 | S0-08 | game_start, game_stop | Demo step 4 builder check: ran the main scene, it stopped at the PlayColumn.gd parser error, then stopped the game. No file changed. | `docs/demo/M0.md` |
 
 ### Hand-written fallback
 

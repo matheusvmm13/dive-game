@@ -2,7 +2,7 @@ Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
 [MCPRuntimeServer] off (GODOT_MCP_RUNTIME=0): not listening or registering this run.
 ---  GUT  ---
-[1m[INFO]:  [0musing [/Users/matheus/Library/Application Support/Godot/app_userdata/Trench Shift] for temporary output.
+[1m[INFO]:  [0musing [~/Library/Application Support/Godot/app_userdata/Trench Shift] for temporary output.
 Godot version:  4.7.2
 GUT version:  9.7.1
 SCRIPT ERROR: Parse Error: Preload file "res://assets/sprites/diving/PNG/player/player-idle.png" does not exist.
