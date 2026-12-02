@@ -300,7 +300,9 @@ res://tests/unit/core/test_dive_turns.gd
 * test_the_backpack_has_three_slots_and_each_loose_treasure_fills_one
 * test_a_ruin_stack_fills_one_slot_however_many_treasures_it_holds
 * test_carried_weight_counts_every_treasure_and_honours_ballast
-[1m14/14 passed.
+* test_req_loop_002_lost_loot_relics_count_for_drain
+* test_req_loop_005_dive_two_starts_with_defaults
+[1m16/16 passed.
 [0m[4m
 
 res://tests/unit/core/test_gadget_hand.gd
@@ -427,7 +429,8 @@ res://tests/unit/core/test_run_loop.gd
 * test_banking_just_enough_and_melting_the_rest_still_wins
 * test_a_blackout_on_the_last_dive_below_the_quota_loses_without_a_workbench
 * test_a_mid_level_blackout_continues_to_the_next_dive
-[1m27/27 passed.
+* test_req_loop_013_three_dive_stratum_runs_in_order
+[1m28/28 passed.
 [0m[4m
 
 res://tests/unit/core/test_run_state.gd
@@ -524,7 +527,8 @@ res://tests/unit/core/test_trench_graph.gd
 * test_a_hazard_on_the_bottom_tile_is_kept_and_the_stack_goes_one_tile_deeper
 * test_collapse_reports_where_every_tile_goes
 * test_collapsing_an_empty_trench_reports_nothing
-[1m14/14 passed.
+* test_req_loop_009_lost_loot_four_placement_cases
+[1m15/15 passed.
 [0m[4m
 
 res://tests/unit/core/test_trench_tile.gd
@@ -1481,11 +1485,11 @@ res://tests/unit/ui/test_tutorial_lesson1_scene.gd
 Totals
 ------
 Scripts              69
-Tests              1016
-Passing Tests       997
+Tests              1020
+Passing Tests      1001
 Risky/Pending        19
-Asserts           20180
-Time              26.054s
+Asserts           20205
+Time              25.974s
 
 
 [33m---- 19 pending/risky tests. ----

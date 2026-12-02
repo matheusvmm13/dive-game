@@ -306,3 +306,17 @@ func test_a_mid_level_blackout_continues_to_the_next_dive():
 	loop.end_dive()
 	assert_eq(loop.phase, RunLoop.Phase.BETWEEN)
 	assert_true(loop.begin_dive())
+
+
+func test_req_loop_013_three_dive_stratum_runs_in_order():
+	var loop := _loop("....", 3, 99)
+	var dive_numbers: Array[int] = []
+	for i in 3:
+		assert_eq(loop.phase, RunLoop.Phase.BETWEEN)
+		assert_true(loop.begin_dive())
+		dive_numbers.append(loop.state.dive_number)
+		loop.resolver.blacked_out = true
+		loop.end_dive()
+	assert_eq(dive_numbers, [1, 2, 3])
+	assert_eq(loop.phase, RunLoop.Phase.LOST)
+	assert_false(loop.begin_dive(), "no fourth dive")
