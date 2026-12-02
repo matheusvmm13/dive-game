@@ -1289,7 +1289,8 @@ res://tests/unit/ui/test_turn_planner.gd
 * test_choosing_another_flush_slot_moves_the_selection_instead_of_confirming
 * test_the_cards_left_of_a_cycled_slot_show_their_growth
 * test_a_short_belt_flushes_only_its_own_slots
-[1m52/52 passed.
+* test_req_ui_003_preview_equals_real_turn_over_seeds
+[1m53/53 passed.
 [0m[4m
 
 res://tests/unit/ui/test_turnaround_warning.gd
@@ -1487,11 +1488,11 @@ res://tests/unit/ui/test_tutorial_lesson1_scene.gd
 Totals
 ------
 Scripts              69
-Tests              1022
-Passing Tests      1003
+Tests              1023
+Passing Tests      1004
 Risky/Pending        19
-Asserts           20222
-Time              25.977s
+Asserts           21408
+Time              27.332s
 
 
 [33m---- 19 pending/risky tests. ----
