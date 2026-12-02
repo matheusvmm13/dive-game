@@ -77,8 +77,6 @@ func start_dive() -> void:
 	conveyor.reset_to_dive_default(run.belt_order())
 	conveyor.max_power_cells = run.max_power_cells()
 	conveyor.power_cells = mini(conveyor.power_cells, conveyor.max_power_cells)
-	if run.has_module(SuitModules.CAPACITOR_HARNESS):
-		conveyor.power_cells = maxi(conveyor.power_cells, mini(SuitModules.CAPACITOR_START_POWER_CELLS, conveyor.max_power_cells))
 
 
 func is_over() -> bool:
@@ -133,13 +131,9 @@ func carried_weight() -> int:
 	return weight
 
 
-## Weight that slows Level I Propellers: carried treasure, plus any vent penalty,
-## minus Titanium Fins.
+## Weight that slows Level I Propellers: carried treasure, plus any vent penalty.
 func propellers_weight() -> int:
-	var weight := carried_weight() + weight_penalty
-	if run.has_module(SuitModules.TITANIUM_FINS):
-		weight -= 1
-	return maxi(weight, 0)
+	return maxi(carried_weight() + weight_penalty, 0)
 
 
 func backpack_slots_used() -> int:
@@ -273,9 +267,6 @@ func pick_up(tile: TrenchTile, treasure: Treasure) -> void:
 	tile.revealed = true
 	tile.take(treasure)
 	carried.append(treasure)
-	if run.has_module(SuitModules.SALVAGE_MAGNET) and not magnet_used:
-		magnet_used = true
-		treasure.weightless = true
 
 
 ## Lifts a whole Ruin Stack into the backpack (one slot).

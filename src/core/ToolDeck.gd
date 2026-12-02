@@ -16,6 +16,10 @@ func attach(resolver: TurnResolver) -> void:
 	resolver.tools_drawn.connect(func(draw_count: int, keep_count: int) -> void: hand.offer(_draw(draw_count), keep_count))
 
 
+func rng() -> RandomNumberGenerator:
+	return _rng
+
+
 func draw_one(pool: Array[String]) -> String:
 	return pool[_rng.randi_range(0, pool.size() - 1)]
 

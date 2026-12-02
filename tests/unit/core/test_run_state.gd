@@ -80,14 +80,14 @@ func test_upgraded_cards_are_remembered_and_counted():
 func test_clone_is_independent():
 	var state := RunState.new()
 	state.archive_points = 9
-	state.modules.append(SuitModules.TITANIUM_FINS)
+	state.modules.append("TitaniumFins")
 	state.hand.add(Tools.REVERSE_GEAR)
 	var c := state.clone()
 	c.archive_points = 0
 	c.modules.clear()
 	c.hand.remove(Tools.REVERSE_GEAR)
 	assert_eq(state.archive_points, 9)
-	assert_true(state.has_module(SuitModules.TITANIUM_FINS))
+	assert_true(state.has_module("TitaniumFins"))
 	assert_true(state.hand.has(Tools.REVERSE_GEAR))
 
 

@@ -20,7 +20,7 @@ Zero `Node` dependencies. Game rules live here so GUT can unit-test them headles
 | `Tools.gd`, `ToolTarget.gd` | The 8 tool effects (Common / Rare lists) and what they act on |
 | `ToolHand.gd`, `ToolDeck.gd` | 3-tool hand with keep offers; seeded tool luck and melt-tray sampling |
 | `StratumConfig.gd` | X dives (2-4, cycling 3, 4, 2 by level index), trench depth (10, 14, then 18) and the quota (`12 x dives - 4`, capped by depth) |
-| `RunState.gd`, `SuitModules.gd` | Archive Points, card levels, suit stats, passive modules |
+| `RunState.gd` | Archive Points, card levels, suit stats |
 | `RewardCard.gd`, `ScrapTray.gd` | The options a melted relic offers (3 Commons for 1-2 dots, 3 better for 3-5) and applying a pick |
 | `SortingBench.gd` | The Salvage Press: Bank or Melt for every surfaced relic, live point preview, confirm |
 | `RunLoop.gd` | One level: dives, the bench phase after a safe surface, collapse, blackout stack, win / loss |

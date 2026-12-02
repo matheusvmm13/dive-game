@@ -217,11 +217,10 @@ func test_grapple_leaves_the_ruin_stack_alone():
 	assert_false(_use(tr, Tools.MAGNETIC_GRAPPLE, ToolTarget.of_tile(tr.trench.tile_at(4))))
 
 
-func test_grapple_counts_as_the_first_pickup_for_the_salvage_magnet():
+func test_grapple_pickup_keeps_weight_without_modules():
 	var tr := _holding(Tools.MAGNETIC_GRAPPLE, "....5.......", 5)
-	tr.run.modules.append(SuitModules.SALVAGE_MAGNET)
 	assert_true(_use(tr, Tools.MAGNETIC_GRAPPLE, ToolTarget.of_tile(tr.trench.tile_at(5))))
-	assert_true(tr.carried[0].weightless)
+	assert_false(tr.carried[0].weightless)
 
 
 # --- Emergency Overclock -----------------------------------------------------

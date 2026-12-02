@@ -8,15 +8,11 @@ func test_every_card_gadget_and_module_item_has_a_title():
 	for id in Tools.ALL:
 		assert_ne(DisplayNames.tool(id), "", id)
 		assert_ne(DisplayNames.tool_hint(id), "", id)
-	for id in SuitModules.ALL:
-		assert_ne(DisplayNames.module(id), "", id)
-		assert_ne(DisplayNames.module_effect(id), "", id)
 
 
 func test_titles_match_the_gdd_wording():
 	assert_eq(DisplayNames.card(ConveyorState.ID_TOW), "Tow Cable")
 	assert_eq(DisplayNames.tool(Tools.MAGNETIC_GRAPPLE), "Magnetic Grapple")
-	assert_eq(DisplayNames.module(SuitModules.TITANIUM_FINS), "Titanium Fins")
 	assert_eq(DisplayNames.card_short(ConveyorState.ID_PROPELLERS), "PRP")
 	assert_eq(DisplayNames.card_short(ConveyorState.ID_REBREATHER), "O2")
 
@@ -40,8 +36,6 @@ func test_every_reward_card_has_a_title_and_detail():
 		cards.append(RewardCard.tool(id))
 	for id in ConveyorState.DEFAULT_ORDER:
 		cards.append(RewardCard.upgrade(id))
-	for id in SuitModules.ALL:
-		cards.append(RewardCard.module(id))
 	for card in cards:
 		assert_ne(DisplayNames.reward_title(card), "", card.key())
 		assert_ne(DisplayNames.reward_detail(card), "", card.key())

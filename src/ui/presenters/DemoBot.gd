@@ -203,7 +203,7 @@ func _select(slot: int) -> void:
 # --- the Salvage Press and tool offers -----------------------------------------------------
 
 const REWARD_PRIORITY := [
-	RewardCard.Kind.UPGRADE, RewardCard.Kind.MODULE, RewardCard.Kind.SUIT_O2,
+	RewardCard.Kind.UPGRADE, RewardCard.Kind.SUIT_O2,
 	RewardCard.Kind.SUIT_POWER_CELL, RewardCard.Kind.GADGET,
 ]
 

@@ -83,6 +83,9 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-02 | S1-07 | Sealed Case (Salvage X>=2 -> +1 Power Cell, Empty Sand) and Silt Cloud (counts toward Sonar X, stays hidden). No atlas art yet (M4). | DECISIONS 0007. | Cases/clouds only appear when tests place them until M2 stratum hazards. |
 | 2026-12-02 | S1-08 | Tools catalogue is 12 (6 Common, 6 Rare). Lift Bag adds `backpack_bonus` for the dive. Charge Pick smashes coral or clears a Cable Snag within 1. Ping and Loaded Dice are stubbed until S1-09. | ROADMAP S1-08. | None. |
 | 2026-12-02 | S1-09 | Ping reveals nearest hidden relic's tier+identity (Silt does not block). Loaded Dice re-rolls via `RunState.rng` within 3 tiles, then reveals tier+identity only. | ROADMAP S1-09. | None. |
+| 2026-12-02 | S1-10 | Deleted `SuitModules.gd` (+ `.uid`). High-tier Scrap trays no longer offer modules; `ScrapTray.is_unique` is only Level II. Capacitor / Fins / Magnet effects removed from `TurnResolver`. `SortingBench.melt` passes `Tools.ALL` as the unlock list (M2 Codex). | ROADMAP S1-10, R-05. | None. |
+| 2026-12-02 | S1-10 | Left `RewardCard.Kind.MODULE` and empty `DisplayNames` module maps as dead arms so `RewardArt` match stays valid; no tray offers modules. | ROADMAP risk: presenters. | Dead enum until a later UI cleanup. |
+| 2026-12-02 | S1-10 | done: `grep -rn SuitModules src` is empty; bench tests 002/005/006 green. | Slice S1-10. | None. |
 
 
 ### MCP calls

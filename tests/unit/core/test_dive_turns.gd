@@ -37,12 +37,11 @@ func test_batteries_carry_between_dives_but_never_beyond_the_cap():
 	assert_eq(tr.conveyor.power_cells, 3)
 
 
-func test_the_capacitor_module_tops_batteries_up_to_two_at_dive_start():
+func test_dive_start_keeps_existing_power_cells_without_modules():
 	var tr := TurnResolver.new()
-	tr.run.modules.append(SuitModules.CAPACITOR_HARNESS)
 	tr.set_trench(Factory.trench("..."))
 	tr.start_dive()
-	assert_eq(tr.conveyor.power_cells, 2)
+	assert_eq(tr.conveyor.power_cells, 0)
 
 
 # --- step 1: oxygen drain at the start of the turn --------------------------------

@@ -1,13 +1,11 @@
 class_name ScrapTray
 extends RefCounted
 
-## What melting a relic at the Salvage Press offers: three options, pick one.
-##   1-2 dots  three different Common Tools
-##   3-5 dots  three better options: Rare Tools, +3 Max O2, +1 Power Cell Slot, a
-##             Level II flip for a card still at I, or a Suit Module. At least one
-##             of the three is a lasting boost when any is left to offer.
-## Lasting options already in the run, or already picked for another relic on the
-## same bench, are not offered again.
+## What Scrapping a relic at the Sorting Bench offers (GDD section 5.8).
+##   1-2 dots  up to 3 distinct unlocked Common tools (affinity first)
+##   3-5 dots  up to 3 options: tool (affinity/Rare/Common fallback), +3 Max O2,
+##             +1 Power Cell Slot, Level II upgrade. No Suit Modules.
+## Unlocked tools are passed in (M1 has no unlock system yet; callers pass all 12).
 
 const TRAY_SIZE := 3
 const BETTER_FROM_DOTS := 3
@@ -19,24 +17,21 @@ static func is_better(dots: int) -> bool:
 	return dots >= BETTER_FROM_DOTS
 
 
-## True for options that can only be taken once: a card flip or a Suit Module.
+## Only a Level II upgrade is unique across one bench (REQ-BENCH-006).
 static func is_unique(card: RewardCard) -> bool:
-	return card.kind == RewardCard.Kind.UPGRADE or card.kind == RewardCard.Kind.MODULE
+	return card.kind == RewardCard.Kind.UPGRADE
 
 
-static func offer(dots: int, run: RunState, deck: ToolDeck, taken: Array[RewardCard] = []) -> Array[RewardCard]:
-	if not is_better(dots):
-		return deck.pick(_tools(Tools.COMMON), TRAY_SIZE)
-	var lasting := _lasting(run, taken)
-	var cards: Array[RewardCard] = []
-	if not lasting.is_empty():
-		cards = deck.pick(lasting, 1)
-	var rest: Array[RewardCard] = _tools(Tools.RARE)
-	for card in lasting:
-		if card.key() != cards[0].key():
-			rest.append(card)
-	cards.append_array(deck.pick(rest, TRAY_SIZE - cards.size()))
-	return cards
+static func offer(
+	relic: Treasure,
+	run: RunState,
+	deck: ToolDeck,
+	unlocked: Array[String],
+	taken: Array[RewardCard] = []
+) -> Array[RewardCard]:
+	if not is_better(relic.dots):
+		return _low_tray(relic, deck, unlocked)
+	return _high_tray(relic, run, deck, unlocked, taken)
 
 
 ## Applies a chosen option to the run. A tool becomes a keep-one offer so a full
@@ -53,11 +48,63 @@ static func apply(card: RewardCard, run: RunState) -> bool:
 			if run.level_of(card.id) >= RunState.LEVEL_II:
 				return false
 			run.card_levels[card.id] = RunState.LEVEL_II
-		RewardCard.Kind.MODULE:
-			if run.has_module(card.id):
-				return false
-			run.modules.append(card.id)
+		_:
+			return false
 	return true
+
+
+static func _low_tray(relic: Treasure, deck: ToolDeck, unlocked: Array[String]) -> Array[RewardCard]:
+	var commons: Array[String] = []
+	for tool_id in Tools.COMMON:
+		if unlocked.has(tool_id):
+			commons.append(tool_id)
+	if commons.is_empty():
+		return [] as Array[RewardCard]
+	var ordered: Array[String] = []
+	if unlocked.has(relic.affinity) and Tools.COMMON.has(relic.affinity):
+		ordered.append(relic.affinity)
+	var rest: Array[String] = []
+	for tool_id in commons:
+		if tool_id != relic.affinity:
+			rest.append(tool_id)
+	while ordered.size() < TRAY_SIZE and not rest.is_empty():
+		ordered.append(rest.pop_at(deck.rng().randi_range(0, rest.size() - 1)))
+	return _tools(ordered)
+
+
+static func _high_tray(
+	relic: Treasure,
+	run: RunState,
+	deck: ToolDeck,
+	unlocked: Array[String],
+	taken: Array[RewardCard]
+) -> Array[RewardCard]:
+	var cards: Array[RewardCard] = []
+	var tool_opt := _tool_option(relic, unlocked, deck)
+	if tool_opt != null:
+		cards.append(tool_opt)
+	var lasting := _lasting(run, taken)
+	cards.append_array(deck.pick(lasting, TRAY_SIZE - cards.size()))
+	return cards
+
+
+## Affinity if unlocked, else random unlocked Rare, else random unlocked Common, else none.
+static func _tool_option(relic: Treasure, unlocked: Array[String], deck: ToolDeck) -> RewardCard:
+	if unlocked.has(relic.affinity) and Tools.ALL.has(relic.affinity):
+		return RewardCard.tool(relic.affinity)
+	var rares: Array[String] = []
+	for tool_id in Tools.RARE:
+		if unlocked.has(tool_id):
+			rares.append(tool_id)
+	if not rares.is_empty():
+		return RewardCard.tool(rares[deck.rng().randi_range(0, rares.size() - 1)])
+	var commons: Array[String] = []
+	for tool_id in Tools.COMMON:
+		if unlocked.has(tool_id):
+			commons.append(tool_id)
+	if not commons.is_empty():
+		return RewardCard.tool(commons[deck.rng().randi_range(0, commons.size() - 1)])
+	return null
 
 
 static func _lasting(run: RunState, taken: Array[RewardCard]) -> Array[RewardCard]:
@@ -68,9 +115,6 @@ static func _lasting(run: RunState, taken: Array[RewardCard]) -> Array[RewardCar
 	for card_id in ConveyorState.DEFAULT_ORDER:
 		if run.level_of(card_id) < RunState.LEVEL_II:
 			found.append(RewardCard.upgrade(card_id))
-	for module_id in SuitModules.ALL:
-		if not run.has_module(module_id):
-			found.append(RewardCard.module(module_id))
 	return found.filter(func(card: RewardCard) -> bool: return not held.has(card.key()))
 
 

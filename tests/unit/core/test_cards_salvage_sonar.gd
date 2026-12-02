@@ -72,13 +72,12 @@ func test_lower_dots_or_level_one_draw_no_gadget():
 	assert_eq(_draws, [])
 
 
-func test_the_salvage_magnet_makes_only_the_first_pickup_weightless():
+func test_pickups_keep_their_weight_without_modules():
 	var tr := _dive("12", 1)
-	tr.run.modules.append(SuitModules.SALVAGE_MAGNET)
 	SalvageCard.play_pickup(tr, 1)
 	tr.depth = 2
 	SalvageCard.play_pickup(tr, 2)
-	assert_true(tr.carried[0].weightless)
+	assert_false(tr.carried[0].weightless)
 	assert_false(tr.carried[1].weightless)
 
 

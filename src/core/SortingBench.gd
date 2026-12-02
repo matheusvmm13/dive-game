@@ -51,7 +51,11 @@ func melt(index: int) -> bool:
 	_choices[index] = Choice.MELT
 	_picks[index] = null
 	if _trays[index].is_empty():
-		_trays[index] = ScrapTray.offer(relics[index].dots, _run, _deck, _taken())
+		## M1: every tool is unlocked until M2 Codex unlocks.
+		_trays[index] = ScrapTray.offer(relics[index], _run, _deck, Tools.ALL, _taken())
+	if _trays[index].is_empty():
+		_choices[index] = Choice.UNDECIDED
+		return false
 	return true
 
 

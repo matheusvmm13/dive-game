@@ -61,16 +61,8 @@ const GADGET_HINTS := {
 	Tools.CHARGE_PICK: "Smash coral or clear a snag within 1 tile",
 }
 
-const MODULE_TITLES := {
-	SuitModules.TITANIUM_FINS: "Titanium Fins",
-	SuitModules.CAPACITOR_HARNESS: "Capacitor Harness",
-	SuitModules.SALVAGE_MAGNET: "Salvage Magnet",
-}
-const MODULE_EFFECTS := {
-	SuitModules.TITANIUM_FINS: "-1 weight for Propellers",
-	SuitModules.CAPACITOR_HARNESS: "Start dives with 2 Power Cells",
-	SuitModules.SALVAGE_MAGNET: "First pickup each dive is weightless",
-}
+const MODULE_TITLES := {}
+const MODULE_EFFECTS := {}
 
 const REASONS := {
 	TurnReport.REASON_DIVE_OVER: "This dive is over",

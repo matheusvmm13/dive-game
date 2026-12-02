@@ -173,8 +173,8 @@ func test_confirm_applies_the_picks_and_only_once():
 			assert_eq(run.power_cell_slot_bonus, 1)
 		RewardCard.Kind.UPGRADE:
 			assert_eq(run.level_of(choice.id), RunState.LEVEL_II)
-		RewardCard.Kind.MODULE:
-			assert_true(run.has_module(choice.id))
+		_:
+			fail_test("unexpected tray kind %d" % choice.kind)
 
 
 func test_a_confirmed_bench_takes_no_more_changes():
@@ -211,3 +211,48 @@ func test_the_bench_copies_the_relics_it_is_given():
 	var bench := SortingBench.new(relics, RunState.new(), ToolDeck.new(1))
 	relics.clear()
 	assert_eq(bench.relic_count(), 1)
+
+
+func test_req_bench_002_lost_loot_one_row_per_relic():
+	## One free relic plus a Lost Loot of two stacked relics → three bench rows.
+	var haul: Array[Treasure] = [Treasure.of_dots(1, 2)]
+	for dots in [2, 3]:
+		var stacked := Treasure.of_dots(dots, Treasure.POINT_RANGES[dots].x)
+		stacked.stacked = true
+		haul.append(stacked)
+	var bench := SortingBench.new(haul, RunState.new(), ToolDeck.new(1))
+	assert_eq(bench.relic_count(), 3)
+
+
+func test_req_bench_006_only_level_two_pick_is_unique():
+	assert_true(ScrapTray.is_unique(RewardCard.upgrade(ConveyorState.ID_SONAR)))
+	assert_false(ScrapTray.is_unique(RewardCard.suit_o2()))
+	assert_false(ScrapTray.is_unique(RewardCard.suit_power_cell()))
+	assert_false(ScrapTray.is_unique(RewardCard.tool(Tools.SPARE_TANK)))
+	var run := RunState.new()
+	var bench := SortingBench.new(_relics([5, 5]), run, ToolDeck.new(7))
+	bench.melt(0)
+	bench.melt(1)
+	## Suit boosts may be picked on both rows; a Level II pick may not.
+	var o2_a := -1
+	var o2_b := -1
+	var up_a := -1
+	var up_b := -1
+	for i in bench.tray(0).size():
+		if bench.tray(0)[i].kind == RewardCard.Kind.SUIT_O2:
+			o2_a = i
+		if bench.tray(0)[i].kind == RewardCard.Kind.UPGRADE:
+			up_a = i
+	for i in bench.tray(1).size():
+		if bench.tray(1)[i].kind == RewardCard.Kind.SUIT_O2:
+			o2_b = i
+		if bench.tray(1)[i].kind == RewardCard.Kind.UPGRADE and up_a >= 0 and bench.tray(1)[i].id == bench.tray(0)[up_a].id:
+			up_b = i
+	if o2_a >= 0 and o2_b >= 0:
+		assert_true(bench.pick(0, o2_a))
+		assert_true(bench.pick(1, o2_b), "boosts may repeat")
+		bench.melt(0)
+		bench.melt(1)
+	if up_a >= 0 and up_b >= 0:
+		assert_true(bench.pick(0, up_a))
+		assert_false(bench.pick(1, up_b), "Level II pick is unique")
