@@ -139,6 +139,20 @@ func test_a_level_two_salvage_pickup_feeds_the_hand_through_the_deck():
 	assert_eq(tr.run.hand.tools.size(), 1)
 
 
+func test_req_tool_006_salvage_draw_offers_unlocked_tool():
+	var tr := TurnResolver.new()
+	tr.set_trench(Factory.trench("..4"))
+	tr.run.card_levels[ConveyorState.ID_SALVAGE] = 2
+	tr.run.unlocked_tools = ToolUnlocks.fresh()
+	tr.start_dive()
+	tr.depth = 3
+	ToolDeck.new(2).attach(tr)
+	SalvageCard.play_pickup(tr, 2)
+	var offer := tr.run.hand.current_offer()
+	assert_eq(offer.size(), 1)
+	assert_true(tr.run.unlocked_tools.has(offer[0]), offer[0])
+
+
 func test_gadgets_split_into_common_and_rare_tiers_covering_every_gadget():
 	var all := Tools.COMMON + Tools.RARE
 	all.sort()

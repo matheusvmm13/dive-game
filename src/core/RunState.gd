@@ -26,6 +26,10 @@ var modules: Array[String] = []
 var max_o2_bonus: int = 0
 var power_cell_slot_bonus: int = 0
 var hand := ToolHand.new()
+var codex := Codex.new()
+## Empty means every tool is offered (free levels and older tests). A profile
+## passes ToolUnlocks.fresh() or the saved unlock list.
+var unlocked_tools: Array[String] = []
 ## Run RNG for Loaded Dice and other seeded rolls (GDD designer's call 20).
 var rng := RandomNumberGenerator.new()
 ## Belt for the next dive when it is not the full five cards (tutorial); empty for
@@ -88,6 +92,8 @@ func clone() -> RunState:
 	copy.max_o2_bonus = max_o2_bonus
 	copy.power_cell_slot_bonus = power_cell_slot_bonus
 	copy.hand = hand.clone()
+	copy.codex = codex.duplicate_state()
+	copy.unlocked_tools = unlocked_tools.duplicate()
 	copy.rng.seed = rng.seed
 	copy.starting_belt = starting_belt.duplicate()
 	return copy

@@ -13,7 +13,8 @@ func _init(seed_value: int = 0) -> void:
 
 func attach(resolver: TurnResolver) -> void:
 	var hand := resolver.run.hand
-	resolver.tools_drawn.connect(func(draw_count: int, keep_count: int) -> void: hand.offer(_draw(draw_count), keep_count))
+	resolver.tools_drawn.connect(func(draw_count: int, keep_count: int) -> void:
+		hand.offer(_draw(draw_count, _pool(resolver)), keep_count))
 
 
 func rng() -> RandomNumberGenerator:
@@ -33,8 +34,14 @@ func pick(candidates: Array[RewardCard], count: int) -> Array[RewardCard]:
 	return chosen
 
 
-func _draw(count: int) -> Array[String]:
+func _pool(resolver: TurnResolver) -> Array[String]:
+	if resolver.run.unlocked_tools.is_empty():
+		return Tools.ALL
+	return resolver.run.unlocked_tools
+
+
+func _draw(count: int, pool: Array[String] = Tools.ALL) -> Array[String]:
 	var options: Array[String] = []
 	for _i in count:
-		options.append(draw_one(Tools.ALL))
+		options.append(draw_one(pool))
 	return options
