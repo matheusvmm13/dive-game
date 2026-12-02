@@ -77,3 +77,41 @@ func test_clone_is_independent():
 	c.take(c.treasures[0])
 	assert_true(tile.is_mystery())
 	assert_true(c.is_empty_sand())
+
+
+func test_req_tile_008_sealed_case_opens_at_strength_two():
+	var tr := TurnResolver.new()
+	tr.set_trench(_case_trench())
+	tr.start_dive()
+	tr.depth = 2
+	assert_ne(SalvageCard.pickup_check(tr, 1), "")
+	assert_eq(SalvageCard.pickup_check(tr, 2), "")
+	var cells_before := tr.conveyor.power_cells
+	SalvageCard.play_pickup(tr, 2)
+	assert_true(tr.trench.tile_at(2).is_empty_sand())
+	assert_false(tr.trench.tile_at(2).has_sealed_case)
+	assert_eq(tr.conveyor.power_cells, cells_before + 1)
+	assert_eq(tr.carried.size(), 0, "no backpack slot")
+
+
+func _case_trench() -> TrenchGraph:
+	var g := TrenchGraph.new()
+	g.add(TrenchTile.sand())
+	g.add(TrenchTile.sealed_case())
+	g.add(TrenchTile.sand())
+	return g
+
+
+func test_req_tile_009_silt_cloud_blocks_sonar_reading():
+	var g := TrenchGraph.new()
+	g.add(TrenchTile.sand())
+	g.add(TrenchTile.silt_cloud(Treasure.of_dots(3, 8)))
+	g.add(TrenchTile.mystery(Treasure.of_dots(2, 5)))
+	g.add(TrenchTile.sand())
+	var tr := TurnResolver.new()
+	tr.set_trench(g)
+	tr.start_dive()
+	tr.depth = 0
+	SonarCard.play(tr, 2)
+	assert_false(tr.trench.tile_at(2).revealed, "silt counts toward X but stays hidden")
+	assert_true(tr.trench.tile_at(3).revealed, "the second tile is revealed")

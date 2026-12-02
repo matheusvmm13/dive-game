@@ -28,6 +28,9 @@ static func play(dive: TurnResolver, strength: int) -> void:
 	var revealed: Array[TrenchTile] = []
 	var rich_find := false
 	for entry in targets(dive, strength):
+		## Silt Cloud counts toward X but stays hidden (TILE-009).
+		if entry.tile.has_silt_cloud:
+			continue
 		revealed.append(entry.tile)
 		for treasure in entry.tile.treasures:
 			treasure.known = true

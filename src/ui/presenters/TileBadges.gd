@@ -16,7 +16,7 @@ extends RefCounted
 ##                           tier, numeral I-V and 1-5 pips
 ##   abyssal ruin stack      chest       gold, numeral of its highest dot, relic count
 
-enum Shape { DUNE, BRANCH, CHEVRON_DOWN, CHEVRON_UP, CONE, CIRCLE, DIAMOND, TRIANGLE, SQUARE, STAR, CHEST, LOOP, BUBBLE, ROCK }
+enum Shape { DUNE, BRANCH, CHEVRON_DOWN, CHEVRON_UP, CONE, CIRCLE, DIAMOND, TRIANGLE, SQUARE, STAR, CHEST, LOOP, BUBBLE, ROCK, BOX, HAZE }
 
 const MYSTERY_SHAPES := {
 	1: Shape.CIRCLE,
@@ -35,6 +35,8 @@ const SNAG := Color("#1A1A1A")
 const TOXIC := Color("#3DBB5A")
 const STACK := Color("#FFD34D")
 const HIDDEN := Color("#8A8F98")
+const CASE := Color("#A8B0BC")
+const SILT := Color("#6B5A3E")
 
 
 class Badge:
@@ -72,6 +74,9 @@ static func for_cell(cell: TrenchLayout.Cell) -> Badge:
 	elif cell.has_toxic_pocket:
 		badge.shape = Shape.BUBBLE
 		badge.colour = TOXIC
+	elif cell.has_sealed_case:
+		badge.shape = Shape.BOX
+		badge.colour = CASE
 	elif cell.current_dir != 0:
 		badge.shape = Shape.CHEVRON_DOWN if cell.current_dir == Direction.DOWN else Shape.CHEVRON_UP
 		badge.chevrons = 1

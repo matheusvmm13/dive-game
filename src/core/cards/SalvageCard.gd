@@ -23,7 +23,13 @@ static func reach(dive: TurnResolver, strength: int) -> int:
 
 static func pickup_check(dive: TurnResolver, strength: int) -> String:
 	var tile := dive.current_tile()
-	if tile == null or tile.treasures.is_empty():
+	if tile == null:
+		return "Nothing to salvage here"
+	if tile.has_sealed_case:
+		if reach(dive, strength) < 2:
+			return "Sealed Case needs Salvage strength 2"
+		return ""
+	if tile.treasures.is_empty():
 		return "Nothing to salvage here"
 	## Full backpack refuses before a hidden reveal (designer's call on CARD-005).
 	if not dive.backpack_has_room():
@@ -37,6 +43,10 @@ static func pickup_check(dive: TurnResolver, strength: int) -> String:
 
 static func play_pickup(dive: TurnResolver, strength: int) -> void:
 	var tile := dive.current_tile()
+	if tile.has_sealed_case:
+		tile.open_case()
+		dive.conveyor.gain_power_cell()
+		return
 	var highest := tile.highest_dots()
 	if highest > reach(dive, strength) and tile.is_unrevealed_mystery():
 		tile.revealed = true

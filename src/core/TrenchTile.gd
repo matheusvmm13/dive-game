@@ -18,6 +18,10 @@ var current_flipped: bool = false
 var has_cable_snag: bool = false
 ## Toxic Pocket: entering costs 2 O2 once per entry.
 var has_toxic_pocket: bool = false
+## Sealed Case: Salvage X>=2 opens for +1 Power Cell.
+var has_sealed_case: bool = false
+## Silt Cloud: Sonar cannot read a relic inside it.
+var has_silt_cloud: bool = false
 ## Sonar showed this tile's exact points. A stack is always face-up.
 var revealed: bool = false
 
@@ -64,6 +68,18 @@ static func toxic_pocket() -> TrenchTile:
 	return tile
 
 
+static func sealed_case() -> TrenchTile:
+	var tile := TrenchTile.new()
+	tile.has_sealed_case = true
+	return tile
+
+
+static func silt_cloud(treasure: Treasure) -> TrenchTile:
+	var tile := mystery(treasure)
+	tile.has_silt_cloud = true
+	return tile
+
+
 static func lost_loot(loot: Array[Treasure]) -> TrenchTile:
 	var tile := TrenchTile.new()
 	tile.is_lost_loot = true
@@ -84,7 +100,7 @@ func is_unrevealed_mystery() -> bool:
 
 func is_empty_sand() -> bool:
 	return empty_sand and treasures.is_empty() and not is_lost_loot and not has_coral \
-		and not has_cable_snag and not has_toxic_pocket
+		and not has_cable_snag and not has_toxic_pocket and not has_sealed_case
 
 
 func has_current() -> bool:
@@ -139,6 +155,11 @@ func clear_snag() -> void:
 	empty_sand = true
 
 
+func open_case() -> void:
+	has_sealed_case = false
+	empty_sand = true
+
+
 func flip_current() -> void:
 	current_dir = -current_dir
 	current_flipped = not current_flipped
@@ -159,6 +180,8 @@ func clone() -> TrenchTile:
 	copy.current_flipped = current_flipped
 	copy.has_cable_snag = has_cable_snag
 	copy.has_toxic_pocket = has_toxic_pocket
+	copy.has_sealed_case = has_sealed_case
+	copy.has_silt_cloud = has_silt_cloud
 	copy.revealed = revealed
 	for treasure in treasures:
 		copy.treasures.append(treasure.clone())

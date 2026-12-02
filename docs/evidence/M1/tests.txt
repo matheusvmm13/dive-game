@@ -435,7 +435,9 @@ res://tests/unit/core/test_trench_tile.gd
 * test_ocean_current_has_a_direction_and_can_be_flipped_and_restored
 * test_dropping_a_treasure_onto_empty_sand_makes_a_face_up_mystery_tile
 * test_clone_is_independent
-9/9 passed.
+* test_req_tile_008_sealed_case_opens_at_strength_two
+* test_req_tile_009_silt_cloud_blocks_sonar_reading
+11/11 passed.
 
 
 res://tests/unit/core/test_turn_machine.gd
@@ -1333,10 +1335,10 @@ res://tests/unit/ui/test_workbench_model.gd
 Totals
 ------
 Scripts              70
-Tests              1036
-Passing Tests      1036
-Asserts           26878
-Time              34.235s
+Tests              1038
+Passing Tests      1038
+Asserts           26886
+Time              34.718s
 
 
 ---- All tests passed! ----
