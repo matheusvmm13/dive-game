@@ -7,6 +7,31 @@ func _session() -> GameSession:
 	return GameSession.new(7)
 
 
+func test_a_stratum_run_names_the_stratum_quota_and_advances():
+	var session := GameSession.new(7)
+	session.start_stratum_run(7)
+	var hud := HudModel.from(session)
+	assert_eq(hud.stratum_line(), "Shallows - 3 dives - quota 27")
+	assert_eq(session.result_label(), "NEW LEVEL >>")
+	session.run.phase = RunLoop.Phase.WON
+	session.run.state.archive_points = session.run.state.level.quota
+	assert_eq(session.result_label(), "NEXT STRATUM >>")
+	session.new_run()
+	assert_eq(session.run.state.stratum_index, 2)
+	assert_eq(session.run.state.level.stratum_name, "Streets")
+	assert_eq(session.run.state.level.depth, 14)
+	assert_eq(session.run.state.level.quota, 32)
+	assert_eq(session.screen, GameSession.SCREEN_DIVING)
+	assert_eq(HudModel.from(session).stratum_line(), "Streets - 3 dives - quota 32")
+	session.run.run_over = true
+	session.run.phase = RunLoop.Phase.LOST
+	assert_eq(session.result_label(), "NEW RUN >>")
+	session.new_run()
+	assert_eq(session.seed_value, 8)
+	assert_eq(session.run.state.stratum_index, 1)
+	assert_false(session.run.run_over)
+
+
 func test_the_hud_reads_the_dive_and_run():
 	var session := _session()
 	session.resolver().depth = 9

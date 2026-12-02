@@ -44,6 +44,8 @@ func _draw() -> void:
 	var summary := session.last_dive
 	var surfaced := summary.outcome == TurnResolver.OUTCOME_EXTRACTED
 	AtmospherePainter.paint(self, Rect2(0, 0, 270, 480), DepthPalette.background(surfaced as int * 2 + 6), 4.0, _time)
+	if state.stratum_index >= 1:
+		UiKit.text(self, Vector2(0, 22), state.level.stratum_name.to_upper(), 8, UiKit.DIM, 270.0, HORIZONTAL_ALIGNMENT_CENTER)
 	var tone := UiKit.GOOD if surfaced else UiKit.BAD
 	var slam := clampf(_age / 0.25, 0.0, 1.0)
 	UiKit.text(self, Vector2(0, 38 - (1.0 - slam) * 14.0), "SURFACED!" if surfaced else "BLACKOUT!", UiKit.LARGE, Color(tone, slam), 270.0, HORIZONTAL_ALIGNMENT_CENTER)

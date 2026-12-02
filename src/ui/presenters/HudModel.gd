@@ -34,6 +34,8 @@ var warning: int
 var oxygen_level: int
 var vignette: float
 var background: Color
+## Empty on a free level. A run stratum fills this from StratumTable.
+var stratum_name: String = ""
 
 
 static func from(session: GameSession) -> HudModel:
@@ -73,6 +75,8 @@ static func from(session: GameSession) -> HudModel:
 	hud.oxygen_level = OxygenAlert.level(hud.o2)
 	hud.vignette = OxygenAlert.vignette(hud.o2)
 	hud.background = DepthPalette.background(hud.depth)
+	if session.run.state.stratum_index >= 1:
+		hud.stratum_name = session.run.state.level.stratum_name
 	return hud
 
 
@@ -82,6 +86,13 @@ func depth_label() -> String:
 
 func dive_label() -> String:
 	return "DIVE %d/%d" % [dive, dives]
+
+
+## "Shallows - 3 dives - quota 27", or empty when this is not a run stratum.
+func stratum_line() -> String:
+	if stratum_name.is_empty():
+		return ""
+	return "%s - %d dives - quota %d" % [stratum_name, dives, quota]
 
 
 func score_label() -> String:

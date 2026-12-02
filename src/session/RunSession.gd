@@ -94,6 +94,15 @@ func start_tutorial(lesson: int = 1) -> void:
 		TutorialCampaign.belt(tutorial_level))
 
 
+## Stratum 1 of a five-stratum run. The legacy shell uses this until the Title exists.
+func start_stratum_run(new_seed: int) -> void:
+	tutorial_level = 0
+	level_index = 0
+	level_data = null
+	var level := StratumTable.at(1)
+	_begin(new_seed, StratumTable.trench_for(new_seed, 1), level, [] as Array[String])
+
+
 ## A painted level scene played as a plain level (no coach), for trying a level out.
 func start_authored(data: LevelData) -> void:
 	tutorial_level = 0
@@ -107,6 +116,9 @@ func _begin(new_seed: int, graph: TrenchGraph, level: StratumConfig, belt: Array
 	run = RunLoop.new(graph, level, seed_value)
 	run.state.starting_belt = belt
 	run.state.training = tutorial_level > 0
+	if level.index >= 1 and not run.state.training:
+		run.state.run_seed = new_seed
+		run.state.begin_stratum(level.index)
 	if planner == null:
 		planner = TurnPlanner.new(run.resolver)
 	else:
@@ -135,6 +147,15 @@ func new_run() -> void:
 			return
 		restart(seed_value + 1)
 		return
+	if run.state.stratum_index >= 1:
+		if run.run_over or not won():
+			start_stratum_run(seed_value + 1)
+			return
+		if run.advance_stratum():
+			_start_next_dive()
+			return
+		start_stratum_run(seed_value + 1)
+		return
 	start_free_level(seed_value + 1, 0 if is_tutorial else level_index + 1)
 
 
@@ -156,6 +177,10 @@ func result_label() -> String:
 			return "RETRY LESSON >>"
 		if tutorial_level < TutorialCampaign.LEVEL_COUNT:
 			return "NEXT LESSON >>"
+	if run.state.stratum_index >= 1 and (won() or run.run_over):
+		if run.run_over or not won():
+			return "NEW RUN >>"
+		return "NEXT STRATUM >>"
 	return "NEW LEVEL >>"
 
 
