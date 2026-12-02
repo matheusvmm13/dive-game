@@ -27,6 +27,17 @@ static func note_types(profile: ProfileData, relic_ids: Array) -> int:
 	return earned
 
 
+## Copies this run's Codex finds into the profile. A Training run copies nothing.
+static func bank_discoveries(profile: ProfileData, state: RunState) -> int:
+	if state.training:
+		return 0
+	var ids: Array = []
+	for key in state.codex.found_relics.keys():
+		if state.codex.found_relics[key]:
+			ids.append(String(key))
+	return note_types(profile, ids)
+
+
 static func note_clear(profile: ProfileData, stratum_number: int) -> int:
 	var key := ""
 	if stratum_number == 3:

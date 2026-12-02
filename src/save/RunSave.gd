@@ -68,6 +68,7 @@ static func build(data: Dictionary) -> RunLoop:
 	state.archive_points = int(data.get("stratum_ap", 0))
 	state.run_ap = int(data.get("run_ap", 0))
 	state.dive_number = int(data.get("dives_used", 0))
+	state.training = int(data.get("training_lesson", 0)) > 0
 	state.max_o2_bonus = int(data.get("max_o2", RunState.BASE_MAX_O2)) - RunState.BASE_MAX_O2
 	state.power_cell_slot_bonus = int(data.get("power_cell_cap", ConveyorState.BASE_MAX_POWER_CELLS)) - ConveyorState.BASE_MAX_POWER_CELLS
 	state.card_levels = _int_dict(data.get("card_levels", {}))

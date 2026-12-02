@@ -48,7 +48,7 @@ func begin_dive() -> bool:
 		return false
 	state.dive_number += 1
 	state.dive_active = true
-	if state.dive_number == 1 and state.stratum_index >= 1:
+	if state.dive_number == 1 and state.stratum_index >= 1 and not state.training:
 		state.codex.note_stratum_start(state.stratum_index)
 	resolver.start_dive()
 	resolver.begin_turn()

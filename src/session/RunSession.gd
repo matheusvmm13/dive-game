@@ -106,6 +106,7 @@ func _begin(new_seed: int, graph: TrenchGraph, level: StratumConfig, belt: Array
 	seed_value = new_seed
 	run = RunLoop.new(graph, level, seed_value)
 	run.state.starting_belt = belt
+	run.state.training = tutorial_level > 0
 	if planner == null:
 		planner = TurnPlanner.new(run.resolver)
 	else:

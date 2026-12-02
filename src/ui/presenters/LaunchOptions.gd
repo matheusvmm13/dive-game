@@ -31,9 +31,10 @@ func arg(name: String, fallback: Variant = null) -> Variant:
 	return fallback
 
 
-## Which scripted lesson to start with (0: a normal level). A first launch begins
-## the lessons where the player left off; `--tutorial` forces them (from lesson 1, or
-## `--tutorial-level=N`); `--no-tutorial`, `--seed` and `--demo` skip them.
+## Which scripted lesson to start with. 0 opens a normal run in the legacy shell
+## (the Title screen arrives in M3). Lesson 1 runs on a first launch only.
+## `--tutorial` forces lesson 1, `--tutorial-level=N` forces that lesson,
+## and `--no-tutorial`, `--seed` and `--demo` skip them.
 func tutorial_lesson(progress: TutorialProgress) -> int:
 	var forced: Variant = arg("--tutorial-level")
 	if forced != null:
@@ -44,7 +45,15 @@ func tutorial_lesson(progress: TutorialProgress) -> int:
 		return 0
 	if progress == null:
 		return 1
-	return 0 if progress.is_completed() else progress.next_level()
+	if progress.is_completed() or progress.levels_done() > 0:
+		return 0
+	return 1
+
+
+## Lessons 2-4 (and a replay of lesson 1) start from Training, not from the next launch.
+## Any lesson can be skipped with TutorialProgress.mark_completed.
+func training_lesson(lesson: int) -> int:
+	return clampi(lesson, 1, TutorialCampaign.LEVEL_COUNT)
 
 
 ## `--level=res://path/to/level.tscn`: play that painted level scene in the Lesson 1 shell.

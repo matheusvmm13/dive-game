@@ -20,6 +20,8 @@ var stratum_seed: int = 0
 var level := StratumConfig.new()
 var dive_number: int = 0
 var dive_active: bool = false
+## A Training lesson. Finds in that run do not enter the Codex or Archive Picks.
+var training: bool = false
 ## Only upgraded cards are stored: card id -> level. Everything else is level I.
 var card_levels: Dictionary = {}
 var modules: Array[String] = []
@@ -87,6 +89,7 @@ func clone() -> RunState:
 	copy.level = level.duplicate_row()
 	copy.dive_number = dive_number
 	copy.dive_active = dive_active
+	copy.training = training
 	copy.card_levels = card_levels.duplicate()
 	copy.modules = modules.duplicate()
 	copy.max_o2_bonus = max_o2_bonus
