@@ -40,6 +40,9 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-02 | S0-05 | done: BELT and CARD rows keep their existing tests, green (suite 1002 passing, 19 pending). | Slice S0-05. | none |
 | 2026-12-02 | S0-06 | Added `test_req_relic_003_hud_shows_drain_per_turn` in `tests/unit/ui/test_hud_model.gd` (HUD text `-1`, `-2`, `-4 O2/TURN` for 0, 1, 3 relics). No gap found. | Slice S0-06. | none |
 | 2026-12-02 | S0-06 | done: TILE and RELIC rows keep their existing tests, green. | Slice S0-06. | none |
+| 2026-12-02 | S0-07 | done: BENCH and TOOL rows keep their existing tests (`test_run_loop.gd`, `test_workbench.gd`, `test_gadget_hand.gd`, `test_gadgets.gd`, `test_game_session.gd`), green. The Salvage II draw clause (only unlocked tools) waits for S2-06, as the ROADMAP says. | Slice S0-07. | none |
+| 2026-12-02 | S0-08 | Added `test_req_ui_003_preview_equals_real_turn_over_seeds` in `tests/unit/ui/test_turn_planner.gd`: 50 seeded dives on generated trenches, up to 12 random legal plays each (cards, flushes, batteries, tile targets); the planner preview equals the executed turn in depth, O2, outcome, batteries, revealed tiles, drain, belt order. It passes, so preview and turn do not differ on any of the 50 seeds. Nothing moved to M1. The test uses `ConveyorState.DEFAULT_ORDER.size()` for the belt size because `BELT_SIZE` does not exist before M1 (REQ-BELT-001). | Slice S0-08. | The test needs the belt size constant swapped at M1. |
+| 2026-12-02 | S0-08 | done: UI and ART rows keep their existing tests (`test_preview_highlights`, `test_tap_router`, `test_ledger_model`, `test_ledger_snap`, `test_turnaround_warning`, `test_hint_text`, `test_ui_text_is_font_safe`), green. | Slice S0-08. | none |
 
 ### MCP calls
 
