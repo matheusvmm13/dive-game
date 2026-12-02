@@ -34,6 +34,11 @@ var dives: int
 var quota: int
 ## Trench tiles for a free level; scripted levels ignore it.
 var depth: int
+## 1-5 for a run stratum from StratumTable. 0 for a free level or a hand-built row.
+var index: int = 0
+var stratum_name: String = ""
+var story_beat: String = ""
+var signature_hazard: String = ""
 
 
 func _init(dive_count: int = 3, target_quota: int = 32, trench_depth: int = ChunkAssembler.LENGTH) -> void:
@@ -51,7 +56,17 @@ static func quota_for_level(dive_count: int, trench_depth: int) -> int:
 	return mini(quota_for_dives(dive_count), DEPTH_QUOTA_CAP.get(trench_depth, 999))
 
 
-## The `index`-th free level of a session (0 is the first).
+func duplicate_row() -> StratumConfig:
+	var copy := StratumConfig.new(dives, quota, depth)
+	copy.index = index
+	copy.stratum_name = stratum_name
+	copy.story_beat = story_beat
+	copy.signature_hazard = signature_hazard
+	return copy
+
+
+## The `index`-th free level of a session (0 is the first). The balance sweep still
+## uses this until S6-01. A run uses StratumTable, not this formula.
 static func for_level(index: int) -> StratumConfig:
 	var dive_count := DIVE_CYCLE[posmod(index, DIVE_CYCLE.size())]
 	var trench_depth := depth_for_level(index)
