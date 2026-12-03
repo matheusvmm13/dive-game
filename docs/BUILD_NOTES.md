@@ -170,6 +170,7 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-03 | S3-03 | Zone odds stay as weights that sum to 1. The roll multiplies by 100, so the old 1-100 table and the seeds stay the same. A fork part is one string `left|right` because `PackedStringArray` cannot hold a pair. `StratumTable` is deleted. `Strata` reads the five stratum files. Point ranges are the tier rows, so `POINT_RANGES` is gone from `src/core`. | ROADMAP S3-03. Atlas coordinates in `TrenchTileset` are unchanged. | A different chunk order would change every seeded trench. The catalog lists chunks in the old pool order. |
 | 2026-12-03 | S3-04 | `LevelData.gd` and `BackdropLayer.gd` moved with `git mv`, so each `.uid` stayed with its script. The toolkit has no move-script tool. `scene_open` reopened `assets/levels/lesson_1.tscn`. The console errors during the move were the old class cache; `godot --headless --import` registered the new paths and the level tests passed. | ROADMAP S3-04: keep the uid. A copied script would get a new uid and break the level resources. | A new uid would leave `lesson_1.tres` pointing at a missing script. |
 | 2026-12-03 | S3-04 | `ContentLoader.ensure()` loads the catalog when `RelicSource.content` is still null. `LevelReader.read_scene_path` and `RunSession._init` call it. A global class runs `_static_init` only when some script names that class, so a level test that never names `ContentLoader` would read empty tier ranges. Core still does not call `load()`. | The painted-level test and a generated trench both need the bound catalog. Session and presenters are the layers that may know data. | Skipping the call leaves `points_for` returning `(0, 0)` whenever the loader class was never named. |
+| 2026-12-03 | S3-05 | The eight screen ids live on `RunFlow` as `StringName` (`title`, `dive`, `bench`, `stratum_result`, `run_end`, `codex`, `settings`, `pause`). The three hosts have no `class_name`. They do not load a profile or a run from `_ready`. A caller asks, and tests use `ProfileData`, `AudioDirector` and `RunFlow` instead of the autoload nodes. `view_models()` returns presenter objects only. | ARCHITECTURE 3c. An autoload `_ready` that writes `user://profile.json` would touch the owner's save during the suite. | A host that returns `ProfileData` or `RunSession` would leak a save or session type into a screen. |
 
 ### MCP calls
 
@@ -183,6 +184,10 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-03 | S3-01 | folder_create | Created `res://assets/data/cards`. Status created. | docs/evidence/M3/tests.txt |
 | 2026-12-03 | S3-04 | scene_open | Reopened `res://assets/levels/lesson_1.tscn` after the scripts moved. Success. | docs/evidence/M3/tests.txt |
 | 2026-12-03 | S3-04 | editor_get_console | Console during the move reported the old class cache (`LevelData` still at `src/ui/presenters`). Headless import then registered `res://src/data/LevelData.gd` and `res://src/data/BackdropLayer.gd`. | docs/evidence/M3/tests.txt |
+| 2026-12-03 | S3-05 | folder_create | `res://src/audio`. Status returned (the folder was already there once the scripts existed). | docs/evidence/M3/tests.txt |
+| 2026-12-03 | S3-05 | autoload_manage | Registered `Profile` at `res://src/save/ProfileHost.gd`. | docs/evidence/M3/tests.txt |
+| 2026-12-03 | S3-05 | autoload_manage | Registered `Audio` at `res://src/audio/AudioHost.gd`. | docs/evidence/M3/tests.txt |
+| 2026-12-03 | S3-05 | autoload_manage | Registered `Run` at `res://src/session/RunHost.gd`. The toolkit autoload stays first. The three game autoloads follow in this order. | docs/evidence/M3/tests.txt |
 
 ### Hand-written fallback
 
