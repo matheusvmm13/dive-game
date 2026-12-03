@@ -45,8 +45,8 @@ func begin_stratum(stratum_number: int) -> void:
 	run_ap += archive_points
 	archive_points = 0
 	stratum_index = stratum_number
-	stratum_seed = StratumTable.stratum_seed(run_seed, stratum_number)
-	level = StratumTable.at(stratum_number)
+	stratum_seed = Strata.stratum_seed(run_seed, stratum_number)
+	level = Strata.at(stratum_number)
 	dive_number = 0
 	dive_active = false
 
@@ -64,7 +64,7 @@ func max_power_cells() -> int:
 
 
 func belt_order() -> Array[String]:
-	return starting_belt if not starting_belt.is_empty() else ConveyorState.DEFAULT_ORDER
+	return starting_belt if not starting_belt.is_empty() else ConveyorState.strings(ConveyorState.DEFAULT_ORDER)
 
 
 func level_of(card_id: String) -> int:

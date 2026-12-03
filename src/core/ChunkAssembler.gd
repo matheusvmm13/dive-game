@@ -120,13 +120,13 @@ static func _force_jackpot(graph: TrenchGraph, rng: RandomNumberGenerator) -> vo
 		if placed.depth < 17 or not placed.tile.is_mystery():
 			continue
 		for relic in placed.tile.treasures:
-			var def := RelicTable.pick_def(5, rng)
-			var range_: Vector2i = Treasure.POINT_RANGES[5]
+			var def := RelicSource.pick_def(5, rng)
+			var range_: Vector2i = Treasure.points_for(5)
 			relic.dots = 5
 			relic.points = rng.randi_range(range_.x, range_.y)
-			relic.relic_id = def.id
+			relic.relic_id = String(def.id)
 			relic.relic_name = def.display_name
-			relic.affinity = def.affinity
+			relic.affinity = String(def.affinity_tool)
 
 
 static func _take(pool: Array[TrenchTile], count: int, rng: RandomNumberGenerator) -> Array[TrenchTile]:

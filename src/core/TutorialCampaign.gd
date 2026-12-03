@@ -52,9 +52,9 @@ static func level(level_number: int) -> StratumConfig:
 static func belt(level_number: int) -> Array[String]:
 	match level_number:
 		1:
-			return ConveyorState.TUTORIAL_ORDER.duplicate()
+			return ConveyorState.strings(ConveyorState.TUTORIAL_ORDER)
 		2:
-			return ConveyorState.TUTORIAL_ORDER_SONAR.duplicate()
+			return ConveyorState.strings(ConveyorState.TUTORIAL_ORDER_SONAR)
 	return [] as Array[String]
 
 

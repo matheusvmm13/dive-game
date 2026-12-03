@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RelicDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/RelicDef.gd" id="1_relic"]
+
+[resource]
+script = ExtResource("1_relic")
+id = &"ipod"
+number = 7
+display_name = "iPod"
+tier = 3
+flavor_line = "The click wheel still clicks. The playlist is \"Do Not Shuffle\"."
+affinity_tool = &"conveyor_clutch"
+climate_record = false

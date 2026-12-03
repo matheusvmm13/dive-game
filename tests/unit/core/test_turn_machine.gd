@@ -31,7 +31,7 @@ func test_a_card_is_played_at_its_slot_strength_and_slides_to_slot_one():
 	var report := TurnMachine.execute(tr, TurnAction.propellers(5, 0, Direction.DOWN, 5))
 	assert_true(report.legal, report.reason)
 	assert_eq(tr.depth, 5)
-	assert_eq(tr.conveyor.slot_names(), [PROPS, TOW, REB, SALV, SONAR])
+	assert_eq(tr.conveyor.slot_names(), ConveyorState.strings([PROPS, TOW, REB, SALV, SONAR]))
 
 
 func test_batteries_add_strength_and_are_spent():
@@ -57,7 +57,7 @@ func test_the_card_must_match_the_card_in_the_slot():
 	var report := TurnMachine.execute(tr, TurnAction.rebreather(5, 0))
 	assert_false(report.legal)
 	assert_eq(report.reason, TurnReport.REASON_CARD)
-	assert_eq(tr.conveyor.slot_names(), ConveyorState.DEFAULT_ORDER)
+	assert_eq(tr.conveyor.slot_names(), ConveyorState.strings(ConveyorState.DEFAULT_ORDER))
 
 
 func test_the_slot_must_exist():
@@ -167,7 +167,7 @@ func test_flushing_slot_five_moves_it_to_slot_one_for_a_battery_without_its_effe
 	var tr := _turn("..............", 3)
 	var report := TurnMachine.execute(tr, TurnAction.flush(5))
 	assert_true(report.legal, report.reason)
-	assert_eq(tr.conveyor.slot_names(), [PROPS, TOW, REB, SALV, SONAR])
+	assert_eq(tr.conveyor.slot_names(), ConveyorState.strings([PROPS, TOW, REB, SALV, SONAR]))
 	assert_eq(tr.conveyor.power_cells, 1)
 	assert_eq(tr.depth, 3, "the Propellers effect was not used")
 
@@ -186,7 +186,7 @@ func test_flushing_slot_four_cycles_without_a_battery_or_the_cards_effect():
 	var tr := _turn("..............", 3)
 	var report := TurnMachine.execute(tr, TurnAction.flush(4))
 	assert_true(report.legal, report.reason)
-	assert_eq(tr.conveyor.slot_names(), [SONAR, TOW, REB, SALV, PROPS])
+	assert_eq(tr.conveyor.slot_names(), ConveyorState.strings([SONAR, TOW, REB, SALV, PROPS]))
 	assert_eq(tr.conveyor.power_cells, 0)
 	assert_eq(tr.depth, 3)
 	assert_eq(report.power_cells, 0)
@@ -196,7 +196,7 @@ func test_flushing_slot_three_cycles_salvage_to_the_front():
 	var tr := _turn()
 	var report := TurnMachine.execute(tr, TurnAction.flush(3))
 	assert_true(report.legal, report.reason)
-	assert_eq(tr.conveyor.slot_names(), [SALV, TOW, REB, SONAR, PROPS])
+	assert_eq(tr.conveyor.slot_names(), ConveyorState.strings([SALV, TOW, REB, SONAR, PROPS]))
 	assert_eq(tr.conveyor.power_cells, 0)
 
 
@@ -390,7 +390,7 @@ func test_a_three_card_belt_can_cycle_slot_three_but_has_no_slot_four_or_five_to
 	assert_eq(_fingerprint(tr), before)
 	var cycle := TurnMachine.execute(tr, TurnAction.flush(3))
 	assert_true(cycle.legal)
-	assert_eq(tr.conveyor.slot_names(), [PROPS, REB, SALV])
+	assert_eq(tr.conveyor.slot_names(), ConveyorState.strings([PROPS, REB, SALV]))
 	assert_eq(tr.conveyor.power_cells, 0)
 
 
@@ -400,7 +400,7 @@ func test_a_three_card_belt_plays_and_shifts_normally():
 	var report := TurnMachine.execute(tr, TurnAction.propellers(3, 0, Direction.DOWN, 3))
 	assert_true(report.legal, report.reason)
 	assert_eq(tr.depth, 3)
-	assert_eq(tr.conveyor.slot_names(), [PROPS, REB, SALV])
+	assert_eq(tr.conveyor.slot_names(), ConveyorState.strings([PROPS, REB, SALV]))
 
 
 func test_req_loop_001_turn_runs_five_steps_in_order():
@@ -412,7 +412,7 @@ func test_req_loop_001_turn_runs_five_steps_in_order():
 	var report := TurnMachine.execute(tr, action)
 	assert_true(report.legal, "step 2 swaps the ends, so Propellers sits in slot 1 for step 3: %s" % report.reason)
 	assert_eq(report.depth_after_action, 1, "step 3: the card moved the diver one tile")
-	assert_eq(tr.conveyor.slot_names(), [PROPS, REB, SALV, SONAR, TOW], "step 4: the belt shift")
+	assert_eq(tr.conveyor.slot_names(), ConveyorState.strings([PROPS, REB, SALV, SONAR, TOW]), "step 4: the belt shift")
 	assert_eq(report.pushed_by_current, 1, "step 5: the tile trigger pushes after the action")
 	assert_eq([tr.depth, tr.o2, tr.turn_number], [2, 10 - 1, 1], "then the next turn's drain")
 

@@ -34,7 +34,7 @@ func test_breathing_floats_the_air_gained():
 
 func test_breathing_that_the_drain_cancels_still_floats_the_gain_and_the_cost():
 	var dive := Factory.dive("....", 1)
-	dive.conveyor.slots = ConveyorState.TUTORIAL_ORDER.duplicate()
+	dive.conveyor.slots = ConveyorState.strings(ConveyorState.TUTORIAL_ORDER)
 	dive.o2 = 10
 	var found := _play(dive, TurnAction.rebreather(1, 0))
 	assert_eq(dive.o2, 10, "slot 1 breathes +1, the drain takes 1")

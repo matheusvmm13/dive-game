@@ -201,7 +201,7 @@ func _at_bench(loot: Array = [2, 4]) -> GameSession:
 	s.run.state.level = StratumConfig.new(3, 99)
 	var relics: Array[Treasure] = []
 	for dots in loot:
-		relics.append(Treasure.of_dots(dots, Treasure.POINT_RANGES[dots].x))
+		relics.append(Treasure.of_dots(dots, Treasure.points_for(dots).x))
 	s.resolver().set_carried(relics)
 	s.resolver().extracted = true
 	s.finish_dive_if_over()

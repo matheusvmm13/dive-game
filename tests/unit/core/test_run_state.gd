@@ -87,14 +87,14 @@ func test_clone_is_independent():
 
 func test_a_run_uses_the_full_belt_unless_it_starts_with_a_special_one():
 	var run := RunState.new()
-	assert_eq(run.belt_order(), ConveyorState.DEFAULT_ORDER)
-	run.starting_belt = ConveyorState.TUTORIAL_ORDER.duplicate()
-	assert_eq(run.belt_order(), ConveyorState.TUTORIAL_ORDER)
+	assert_eq(run.belt_order(), ConveyorState.strings(ConveyorState.DEFAULT_ORDER))
+	run.starting_belt = ConveyorState.strings(ConveyorState.TUTORIAL_ORDER)
+	assert_eq(run.belt_order(), ConveyorState.strings(ConveyorState.TUTORIAL_ORDER))
 
 
 func test_the_starting_belt_is_cloned():
 	var run := RunState.new()
-	run.starting_belt = ConveyorState.TUTORIAL_ORDER.duplicate()
+	run.starting_belt = ConveyorState.strings(ConveyorState.TUTORIAL_ORDER)
 	var copy := run.clone()
 	copy.starting_belt.clear()
 	assert_eq(run.starting_belt.size(), 3)
@@ -102,9 +102,9 @@ func test_the_starting_belt_is_cloned():
 
 func test_a_dive_starts_with_the_runs_belt():
 	var tr := TurnResolver.new()
-	tr.run.starting_belt = ConveyorState.TUTORIAL_ORDER.duplicate()
+	tr.run.starting_belt = ConveyorState.strings(ConveyorState.TUTORIAL_ORDER)
 	tr.start_dive()
-	assert_eq(tr.conveyor.slot_names(), ConveyorState.TUTORIAL_ORDER)
+	assert_eq(tr.conveyor.slot_names(), ConveyorState.strings(ConveyorState.TUTORIAL_ORDER))
 
 
 # --- early depth ramp -------------------------------------------------------------------------
@@ -155,15 +155,15 @@ func test_a_negative_level_index_uses_the_first_ramp_step():
 
 
 func test_req_run_001_five_strata_in_order():
-	var rows := StratumTable.all()
+	var rows := Strata.all()
 	assert_eq(rows.size(), 5)
-	assert_eq(StratumTable.NAMES, ["Shallows", "Streets", "Tunnels", "Foundations", "Vault"])
-	assert_eq(StratumTable.DEPTHS, [10, 14, 18, 18, 18])
-	assert_eq(StratumTable.DIVES, [3, 3, 3, 4, 4])
-	assert_eq(StratumTable.QUOTAS, [27, 32, 32, 44, 44])
+	assert_eq(Strata.names(), ["Shallows", "Streets", "Tunnels", "Foundations", "Vault"])
+	assert_eq(Strata.depths(), [10, 14, 18, 18, 18])
+	assert_eq(Strata.dives(), [3, 3, 3, 4, 4])
+	assert_eq(Strata.quotas(), [27, 32, 32, 44, 44])
 	for i in rows.size():
-		assert_eq(rows[i].stratum_name, StratumTable.NAMES[i])
-		assert_eq([rows[i].index, rows[i].depth, rows[i].dives, rows[i].quota], [i + 1, StratumTable.DEPTHS[i], StratumTable.DIVES[i], StratumTable.QUOTAS[i]])
+		assert_eq(rows[i].stratum_name, Strata.names()[i])
+		assert_eq([rows[i].index, rows[i].depth, rows[i].dives, rows[i].quota], [i + 1, Strata.depths()[i], Strata.dives()[i], Strata.quotas()[i]])
 		assert_false(rows[i].story_beat.is_empty())
 
 
@@ -190,14 +190,14 @@ func test_req_run_005_run_seed_gives_same_five_trenches():
 	assert_ne(first[0], other[0])
 	var seeds: Array[int] = []
 	for n in 5:
-		seeds.append(StratumTable.stratum_seed(7, n + 1))
+		seeds.append(Strata.stratum_seed(7, n + 1))
 	assert_eq(seeds, [36, 37, 38, 39, 40])
 
 
 func _five_trenches(run_seed: int) -> Array[String]:
 	var signatures: Array[String] = []
-	for n in StratumTable.count():
-		signatures.append(_trench_signature(StratumTable.trench_for(run_seed, n + 1)))
+	for n in Strata.count():
+		signatures.append(_trench_signature(Strata.trench_for(run_seed, n + 1)))
 	return signatures
 
 

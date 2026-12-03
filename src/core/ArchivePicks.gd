@@ -68,7 +68,7 @@ static func spend(profile: ProfileData, tool_id: String) -> bool:
 
 static func climate_ready(profile: ProfileData) -> bool:
 	var saw_five := false
-	for relic in RelicTable.all_relics():
+	for relic in RelicSource.all_relics():
 		if relic.tier != 5:
 			continue
 		saw_five = true

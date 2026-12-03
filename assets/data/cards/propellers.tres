@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/CardDef.gd" id="1_card"]
+
+[resource]
+script = ExtResource("1_card")
+id = &"propellers"
+display_name = "Propellers"
+level_one_text = "Move up to X - weight tiles down or up (min 1 if X > 0). Weight is the relics carried plus the Thermal Vent penalty from the previous turn."
+level_two_text = "Ignore relic weight. Move up to X tiles freely."
+tooltip = "Move down or up. Weight shortens the move."
+default_slot = 5

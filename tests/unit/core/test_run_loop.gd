@@ -252,12 +252,12 @@ func test_the_collapse_between_dives_is_remembered_for_the_ui():
 
 func test_a_special_starting_belt_applies_to_the_first_dive_only():
 	var loop := _loop("....1", 3, 99)
-	loop.state.starting_belt = ConveyorState.TUTORIAL_ORDER.duplicate()
+	loop.state.starting_belt = ConveyorState.strings(ConveyorState.TUTORIAL_ORDER)
 	loop.begin_dive()
 	assert_eq(loop.resolver.conveyor.slots.size(), 3)
 	_surface_with(loop, [] as Array[Treasure])
 	loop.begin_dive()
-	assert_eq(loop.resolver.conveyor.slot_names(), ConveyorState.DEFAULT_ORDER)
+	assert_eq(loop.resolver.conveyor.slot_names(), ConveyorState.strings(ConveyorState.DEFAULT_ORDER))
 
 
 # --- quota edges with the real numbers --------------------------------------------------
@@ -366,7 +366,7 @@ func test_req_loop_012_new_stratum_has_no_lost_loot():
 	for tile in loop.trench.all_tiles():
 		assert_false(tile.is_lost_loot)
 	assert_eq(loop.state.stratum_index, 2)
-	assert_eq(loop.trench.length(), StratumTable.at(2).depth)
+	assert_eq(loop.trench.length(), Strata.at(2).depth)
 
 
 func test_req_belt_009_power_cells_reset_at_new_stratum():

@@ -7,7 +7,7 @@ const PROPS := ConveyorState.ID_PROPELLERS
 
 func _loop() -> RunLoop:
 	var loop := RunLoop.new(TutorialLevel.trench(), TutorialLevel.level(), TutorialLevel.SEED)
-	loop.state.starting_belt = TutorialLevel.BELT.duplicate()
+	loop.state.starting_belt = TutorialLevel.belt_cards().duplicate()
 	return loop
 
 
@@ -16,8 +16,8 @@ func _slot_of(loop: RunLoop, card_id: String) -> int:
 
 
 func test_the_tutorial_belt_is_rebreather_salvage_propellers():
-	assert_eq(TutorialLevel.BELT, [REB, SALV, PROPS])
-	assert_eq(ConveyorState.TUTORIAL_ORDER, TutorialLevel.BELT)
+	assert_eq(TutorialLevel.belt_cards(), ConveyorState.strings(ConveyorState.TUTORIAL_ORDER))
+	assert_eq(ConveyorState.strings([REB, SALV, PROPS]), TutorialLevel.belt_cards())
 
 
 func test_the_tutorial_level_gives_three_dives_and_a_small_quota():
@@ -44,7 +44,7 @@ func test_the_trench_has_only_sand_and_mystery_tiles_so_no_extra_mechanic_appear
 func test_every_treasure_value_is_inside_its_locked_range():
 	for tile in TutorialLevel.trench().tiles:
 		if tile.is_mystery():
-			var range_: Vector2i = Treasure.POINT_RANGES[tile.highest_dots()]
+			var range_: Vector2i = Treasure.points_for(tile.highest_dots())
 			assert_between(tile.treasures[0].points, range_.x, range_.y)
 
 
@@ -58,7 +58,7 @@ func test_the_dive_starts_at_the_submarine_with_three_cards_and_24_oxygen():
 	var loop := _loop()
 	loop.begin_dive()
 	assert_eq(loop.resolver.depth, 0)
-	assert_eq(loop.resolver.conveyor.slot_names(), TutorialLevel.BELT)
+	assert_eq(loop.resolver.conveyor.slot_names(), TutorialLevel.belt_cards())
 	assert_eq(_slot_of(loop, PROPS), 3)
 	assert_eq(loop.resolver.o2, 24)
 
@@ -70,7 +70,7 @@ func test_propellers_in_slot_three_dive_three_tiles_onto_the_one_dot_mystery():
 	assert_true(report.legal, report.reason)
 	assert_eq(loop.resolver.depth, 3)
 	assert_eq(loop.resolver.current_tile().highest_dots(), 1)
-	assert_eq(loop.resolver.conveyor.slot_names(), [PROPS, REB, SALV], "the used card resets to Slot 1")
+	assert_eq(loop.resolver.conveyor.slot_names(), ConveyorState.strings([PROPS, REB, SALV]), "the used card resets to Slot 1")
 	assert_eq(_slot_of(loop, SALV), 3)
 	assert_eq(loop.resolver.o2, 23)
 
@@ -103,4 +103,4 @@ func test_the_whole_tutorial_level_can_be_won_with_the_three_card_belt_then_the_
 	BenchHelper.bank_all_loop(loop)
 	assert_eq(loop.state.archive_points, 3)
 	loop.begin_dive()
-	assert_eq(loop.resolver.conveyor.slot_names(), ConveyorState.DEFAULT_ORDER, "later dives use the full five-card belt")
+	assert_eq(loop.resolver.conveyor.slot_names(), ConveyorState.strings(ConveyorState.DEFAULT_ORDER), "later dives use the full five-card belt")

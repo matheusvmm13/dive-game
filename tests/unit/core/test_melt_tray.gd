@@ -4,12 +4,12 @@ extends GutTest
 
 
 func _relic(dots: int, affinity: String = "") -> Treasure:
-	var treasure := Treasure.of_dots(dots, Treasure.POINT_RANGES[dots].x)
+	var treasure := Treasure.of_dots(dots, Treasure.points_for(dots).x)
 	treasure.affinity = affinity if affinity != "" else Tools.SPARE_TANK
 	return treasure
 
 
-func _offer(dots: int, seed_value: int = 1, run: RunState = null, unlocked: Array[String] = Tools.ALL, taken: Array[RewardCard] = []) -> Array[RewardCard]:
+func _offer(dots: int, seed_value: int = 1, run: RunState = null, unlocked: Array = Tools.ALL, taken: Array[RewardCard] = []) -> Array[RewardCard]:
 	return ScrapTray.offer(_relic(dots), run if run != null else RunState.new(), ToolDeck.new(seed_value), unlocked, taken)
 
 
@@ -129,7 +129,7 @@ func test_req_bench_008_tool_option_fallback_order():
 	var with_aff := ScrapTray.offer(relic, RunState.new(), ToolDeck.new(1), Tools.ALL)
 	assert_eq(with_aff[0].id, Tools.PING)
 	## Affinity locked, Rare unlocked.
-	var rares_only: Array[String] = Tools.RARE.duplicate()
+	var rares_only: Array[String] = Tools.as_strings(Tools.RARE)
 	var no_aff := ScrapTray.offer(relic, RunState.new(), ToolDeck.new(2), rares_only)
 	assert_true(Tools.RARE.has(no_aff[0].id))
 	## Only Commons unlocked.

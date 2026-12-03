@@ -26,7 +26,7 @@ static func offer(
 	relic: Treasure,
 	run: RunState,
 	deck: ToolDeck,
-	unlocked: Array[String],
+	unlocked: Array,
 	taken: Array[RewardCard] = []
 ) -> Array[RewardCard]:
 	if not is_better(relic.dots):
@@ -53,15 +53,16 @@ static func apply(card: RewardCard, run: RunState) -> bool:
 	return true
 
 
-static func _low_tray(relic: Treasure, deck: ToolDeck, unlocked: Array[String]) -> Array[RewardCard]:
+static func _low_tray(relic: Treasure, deck: ToolDeck, unlocked: Array) -> Array[RewardCard]:
 	var commons: Array[String] = []
 	for tool_id in Tools.COMMON:
-		if unlocked.has(tool_id):
-			commons.append(tool_id)
+		var name := String(tool_id)
+		if unlocked.has(name):
+			commons.append(name)
 	if commons.is_empty():
 		return [] as Array[RewardCard]
 	var ordered: Array[String] = []
-	if unlocked.has(relic.affinity) and Tools.COMMON.has(relic.affinity):
+	if unlocked.has(relic.affinity) and Tools.COMMON.has(StringName(relic.affinity)):
 		ordered.append(relic.affinity)
 	var rest: Array[String] = []
 	for tool_id in commons:
@@ -76,7 +77,7 @@ static func _high_tray(
 	relic: Treasure,
 	run: RunState,
 	deck: ToolDeck,
-	unlocked: Array[String],
+	unlocked: Array,
 	taken: Array[RewardCard]
 ) -> Array[RewardCard]:
 	var cards: Array[RewardCard] = []
@@ -89,19 +90,21 @@ static func _high_tray(
 
 
 ## Affinity if unlocked, else random unlocked Rare, else random unlocked Common, else none.
-static func _tool_option(relic: Treasure, unlocked: Array[String], deck: ToolDeck) -> RewardCard:
-	if unlocked.has(relic.affinity) and Tools.ALL.has(relic.affinity):
+static func _tool_option(relic: Treasure, unlocked: Array, deck: ToolDeck) -> RewardCard:
+	if unlocked.has(relic.affinity) and Tools.ALL.has(StringName(relic.affinity)):
 		return RewardCard.tool(relic.affinity)
 	var rares: Array[String] = []
 	for tool_id in Tools.RARE:
-		if unlocked.has(tool_id):
-			rares.append(tool_id)
+		var rare_name := String(tool_id)
+		if unlocked.has(rare_name):
+			rares.append(rare_name)
 	if not rares.is_empty():
 		return RewardCard.tool(rares[deck.rng().randi_range(0, rares.size() - 1)])
 	var commons: Array[String] = []
 	for tool_id in Tools.COMMON:
-		if unlocked.has(tool_id):
-			commons.append(tool_id)
+		var common_name := String(tool_id)
+		if unlocked.has(common_name):
+			commons.append(common_name)
 	if not commons.is_empty():
 		return RewardCard.tool(commons[deck.rng().randi_range(0, commons.size() - 1)])
 	return null
@@ -113,8 +116,9 @@ static func _lasting(run: RunState, taken: Array[RewardCard]) -> Array[RewardCar
 		held[card.key()] = true
 	var found: Array[RewardCard] = [RewardCard.suit_o2(), RewardCard.suit_power_cell()]
 	for card_id in ConveyorState.DEFAULT_ORDER:
-		if run.level_of(card_id) < RunState.LEVEL_II:
-			found.append(RewardCard.upgrade(card_id))
+		var name := String(card_id)
+		if run.level_of(name) < RunState.LEVEL_II:
+			found.append(RewardCard.upgrade(name))
 	return found.filter(func(card: RewardCard) -> bool: return not held.has(card.key()))
 
 

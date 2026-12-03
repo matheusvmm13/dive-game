@@ -4,7 +4,7 @@ extends GutTest
 func test_req_codex_005_vault_win_plays_climate_sequence():
 	var profile := ProfileData.fresh()
 	var five: Array = []
-	for relic in RelicTable.all_relics():
+	for relic in RelicSource.all_relics():
 		if relic.tier == 5:
 			five.append(relic.id)
 	assert_eq(five.size(), 3)

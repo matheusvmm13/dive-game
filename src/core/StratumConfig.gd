@@ -34,7 +34,7 @@ var dives: int
 var quota: int
 ## Trench tiles for a free level; scripted levels ignore it.
 var depth: int
-## 1-5 for a run stratum from StratumTable. 0 for a free level or a hand-built row.
+## 1-5 for a run stratum from Strata. 0 for a free level or a hand-built row.
 var index: int = 0
 var stratum_name: String = ""
 var story_beat: String = ""
@@ -66,7 +66,7 @@ func duplicate_row() -> StratumConfig:
 
 
 ## The `index`-th free level of a session (0 is the first). The balance sweep still
-## uses this until S6-01. A run uses StratumTable, not this formula.
+## uses this until S6-01. A run uses Strata, not this formula.
 static func for_level(index: int) -> StratumConfig:
 	var dive_count := DIVE_CYCLE[posmod(index, DIVE_CYCLE.size())]
 	var trench_depth := depth_for_level(index)

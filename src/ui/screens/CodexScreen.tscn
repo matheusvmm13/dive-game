@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://cmr8uust7g475"]
+
+[ext_resource type="Script" path="res://src/ui/screens/CodexScreen.gd" id="1_irskg"]
+
+[node name="CodexScreen" type="Control" unique_id=1399300828]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_irskg")
+
+[node name="ProgressLabel" type="Label" parent="." unique_id=691713513]
+layout_mode = 0
+text = "0 / 15"
+
+[node name="NextPickLabel" type="Label" parent="." unique_id=1922731178]
+layout_mode = 0
+
+[node name="Grid" type="GridContainer" parent="." unique_id=1046251219]
+layout_mode = 0
+
+[node name="Detail" type="PanelContainer" parent="." unique_id=1074832873]
+layout_mode = 0
+
+[node name="Sprite" type="TextureRect" parent="Detail" unique_id=772066246]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="Detail" unique_id=1501003235]
+layout_mode = 2
+
+[node name="TierBadge" type="Label" parent="Detail" unique_id=795345306]
+layout_mode = 2
+
+[node name="TextLabel" type="Label" parent="Detail" unique_id=161963420]
+layout_mode = 2
+
+[node name="EmptyLabel" type="Label" parent="." unique_id=526390384]
+layout_mode = 0
+text = "Nothing found yet"
+
+[node name="ErrorLabel" type="Label" parent="." unique_id=948534731]
+layout_mode = 0
+
+[node name="BackButton" type="Button" parent="." unique_id=925975667]
+layout_mode = 0
+text = "Back"

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StratumDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/StratumDef.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+index = 5
+id = &"vault"
+display_name = "Vault"
+depth = 18
+dives = 4
+start_quota = 44
+careful_bot_target = 0.45
+story_beat = "Someone sealed the records in. Someone meant them to be found."
+signature_hazard = &"all"

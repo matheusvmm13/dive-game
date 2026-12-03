@@ -6,11 +6,11 @@ func test_req_codex_001_codex_has_twenty_lore_entries():
 	assert_eq(codex.entry_count(), 20)
 	assert_eq(codex.found_relics.size(), 15)
 	assert_eq(codex.found_strata.size(), 5)
-	assert_eq(RelicTable.all_relics().size(), 15)
-	for relic in RelicTable.all_relics():
-		assert_false(relic.flavor.is_empty(), relic.id)
+	assert_eq(RelicSource.all_relics().size(), 15)
+	for relic in RelicSource.all_relics():
+		assert_false(relic.flavor_line.is_empty(), relic.id)
 		assert_false(codex.found_relics[relic.id])
-	for row in StratumTable.all():
+	for row in Strata.all():
 		assert_false(row.story_beat.is_empty(), row.stratum_name)
 		assert_false(codex.found_strata[Codex.stratum_id(row.index)])
 
@@ -32,7 +32,7 @@ func test_req_codex_002_relic_entry_unlocks_on_first_bench():
 
 
 func test_req_codex_003_stratum_entry_unlocks_on_first_dive():
-	var loop := RunLoop.new(TrenchGraph.new(), StratumTable.at(2), 4)
+	var loop := RunLoop.new(TrenchGraph.new(), Strata.at(2), 4)
 	loop.state.run_seed = 4
 	loop.state.stratum_index = 2
 	assert_false(loop.state.codex.found_strata["streets"])

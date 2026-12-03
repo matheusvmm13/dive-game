@@ -14,7 +14,7 @@ func _loop(level_number: int) -> RunLoop:
 
 func test_there_are_four_scripted_levels_and_level_one_is_the_original_tutorial():
 	assert_eq(TutorialCampaign.LEVEL_COUNT, 4)
-	assert_eq(TutorialCampaign.belt(1), TutorialLevel.BELT)
+	assert_eq(TutorialCampaign.belt(1), TutorialLevel.belt_cards())
 	assert_eq(TutorialCampaign.trench(1).length(), TutorialLevel.trench().length())
 	assert_eq(TutorialCampaign.level(1).quota, TutorialLevel.QUOTA)
 
@@ -30,7 +30,7 @@ func test_every_treasure_value_in_every_level_is_inside_its_locked_range():
 	for n in range(1, TutorialCampaign.LEVEL_COUNT + 1):
 		for tile in TutorialCampaign.trench(n).all_tiles():
 			if tile.is_mystery():
-				var range_: Vector2i = Treasure.POINT_RANGES[tile.highest_dots()]
+				var range_: Vector2i = Treasure.points_for(tile.highest_dots())
 				assert_between(tile.treasures[0].points, range_.x, range_.y, "level %d" % n)
 
 
@@ -45,7 +45,7 @@ func test_each_call_builds_a_fresh_trench():
 func test_level_two_starts_with_four_cards_and_sonar_in_slot_four():
 	var loop := _loop(2)
 	loop.begin_dive()
-	assert_eq(loop.resolver.conveyor.slot_names(), [REB, SALV, PROPS, SONAR])
+	assert_eq(loop.resolver.conveyor.slot_names(), ConveyorState.strings([REB, SALV, PROPS, SONAR]))
 	assert_eq(loop.resolver.conveyor.slots[3], SONAR)
 
 

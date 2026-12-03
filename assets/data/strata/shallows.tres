@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StratumDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/StratumDef.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+index = 1
+id = &"shallows"
+display_name = "Shallows"
+depth = 10
+dives = 3
+start_quota = 27
+careful_bot_target = 0.9
+story_beat = "People painted arrows on the roofs. The arrows point inland."
+signature_hazard = &""

@@ -7,22 +7,22 @@ extends RefCounted
 const BELT_SIZE := 5
 const BASE_MAX_POWER_CELLS := 3
 
-const ID_TOW := "TowCable"
-const ID_REBREATHER := "Rebreather"
-const ID_SALVAGE := "Salvage"
-const ID_SONAR := "Sonar"
-const ID_PROPELLERS := "Propellers"
+const ID_TOW: StringName = &"tow_cable"
+const ID_REBREATHER: StringName = &"rebreather"
+const ID_SALVAGE: StringName = &"salvage"
+const ID_SONAR: StringName = &"sonar"
+const ID_PROPELLERS: StringName = &"propellers"
 
-const DEFAULT_ORDER: Array[String] = [
+const DEFAULT_ORDER: Array[StringName] = [
 	ID_TOW, ID_REBREATHER, ID_SALVAGE, ID_SONAR, ID_PROPELLERS,
 ]
 
 ## First tutorial dive only: three cards, with Propellers in Slot 3. Normal play
 ## always starts from DEFAULT_ORDER.
-const TUTORIAL_ORDER: Array[String] = [ID_REBREATHER, ID_SALVAGE, ID_PROPELLERS]
+const TUTORIAL_ORDER: Array[StringName] = [ID_REBREATHER, ID_SALVAGE, ID_PROPELLERS]
 
 ## Second teaching level: Sonar clicks onto Slot 4.
-const TUTORIAL_ORDER_SONAR: Array[String] = [ID_REBREATHER, ID_SALVAGE, ID_PROPELLERS, ID_SONAR]
+const TUTORIAL_ORDER_SONAR: Array[StringName] = [ID_REBREATHER, ID_SALVAGE, ID_PROPELLERS, ID_SONAR]
 
 ## Soft-cycle flush: the cards in Slots 3-5 can be flushed to Slot 1 unplayed, but
 ## only the Slot 5 flush earns a Power Cell (3 and 4 just cycle the belt). Slots
@@ -35,8 +35,18 @@ var power_cells: int = 0
 var max_power_cells: int = BASE_MAX_POWER_CELLS
 
 
-func reset_to_dive_default(order: Array[String] = DEFAULT_ORDER) -> void:
-	slots = order.duplicate()
+static func strings(ids: Array[StringName]) -> Array[String]:
+	var out: Array[String] = []
+	for id in ids:
+		out.append(String(id))
+	return out
+
+
+func reset_to_dive_default(order: Array = []) -> void:
+	var ids: Array = DEFAULT_ORDER if order.is_empty() else order
+	slots.clear()
+	for id in ids:
+		slots.append(String(id))
 
 
 func slot_names() -> Array[String]:

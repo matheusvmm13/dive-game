@@ -7,6 +7,8 @@ extends RefCounted
 var won: bool = false
 var climate_sequence: bool = false
 var picks_unspent: int = 0
+var seed_text: String = ""
+var headline: String = ""
 
 
 static func from_profile(profile: ProfileData, vault_won: bool) -> RunEndModel:

@@ -269,7 +269,7 @@ func test_winning_a_lesson_saves_it_and_the_next_button_starts_the_next_lesson()
 	s.new_run()
 	assert_eq(s.tutorial_level, 2)
 	assert_true(s.is_tutorial)
-	assert_eq(s.resolver().conveyor.slot_names(), ConveyorState.TUTORIAL_ORDER_SONAR)
+	assert_eq(s.resolver().conveyor.slot_names(), ConveyorState.strings(ConveyorState.TUTORIAL_ORDER_SONAR))
 	assert_eq(_step(s), TutorialCoach.Step.SONAR)
 
 
@@ -285,7 +285,7 @@ func test_the_lessons_run_in_order_to_the_end_and_then_normal_levels_begin():
 	s.new_run()
 	assert_eq(s.tutorial_level, 0)
 	assert_false(s.is_tutorial)
-	assert_eq(s.resolver().conveyor.slot_names(), ConveyorState.DEFAULT_ORDER)
+	assert_eq(s.resolver().conveyor.slot_names(), ConveyorState.strings(ConveyorState.DEFAULT_ORDER))
 
 
 func test_losing_a_lesson_offers_a_retry_of_the_same_lesson():

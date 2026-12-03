@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RelicDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/RelicDef.gd" id="1_relic"]
+
+[resource]
+script = ExtResource("1_relic")
+id = &"flip_phone"
+number = 4
+display_name = "Flip phone"
+tier = 2
+flavor_line = "One bar of signal. One bar of pride."
+affinity_tool = &"ping"
+climate_record = false

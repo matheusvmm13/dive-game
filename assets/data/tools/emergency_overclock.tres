@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ToolDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/ToolDef.gd" id="1_tool"]
+
+[resource]
+script = ExtResource("1_tool")
+id = &"emergency_overclock"
+display_name = "Emergency Overclock"
+type = &"tempo"
+tier = &"common"
+effect_text = "-2 O2, +2 Power Cells (needs more than 2 O2)."
+number = 2
+unlocked_at_start = true
+tooltip = "-2 O2, +2 Power Cells (needs more than 2 O2)."

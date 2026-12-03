@@ -27,7 +27,7 @@ func _depths(planner: TurnPlanner) -> Array:
 func test_tapping_a_card_selects_it_and_announces_the_change():
 	var planner := _planner()
 	assert_null(planner.tap_card(5))
-	assert_eq([planner.slot, planner.selected_card_id(), planner.has_selection()], [5, PROPS, true])
+	assert_eq([planner.slot, planner.selected_card_id(), planner.has_selection()], [5, String(PROPS), true])
 	assert_gt(_changes, 0)
 
 

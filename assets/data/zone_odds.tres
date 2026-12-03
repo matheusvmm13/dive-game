@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="ZoneOddsTable" format=3]
+
+[ext_resource type="Script" path="res://src/data/ZoneOddsTable.gd" id="1_table"]
+[ext_resource type="Script" path="res://src/data/ZoneOdds.gd" id="2_zone"]
+
+[sub_resource type="Resource" id="zone_1"]
+script = ExtResource("2_zone")
+zone = &"a"
+depth_from = 1
+depth_to = 4
+tier_weights = PackedFloat32Array(0.60, 0.40, 0, 0, 0)
+
+[sub_resource type="Resource" id="zone_2"]
+script = ExtResource("2_zone")
+zone = &"b"
+depth_from = 5
+depth_to = 10
+tier_weights = PackedFloat32Array(0.15, 0.40, 0.40, 0.05, 0)
+
+[sub_resource type="Resource" id="zone_3"]
+script = ExtResource("2_zone")
+zone = &"c"
+depth_from = 11
+depth_to = 16
+tier_weights = PackedFloat32Array(0, 0.10, 0.40, 0.40, 0.10)
+
+[sub_resource type="Resource" id="zone_4"]
+script = ExtResource("2_zone")
+zone = &"d"
+depth_from = 17
+depth_to = 18
+tier_weights = PackedFloat32Array(0, 0, 0.10, 0.45, 0.45)
+
+[resource]
+script = ExtResource("1_table")
+zones = Array[ZoneOdds]([SubResource("zone_1"), SubResource("zone_2"), SubResource("zone_3"), SubResource("zone_4")])

@@ -36,7 +36,7 @@ func test_a_level_from_first_descent_to_quota():
 	assert_eq(loop.state.archive_points, 0, "points wait for the press")
 	assert_eq(loop.trench.length(), 2, "the emptied tile and the sand collapsed away")
 	assert_true(BenchHelper.bank_all_loop(loop))
-	assert_eq(loop.state.archive_points, Treasure.POINT_RANGES[3].x)
+	assert_eq(loop.state.archive_points, Treasure.points_for(3).x)
 	assert_eq(loop.phase, RunLoop.Phase.BETWEEN)
 
 	# Dive 2: grab the 4-dot with a power_cell, then black out carrying it.
@@ -50,7 +50,7 @@ func test_a_level_from_first_descent_to_quota():
 	var report := _play(loop, TurnAction.flush(5), "last breath")
 	assert_eq(report.outcome, TurnResolver.OUTCOME_BLACKOUT)
 	loop.end_dive()
-	assert_eq(loop.state.archive_points, Treasure.POINT_RANGES[3].x, "a blackout banks nothing")
+	assert_eq(loop.state.archive_points, Treasure.points_for(3).x, "a blackout banks nothing")
 	assert_eq(loop.phase, RunLoop.Phase.BETWEEN, "and opens no bench")
 	assert_true(loop.trench.tile_at(loop.trench.length()).is_lost_loot)
 

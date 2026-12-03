@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ToolDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/ToolDef.gd" id="1_tool"]
+
+[resource]
+script = ExtResource("1_tool")
+id = &"charge_pick"
+display_name = "Charge Pick"
+type = &"terrain"
+tier = &"common"
+effect_text = "Smash a Brittle Coral or clear a Cable Snag within 1 tile, at no movement cost."
+number = 1
+unlocked_at_start = false
+tooltip = "Smash a Brittle Coral or clear a Cable Snag within 1 tile, at no movement cost."

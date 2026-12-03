@@ -1,0 +1,71 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://src/ui/screens/DiveScreen.gd" id="1_dive"]
+[ext_resource type="PackedScene" path="res://src/ui/tutorial/PlayColumn.tscn" id="2_column"]
+[ext_resource type="PackedScene" path="res://src/ui/tutorial/SideMeters.tscn" id="3_meters"]
+[ext_resource type="PackedScene" path="res://src/ui/tutorial/ConveyorStrip.tscn" id="4_conveyor"]
+[ext_resource type="PackedScene" path="res://src/ui/tutorial/CoachOverlay.tscn" id="5_coach"]
+
+[node name="DiveScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dive")
+
+[node name="PlayColumn" parent="." instance=ExtResource("2_column")]
+layout_mode = 1
+
+[node name="SideMeters" parent="." instance=ExtResource("3_meters")]
+layout_mode = 1
+
+[node name="Left" type="VBoxContainer" parent="."]
+layout_mode = 1
+mouse_filter = 2
+
+[node name="LedgerGauge" type="Label" parent="Left"]
+layout_mode = 2
+text = "0/27"
+
+[node name="StratumLabel" type="Label" parent="Left"]
+layout_mode = 2
+text = "Shallows"
+
+[node name="DepthTrack" type="Label" parent="Left"]
+layout_mode = 2
+
+[node name="Right" type="VBoxContainer" parent="."]
+layout_mode = 1
+mouse_filter = 2
+
+[node name="O2Gauge" type="Label" parent="Right"]
+layout_mode = 2
+text = "25"
+
+[node name="Backpack" type="HBoxContainer" parent="Right"]
+layout_mode = 2
+
+[node name="ToolHand" type="HBoxContainer" parent="."]
+layout_mode = 1
+
+[node name="ConveyorStrip" parent="." instance=ExtResource("4_conveyor")]
+layout_mode = 1
+
+[node name="ChipStrip" type="HBoxContainer" parent="."]
+layout_mode = 1
+
+[node name="RefusalLabel" type="Label" parent="."]
+layout_mode = 1
+
+[node name="CoachOverlay" parent="." instance=ExtResource("5_coach")]
+layout_mode = 1
+
+[node name="BlackoutPanel" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+
+[node name="TooltipPanel" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1

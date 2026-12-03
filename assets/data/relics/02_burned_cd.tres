@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RelicDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/RelicDef.gd" id="1_relic"]
+
+[resource]
+script = ExtResource("1_relic")
+id = &"burned_cd"
+number = 2
+display_name = "Burned CD"
+tier = 1
+flavor_line = "\"Road Trip Mix\" in marker. Track 7 is scratched out."
+affinity_tool = &"reverse_gear"
+climate_record = false

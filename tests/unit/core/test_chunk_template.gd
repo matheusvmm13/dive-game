@@ -55,7 +55,7 @@ func test_mystery_points_are_rolled_inside_the_tier():
 		_chunk(["12345"]).build_into(graph, _rng(seed_value))
 		for depth in range(1, 6):
 			var treasure := graph.tile_at(depth).treasures[0]
-			var range_: Vector2i = Treasure.POINT_RANGES[treasure.dots]
+			var range_: Vector2i = Treasure.points_for(treasure.dots)
 			assert_between(treasure.points, range_.x, range_.y)
 
 

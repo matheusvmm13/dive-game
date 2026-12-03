@@ -61,6 +61,7 @@ var _save_previous: String = ""
 
 
 func _init(initial_seed: int = 0, store: TutorialProgress = null) -> void:
+	ContentLoader.ensure()
 	progress = store
 	tutorial = TutorialCoach.new(self, store)
 	restart(initial_seed)
@@ -99,8 +100,8 @@ func start_stratum_run(new_seed: int) -> void:
 	tutorial_level = 0
 	level_index = 0
 	level_data = null
-	var level := StratumTable.at(1)
-	_begin(new_seed, StratumTable.trench_for(new_seed, 1), level, [] as Array[String])
+	var level := Strata.at(1)
+	_begin(new_seed, Strata.trench_for(new_seed, 1), level, [] as Array[String])
 
 
 ## A painted level scene played as a plain level (no coach), for trying a level out.

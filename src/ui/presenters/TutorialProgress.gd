@@ -7,8 +7,8 @@ extends RefCounted
 
 const DEFAULT_PATH := "user://tutorial.cfg"
 const SECTION := "tutorial"
-const KEY_COMPLETED := "completed"
-const KEY_LEVELS := "levels_done"
+const COMPLETED := "completed"
+const LEVELS_DONE := "levels_done"
 
 var path: String
 
@@ -19,11 +19,11 @@ func _init(file_path: String = DEFAULT_PATH) -> void:
 
 func is_completed() -> bool:
 	var config := _load()
-	return bool(config.get_value(SECTION, KEY_COMPLETED, false)) or levels_done() >= TutorialCampaign.LEVEL_COUNT
+	return bool(config.get_value(SECTION, COMPLETED, false)) or levels_done() >= TutorialCampaign.LEVEL_COUNT
 
 
 func levels_done() -> int:
-	return int(_load().get_value(SECTION, KEY_LEVELS, 0))
+	return int(_load().get_value(SECTION, LEVELS_DONE, 0))
 
 
 ## The lesson a new launch should start with.
@@ -35,23 +35,23 @@ func next_level() -> int:
 func mark_level_done(level_number: int) -> void:
 	var config := _load()
 	var done := maxi(levels_done(), level_number)
-	config.set_value(SECTION, KEY_LEVELS, done)
+	config.set_value(SECTION, LEVELS_DONE, done)
 	if done >= TutorialCampaign.LEVEL_COUNT:
-		config.set_value(SECTION, KEY_COMPLETED, true)
+		config.set_value(SECTION, COMPLETED, true)
 	config.save(path)
 
 
 ## Skipped or finished: later launches go straight to a normal level.
 func mark_completed() -> void:
 	var config := _load()
-	config.set_value(SECTION, KEY_COMPLETED, true)
+	config.set_value(SECTION, COMPLETED, true)
 	config.save(path)
 
 
 func reset() -> void:
 	var config := ConfigFile.new()
-	config.set_value(SECTION, KEY_COMPLETED, false)
-	config.set_value(SECTION, KEY_LEVELS, 0)
+	config.set_value(SECTION, COMPLETED, false)
+	config.set_value(SECTION, LEVELS_DONE, 0)
 	config.save(path)
 
 

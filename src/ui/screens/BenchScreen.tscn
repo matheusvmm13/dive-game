@@ -1,0 +1,37 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/ui/screens/BenchScreen.gd" id="1_bench"]
+
+[node name="BenchScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bench")
+
+[node name="LedgerGauge" type="Label" parent="."]
+layout_mode = 1
+text = "0/27"
+
+[node name="Rows" type="VBoxContainer" parent="."]
+layout_mode = 1
+
+[node name="Tray" type="HBoxContainer" parent="."]
+layout_mode = 1
+
+[node name="ArchiveAllButton" type="Button" parent="."]
+layout_mode = 1
+text = "Archive All"
+
+[node name="ConfirmButton" type="Button" parent="."]
+layout_mode = 1
+text = "Confirm"
+
+[node name="StatusLabel" type="Label" parent="."]
+layout_mode = 1
+
+[node name="KeepOneOffer" type="HBoxContainer" parent="."]
+visible = false
+layout_mode = 1

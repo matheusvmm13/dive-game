@@ -56,7 +56,7 @@ func test_breathing_shows_the_gain_and_the_drain_apart_from_the_net_air():
 
 func test_breathing_that_the_drain_cancels_does_not_read_as_nothing():
 	var dive := Factory.dive("....", 1)
-	dive.conveyor.slots = ConveyorState.TUTORIAL_ORDER.duplicate()
+	dive.conveyor.slots = ConveyorState.strings(ConveyorState.TUTORIAL_ORDER)
 	dive.o2 = 10
 	var chips := _chips_for(dive, TurnAction.rebreather(1, 0))
 	assert_eq(_texts(chips), ["BREATHE +1", "DRAIN -1", "O2 10>10"])

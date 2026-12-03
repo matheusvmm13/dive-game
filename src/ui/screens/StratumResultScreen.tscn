@@ -1,0 +1,44 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/ui/screens/StratumResultScreen.gd" id="1_result"]
+
+[node name="StratumResultScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_result")
+
+[node name="HeadlineLabel" type="Label" parent="."]
+layout_mode = 1
+text = "QUOTA MET"
+
+[node name="LedgerGauge" type="Label" parent="."]
+layout_mode = 1
+
+[node name="Stats" type="GridContainer" parent="."]
+layout_mode = 1
+
+[node name="NextStratum" type="VBoxContainer" parent="."]
+layout_mode = 1
+
+[node name="NameLabel" type="Label" parent="NextStratum"]
+layout_mode = 2
+
+[node name="DepthLabel" type="Label" parent="NextStratum"]
+layout_mode = 2
+
+[node name="DivesLabel" type="Label" parent="NextStratum"]
+layout_mode = 2
+
+[node name="QuotaLabel" type="Label" parent="NextStratum"]
+layout_mode = 2
+
+[node name="WarningLabel" type="Label" parent="."]
+layout_mode = 1
+
+[node name="ActionButton" type="Button" parent="."]
+layout_mode = 1
+text = "Continue"

@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://4j77nnhf47ru"]
+
+[ext_resource type="Script" uid="uid://duwx6sfypdyp7" path="res://src/ui/screens/Shell.gd" id="1_shell"]
+[ext_resource type="PackedScene" path="res://src/ui/tutorial/AbyssBackdrop.tscn" id="2_backdrop"]
+
+[node name="Shell" type="Control" unique_id=1684659333]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_shell")
+
+[node name="Backdrop" parent="." unique_id=1550042451 instance=ExtResource("2_backdrop")]
+layout_mode = 1
+
+[node name="ScreenHost" type="Control" parent="." unique_id=1410549088]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ModalHost" type="Control" parent="." unique_id=827531651]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="Fade" type="ColorRect" parent="." unique_id=363751265]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

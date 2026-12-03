@@ -13,17 +13,17 @@ var new_strata: Dictionary = {}
 
 
 func _init() -> void:
-	for relic in RelicTable.all_relics():
+	for relic in RelicSource.all_relics():
 		found_relics[relic.id] = false
 		new_relics[relic.id] = false
-	for row in StratumTable.all():
+	for row in Strata.all():
 		var id := stratum_id(row.index)
 		found_strata[id] = false
 		new_strata[id] = false
 
 
 static func stratum_id(stratum_number: int) -> String:
-	return StratumTable.at(stratum_number).stratum_name.to_lower()
+	return Strata.at(stratum_number).stratum_name.to_lower()
 
 
 func entry_count() -> int:

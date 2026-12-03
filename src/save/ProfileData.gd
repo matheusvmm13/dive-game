@@ -21,9 +21,9 @@ static func fresh() -> ProfileData:
 	var profile := ProfileData.new()
 	profile.unlocked_tools = ToolUnlocks.fresh()
 	profile.settings = _default_settings()
-	for relic in RelicTable.all_relics():
+	for relic in RelicSource.all_relics():
 		profile.codex_relics[relic.id] = {"found": false, "new": false}
-	for row in StratumTable.all():
+	for row in Strata.all():
 		profile.codex_strata[Codex.stratum_id(row.index)] = {"found": false, "new": false}
 	return profile
 
@@ -83,6 +83,23 @@ static func from_dict(data: Dictionary) -> ProfileData:
 func apply_to_codex(codex: Codex) -> void:
 	_apply_entries(codex.found_relics, codex.new_relics, codex_relics)
 	_apply_entries(codex.found_strata, codex.new_strata, codex_strata)
+
+
+## Copies a finished run's finds into this profile. Training copies nothing.
+func absorb_run(state: RunState, cleared: bool) -> void:
+	if state == null or state.training:
+		return
+	ArchivePicks.bank_discoveries(self, state)
+	if cleared:
+		ArchivePicks.note_clear(self, state.stratum_index)
+	for key in state.codex.found_strata.keys():
+		if not state.codex.found_strata[key]:
+			continue
+		var row: Dictionary = codex_strata.get(key, {"found": false, "new": false})
+		row["found"] = true
+		if bool(state.codex.new_strata.get(key, false)):
+			row["new"] = true
+		codex_strata[key] = row
 
 
 func _apply_entries(found: Dictionary, fresh_flags: Dictionary, saved: Dictionary) -> void:

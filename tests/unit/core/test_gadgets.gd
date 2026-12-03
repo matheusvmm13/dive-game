@@ -59,20 +59,20 @@ func test_an_illegal_target_does_not_burn_the_gadget_or_use_the_turn():
 func test_clutch_slides_a_card_two_slots_right_shifting_the_others_left():
 	var tr := _holding(Tools.CONVEYOR_CLUTCH)
 	assert_true(_use(tr, Tools.CONVEYOR_CLUTCH, ToolTarget.of_slot(1)))
-	assert_eq(tr.conveyor.slot_names(), [REB, SALV, TOW, SONAR, PROPS])
+	assert_eq(tr.conveyor.slot_names(), ConveyorState.strings([REB, SALV, TOW, SONAR, PROPS]))
 
 
 func test_clutch_is_clamped_at_slot_five():
 	var tr := _holding(Tools.CONVEYOR_CLUTCH)
 	assert_true(_use(tr, Tools.CONVEYOR_CLUTCH, ToolTarget.of_slot(4)))
-	assert_eq(tr.conveyor.slot_names(), [TOW, REB, SALV, PROPS, SONAR])
+	assert_eq(tr.conveyor.slot_names(), ConveyorState.strings([TOW, REB, SALV, PROPS, SONAR]))
 
 
 func test_clutch_refuses_slot_five_and_out_of_range_slots():
 	var tr := _holding(Tools.CONVEYOR_CLUTCH)
 	for slot in [0, 5, 6, -1]:
 		assert_false(_use(tr, Tools.CONVEYOR_CLUTCH, ToolTarget.of_slot(slot)), "slot %d" % slot)
-	assert_eq(tr.conveyor.slot_names(), ConveyorState.DEFAULT_ORDER)
+	assert_eq(tr.conveyor.slot_names(), ConveyorState.strings(ConveyorState.DEFAULT_ORDER))
 
 
 # --- Reverse Gear ------------------------------------------------------------
@@ -80,7 +80,7 @@ func test_clutch_refuses_slot_five_and_out_of_range_slots():
 func test_reverse_gear_swaps_slots_one_and_five():
 	var tr := _holding(Tools.REVERSE_GEAR)
 	assert_true(_use(tr, Tools.REVERSE_GEAR))
-	assert_eq(tr.conveyor.slot_names(), [PROPS, REB, SALV, SONAR, TOW])
+	assert_eq(tr.conveyor.slot_names(), ConveyorState.strings([PROPS, REB, SALV, SONAR, TOW]))
 
 
 # --- Ballast Balloon ---------------------------------------------------------

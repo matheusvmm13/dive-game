@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StratumDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/StratumDef.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+index = 4
+id = &"foundations"
+display_name = "Foundations"
+depth = 18
+dives = 4
+start_quota = 44
+careful_bot_target = 0.55
+story_beat = "The pumps ran until the end. Their switches are still on."
+signature_hazard = &"toxic_pocket"

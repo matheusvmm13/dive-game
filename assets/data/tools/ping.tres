@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ToolDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/ToolDef.gd" id="1_tool"]
+
+[resource]
+script = ExtResource("1_tool")
+id = &"ping"
+display_name = "Ping"
+type = &"scout"
+tier = &"common"
+effect_text = "Reveal tier and identity of the nearest hidden tile ahead."
+number = 1
+unlocked_at_start = false
+tooltip = "Reveal tier and identity of the nearest hidden tile ahead."

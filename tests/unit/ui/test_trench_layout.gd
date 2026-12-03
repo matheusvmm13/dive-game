@@ -32,7 +32,7 @@ func test_req_tile_001_hidden_relics_share_one_badge():
 func test_sonar_reveals_the_points():
 	var dive := Factory.dive("..3", 0)
 	dive.trench.tile_at(3).revealed = true
-	assert_eq(TrenchLayout.cells(dive)[2].points, Treasure.POINT_RANGES[3].x)
+	assert_eq(TrenchLayout.cells(dive)[2].points, Treasure.points_for(3).x)
 
 
 func test_terrain_flags_come_through():
