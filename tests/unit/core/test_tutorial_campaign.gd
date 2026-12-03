@@ -30,7 +30,7 @@ func test_every_treasure_value_in_every_level_is_inside_its_locked_range():
 	for n in range(1, TutorialCampaign.LEVEL_COUNT + 1):
 		for tile in TutorialCampaign.trench(n).all_tiles():
 			if tile.is_mystery():
-				var range_: Vector2i = Treasure.POINT_RANGES[tile.highest_dots()]
+				var range_: Vector2i = Treasure.points_for(tile.highest_dots())
 				assert_between(tile.treasures[0].points, range_.x, range_.y, "level %d" % n)
 
 

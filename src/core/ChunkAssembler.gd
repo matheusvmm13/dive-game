@@ -121,7 +121,7 @@ static func _force_jackpot(graph: TrenchGraph, rng: RandomNumberGenerator) -> vo
 			continue
 		for relic in placed.tile.treasures:
 			var def := RelicSource.pick_def(5, rng)
-			var range_: Vector2i = Treasure.POINT_RANGES[5]
+			var range_: Vector2i = Treasure.points_for(5)
 			relic.dots = 5
 			relic.points = rng.randi_range(range_.x, range_.y)
 			relic.relic_id = String(def.id)

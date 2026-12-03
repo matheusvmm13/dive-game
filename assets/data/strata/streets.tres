@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StratumDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/StratumDef.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+index = 2
+id = &"streets"
+display_name = "Streets"
+depth = 14
+dives = 3
+start_quota = 32
+careful_bot_target = 0.75
+story_beat = "Sandbags sit at every door. The water came in anyway."
+signature_hazard = &"silt_cloud"

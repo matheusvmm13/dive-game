@@ -100,11 +100,11 @@ func confirm_workbench() -> bool:
 func advance_stratum() -> bool:
 	if phase != Phase.WON:
 		return false
-	if state.stratum_index < 1 or state.stratum_index >= StratumTable.count():
+	if state.stratum_index < 1 or state.stratum_index >= Strata.count():
 		return false
 	var next := state.stratum_index + 1
 	state.begin_stratum(next)
-	trench = StratumTable.trench_for(state.run_seed, next)
+	trench = Strata.trench_for(state.run_seed, next)
 	resolver.set_trench(trench)
 	state.hand = ToolHand.new()
 	resolver.conveyor.power_cells = 0
@@ -116,7 +116,7 @@ func advance_stratum() -> bool:
 
 func _phase_after_dive() -> Phase:
 	if state.archive_points >= state.level.quota:
-		if state.stratum_index >= StratumTable.count():
+		if state.stratum_index >= Strata.count():
 			run_over = true
 			run_won = true
 		return Phase.WON

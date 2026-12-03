@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TileDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/TileDef.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"thermal_vent"
+display_name = "Thermal Vent"
+strata = PackedInt32Array()
+badge_shape = &"cone"
+badge_colour = Color(1, 1, 1, 1)
+caption = "VENT +2 O2"
+tooltip = "Enter: +2 O2, +1 weight next turn."
+atlas_coords = Vector2i(1, 2)

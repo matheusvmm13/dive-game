@@ -51,7 +51,7 @@ func test_every_treasure_is_inside_its_locked_range_and_the_quota_is_reachable()
 		var data := LevelReader.read_scene_path(path)
 		for tile in data.to_graph().all_tiles():
 			if tile.is_mystery():
-				var range_: Vector2i = Treasure.POINT_RANGES[tile.highest_dots()]
+				var range_: Vector2i = Treasure.points_for(tile.highest_dots())
 				assert_between(tile.treasures[0].points, range_.x, range_.y, path)
 		assert_lte(data.quota, data.loot_points(), "quota fits the loot in " + path)
 		assert_between(data.dives, StratumConfig.MIN_DIVES, StratumConfig.MAX_DIVES, path)

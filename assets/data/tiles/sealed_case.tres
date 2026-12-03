@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TileDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/TileDef.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"sealed_case"
+display_name = "Sealed Case"
+strata = PackedInt32Array(2, 3, 4, 5)
+badge_shape = &"box"
+badge_colour = Color(1, 1, 1, 1)
+caption = "CASE +1 CELL"
+tooltip = "Salvage X >= 2 opens it."
+atlas_coords = Vector2i(-1, -1)

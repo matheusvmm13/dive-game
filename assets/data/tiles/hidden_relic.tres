@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TileDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/TileDef.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"hidden_relic"
+display_name = "Hidden relic"
+strata = PackedInt32Array()
+badge_shape = &"rock"
+badge_colour = Color(1, 1, 1, 1)
+caption = "HIDDEN RELIC"
+tooltip = "Rock with a glitter. No dots."
+atlas_coords = Vector2i(-1, -1)

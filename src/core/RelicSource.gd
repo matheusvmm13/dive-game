@@ -37,7 +37,7 @@ static func of_tier(tier: int) -> Array[GameContent.RelicInfo]:
 
 
 static func roll_tier(zone: int, rng: RandomNumberGenerator) -> int:
-	var odds: Array = ZONE_ODDS[zone]
+	var odds: Array = _percents(zone)
 	var roll := rng.randi_range(1, 100)
 	var cumulative := 0
 	for index in odds.size():
@@ -45,6 +45,17 @@ static func roll_tier(zone: int, rng: RandomNumberGenerator) -> int:
 		if roll <= cumulative:
 			return index + 1
 	return 5
+
+
+static func _percents(zone: int) -> Array:
+	var key: StringName = [&"a", &"b", &"c", &"d"][zone]
+	for info in content.zones:
+		if info.zone == key:
+			var odds: Array = []
+			for weight in info.tier_weights:
+				odds.append(int(round(weight * 100.0)))
+			return odds
+	return ZONE_ODDS[zone]
 
 
 static func pick_def(tier: int, rng: RandomNumberGenerator) -> GameContent.RelicInfo:
@@ -55,7 +66,7 @@ static func pick_def(tier: int, rng: RandomNumberGenerator) -> GameContent.Relic
 static func roll_treasure(zone: int, rng: RandomNumberGenerator) -> Treasure:
 	var tier := roll_tier(zone, rng)
 	var def := pick_def(tier, rng)
-	var range_: Vector2i = Treasure.POINT_RANGES[tier]
+	var range_: Vector2i = Treasure.points_for(tier)
 	var treasure := Treasure.of_dots(tier, rng.randi_range(range_.x, range_.y))
 	treasure.relic_id = String(def.id)
 	treasure.relic_name = def.display_name

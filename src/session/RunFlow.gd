@@ -49,7 +49,7 @@ func apply_phase(phase: int, stratum_index: int = 0) -> void:
 			show_legacy(LEGACY_BENCH)
 		RunLoop.Phase.WON:
 			show_legacy(LEGACY_RESULT)
-			state = State.RUN_END if stratum_index >= StratumTable.count() else State.STRATUM_RESULT
+			state = State.RUN_END if stratum_index >= Strata.count() else State.STRATUM_RESULT
 		RunLoop.Phase.LOST:
 			show_legacy(LEGACY_RESULT)
 			state = State.RUN_END

@@ -4,7 +4,7 @@ extends GutTest
 
 
 func _relic(dots: int, affinity: String = "") -> Treasure:
-	var treasure := Treasure.of_dots(dots, Treasure.POINT_RANGES[dots].x)
+	var treasure := Treasure.of_dots(dots, Treasure.points_for(dots).x)
 	treasure.affinity = affinity if affinity != "" else Tools.SPARE_TANK
 	return treasure
 

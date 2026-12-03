@@ -23,7 +23,7 @@ static func fresh() -> ProfileData:
 	profile.settings = _default_settings()
 	for relic in RelicSource.all_relics():
 		profile.codex_relics[relic.id] = {"found": false, "new": false}
-	for row in StratumTable.all():
+	for row in Strata.all():
 		profile.codex_strata[Codex.stratum_id(row.index)] = {"found": false, "new": false}
 	return profile
 

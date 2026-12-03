@@ -44,7 +44,7 @@ func test_the_trench_has_only_sand_and_mystery_tiles_so_no_extra_mechanic_appear
 func test_every_treasure_value_is_inside_its_locked_range():
 	for tile in TutorialLevel.trench().tiles:
 		if tile.is_mystery():
-			var range_: Vector2i = Treasure.POINT_RANGES[tile.highest_dots()]
+			var range_: Vector2i = Treasure.points_for(tile.highest_dots())
 			assert_between(tile.treasures[0].points, range_.x, range_.y)
 
 

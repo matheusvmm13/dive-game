@@ -167,6 +167,7 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-03 | S3-02 | Tool and card id constants in core are `StringName` (`spare_tank`, `tow_cable`). Belts, the tool hand and unlock lists stay `Array[String]` because screens outside this milestone type those arrays as `String`. `ConveyorState.strings` and `Tools.as_strings` copy the ids at that boundary. | Acceptance: no `String` tool or card id constant in `src/core`. Editing `src/ui/GameScreen.gd` and `src/ui/draw` is outside `[M3]`. | A screen that compares a slot to the old `TowCable` literal would miss. Those screens use the constants. |
 | 2026-12-03 | S3-02 | `RelicTable` is deleted. Rolls and the Codex list go through `RelicSource`, which reads the bound `GameContent`. Zone odds stay on `RelicSource` until S3-03. `ContentLoader._static_init` loads `catalog.tres` and binds it, so a trench can roll before a session calls the loader. Core still does not call `load()`. | The generator is static and has no content argument. Threading one through every test would be the S3-03 chunk move, not this table. | A catalog that fails to load leaves the relic pool empty and the roll errors. The loader test covers a missing file. |
 | 2026-12-03 | S3-02 | Relic ids stay the GDD snake_case draft (`usb_stick` through `tape_archive`). Affinity tools are the new snake_case tool ids. The three 5-dot relics are climate records. | GDD 5.4. The old core ids were the same relics with PascalCase tool ids. | A save written with `SpareO2Canister` would not match `spare_tank`. M3 has no shipped profile. |
+| 2026-12-03 | S3-03 | Zone odds stay as weights that sum to 1. The roll multiplies by 100, so the old 1-100 table and the seeds stay the same. A fork part is one string `left|right` because `PackedStringArray` cannot hold a pair. `StratumTable` is deleted. `Strata` reads the five stratum files. Point ranges are the tier rows, so `POINT_RANGES` is gone from `src/core`. | ROADMAP S3-03. Atlas coordinates in `TrenchTileset` are unchanged. | A different chunk order would change every seeded trench. The catalog lists chunks in the old pool order. |
 
 ### MCP calls
 
@@ -219,6 +220,37 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-03 | S3-02 | `assets/data/relics/13_weather_logger.tres` | Same unregistered `resource_write`. |
 | 2026-12-03 | S3-02 | `assets/data/relics/14_seed_vault.tres` | Same unregistered `resource_write`. |
 | 2026-12-03 | S3-02 | `assets/data/relics/15_tape_archive.tres` | Same unregistered `resource_write`. |
+| 2026-12-03 | S3-03 | `assets/data/tiles/brittle_coral.tres` | `resource_write` is still unregistered. Written by hand and loaded headless. |
+| 2026-12-03 | S3-03 | `assets/data/tiles/cable_snag.tres` | `resource_write` is still unregistered. Written by hand and loaded headless. |
+| 2026-12-03 | S3-03 | `assets/data/tiles/empty_sand.tres` | `resource_write` is still unregistered. Written by hand and loaded headless. |
+| 2026-12-03 | S3-03 | `assets/data/tiles/fork.tres` | `resource_write` is still unregistered. Written by hand and loaded headless. |
+| 2026-12-03 | S3-03 | `assets/data/tiles/hidden_relic.tres` | `resource_write` is still unregistered. Written by hand and loaded headless. |
+| 2026-12-03 | S3-03 | `assets/data/tiles/lost_loot.tres` | `resource_write` is still unregistered. Written by hand and loaded headless. |
+| 2026-12-03 | S3-03 | `assets/data/tiles/ocean_current.tres` | `resource_write` is still unregistered. Written by hand and loaded headless. |
+| 2026-12-03 | S3-03 | `assets/data/tiles/revealed_relic.tres` | `resource_write` is still unregistered. Written by hand and loaded headless. |
+| 2026-12-03 | S3-03 | `assets/data/tiles/sealed_case.tres` | `resource_write` is still unregistered. Written by hand and loaded headless. |
+| 2026-12-03 | S3-03 | `assets/data/tiles/silt_cloud.tres` | `resource_write` is still unregistered. Written by hand and loaded headless. |
+| 2026-12-03 | S3-03 | `assets/data/tiles/thermal_vent.tres` | `resource_write` is still unregistered. Written by hand and loaded headless. |
+| 2026-12-03 | S3-03 | `assets/data/tiles/toxic_pocket.tres` | `resource_write` is still unregistered. Written by hand and loaded headless. |
+| 2026-12-03 | S3-03 | `assets/data/chunks/A_ENTRY_01.tres` | `resource_write` is still unregistered. Written by hand and loaded headless. |
+| 2026-12-03 | S3-03 | `assets/data/chunks/A_ENTRY_02.tres` | `resource_write` is still unregistered. Written by hand and loaded headless. |
+| 2026-12-03 | S3-03 | `assets/data/chunks/B_FORK_01.tres` | `resource_write` is still unregistered. Written by hand and loaded headless. |
+| 2026-12-03 | S3-03 | `assets/data/chunks/B_FORK_02.tres` | `resource_write` is still unregistered. Written by hand and loaded headless. |
+| 2026-12-03 | S3-03 | `assets/data/chunks/B_OBS_01.tres` | `resource_write` is still unregistered. Written by hand and loaded headless. |
+| 2026-12-03 | S3-03 | `assets/data/chunks/B_OBS_02.tres` | `resource_write` is still unregistered. Written by hand and loaded headless. |
+| 2026-12-03 | S3-03 | `assets/data/chunks/C_LITE_01.tres` | `resource_write` is still unregistered. Written by hand and loaded headless. |
+| 2026-12-03 | S3-03 | `assets/data/chunks/C_LITE_02.tres` | `resource_write` is still unregistered. Written by hand and loaded headless. |
+| 2026-12-03 | S3-03 | `assets/data/chunks/C_RISK_01.tres` | `resource_write` is still unregistered. Written by hand and loaded headless. |
+| 2026-12-03 | S3-03 | `assets/data/chunks/C_RISK_02.tres` | `resource_write` is still unregistered. Written by hand and loaded headless. |
+| 2026-12-03 | S3-03 | `assets/data/chunks/D_JACKPOT_01.tres` | `resource_write` is still unregistered. Written by hand and loaded headless. |
+| 2026-12-03 | S3-03 | `assets/data/chunks/D_JACKPOT_02.tres` | `resource_write` is still unregistered. Written by hand and loaded headless. |
+| 2026-12-03 | S3-03 | `assets/data/strata/foundations.tres` | `resource_write` is still unregistered. Written by hand and loaded headless. |
+| 2026-12-03 | S3-03 | `assets/data/strata/shallows.tres` | `resource_write` is still unregistered. Written by hand and loaded headless. |
+| 2026-12-03 | S3-03 | `assets/data/strata/streets.tres` | `resource_write` is still unregistered. Written by hand and loaded headless. |
+| 2026-12-03 | S3-03 | `assets/data/strata/tunnels.tres` | `resource_write` is still unregistered. Written by hand and loaded headless. |
+| 2026-12-03 | S3-03 | `assets/data/strata/vault.tres` | `resource_write` is still unregistered. Written by hand and loaded headless. |
+| 2026-12-03 | S3-03 | `assets/data/zone_odds.tres` | `resource_write` is still unregistered. Written by hand and loaded headless. |
+| 2026-12-03 | S3-03 | `assets/data/catalog.tres` | `resource_write` is still unregistered. Written by hand and loaded headless. |
 
 ## M4 Art foundation
 

@@ -6,7 +6,7 @@ extends GutTest
 func _relics(dots_list: Array) -> Array[Treasure]:
 	var relics: Array[Treasure] = []
 	for dots in dots_list:
-		relics.append(Treasure.of_dots(dots, Treasure.POINT_RANGES[dots].x))
+		relics.append(Treasure.of_dots(dots, Treasure.points_for(dots).x))
 	return relics
 
 
@@ -217,7 +217,7 @@ func test_req_bench_002_lost_loot_one_row_per_relic():
 	## One free relic plus a Lost Loot of two stacked relics → three bench rows.
 	var haul: Array[Treasure] = [Treasure.of_dots(1, 2)]
 	for dots in [2, 3]:
-		var stacked := Treasure.of_dots(dots, Treasure.POINT_RANGES[dots].x)
+		var stacked := Treasure.of_dots(dots, Treasure.points_for(dots).x)
 		stacked.stacked = true
 		haul.append(stacked)
 	var bench := SortingBench.new(haul, RunState.new(), ToolDeck.new(1))

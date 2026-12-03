@@ -34,7 +34,7 @@ var warning: int
 var oxygen_level: int
 var vignette: float
 var background: Color
-## Empty on a free level. A run stratum fills this from StratumTable.
+## Empty on a free level. A run stratum fills this from Strata.
 var stratum_name: String = ""
 
 

@@ -50,8 +50,8 @@ static func for_dive(session: GameSession) -> LedgerModel:
 			model.ghost_max += treasure.points
 		else:
 			model.unknown_count += 1
-			model.ghost_min += Treasure.POINT_RANGES[treasure.dots].x
-			model.ghost_max += Treasure.POINT_RANGES[treasure.dots].y
+			model.ghost_min += Treasure.points_for(treasure.dots).x
+			model.ghost_max += Treasure.points_for(treasure.dots).y
 	model.pips = _pips(state, state.dive_active)
 	model.last_dive_warning = state.dive_active and state.dive_number >= state.level.dives \
 		and model.banked + model.ghost_min < model.quota

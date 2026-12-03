@@ -29,6 +29,18 @@ var tag: String
 var parts: Array = []
 
 
+static func from_info(info: GameContent.ChunkInfo) -> ChunkTemplate:
+	var parts: Array = []
+	for part in info.parts:
+		if part.contains("|"):
+			var lanes := part.split("|")
+			parts.append([lanes[0], lanes[1]])
+		else:
+			parts.append(part)
+	var zones := {&"a": Zone.A, &"b": Zone.B, &"c": Zone.C, &"d": Zone.D}
+	return make(String(info.id), info.title, zones[info.zone], String(info.tag), parts)
+
+
 static func make(chunk_id: String, chunk_title: String, chunk_zone: int, chunk_tag: String, chunk_parts: Array) -> ChunkTemplate:
 	var chunk := ChunkTemplate.new()
 	chunk.id = chunk_id

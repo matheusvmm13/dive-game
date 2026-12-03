@@ -29,7 +29,7 @@ func test_a_face_down_relic_is_hidden_and_a_revealed_one_shows_its_points():
 	var dive := Factory.dive("3", 0)
 	assert_eq(TileLabels.for_cell(TrenchLayout.cells(dive)[0]), "HIDDEN RELIC")
 	dive.trench.tile_at(1).revealed = true
-	assert_eq(TileLabels.for_cell(TrenchLayout.cells(dive)[0]), "RELIC %d PTS" % Treasure.POINT_RANGES[3].x)
+	assert_eq(TileLabels.for_cell(TrenchLayout.cells(dive)[0]), "RELIC %d PTS" % Treasure.points_for(3).x)
 
 
 func test_a_ruin_stack_counts_its_relics():
@@ -45,7 +45,7 @@ func test_narrow_lane_tiles_get_shorter_labels():
 	assert_eq(TileLabels.for_cell(_cell("."), true), "")
 	var dive := Factory.dive("3", 0)
 	dive.trench.tile_at(1).revealed = true
-	assert_eq(TileLabels.for_cell(TrenchLayout.cells(dive)[0], true), "%d PTS" % Treasure.POINT_RANGES[3].x)
+	assert_eq(TileLabels.for_cell(TrenchLayout.cells(dive)[0], true), "%d PTS" % Treasure.points_for(3).x)
 	assert_eq(TileLabels.for_cell(_cell("3"), true), "")
 
 

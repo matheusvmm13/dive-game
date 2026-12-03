@@ -4,13 +4,11 @@ extends RefCounted
 ## A treasure instance. Its Dot Level (1-5) sets its point range; carrying any
 ## treasure costs 1 move and 1 oxygen per turn, whatever its dots (locked rules §4).
 
-const POINT_RANGES := {
-	1: Vector2i(2, 3),
-	2: Vector2i(4, 6),
-	3: Vector2i(7, 10),
-	4: Vector2i(12, 15),
-	5: Vector2i(18, 24),
-}
+static func points_for(dot_level: int) -> Vector2i:
+	for row in RelicSource.content.tiers:
+		if row.tier == dot_level:
+			return Vector2i(row.points_min, row.points_max)
+	return Vector2i(0, 0)
 
 var dots: int
 var points: int
@@ -33,7 +31,7 @@ var known_identity: bool = false
 
 
 static func of_dots(dot_level: int, point_value: int) -> Treasure:
-	assert(POINT_RANGES.has(dot_level))
+	assert(dot_level >= 1 and dot_level <= 5)
 	var treasure := Treasure.new()
 	treasure.dots = dot_level
 	treasure.points = point_value

@@ -366,7 +366,7 @@ func test_req_loop_012_new_stratum_has_no_lost_loot():
 	for tile in loop.trench.all_tiles():
 		assert_false(tile.is_lost_loot)
 	assert_eq(loop.state.stratum_index, 2)
-	assert_eq(loop.trench.length(), StratumTable.at(2).depth)
+	assert_eq(loop.trench.length(), Strata.at(2).depth)
 
 
 func test_req_belt_009_power_cells_reset_at_new_stratum():

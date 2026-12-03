@@ -157,7 +157,7 @@ func test_mystery_points_are_rolled_inside_their_tier_for_every_seed():
 		var graph := ChunkAssembler.assemble(seed_value)
 		for tile in graph.all_tiles():
 			if tile.is_mystery():
-				var range_: Vector2i = Treasure.POINT_RANGES[tile.highest_dots()]
+				var range_: Vector2i = Treasure.points_for(tile.highest_dots())
 				assert_between(tile.treasures[0].points, range_.x, range_.y)
 				if tile.treasures[0].points > range_.x:
 					seen_above_minimum = true
@@ -238,7 +238,7 @@ func test_req_relic_004_identity_is_picked_within_the_tier():
 
 func test_req_tile_018_signature_hazard_counts_per_stratum():
 	for stratum_number in range(1, 6):
-		var row := StratumTable.at(stratum_number)
+		var row := Strata.at(stratum_number)
 		for seed_value in 300:
 			var graph := ChunkAssembler.assemble(seed_value, row.depth, stratum_number)
 			var silt := 0
