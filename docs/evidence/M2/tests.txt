@@ -7,6 +7,12 @@ Godot version:  4.7.2
 GUT version:  9.7.1
 [4m
 
+res://tests/unit/core/test_archive_picks.gd
+[0m* test_req_codex_006_archive_picks_from_types_clears
+* test_req_codex_007_pick_unlocks_tool_next_run
+[1m2/2 passed.
+[0m[4m
+
 res://tests/unit/core/test_cards_move.gd
 [0m* test_level_one_propellers_move_strength_minus_treasures_carried
 * test_level_one_propellers_always_move_at_least_one
@@ -85,7 +91,9 @@ res://tests/unit/core/test_chunk_assembler.gd
 * test_a_whole_generated_level_can_be_played_end_to_end
 * test_req_tile_002_tier_rolls_follow_zone_odds
 * test_req_relic_004_identity_is_picked_within_the_tier
-[1m19/19 passed.
+* test_req_tile_018_signature_hazard_counts_per_stratum
+* test_req_relic_006_vault_jackpot_is_five_dot
+[1m21/21 passed.
 [0m[4m
 
 res://tests/unit/core/test_chunk_library.gd
@@ -122,6 +130,14 @@ res://tests/unit/core/test_clone.gd
 * test_a_dive_clone_copies_every_rule_state_field
 * test_a_stacked_treasure_stays_stacked_in_the_clone
 [1m3/3 passed.
+[0m[4m
+
+res://tests/unit/core/test_codex.gd
+[0m* test_req_codex_001_codex_has_twenty_lore_entries
+* test_req_codex_002_relic_entry_unlocks_on_first_bench
+* test_req_codex_003_stratum_entry_unlocks_on_first_dive
+* test_req_codex_004_codex_persists_across_runs
+[1m4/4 passed.
 [0m[4m
 
 res://tests/unit/core/test_conveyor_state.gd
@@ -215,9 +231,11 @@ res://tests/unit/core/test_gadget_hand.gd
 * test_the_deck_is_deterministic_for_a_seed
 * test_the_deck_can_draw_from_the_common_or_rare_pool_only
 * test_a_level_two_salvage_pickup_feeds_the_hand_through_the_deck
+* test_req_tool_006_salvage_draw_offers_unlocked_tool
 * test_gadgets_split_into_common_and_rare_tiers_covering_every_gadget
 * test_req_tool_001_twelve_tools_six_common_six_rare
-[1m16/16 passed.
+* test_req_tool_003_hand_clears_at_stratum_end
+[1m18/18 passed.
 [0m[4m
 
 res://tests/unit/core/test_gadgets.gd
@@ -302,6 +320,29 @@ res://tests/unit/core/test_movement.gd
 [1m24/24 passed.
 [0m[4m
 
+res://tests/unit/core/test_profile_save.gd
+[0m* test_req_save_004_profile_survives_restart_roundtrip
+* test_req_save_005_broken_save_shows_error_state
+ERROR: Parse JSON failed. Error at line 0: Expected key
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] read_document (res://src/save/SaveStore.gd:58)
+       [1] load (res://src/save/ProfileSave.gd:21)
+       [2] test_req_save_005_broken_save_shows_error_state (res://tests/unit/core/test_profile_save.gd:71)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0mExpected engine error containing 'Expected key'.  
+ERROR: Parse JSON failed. Error at line 0: Expected '}'
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] read_document (res://src/save/SaveStore.gd:58)
+       [1] test_req_save_005_broken_save_shows_error_state (res://tests/unit/core/test_profile_save.gd:113)
+       [2] _run_test (res://addons/gut/gut.gd:622)
+       [3] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0mExpected engine error containing 'Expected '}''.  
+[1m2/2 passed.
+[0m[4m
+
 res://tests/unit/core/test_run_loop.gd
 [0m* test_a_new_run_waits_between_dives_with_nothing_banked
 * test_beginning_a_dive_starts_turn_one_with_its_oxygen_drain
@@ -318,7 +359,8 @@ res://tests/unit/core/test_run_loop.gd
 * test_batteries_the_hand_and_upgrades_carry_to_the_next_dive
 * test_per_dive_gadget_effects_end_with_the_dive
 * test_reaching_the_quota_wins_the_level_even_with_dives_to_spare
-* test_running_out_of_dives_below_the_quota_loses_the_level
+* test_req_loop_015_lost_last_dive_ends_the_run
+* test_req_run_006_winning_stratum_five_wins_the_run
 * test_points_accumulate_across_dives_toward_the_quota
 * test_a_dive_must_be_over_before_it_is_ended
 * test_gadgets_drawn_during_a_dive_reach_the_hand_through_the_runs_deck
@@ -331,12 +373,21 @@ res://tests/unit/core/test_run_loop.gd
 * test_a_blackout_on_the_last_dive_below_the_quota_loses_without_a_workbench
 * test_a_mid_level_blackout_continues_to_the_next_dive
 * test_req_loop_013_three_dive_stratum_runs_in_order
-[1m28/28 passed.
+* test_req_loop_012_new_stratum_has_no_lost_loot
+* test_req_belt_009_power_cells_reset_at_new_stratum
+* test_req_run_003_lasting_upgrades_carry_to_next_stratum
+[1m32/32 passed.
+[0m[4m
+
+res://tests/unit/core/test_run_save.gd
+[0m* test_req_save_001_autosave_at_each_save_point
+* test_req_save_002_continue_restores_dive_start
+* test_req_save_003_run_save_deleted_at_run_end
+[1m3/3 passed.
 [0m[4m
 
 res://tests/unit/core/test_run_state.gd
 [0m* test_a_level_gives_x_dives_to_reach_a_quota
-* test_the_quota_is_twelve_per_dive_minus_four
 * test_more_dives_ask_for_a_strictly_higher_quota
 * test_a_dive_count_outside_two_to_four_is_clamped_for_the_quota
 * test_free_levels_cycle_three_four_then_two_dives_by_level_index
@@ -358,7 +409,15 @@ res://tests/unit/core/test_run_state.gd
 * test_the_capped_quota_is_still_a_real_target_not_a_giveaway
 * test_a_hand_built_level_defaults_to_the_full_depth
 * test_a_negative_level_index_uses_the_first_ramp_step
-[1m23/23 passed.
+* test_req_run_001_five_strata_in_order
+* test_req_run_002_quota_is_stratum_data_and_ap_resets
+* test_req_run_005_run_seed_gives_same_five_trenches
+[1m25/25 passed.
+[0m[4m
+
+res://tests/unit/core/test_tool_unlocks.gd
+[0m* test_req_codex_008_fresh_profile_unlocks_three_starter_tools
+[1m1/1 passed.
 [0m[4m
 
 res://tests/unit/core/test_treasure.gd
@@ -711,7 +770,8 @@ res://tests/unit/ui/test_hint_text.gd
 [0m[4m
 
 res://tests/unit/ui/test_hud_model.gd
-[0m* test_the_hud_reads_the_dive_and_run
+[0m* test_a_stratum_run_names_the_stratum_quota_and_advances
+* test_the_hud_reads_the_dive_and_run
 * test_batteries_and_gadgets_are_listed_for_the_tray
 * test_the_backpack_is_drawn_one_bubble_per_slot
 * test_a_ruin_stack_is_one_bubble_naming_its_first_treasure
@@ -721,7 +781,7 @@ res://tests/unit/ui/test_hud_model.gd
 * test_short_tutorial_belt_hides_battery_and_gadget_ui_until_unlocked
 * test_full_five_card_belt_shows_battery_and_gadget_ui
 * test_req_relic_003_hud_shows_drain_per_turn
-[1m10/10 passed.
+[1m11/11 passed.
 [0m[4m
 
 res://tests/unit/ui/test_launch_options.gd
@@ -730,7 +790,7 @@ res://tests/unit/ui/test_launch_options.gd
 * test_tutorial_level_picks_and_clamps_the_requested_lesson
 * test_user_args_take_precedence_over_engine_cmdline_args
 * test_first_launch_with_no_flags_starts_at_lesson_one
-* test_completed_progress_with_no_flags_starts_a_normal_level
+* test_req_run_007_first_launch_opens_lesson_one_then_title
 * test_no_tutorial_and_seed_flags_skip_lessons
 * test_tutorial_overrides_seed_when_both_are_passed
 * test_seed_value_parses_from_user_or_cmdline_args_and_falls_back
@@ -920,7 +980,7 @@ res://tests/unit/ui/test_result_model.gd
 [0m* test_a_blackout_on_the_last_dive_is_an_end_of_run_screen
 * test_an_unmet_quota_after_a_safe_surface_is_quota_failed
 * test_meeting_the_quota_is_a_win_with_one_button
-* test_a_lost_free_level_offers_retry_and_new_level
+* test_req_run_004_lost_stratum_ends_run_without_retry
 * test_a_lost_lesson_offers_only_retry_lesson
 * test_the_haul_lines_summarise_the_level
 * test_melted_relics_are_counted_in_the_haul
@@ -928,6 +988,11 @@ res://tests/unit/ui/test_result_model.gd
 * test_retrying_a_lesson_restarts_that_lesson
 * test_a_mid_level_blackout_is_not_an_end_screen
 [1m10/10 passed.
+[0m[4m
+
+res://tests/unit/ui/test_run_end.gd
+[0m* test_req_codex_005_vault_win_plays_climate_sequence
+[1m1/1 passed.
 [0m[4m
 
 res://tests/unit/ui/test_scenes_smoke.gd
@@ -1027,7 +1092,7 @@ res://tests/unit/ui/test_tap_router.gd
 * test_taps_in_empty_space_on_the_bench_do_nothing
 * test_after_a_blackout_the_continue_button_starts_the_next_dive
 * test_the_result_button_starts_a_new_level
-* test_the_retry_button_replays_the_same_level_and_seed
+* test_a_lost_level_has_one_button_and_it_starts_a_new_level
 * test_a_won_level_has_one_button_in_the_old_place
 * test_offer_taps_toggle_options_and_finish
 * test_the_first_tutorial_step_ignores_every_tap_except_propellers_then_the_target_tile
@@ -1265,7 +1330,8 @@ res://tests/unit/ui/test_tutorial_progress.gd
 * test_finishing_the_last_lesson_completes_the_tutorial
 * test_a_flag_written_by_the_first_tutorial_still_counts_as_completed
 * test_reset_also_forgets_the_finished_lessons
-[1m11/11 passed.
+* test_req_run_008_training_does_not_touch_the_codex
+[1m12/12 passed.
 [0m[4m
 
 res://tests/unit/ui/test_ui_kit.gd
@@ -1345,16 +1411,16 @@ res://tests/unit/ui/test_workbench_model.gd
 [0m
 Totals
 ------
-Scripts              70
-Tests              1049
-Passing Tests      1049
-Asserts           27305
-Time              36.399s
+Scripts              76
+Tests              1074
+Passing Tests      1074
+Asserts           30947
+Time              52.18s
 
 
 [32m---- All tests passed! ----
 [0m
-WARNING: 15156 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 28496 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
-ERROR: 26 resources still in use at exit (run with --verbose for details).
+ERROR: 29 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)

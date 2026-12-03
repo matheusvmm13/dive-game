@@ -127,6 +127,8 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-02 | S2-09 | One Archive Pick per two new relic types. The odd type stays in `relic_types_carry`. First clear of stratum 3 and of stratum 5 each add one pick, once. Fifteen types plus both clears is 9. `spend` unlocks one locked tool and does not change run AP. Unspent picks stay in the profile. `RunEndModel.climate_sequence` is set only for a Vault win with all three 5-dot types found. M3 plays the sequence. | REQ-CODEX-005, REQ-CODEX-006, REQ-CODEX-007. | Counting a relic type twice would mint extra picks. |
 | 2026-12-02 | S2-10 | Lesson 1 runs on a first launch only. Once `levels_done` is at least 1, or the tutorial is skipped, `tutorial_lesson` returns 0. In M2 that 0 starts a normal run in the legacy shell (`Main` does not call `start_tutorial`). Lessons 2-4 use `training_lesson`. A Training run sets `RunState.training`: the bench and the stratum note skip the Codex, and `bank_discoveries` copies nothing. | REQ-RUN-007, REQ-RUN-008. The Title screen arrives in M3. | Leaving lesson 2 on the next launch would make Training optional. |
 | 2026-12-03 | S2-11 | A non-lesson launch of the legacy shell calls `start_stratum_run` (Shallows, then Next Stratum). A loss or a Vault win starts a new run, not a retry. The stratum name, dive count and quota are a `StratumLine` label on `Main`, because the HUD painter is outside the M2 scope. M5 deletes that shell. A real launch (no injected `launch_options`) writes `profile.json`, and writes `run.json` only when one is not already there, so a second F6 leaves the saved run for M3 Continue. The demo bot advances a won stratum until `run_over`. A free-level result and a lost stratum stop. | The owner plays five strata before the M3 screens exist. | Overwriting `run.json` on every launch would drop a quit mid-dive. |
+| 2026-12-03 | S2-11 | The stratum line uses ASCII hyphens: `Shallows - 3 dives - quota 27`. A middle dot fails `test_ui_text_is_font_safe.gd` (it renders as a box on the Web). | The legacy shell has to name the stratum before M3. | A non-ASCII glyph would fail the font gate. |
+| 2026-12-03 | S2-11 | Before the builder's demo run, `profile.json`, `run.json` and `tutorial.cfg` in the Godot user data folder were renamed to `<name>.demo-bak`. The run wrote a new `profile.json` and a seed-7 `run.json` (`point` dive_start). A second launch with the same args left `run.json` byte-identical. `--demo --seed=7` also left it unchanged. After the run the new files were removed and the `.demo-bak` files were renamed back. | DEMO.md section 2.1. Deleting the owner's saves is stop rule 6. | Restoring the wrong file would drop the owner's run. |
 
 ### MCP calls
 
@@ -135,11 +137,17 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-02 | pre-flight | discover_tools | Listed editor tool groups. No group activated. | docs/evidence/M2/tests.txt |
 | 2026-12-02 | pre-flight | project_get_settings | `application/run/main_scene` is `res://src/ui/tutorial/TutorialLesson1.tscn`. | docs/evidence/M2/tests.txt |
 | 2026-12-02 | pre-flight | editor_get_console | Returned the live editor console. | docs/evidence/M2/tests.txt |
+| 2026-12-03 | S2-11 | discover_tools | Activated the runtime group. No file changed. | docs/evidence/M2/mcp-audit.txt |
+| 2026-12-03 | S2-11 | game_start | Played `res://src/ui/Main.tscn`. The runtime reported ready. | docs/evidence/M2/dive-stratum.png |
+| 2026-12-03 | S2-11 | runtime_screenshot | Auth failed: the registry entry has no token path. No file was written by the tool. | docs/evidence/M2/dive-stratum.png |
+| 2026-12-03 | S2-11 | editor_get_console | Read the editor buffer after the play. The errors in it are from 2026-12-02 21:25 Madrid, before this slice compiled. | docs/evidence/M2/mcp-audit.txt |
+| 2026-12-03 | S2-11 | game_stop | Stopped the playtest. No file changed. | docs/evidence/M2/mcp-audit.txt |
 
 ### Hand-written fallback
 
 | Date | Slice | File | Why the MCP could not |
 | :--- | :--- | :--- | :--- |
+| 2026-12-03 | S2-11 | `docs/evidence/M2/dive-stratum.png` | `runtime_screenshot` returned AUTH_FAILED ("registry entry has no token path"), the same failure as M1. Captured with a one-shot Godot script outside the repo (`LaunchOptions --seed=7 --no-tutorial`, viewport 1280x720), then deleted. The label text was `Shallows - 3 dives - quota 27`. |
 
 ## M3 Data layer and shell
 
