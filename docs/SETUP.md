@@ -48,7 +48,7 @@ The README says that the toolkit writes every call to an audit log. It does not 
 
 ## 4. Sprite Fusion MCP
 
-Source: the Sprite Fusion "AI Agents" documentation page (the owner read it on 2026-12-02). Sprite Fusion makes the tiles, relics, icons and props from slice S4-01 on. You sign in once in the browser. No API key is used.
+Source: the Sprite Fusion "AI Agents" documentation page (the owner read it on 2026-12-02). Sprite Fusion makes only the gaps that [ASSET_REGISTRY.md](ASSET_REGISTRY.md) marks `SF` (ledges, relics, tool art, props, the submarine). The builder checks the connection at the M4 pre-flight, slice S4-06. Slices S4-01 to S4-05 need no Sprite Fusion. After the 4 anchors of S4-06 the builder stops: you approve `docs/evidence/M4/board.png` and set the credit cap in [ASSETS.md](ASSETS.md) section 5.5. You sign in once in the browser. No API key is used.
 
 - Claude Code: `claude mcp add --transport http spritefusion https://www.spritefusion.com/mcp` (for this project; put `--scope user` before `spritefusion` for every project). Then type `/mcp`, choose `spritefusion` and sign in.
 - Cursor and other clients: `npx spritefusion setup`. It adds the MCP server to Cursor, Claude Code, Codex, VS Code and others, and it tells you how to sign in.

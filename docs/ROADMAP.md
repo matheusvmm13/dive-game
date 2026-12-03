@@ -27,10 +27,10 @@ Reading rule: the builder reads only the current milestone's section, the SPEC r
 | M1 | Rule amendments | `m1-rules` | `src/core` follows the v2 rules and names. |
 | M2 | Run structure | `m2-run` | 5 strata, Archive Picks, Codex and saves work in core. |
 | M3 | Data layer and shell | `m3-shell` | Content is `Resource` data. One 1280x720 shell holds 8 screen scenes. |
-| M4 | Art foundation | `m4-art` | Master palette, palette lock, Theme, Sprite Fusion sprites, backdrops. |
-| M5 | UI migration | `m5-ui` | Authored scenes replace every painter. The legacy shell is gone. |
+| M4 | Art foundation | `m4-art` | 16-colour palette, art scripts and palette lock, pack art, Theme, ledges, card and tool art, relics, backdrops (4 Sprite Fusion anchors first). |
+| M5 | UI migration | `m5-ui` | Authored scenes replace every painter and build the new look: ledges, character, cartridges, world HUD, juice. The legacy shell is gone. |
 | M6 | Balance and content | `m6-balance` | Quotas from the sweep, bots v2, the 4-slot experiment, lessons rewritten. |
-| M7 | Polish | `m7-polish` | Audio, accessibility, Web export, the `v1` tag command for the owner. |
+| M7 | Polish | `m7-polish` | Audio, accessibility, feel pass, Web export, the `v1` tag command for the owner. |
 
 Do the milestones in this order. Do not start a milestone before the owner replies `continue` to the demo of the one before.
 
@@ -764,121 +764,168 @@ Demo script (one shell, 8 screens):
 
 ## M4 Art foundation
 
-**Goal.** Lock one master palette and enforce it on every sprite. Add the Theme, the pixel settings, the Sprite Fusion sprites and the 5 stratum backdrops.
+**Goal.** Lock the 16-colour palette and enforce it on every PNG with the art scripts. Import the pack art first. Add the Theme, the pixel settings, the local art kit, the 4 Sprite Fusion anchors, and then (after the owner sets the cap) the ledges, tool art, relics, backdrops, props, character poses and the submarine. The look is [ART_BIBLE.md](ART_BIBLE.md). The source of each sprite is [ASSET_REGISTRY.md](ASSET_REGISTRY.md).
 
-**Read.** GDD sections 5.9, 7.5, 8.1 and 8.2. ARCHITECTURE sections 3f, 3j, the `UiKit` and `ChromeStyle` rows of 3g and the backlog rows R-23 to R-25 of section 5. [ASSETS.md](ASSETS.md).
+**Read.** GDD sections 5.2, 5.9, 7.5, 8.1 and 8.2. ARCHITECTURE sections 3b (`TileDef`, `ToolDef`, `RelicDef`, `StratumDef`), 3f, 3j, the `UiKit` and `ChromeStyle` rows of 3g and the backlog rows R-23 to R-25 of section 5. [ART_BIBLE.md](ART_BIBLE.md), [ASSET_REGISTRY.md](ASSET_REGISTRY.md), [ASSETS.md](ASSETS.md) and the art prompt [prompts/20-art.md](prompts/20-art.md).
 
 **Inputs needed from the owner** (see [SETUP.md](SETUP.md)):
 
-- The Sprite Fusion MCP is connected and signed in (browser sign-in, no API key; [SETUP.md](SETUP.md) section 4). The builder can list its tools.
-- The owner sets the credit cap in [ASSETS.md](ASSETS.md) section 5.5 after the first batch of slice S4-01. The builder stops after that batch (stop rule 3) until the cap is set.
-- The ansimuz pack is in `assets/sprites/diving` (it is there today).
+- The Sprite Fusion MCP is connected and signed in (browser sign-in, no API key; [SETUP.md](SETUP.md) section 4). The builder can list its tools. Slices S4-01 to S4-05 need no Sprite Fusion.
+- The owner approves the 4 anchors on `docs/evidence/M4/board.png` and sets the credit cap in [ASSETS.md](ASSETS.md) section 5.5 after slice S4-06. The builder stops after S4-06 (stop rule 3) until both are done.
+- The ansimuz packs are in `assets/sprites/` (they are there today; ASSET_REGISTRY section 1).
 
-**Budget.** Sprite Fusion credit cap: the value in [ASSETS.md](ASSETS.md) section 5.5 (the owner sets it after the first batch of S4-01). Rule: stop at the credit cap. Only the first batch of S4-01 runs before the cap is set. Log every request in [SPRITE_FUSION_LEDGER.md](SPRITE_FUSION_LEDGER.md), also a rejected one. Follow [ASSETS.md](ASSETS.md) and the art prompt `docs/prompts/20-art.md`.
+**Budget.** Sprite Fusion credit cap: the value in [ASSETS.md](ASSETS.md) section 5.5 (the owner sets it after the 4 anchors of S4-06). Rule: stop at the credit cap. Only the anchor batch of S4-06 runs before the cap is set. Sprite Fusion makes only the rows marked `SF` in ASSET_REGISTRY. Slices S4-07 to S4-10 follow the spend order of [ART_BIBLE.md](ART_BIBLE.md) section 14. Log every request in [SPRITE_FUSION_LEDGER.md](SPRITE_FUSION_LEDGER.md), also a rejected one. Follow [ASSETS.md](ASSETS.md) and the art prompt `docs/prompts/20-art.md`.
 
-**REQ coverage (6).** REQ-UI-014, REQ-ART-001, REQ-ART-002, REQ-ART-003, REQ-ART-004, REQ-ART-005.
+**REQ coverage (6).** REQ-UI-014, REQ-ART-001, REQ-ART-002, REQ-ART-003, REQ-ART-004, REQ-ART-005. (REQ-ART-007 gets its ledge art in S4-07. M5 closes it with the layout.)
 
 **Backlog.** R-23, R-24, R-25.
 
 ### Slices
 
-#### S4-01 Sprite Fusion pre-flight and the first batch
+#### S4-01 Palette and the art scripts
 
-- Goal: Check that the Sprite Fusion tools exist and record the credit cost of one request per tool. Make one small first batch with no cap: the hidden relic sprite (`relic_hidden_64.png`) and 3 tiles (`tile_empty_sand_64.png`, `tile_brittle_coral_64.png`, `tile_ocean_current_64.png`), tagged `no-oxygen-included`. Then write the credits used into ASSETS.md section 5.5 and stop until the owner sets the cap. The master palette comes in S4-02. Its palette-lock step checks this batch. Remake a rejected sprite after S4-02 (log the remake in the ledger).
-- Closes: none.
-- Files: `docs/SPRITE_FUSION_LEDGER.md`, `docs/ASSETS.md` (tool list, cost per tool, credits used), `proposed:assets/sprites/tiles/`, `proposed:assets/sprites/relics/`, `docs/BUILD_NOTES.md`.
-- Tests (optional; recommended for core logic): none.
-- Acceptance: the MCP tool list has the tools of ASSETS.md section 5.4. Each request has a ledger row (also rejected ones). The cost per tool and the credits used are in ASSETS.md.
-- Evidence: the ledger rows, `mcp-audit.txt`.
-- MCP: Sprite Fusion MCP (`generate_sprites`) for the batch. Godot MCP to import the files and check `editor_get_console`.
-- Risk: costs are unknown. Action: the first batch is small and runs with no cap. Then STOP (stop rule 3: the credit cap: stop at the credit cap). Continue only after the owner writes the cap in ASSETS.md section 5.5.
-
-#### S4-02 Master palette and the palette-lock step
-
-- Goal: One master palette of about 32 colours. A step fails on one off-palette pixel.
+- Goal: The 16 colours of ART_BIBLE section 2.1 are the only colours in any PNG. The art scripts of ASSETS.md section 3 exist (`python3 -I`, standard library only). `palette_lock.py` fails on one off-palette pixel and on a pixel with partial alpha. `Palette.gd` holds the same 16 colours, read from the same table.
 - Closes: REQ-ART-002.
-- Files: `docs/ASSETS.md` (palette values and the palette-lock command), `proposed:src/ui/theme/Palette.gd`, `proposed:tests/unit/ui/test_art_assets.gd`, `proposed:tests/fixtures/off_palette.png`.
-- Tests (optional; recommended for core logic): suggested `proposed:tests/unit/ui/test_art_assets.gd::test_req_art_002_palette_lock_rejects_off_palette_pixel`. The palette-lock command of ASSETS.md is the required check.
-- Acceptance: the palette-lock command passes on all sprites and fails on the fixture.
-- Evidence: `palette-lock.txt` (the command output for all sprites and for the fixture).
-- MCP: none for the palette. Godot MCP `editor_get_console` after the import.
-- Risk: the ansimuz layers use colours outside the palette. Action: remap them with `snap_to_palette` (Sprite Fusion) and the master palette, or add the colour to the palette. Then run the local palette-lock check. Record the choice as a ruling.
+- Files: `proposed:scripts/art/png_io.py`, `proposed:scripts/art/palette_lock.py`, `proposed:scripts/art/palette_remap.py`, `proposed:scripts/art/recolour.py`, `proposed:scripts/art/ramp_swap.py`, `proposed:scripts/art/art_audit.py`, `proposed:scripts/art/value_check.py`, `proposed:src/ui/theme/Palette.gd` (16 colours), `proposed:tests/fixtures/off_palette.png`, `proposed:tests/unit/ui/test_art_assets.gd`, `docs/BUILD_NOTES.md`.
+- Tests (optional; recommended for core logic): suggested `proposed:tests/unit/ui/test_art_assets.gd::test_req_art_002_palette_lock_rejects_off_palette_pixel_and_partial_alpha`. The palette-lock command is the required check.
+- Acceptance: `python3 -I scripts/art/palette_lock.py tests/fixtures` exits 1 and names the pixel. `python3 -I scripts/art/palette_lock.py assets/sprites` gives the list of pack files that still need a remap (they are not in the game yet). `bash scripts/gates.sh g1 M4` exits 0.
+- Evidence: `palette-lock.txt` (the command output for the fixture and for all sprites).
+- MCP: none. The scripts run from the shell.
+- Risk: the scripts and `Palette.gd` drift apart. Action: both read the hex values from the table of ART_BIBLE section 2.1. There is no other palette list.
+
+#### S4-02 Import the pack art
+
+- Goal: The pack art that the game uses is in the folders of ASSETS.md section 2, on the palette: character frames (`recolour` with the map of ART_BIBLE section 5.1), FX, fish, rock pieces and walls, and the backdrop layers (`ramp` swap), per ASSET_REGISTRY sections 3, 4 (walls) and 5 (layers). A board scene shows them at 1:1.
+- Closes: REQ-ART-001 (part; closed in S4-04), REQ-ART-004 (part; closed in S4-10).
+- Files: `proposed:assets/sprites/characters/`, `proposed:assets/sprites/fx/`, `proposed:assets/sprites/fish/`, `proposed:assets/sprites/walls/`, `proposed:assets/sprites/backdrops/`, `proposed:scripts/art/` (a `compose` step, if one is needed), `proposed:tests/art/ArtBoard.tscn`, `docs/ASSET_REGISTRY.md` (section 11 rows only), `docs/BUILD_NOTES.md`.
+- Tests (optional; recommended for core logic): none. `palette_lock.py` and `art_audit.py` are the checks.
+- Acceptance: `python3 -I scripts/art/palette_lock.py assets/sprites` and `python3 -I scripts/art/art_audit.py` pass on the new folders. Each new PNG has a row in ASSET_REGISTRY section 11. `bash scripts/gates.sh g1 M4` exits 0.
+- Evidence: the first `board.png` (a runtime screenshot of `ArtBoard.tscn` at 1280x720), `palette-lock.txt` (updated).
+- MCP: Godot MCP to import the files and read `editor_get_console`; scene tools for `ArtBoard.tscn`; runtime screenshot.
+- Risk: a pack file does not fit its row. Action: look at each file before use (prompt 20-art step A). Record a ruling and move the row to `SF` if it fails.
 
 #### S4-03 Theme, palette tokens and fonts
 
-- Goal: One `main_theme.tres` with the type variations of ARCHITECTURE.md section 3f. Colours come from `Palette.gd`. One text-pair list meets WCAG AA.
+- Goal: One `main_theme.tres` with the type variations of ARCHITECTURE.md section 3f. Colours come from `Palette.gd` (the 16 colours). One text-pair list meets WCAG AA. The pair list is ART_BIBLE section 2.4.
 - Closes: REQ-UI-014; R-23, R-24.
 - Files: `proposed:src/ui/theme/main_theme.tres`, `proposed:src/ui/theme/Palette.gd`, `proposed:src/ui/theme/number_font.tres`, `src/ui/draw/UiKit.gd` (becomes a thin wrapper, deleted in M5), `src/ui/tutorial/chrome/ChromeStyle.gd`, `src/ui/tutorial/CoachOverlay.tscn`, `project.godot` (`gui/theme/custom`), `tests/unit/ui/test_ui_kit.gd`.
 - Tests (optional; recommended for core logic): keep `tests/unit/ui/test_ui_kit.gd` green. Suggested: `tests/unit/ui/test_ui_kit.gd::test_req_ui_014_one_pair_list_meets_wcag_aa`.
 - Acceptance: `grep -rn 'add_theme_.*_override' src/ui/screens src/ui/components` gives 0 lines (both folders exist from M3). `bash scripts/gates.sh g1 M4` exits 0.
 - Evidence: `screen-title.png` and `screen-dive.png` with the theme.
 - MCP: resource tools for the theme; `project_set_setting` for the project theme (verify the setting name in the 4.7 docs before use).
-- Risk: new palette values fail the contrast test. Action: change the colour, not the test.
+- Risk: a pair fails the contrast test. Action: use a pair of ART_BIBLE section 2.4. Do not change the test. Do not add a colour (only the owner changes the palette).
 
 #### S4-04 Pixel settings and native size
 
-- Goal: Integer scale and pixel snap. Every sprite draws at its native size and scale 1.
+- Goal: Integer scale and pixel snap. Every sprite draws at its native size and scale 1. The M3 shell scales the 256x192 fantasy layers about 5x (`STRETCH_SCALE` in `AbyssBackdrop.gd`). Replace that with the native, tiled, ramp-swapped layers of S4-02.
 - Closes: REQ-ART-001; R-25.
-- Files: `project.godot` (`window/stretch/scale_mode`, `rendering/2d/snap/snap_2d_transforms_to_pixel`, `rendering/2d/snap/snap_2d_vertices_to_pixel`), `src/ui/tutorial/PlayColumn.tscn`, `src/ui/tutorial/SubmarineArt.gd`, `proposed:tests/unit/ui/test_art_assets.gd`.
+- Files: `project.godot` (`window/stretch/scale_mode`, `rendering/2d/snap/snap_2d_transforms_to_pixel`, `rendering/2d/snap/snap_2d_vertices_to_pixel`), `src/ui/tutorial/PlayColumn.tscn`, `src/ui/tutorial/SubmarineArt.gd`, `src/ui/tutorial/AbyssBackdrop.gd`, `src/ui/tutorial/AbyssBackdrop.tscn`, `proposed:tests/unit/ui/test_art_assets.gd`.
 - Tests (optional; recommended for core logic): suggested `proposed:tests/unit/ui/test_art_assets.gd::test_req_art_001_sprite_native_size_and_scale`.
-- Acceptance: a runtime screenshot at 1280x720 shows crisp pixels. No sprite node has a scale other than 1.
+- Acceptance: a runtime screenshot at 1280x720 shows crisp pixels. No sprite node has a scale other than 1. No backdrop layer uses `STRETCH_SCALE`. `bash scripts/gates.sh g1 M4` exits 0.
 - Evidence: `screen-dive.png` (updated).
 - MCP: `project_set_setting` for each setting (verify each name in the 4.7 docs before use); `node_get_property` to read each sprite scale.
-- Risk: the stretch aspect decision (ARCHITECTURE.md open question 2). Action: keep `expand`.
+- Risk: the stretch aspect decision (ARCHITECTURE.md open question 2). Action: keep `expand`. A tiled layer must join at its edges (ART_BIBLE section 3).
 
-#### S4-05 Tile, relic and icon sprites
+#### S4-05 Local art kit
 
-- Goal: One hidden relic sprite, 15 relic sprites, the tile and hazard sprites and the card and tool icons, all in the ledger.
-- Closes: REQ-ART-004, REQ-ART-005.
-- Files: `proposed:assets/sprites/tiles/`, `proposed:assets/sprites/relics/`, `proposed:assets/sprites/icons/`, `proposed:assets/data/relics/` (set `sprite`), `proposed:assets/data/tiles/` (set `sprite`), `assets/tiles/trench_tileset.tres`, `docs/SPRITE_FUSION_LEDGER.md`, `docs/ASSETS.md` (asset list with the source of each sprite).
-- Tests (optional; recommended for core logic): suggested `proposed:tests/unit/ui/test_art_assets.gd::test_req_art_004_every_sprite_has_source_ledger`, `test_req_art_005_hidden_and_fifteen_relic_sprites`.
-- Acceptance: the palette-lock command passes. Every Sprite Fusion sprite has a ledger row. Every sprite in the asset list names its source.
-- Evidence: `sprites-sheet.png` (a runtime screenshot of a test scene that shows all new sprites at 1:1), `palette-lock.txt` (updated).
-- MCP: Sprite Fusion for the sprites: `generate_sprites` (or `generate_sprites_in_style` with an accepted sprite as the style), `edit_sprite` for a fix, then `snap_to_palette` with the master palette on each batch. Save each snapped file into the project yourself (Sprite Fusion does not keep snaps in its library). Tag each result `no-oxygen-included`. Godot tilemap tools for the tileset (never renumber atlas IDs). Resource tools to set each `sprite` field.
-- Risk: the credit cap ends the batch early. Action: stop at the credit cap. Use the shared hidden badge for missing sprites and list them under "Known issues" in the demo file.
+- Goal: Draw the UI parts by `script` (ASSET_REGISTRY section 6), with no credits: the cartridge frame (80x80) and its states (idle, hover, selected, dim), the deck, rollers (4 frames), 3 hatches and the lamp, the O2 pipe, the ledger plaque, the Power Cell rack, the satchel, the depth marks, the tooltip note (9-slice), the 9-slice buttons and panels, the 16 px glyphs (X, arrows, hatch, lamp, the 12 tile glyphs), the title wordmark plate, the light overlays (3 depth dim steps and 3 tunnel-vision frames, ART_BIBLE section 4.6), the scan ring frames and the 5 tier badges in the tier colours (ART_BIBLE section 6.1).
+- Closes: none.
+- Files: `proposed:scripts/art/` (the text maps and the kit script), `proposed:assets/sprites/ui/`, `proposed:assets/sprites/glyphs/`, `proposed:assets/sprites/fx/` (overlays, scan ring), `docs/ASSET_REGISTRY.md` (section 11 rows only), `proposed:tests/art/ArtBoard.tscn`, `docs/BUILD_NOTES.md`.
+- Tests (optional; recommended for core logic): none. `palette_lock.py` and `art_audit.py` are the checks.
+- Acceptance: each part of ASSET_REGISTRY section 6 marked `script` exists at its size and passes `palette_lock.py` and `art_audit.py`. The text pairs on the parts follow ART_BIBLE section 2.4. `bash scripts/gates.sh g1 M4` exits 0.
+- Evidence: `board.png` (updated with the kit).
+- MCP: Godot MCP import and `editor_get_console`; runtime screenshot of the board.
+- Risk: the kit looks flat next to the pack art. Action: use the same outline (`ink`), light from the top left and 3 shades plus 1 highlight (ART_BIBLE section 14 prompt block).
 
-#### S4-06 Stratum backdrops and props
+#### S4-06 Sprite Fusion pre-flight and the 4 anchors
 
-- Goal: Each stratum has its palette, one backdrop silhouette and 3 props. The shell backdrop changes per stratum.
+- Goal: Do the pre-flight of ASSETS.md section 5.3: check that the Sprite Fusion tools exist, record the credit cost of one request per tool and whether a local PNG can be an input. Make the first batch with no cap: the 4 anchors (1 relic, 1 tool art, 1 prop, 1 ledge), with the prompt block of ART_BIBLE section 14, tagged `no-oxygen-included`, then `snap_to_palette` and the local palette lock. Build the board. Write the credits used into ASSETS.md section 5.5. Fill ASSET_REGISTRY section 9 (stratum prop sets).
+- Closes: none.
+- Files: `docs/SPRITE_FUSION_LEDGER.md`, `docs/ASSETS.md` (tool list, cost per tool, local PNG input, credits used), `docs/ASSET_REGISTRY.md` (sections 9 and 11 only), `proposed:assets/sprites/relics/`, `proposed:assets/sprites/tools/`, `proposed:assets/sprites/props/`, `proposed:assets/sprites/ledges/`, `proposed:tests/art/ArtBoard.tscn`, `docs/BUILD_NOTES.md`.
+- Tests (optional; recommended for core logic): none.
+- Acceptance: the MCP tool list has the tools of ASSETS.md section 5.4. Each request has a ledger row (also rejected ones). The 4 anchors pass `palette_lock.py`. The cost per tool and the credits used are in ASSETS.md.
+- Evidence: `board.png` (the 4 anchors at 1:1, beside the pack character and a pack ledge piece), the ledger rows, `mcp-audit.txt`.
+- MCP: Sprite Fusion MCP (`generate_sprites`, then `snap_to_palette`) for the batch. Godot MCP to import the files, check `editor_get_console` and take the board screenshot.
+- Risk: costs are unknown. Action: the batch is 4 sprites and runs with no cap. Then STOP (stop rule 3: the credit cap: stop at the credit cap). Continue only after the owner approves `board.png` and writes the cap in ASSETS.md section 5.5.
+
+#### S4-07 Ledges and tile data
+
+- Goal: 12 ledge sprites (64x64), one per tile type, each with a unique silhouette and its 16 px glyph: the `compose` and `SF` rows of ASSET_REGISTRY section 4. Ramp-swapped variants for each stratum. The tile data gets `sprite` and `stand_point`.
+- Closes: none (REQ-ART-007 art part; M5 slice S5-01 closes REQ-ART-007 with the layout).
+- Files: `proposed:assets/sprites/ledges/`, `proposed:scripts/art/` (the `compose` steps), `proposed:assets/data/tiles/` (set `sprite` and `stand_point`), `assets/tiles/trench_tileset.tres`, `docs/SPRITE_FUSION_LEDGER.md`, `docs/ASSET_REGISTRY.md` (section 11 rows only), `proposed:tests/art/ArtBoard.tscn`, `docs/BUILD_NOTES.md`.
+- Tests (optional; recommended for core logic): none. `palette_lock.py`, `art_audit.py` and `value_check.py` are the checks.
+- Acceptance: the 12 ledges pass the checks. Shrink the board screenshot to 160x90: each ledge type is told apart by silhouette (ART_BIBLE section 15, check 3). The character reads on each ledge top of each stratum (3:1, `value_check.py`). `bash scripts/gates.sh g1 M4` exits 0.
+- Evidence: `board.png` (updated), `palette-lock.txt` (updated), the ledger rows.
+- MCP: Sprite Fusion `generate_sprites_in_style` with the anchor ledge, then `snap_to_palette`. Godot tilemap tools for the tileset (never renumber atlas IDs). Resource tools to set each `sprite` and `stand_point` field.
+- Risk: the credit cap ends the batch early. Action: stop at the credit cap. The `compose` ledges need no credits. List each missing ledge under "Known issues" in the demo file.
+
+#### S4-08 Card art, tool art and relics
+
+- Goal: 5 card arts (Tow Cable, Rebreather, Salvage, Sonar, Propellers) and 12 tool arts at 48x48, the hidden relic (one 64 px sprite for all tiers, plus the 32 px orb in the dive) and 15 relics at 64 px (ASSET_REGISTRY section 7). The data gets `sprite`.
+- Closes: REQ-ART-005.
+- Files: `proposed:assets/sprites/tools/`, `proposed:assets/sprites/relics/`, `proposed:assets/data/tools/` (set `sprite`), `proposed:assets/data/relics/` (set `sprite`), `docs/SPRITE_FUSION_LEDGER.md`, `docs/ASSET_REGISTRY.md` (section 11 rows only), `proposed:tests/art/ArtBoard.tscn`, `docs/BUILD_NOTES.md`.
+- Tests (optional; recommended for core logic): suggested `proposed:tests/unit/ui/test_art_assets.gd::test_req_art_005_hidden_and_fifteen_relic_sprites`.
+- Acceptance: the checks pass. Every Sprite Fusion sprite has a ledger row. `bash scripts/gates.sh g1 M4` exits 0.
+- Evidence: `sprites-sheet.png` (a runtime screenshot of the board with the 5 card arts, the 12 tool arts, the hidden relic, the orb and the 15 relics at 1:1), `palette-lock.txt` (updated).
+- MCP: Sprite Fusion `generate_sprites_in_style` with the anchor relic or the anchor tool art, `edit_sprite` for a fix, then `snap_to_palette`. Save each snapped file into the project yourself (Sprite Fusion does not keep snaps in its library). Resource tools to set each `sprite` field.
+- Risk: the credit cap ends the batch early. Action: stop at the credit cap. Use the hidden relic sprite for a missing relic and list it under "Known issues" in the demo file.
+
+#### S4-09 Backdrops, silhouettes, props, fish and rooms
+
+- Goal: Each stratum has its ramp, its backdrop layers, one story silhouette and 3 story props (GDD section 5.9, ASSET_REGISTRY section 5). The wall props of ASSET_REGISTRY section 9 and the fish fill the shaft. The room backdrop for the other 7 screens has 3 variants (ART_BIBLE section 4.5). If credits remain: up to 2 extra story backdrops for each stratum.
 - Closes: REQ-ART-003.
-- Files: `proposed:assets/sprites/backdrops/` (5 files of 1280x720), `proposed:assets/sprites/props/` (15 files), `proposed:assets/data/strata/` (set `palette`, `backdrop`, `props`), `src/ui/tutorial/AbyssBackdrop.tscn`, `proposed:src/ui/presenters/StratumView.gd`, `proposed:src/ui/screens/Shell.gd`.
-- Tests (optional; recommended for core logic): suggested `proposed:tests/unit/ui/test_art_assets.gd::test_req_art_003_each_stratum_has_palette_backdrop_props`.
-- Acceptance: the palette-lock command passes. A runtime screenshot per stratum shows its backdrop.
-- Evidence: `screen-dive.png` (one stratum), `mcp-audit.txt`, ledger rows.
-- MCP: Sprite Fusion for the props (`generate_sprites_in_style`, `animate_sprite` for a looped prop, then `snap_to_palette`; tag `no-oxygen-included`). Godot scene tools for `AbyssBackdrop.tscn`; runtime screenshots.
-- Risk: the props tell no story. Action: follow the story beat of GDD section 5.9 for each prop. The owner judges at the demo.
+- Files: `proposed:assets/sprites/backdrops/`, `proposed:assets/sprites/props/`, `proposed:assets/sprites/fish/`, `proposed:assets/data/strata/` (set `palette` to the ramp, `backdrop`, `props`), `src/ui/tutorial/AbyssBackdrop.tscn`, `proposed:src/ui/presenters/StratumView.gd`, `proposed:src/ui/screens/Shell.gd`, `docs/SPRITE_FUSION_LEDGER.md`, `docs/ASSET_REGISTRY.md` (section 11 rows only), `docs/BUILD_NOTES.md`.
+- Tests (optional; recommended for core logic): suggested `proposed:tests/unit/ui/test_art_assets.gd::test_req_art_003_each_stratum_has_ramp_backdrop_props`.
+- Acceptance: the checks pass, `value_check.py` included (a backdrop uses only the 3 darkest colours of its ramp). A runtime screenshot per stratum shows its backdrop, silhouette and 3 props. `bash scripts/gates.sh g1 M4` exits 0.
+- Evidence: `screen-dive.png` (one stratum), `mcp-audit.txt`, the ledger rows.
+- MCP: Sprite Fusion for the `SF` rows (`generate_sprites_in_style` with the anchor prop, `animate_sprite` for a looped prop, then `snap_to_palette`; tag `no-oxygen-included`). Godot scene tools for `AbyssBackdrop.tscn`; runtime screenshots.
+- Risk: the props tell no story. Action: follow the story beat of GDD section 5.9 for each prop. The owner judges at the demo. Items 6 to 8 of the spend order fall back to pack props and layers.
+
+#### S4-10 Character poses, the submarine and the final registry check
+
+- Goal: The 2 character poses (drown, collect treasure: 4 frames each, from the recoloured Idle f01, ART_BIBLE section 5.2) and the submarine (128). Then check that every PNG has a registry row and every Sprite Fusion sprite has a ledger row.
+- Closes: REQ-ART-004.
+- Files: `proposed:assets/sprites/characters/`, `proposed:assets/sprites/props/` (`sub_*`), `src/ui/tutorial/SubmarineArt.gd`, `docs/SPRITE_FUSION_LEDGER.md`, `docs/ASSET_REGISTRY.md` (section 11 rows only), `docs/BUILD_NOTES.md`.
+- Tests (optional; recommended for core logic): suggested `proposed:tests/unit/ui/test_art_assets.gd::test_req_art_004_every_sprite_has_source_ledger`.
+- Acceptance: `python3 -I scripts/art/art_audit.py --registry` exits 0. Every Sprite Fusion sprite has a ledger row. The ledger total is not above the cap. `bash scripts/gates.sh g1 M4` exits 0.
+- Evidence: `board.png` (final), `palette-lock.txt` (final), the ledger rows.
+- MCP: Sprite Fusion `edit_sprite` and `animate_sprite` for the poses, `generate_sprites_in_style` for the submarine, then `snap_to_palette`. Godot MCP import and runtime screenshot.
+- Risk: the cap stops the poses. Action: stop at the credit cap. Use the fallbacks of ART_BIBLE section 5.2 (Hurt for drown, Spin for collect treasure) and list them under "Known issues".
 
 ### M4 gate checklist
 
 - [ ] G0: `bash scripts/gates.sh g0 M4` exits 0.
-- [ ] G1: `bash scripts/gates.sh g1 M4` exits 0 after each slice.
+- [ ] G1: `bash scripts/gates.sh g1 M4` exits 0 after each slice (it runs `palette_lock.py` and `art_audit.py` when they exist).
+- [ ] Do the builder checklist of [ART_BIBLE.md](ART_BIBLE.md) section 15. Note each "no" in BUILD_NOTES.
 - [ ] Take the 8 runtime screenshots `docs/evidence/M4/screen-<id>.png` (section 1.7).
 - [ ] G2: `bash scripts/gates.sh g2 M4` exits 0. The sweep lines are informational.
 - [ ] G3: the owner plays the demo and replies `continue`.
 
-**Evidence list.** `docs/evidence/M4/tests.txt`, `docs/evidence/M4/mcp-audit.txt`, `docs/evidence/M4/palette-lock.txt`, `docs/evidence/M4/sprites-sheet.png`, the 8 `docs/evidence/M4/screen-<id>.png` files, `docs/evidence/M4/g2.txt`.
+**Evidence list.** `docs/evidence/M4/tests.txt`, `docs/evidence/M4/mcp-audit.txt`, `docs/evidence/M4/palette-lock.txt`, `docs/evidence/M4/board.png`, `docs/evidence/M4/sprites-sheet.png`, the 8 `docs/evidence/M4/screen-<id>.png` files, `docs/evidence/M4/g2.txt`.
 
 **DEMO GATE.** After G2 passes, the builder writes `docs/demo/M4.md` from the [DEMO.md](DEMO.md) template and STOPS until the owner replies `continue`.
 
 Demo script (the new look):
 
+- Open `docs/evidence/M4/board.png`. Expected: every new sprite at 1:1 beside the pack character and a pack ledge piece. No sprite has a different outline, light or pixel density.
+- Open `docs/evidence/M4/palette-lock.txt`. Expected: all sprites pass the 16-colour rule. The fixture with one off-palette pixel fails.
+- On the board, look at the 12 ledges, the character frames and the cartridge parts. Expected: each ledge has its own silhouette and glyph. The character reads on each ledge top.
 - Press F5 with Main Run Args `--seed=7`. Expected: the Title uses the theme fonts and colours.
-- Start a run. Expected: the Shallows backdrop with its 3 props. Pixels are crisp at 1280x720. Resize the window. Expected: whole-pixel scale, no blur.
-- Look at the trench. Expected: all hidden relics use one sprite. Tiles and hazards have the new sprites, each with a shape and a colour.
-- Pick up a relic and reach the Sorting Bench. Expected: the relic sprite (64 px) shows.
-- Win stratum 1. Expected: the Streets backdrop and palette.
+- Start a run. Expected: the Shallows backdrop with its silhouette and 3 props, at native size and tiled. Pixels are crisp at 1280x720. Resize the window. Expected: whole-pixel scale, no blur.
+- Win stratum 1, or open the stratum screenshots. Expected: each of the 5 backdrops shows in the shell with its own ramp.
+- Open the "Known issues" list of the demo file. Expected: every sprite that was not made (cap or fallback) is listed with its fallback.
 - Open `docs/SPRITE_FUSION_LEDGER.md`. Expected: one row per request with the credits used. The total is not above the cap.
-- Not done yet: some parts still use painters (M5). No audio change (M7).
+- Not done yet: the ledges, the character, the cartridges and the world HUD are not in the dive yet (M5). No audio change (M7).
 
 ## M5 UI migration
 
-**Goal.** Authored component scenes and the Theme replace every painter of ARCHITECTURE.md section 3g. The legacy 270x480 shell and its pixel hit tests go.
+**Goal.** Authored component scenes and the Theme replace every painter of ARCHITECTURE.md section 3g, and they build the new look of [ART_BIBLE.md](ART_BIBLE.md): ledges on a rock face in an organic layout, the heavy character, the cartridge belt, the HUD as world objects, the light overlays, the relic reveal and the first juice pass. The legacy 270x480 shell and its pixel hit tests go.
 
-**Read.** GDD sections 7.2, 7.3 and 7.5. ARCHITECTURE sections 3d (components), 3f, 3g and the backlog rows R-26 and R-27 of section 5.
+**Read.** GDD sections 5.2, 5.3, 7.2, 7.3, 7.5 and 8.1. ARCHITECTURE sections 3a (presenters), 3d (components), 3f, 3g and the backlog rows R-26 and R-27 of section 5. [ART_BIBLE.md](ART_BIBLE.md) sections 2.3, 4 to 10 and 12. [ASSET_REGISTRY.md](ASSET_REGISTRY.md) (the sprite of each component). The art prompt [prompts/20-art.md](prompts/20-art.md) for an art fix.
 
-**Inputs needed from the owner.** The editor is open with the MCP Toolkit "listening" for the whole milestone.
+**Inputs needed from the owner.** The editor is open with the MCP Toolkit "listening" for the whole milestone. The M4 sprites exist, or the M4 demo file lists their fallbacks.
 
-**REQ coverage (5).** REQ-UI-005, REQ-UI-007, REQ-UI-011, REQ-UI-013, REQ-UI-017.
+**REQ coverage (12).** REQ-UI-005, REQ-UI-007, REQ-UI-011, REQ-UI-013, REQ-UI-017, REQ-ART-007, REQ-ART-008, REQ-ART-009, REQ-ART-010, REQ-ART-011, REQ-ART-012, REQ-ART-013.
 
 **Backlog.** R-26, R-27.
 
@@ -887,54 +934,78 @@ Rules for M5:
 - One component per commit, with a runtime screenshot of the screen that uses it.
 - Delete a painter file in the same commit as its last caller.
 - From M5, arch_lint fails when `src/ui/draw/` or `src/ui/tutorial/chrome/` still holds a painter. It applies at the end of the milestone (G2), so slices may run with a partial set.
+- The core never sees the layout, the character motion or the juice. They are presenters and scenes only.
+- In rule text and strings the belt item is a "card". In scene names and visual text it is a "cartridge".
 
 ### Slices
 
-#### S5-01 Tile, RelicTile and TooltipPanel components
+#### S5-01 Ledge tile, organic layout, wall props, RelicTile and TooltipPanel
 
-- Goal: Tiles, relic tiles and tooltips are scenes. Every in-world name has a plain tooltip.
-- Closes: REQ-UI-013.
-- Files: `proposed:src/ui/components/Tile.tscn`, `proposed:src/ui/components/RelicTile.tscn`, `proposed:src/ui/components/TooltipPanel.tscn`, `proposed:src/ui/presenters/TileView.gd`, `src/ui/presenters/DisplayNames.gd`, `src/ui/draw/TilePainter.gd`, `src/ui/draw/BadgePainter.gd`, `src/ui/draw/TooltipPainter.gd` (the three painters are deleted).
-- Tests (optional; recommended for core logic): none required. Suggested: `tests/unit/ui/test_display_names.gd::test_req_ui_013_every_glossary_name_has_a_tooltip`.
-- Acceptance: hover each tile type in a playtest. The tooltip shows. `bash scripts/gates.sh g1 M5` exits 0.
-- Evidence: `screen-dive.png` (with a tooltip open).
+- Goal: Each tile is a `Tile` scene that shows its 64x64 ledge sprite and 16 px glyph. `TrenchLayout` places each ledge from the run seed and the row number (sideways offset -56 to +56 px, row pitch 96 to 128 px, forks 144 px apart; ART_BIBLE section 4.2). Wall props fill the shaft (ART_BIBLE section 4.3). The preview signals of REQ-UI-003 move onto the ledge lip: `current`, `amber`, or `amber` stripes on `oxblood` plus the X glyph (ART_BIBLE section 2.3). Only the lip glows. There is no ghost character. Relic tiles show the orb, the tier badge in the tier colours and the scan stages of ART_BIBLE section 6.1 (scan ring, flare, Silt block, revealed tooltip). Tooltips are parchment notes and every in-world name has one.
+- Closes: REQ-ART-007, REQ-ART-013. (REQ-UI-003 stays an M0 row: its test stays green and this slice moves its look to the lip.)
+- Files: `proposed:src/ui/components/Tile.tscn`, `proposed:src/ui/components/RelicTile.tscn`, `proposed:src/ui/components/TooltipPanel.tscn`, `proposed:src/ui/components/WallProps.tscn`, `proposed:src/ui/components/ScanRing.tscn`, `proposed:src/ui/presenters/TileView.gd`, `src/ui/presenters/TrenchLayout.gd` (seeded offsets and row pitch), `src/ui/presenters/PreviewHighlights.gd`, `src/ui/presenters/TileBadges.gd`, `src/ui/presenters/DisplayNames.gd`, `src/ui/tutorial/PlayColumn.tscn`, `src/ui/tutorial/PlayColumn.gd`, `src/ui/draw/TilePainter.gd`, `src/ui/draw/BadgePainter.gd`, `src/ui/draw/TooltipPainter.gd` (the three painters are deleted), `tests/unit/ui/test_trench_layout.gd`.
+- Tests (optional; recommended for core logic): suggested `tests/unit/ui/test_trench_layout.gd::test_req_art_007_layout_same_for_seed_and_within_ranges`, `tests/unit/ui/test_display_names.gd::test_req_ui_013_every_glossary_name_has_a_tooltip`. Keep `tests/unit/ui/test_preview_highlights.gd` and `tests/unit/ui/test_tile_badges.gd` green.
+- Acceptance: one dive shows all 12 ledges. Two runs with the same seed give the same layout. A playtest at O2 6, 3 and 0 shows the three lip signals. A Sonar scan, a scan blocked by Silt and a revealed tooltip show. Hover each tile type: the tooltip shows. `bash scripts/gates.sh g1 M5` exits 0.
+- Evidence: `ledges.png` (all 12 ledges in one dive), `signals.png` (the three lip signals), `scan.png` (a scan and a revealed tooltip), `screen-dive.png` (with a tooltip open).
 - MCP: scene and node tools; `editor_save_scene`; reopen; runtime screenshot.
-- Risk: visual regressions. Action: compare the screenshot with the M4 one before the commit.
+- Risk: the ledge above hides the character. Action: keep the minimum row pitch of 96 px. Compare the screenshot with the M4 board before the commit.
 
-#### S5-02 ConveyorCard, ConveyorStrip and ChipStrip
+#### S5-02 CharacterView: states, hop, land, dive and bubbles
 
-- Goal: The belt is 5 `ConveyorCard` scenes with name, icon, power, `a>b`, `CYCLE` and `+1 CELL` tabs. The preview chips are a scene.
-- Closes: REQ-UI-005.
-- Files: `proposed:src/ui/components/ConveyorCard.tscn`, `proposed:src/ui/components/ConveyorStrip.tscn` (moved from `src/ui/tutorial/ConveyorStrip.tscn`), `proposed:src/ui/components/ChipStrip.tscn`, `proposed:src/ui/presenters/CardView.gd`, `src/ui/draw/ConveyorPainter.gd`, `src/ui/draw/CardArt.gd`, `src/ui/draw/PreviewPainter.gd`, `src/ui/tutorial/chrome/ConvoyCard.gd`, `src/ui/tutorial/chrome/BeltDeck.gd` (painters deleted; BeltDeck may stay a small `_draw` Control, ARCHITECTURE.md open question 7), `tests/unit/ui/test_flush_labels.gd`.
-- Tests (optional; recommended for core logic): keep `tests/unit/ui/test_flush_labels.gd` green while the presenter exists. Suggested: `tests/unit/ui/test_flush_labels.gd::test_req_ui_005_belt_labels_use_cycle_and_plus_one_cell`.
-- Acceptance: the default belt shows the GDD section 7.2 labels in a runtime screenshot. `bash scripts/gates.sh g1 M5` exits 0.
-- Evidence: `screen-dive.png` (belt close-up area visible).
-- MCP: scene tools; `PackedScene` instances for the 5 cards; runtime screenshot.
-- Risk: the slide animation breaks. Action: use a `Tween` on the card nodes. Check it in a playtest.
+- Goal: The character is a `CharacterView` scene on the top face of its ledge (`stand_point`). It faces the camera and plays the state map of ART_BIBLE section 5.2 (idle, hop, land, dive past tiles, tool, hurt, drown, collect treasure). The move is a scripted tween from the turn result (ART_BIBLE section 5.3). There is no physics body. The helmet bursts bubbles.
+- Closes: REQ-ART-008.
+- Files: `proposed:src/ui/components/CharacterView.tscn`, `proposed:src/ui/components/CharacterView.gd`, `proposed:src/ui/components/BubbleBurst.tscn`, `proposed:src/ui/presenters/CharacterMotion.gd` (turn result to a list of moves), `src/ui/tutorial/PlayColumn.tscn`, `src/ui/tutorial/PlayColumn.gd`.
+- Tests (optional; recommended for core logic): none required. Suggested: `proposed:tests/unit/ui/test_character_motion.gd::test_req_art_008_turn_result_maps_to_states`.
+- Acceptance: a playtest shows each state. With the motion toggle off, the character moves at once and no particles play. `bash scripts/gates.sh g1 M5` exits 0.
+- Evidence: `character.png` (a runtime screenshot sequence or one board of the states), `mcp-audit.txt`.
+- MCP: scene tools for `CharacterView.tscn` (`AnimatedSprite2D` with the 32x38 frames); runtime screenshots.
+- Risk: the tween and the turn result drift apart. Action: the presenter builds the moves only from the turn result. The core does not change.
 
-#### S5-03 Dive HUD components
+#### S5-03 Cartridge, belt deck, hatches, play animation and ChipStrip
 
-- Goal: O2 gauge, ledger gauge, backpack slots, tool slots and depth track are scenes. The Dive HUD shows every element.
-- Closes: REQ-UI-007.
-- Files: `proposed:src/ui/components/O2Gauge.tscn`, `proposed:src/ui/components/LedgerGauge.tscn`, `proposed:src/ui/components/BackpackSlot.tscn`, `proposed:src/ui/components/ToolSlot.tscn`, `proposed:src/ui/components/DepthTrack.tscn`, `src/ui/draw/HudPainter.gd`, `src/ui/draw/LedgerPainter.gd`, `src/ui/draw/TrayPainter.gd`, `src/ui/tutorial/chrome/O2Gauge.gd`, `src/ui/tutorial/chrome/QuotaGauge.gd`, `src/ui/tutorial/chrome/DepthTrack.gd` (all deleted), `tests/unit/ui/test_ledger_painter.gd` (moves to a `LedgerGauge` test or goes with the painter), `tests/unit/ui/test_hud_model.gd`.
+- Goal: The belt is a deck conveyor of 5 `Cartridge` scenes (80x80): slot plate, 48 px card art and Power Cell pips. Name, effect and numbers are in the tooltip. There is no slide preview. A hatch on the deck under Slots 3, 4 and 5 flushes; the Slot 5 hatch lamp lights for +1 Power Cell. A played cartridge lifts, arcs to the character, bursts bubbles, drops on Slot 1, and the others slide right (ART_BIBLE section 7). Input is click and keys only. There is no drag. The preview chips are a scene.
+- Closes: REQ-ART-009, REQ-UI-005.
+- Files: `proposed:src/ui/components/Cartridge.tscn`, `proposed:src/ui/components/ConveyorStrip.tscn` (moved from `src/ui/tutorial/ConveyorStrip.tscn`), `proposed:src/ui/components/ChipStrip.tscn`, `proposed:src/ui/presenters/CardView.gd`, `src/ui/presenters/FlushLabels.gd`, `src/ui/draw/ConveyorPainter.gd`, `src/ui/draw/CardArt.gd`, `src/ui/draw/PreviewPainter.gd`, `src/ui/tutorial/chrome/ConvoyCard.gd`, `src/ui/tutorial/chrome/BeltDeck.gd` (painters deleted; BeltDeck may stay a small `_draw` Control, ARCHITECTURE.md open question 7), `tests/unit/ui/test_flush_labels.gd`.
+- Tests (optional; recommended for core logic): keep `tests/unit/ui/test_flush_labels.gd` green while the presenter exists. Suggested: `tests/unit/ui/test_flush_labels.gd::test_req_ui_005_hatches_under_slots_three_to_five_and_slot_five_lamp`.
+- Acceptance: a playtest plays and flushes each slot. The default belt shows the parts of GDD section 7.2 and one tooltip. `bash scripts/gates.sh g1 M5` exits 0.
+- Evidence: `belt.png` (the default belt with one tooltip), `screen-dive.png`.
+- MCP: scene tools; `PackedScene` instances for the 5 cartridges; runtime screenshot.
+- Risk: the arc and the slide break the turn order on screen. Action: use a `Tween` on the cartridge nodes after the turn result. Check it in a playtest.
+
+#### S5-04 Dive HUD as world objects
+
+- Goal: The O2 pipe, the ledger plaque, the satchel (backpack), the painted depth marks, the Power Cell rack and the tool slots are scenes, placed as objects in the world (ART_BIBLE section 10). The Dive HUD shows every element with the right value.
+- Closes: REQ-ART-010, REQ-UI-007.
+- Files: `proposed:src/ui/components/O2Gauge.tscn`, `proposed:src/ui/components/LedgerGauge.tscn`, `proposed:src/ui/components/BackpackSlot.tscn`, `proposed:src/ui/components/ToolSlot.tscn`, `proposed:src/ui/components/DepthTrack.tscn`, `proposed:src/ui/components/PowerCellRack.tscn`, `src/ui/draw/HudPainter.gd`, `src/ui/draw/LedgerPainter.gd`, `src/ui/draw/TrayPainter.gd`, `src/ui/tutorial/chrome/O2Gauge.gd`, `src/ui/tutorial/chrome/QuotaGauge.gd`, `src/ui/tutorial/chrome/DepthTrack.gd` (all deleted), `src/ui/tutorial/SideMeters.tscn`, `src/ui/tutorial/SideMeters.gd`, `tests/unit/ui/test_ledger_painter.gd` (moves to a `LedgerGauge` test or goes with the painter), `tests/unit/ui/test_hud_model.gd`.
 - Tests (optional; recommended for core logic): keep `tests/unit/ui/test_hud_model.gd` and `tests/unit/ui/test_ledger_model.gd` green. Suggested: `tests/unit/ui/test_hud_model.gd::test_req_ui_007_dive_hud_shows_every_element`.
-- Acceptance: a runtime screenshot shows all 8 HUD elements of GDD section 7.2. `bash scripts/gates.sh g1 M5` exits 0.
+- Acceptance: a runtime screenshot shows the O2 pipe, the ledger plaque, the satchel, the depth marks and the Power Cell rack, and all HUD values of GDD section 7.2. `bash scripts/gates.sh g1 M5` exits 0.
 - Evidence: `screen-dive.png`, `screen-bench.png` (the ledger gauge on the Bench).
 - MCP: scene tools; runtime screenshot of the Dive and the Bench.
 - Risk: the ledger gauge figures (`6+5/?/27`) change. Action: the `LedgerModel` presenter stays. Only the drawing moves.
 
-#### S5-04 Blackout panel, PickCard and empty and error states
+#### S5-05 Juice pass 1 and light overlays
 
-- Goal: The blackout panel, the tray cards and the empty and error states of GDD section 7.3 are scenes and text.
-- Closes: REQ-UI-011, REQ-UI-017.
-- Files: `proposed:src/ui/components/PickCard.tscn`, `proposed:src/ui/components/CodexCard.tscn`, `proposed:src/ui/screens/DiveScreen.tscn` (`BlackoutPanel`), `src/ui/draw/RewardArt.gd` (deleted), all 8 `proposed:src/ui/screens/*Screen.tscn` (empty and error labels), `src/ui/presenters/ResultModel.gd`.
+- Goal: Each event of the juice table of ART_BIBLE section 12 plays its motion, particles and camera shake. The depth dim (3 dither steps) and the low-O2 tunnel vision (3 steps) of ART_BIBLE section 4.6 show as PNG overlays. Every effect reads the `motion` and `screen_shake` flags of the settings model. If a hook does not exist yet, build it here. M7 slice S7-04 closes REQ-UI-015 and M7 tunes the values.
+- Closes: REQ-ART-011, REQ-ART-012.
+- Files: `proposed:src/ui/presenters/JuiceTable.gd` (event to motion, particles and shake), `src/ui/presenters/FeedbackCues.gd`, `proposed:src/ui/components/DitherOverlay.tscn`, `proposed:src/ui/components/TunnelVision.tscn`, `proposed:src/ui/components/BubbleBurst.tscn`, `proposed:src/ui/screens/DiveScreen.tscn`, `proposed:src/ui/screens/Shell.gd`, `src/ui/tutorial/AbyssBackdrop.tscn`.
+- Tests (optional; recommended for core logic): none required. Suggested: `proposed:tests/unit/ui/test_juice_table.gd::test_req_art_011_every_event_has_a_row`.
+- Acceptance: a playtest triggers each event with the toggles on and off. Screenshots at 3 depths and at O2 above half, at half and at 5 or less show each light step. `python3 -I scripts/art/palette_lock.py assets/sprites` passes on the overlays. `bash scripts/gates.sh g1 M5` exits 0.
+- Evidence: `juice.md` (each event, on and off, "works" or the problem), `light-steps.png`.
+- MCP: scene tools; particles (`CPUParticles2D` for Web; verify in the 4.7 docs before use); `runtime_set_property` for the toggles; runtime screenshots.
+- Risk: particles are slow on Web. Action: use CPU particles with low counts. M7 checks the Web build.
+
+#### S5-06 Blackout panel, PickCard, empty and error states, and the 7 room screens
+
+- Goal: The blackout panel, the tray cards and the empty and error states of GDD section 7.3 are scenes and text. The 7 other screens are rooms of the submarine with the room backdrop and its variants (ART_BIBLE section 4.5). Every in-world name has a plain tooltip.
+- Closes: REQ-UI-011, REQ-UI-013, REQ-UI-017.
+- Files: `proposed:src/ui/components/PickCard.tscn`, `proposed:src/ui/components/CodexCard.tscn`, `proposed:src/ui/screens/DiveScreen.tscn` (`BlackoutPanel`), `src/ui/draw/RewardArt.gd` (deleted), all 8 `proposed:src/ui/screens/*Screen.tscn` (empty and error labels, room backdrops), `src/ui/presenters/ResultModel.gd`, `src/ui/presenters/DisplayNames.gd`.
 - Tests (optional; recommended for core logic): none required. Suggested: `tests/unit/ui/test_result_model.gd::test_req_ui_011_blackout_panel_shows_dropped_relics`, `tests/unit/ui/test_scenes_smoke.gd::test_req_ui_017_empty_and_error_states_show_text`.
-- Acceptance: force each state of GDD section 7.3 in a playtest (no run save, broken save, empty tray, no picks, key in use). Each text shows. `bash scripts/gates.sh g1 M5` exits 0.
+- Acceptance: force each state of GDD section 7.3 in a playtest (no run save, broken save, empty tray, no picks, key in use). Each text shows. Each of the 7 screens shows its room. `bash scripts/gates.sh g1 M5` exits 0.
 - Evidence: `screen-run_end.png`, `screen-codex.png` (empty state), `screen-title.png` (error line).
 - MCP: `runtime_set_property` or test saves in a temp folder to force each state; runtime screenshots.
 - Risk: a forced state writes to the real profile. Action: copy the user folder first, or use a test profile path.
 
-#### S5-05 Backdrop, play column, coach and the last painters
+#### S5-07 Backdrop, play column, coach and the last painters
 
 - Goal: Replace the atmosphere, trench and tutorial painters and the drawn chrome controls with scenes, sprites and particles.
 - Closes: R-26.
@@ -945,7 +1016,7 @@ Rules for M5:
 - MCP: scene tools; particles (`CPUParticles2D` for Web; verify in the 4.7 docs before use); runtime screenshots.
 - Risk: particles are slow on Web. Action: use CPU particles with low counts. M7 checks the Web build.
 
-#### S5-06 Delete the legacy shell
+#### S5-08 Delete the legacy shell
 
 - Goal: Delete the legacy screens, `Main` and `UiMetrics`. Keep the logical parts of `TapRouter`.
 - Closes: R-27.
@@ -959,26 +1030,32 @@ Rules for M5:
 ### M5 gate checklist
 
 - [ ] G0: `bash scripts/gates.sh g0 M5` exits 0.
-- [ ] G1: `bash scripts/gates.sh g1 M5` exits 0 after each slice.
+- [ ] G1: `bash scripts/gates.sh g1 M5` exits 0 after each slice (it runs `palette_lock.py` and `art_audit.py`).
+- [ ] Do the builder checklist of [ART_BIBLE.md](ART_BIBLE.md) section 15. Note each "no" in BUILD_NOTES.
 - [ ] Take the 8 runtime screenshots `docs/evidence/M5/screen-<id>.png` (section 1.7).
 - [ ] G2: `bash scripts/gates.sh g2 M5` exits 0 (arch_lint painter check included). The sweep lines are informational.
 - [ ] G3: the owner plays the demo and replies `continue`.
 
-**Evidence list.** `docs/evidence/M5/tests.txt`, `docs/evidence/M5/mcp-audit.txt`, the 8 `docs/evidence/M5/screen-<id>.png` files, `docs/evidence/M5/g2.txt`.
+**Evidence list.** `docs/evidence/M5/tests.txt`, `docs/evidence/M5/mcp-audit.txt`, `docs/evidence/M5/ledges.png`, `docs/evidence/M5/signals.png`, `docs/evidence/M5/scan.png`, `docs/evidence/M5/character.png`, `docs/evidence/M5/belt.png`, `docs/evidence/M5/juice.md`, `docs/evidence/M5/light-steps.png`, the 8 `docs/evidence/M5/screen-<id>.png` files, `docs/evidence/M5/g2.txt`.
 
 **DEMO GATE.** After G2 passes, the builder writes `docs/demo/M5.md` from the [DEMO.md](DEMO.md) template and STOPS until the owner replies `continue`.
 
-Demo script (authored scenes only):
+Demo script (the new look in play):
 
-- Open `res://src/ui/components/ConveyorCard.tscn` in the editor (made in S5-02). Expected: the named children (`Icon`, `PowerLabel`, `NameLabel`, `GrowLabel`, `LevelTag`, `Tab`) are visible in the Scene dock and editable.
-- Press F5. Start a run with seed 7.
-- Hover a tile, a card, a tool, the Power Cells and the ledger gauge. Expected: a plain tooltip for each.
-- Select a card. Expected: the cards that will slide show `a>b`. Slots 3 and 4 show `CYCLE`, Slot 5 shows `+1 CELL`.
-- Check the HUD. Expected: ledger gauge, stratum name, depth, O2 gauge, backpack, next drain, Power Cells, tool hand.
-- Black out on dive 1. Expected: the blackout panel with the dropped relics and points and `CONTINUE >>`.
-- Open the Codex on a fresh profile. Expected: "Dive to find relics" and 0%.
+- Open `res://src/ui/components/Cartridge.tscn` in the editor (made in S5-03). Expected: the named children (`Frame`, `ToolArt`, `SlotPlate`, `Pips`, `LevelTag`) are visible in the Scene dock and editable.
+- Press F5. Start a run with seed 7. Expected: the ledges stick out of the rock face in a staggered layout. Wall props and fish fill the shaft. Start a second run with seed 7. Expected: the same layout.
+- Watch the character. Expected: it faces the camera, breathes in idle, hops in slow arcs, squashes on landing and bursts bubbles.
+- Select Propellers. Expected: only the reachable ledge lips glow (`current` for 6 or more O2, `amber` for 1-5, stripes and an X for a blackout). Click a lip, then click it again. Expected: the cartridge lifts, arcs to the character, bursts bubbles and drops on Slot 1. The others slide right.
+- Click the hatch under Slot 5. Expected: the cartridge flushes and the lamp lights for +1 Power Cell. Click the deck under Slot 1. Expected: the cartridge shakes once with a plain-text reason.
+- Play Sonar near a Silt Cloud. Expected: the ring sweeps out, reached orbs flare and show their tier badge, the orb in the silt flickers and stays hidden.
+- Hover a ledge, a cartridge, a tool, the Power Cell rack and the ledger plaque. Expected: a parchment tooltip for each. The revealed relic tooltip shows its sprite, name and points.
+- Check the HUD. Expected: the O2 pipe on the left wall, the ledger plaque on the hull, the satchel, the depth marks and the Power Cell rack, each with the right value.
+- Dive deep, and let O2 fall. Expected: the backdrop dims in steps, and the dither frame grows in from the edge.
+- In Settings, turn motion off. Expected: no particles, moves are instant.
+- Black out on dive 1. Expected: the drown frames, the blackout panel with the dropped relics and points and `CONTINUE >>`.
+- Open the Codex on a fresh profile. Expected: the relic cabinet room, "Dive to find relics" and 0%.
 - Stop the game. Expected: no error in the Debugger.
-- Not done yet: balance (M6), audio and the Web export (M7).
+- Not done yet: balance (M6), audio, light shafts, screen transitions, the shake tuning and the Web export (M7).
 
 ## M6 Balance and content
 
@@ -1080,9 +1157,9 @@ Demo script (balance and lessons):
 
 ## M7 Polish
 
-**Goal.** Audio through one host and buses, the motion and shake toggles, a keyboard path on every screen, a clean full run, the Web export and the `v1` tag command for the owner (the owner tags; the builder never tags).
+**Goal.** Audio through one host and buses, the motion and shake toggles, a keyboard path on every screen, a clean full run, the Web export, a feel pass (juice values, light shafts, transitions, shake) and the `v1` tag command for the owner (the owner tags; the builder never tags).
 
-**Read.** GDD sections 7.3, 7.4, 7.5, 8.3 and 10.4. ARCHITECTURE sections 3e, 3h, 3i, 3j and the backlog rows R-29 to R-31 of section 5.
+**Read.** GDD sections 7.3, 7.4, 7.5, 8.3 and 10.4. ARCHITECTURE sections 3e, 3h, 3i, 3j and the backlog rows R-29 to R-31 of section 5. For S7-08 only: [ART_BIBLE.md](ART_BIBLE.md) sections 4.6 and 12.
 
 **Inputs needed from the owner.**
 
@@ -1175,7 +1252,18 @@ Demo script (balance and lessons):
 - MCP: none for the export (headless with `GODOT_MCP_RUNTIME=0`).
 - Risk: the save rename fails in browser storage. Action: test it in this slice. If it fails, write directly with a backup copy and record the ruling.
 
-#### S7-08 Evidence screenshots and the v1 tag command
+#### S7-08 Feel pass
+
+- Goal: Tune the values of the juice table of ART_BIBLE section 12 with the owner's notes from the M5 demo. Add the light shafts (ART_BIBLE section 4.6: dither bands in `current`, from the top left, fading with depth), the screen transitions and the shake tuning. The depth dim and the tunnel vision stay as built in M5. REQ-ART-011 and REQ-ART-012 stay closed in M5.
+- Closes: none.
+- Files: `proposed:src/ui/presenters/JuiceTable.gd`, `proposed:src/ui/components/LightShafts.tscn`, `proposed:assets/sprites/fx/` (light shaft bands, `script` art), `proposed:scripts/art/` (the band script), `proposed:src/ui/screens/Shell.gd` (`Fade` and the transitions), `src/ui/tutorial/AbyssBackdrop.tscn`, `docs/ASSET_REGISTRY.md` (section 11 rows only), `docs/BUILD_NOTES.md`.
+- Tests (optional; recommended for core logic): none required.
+- Acceptance: the light shafts, the transitions and the shake follow the motion and shake toggles. `python3 -I scripts/art/palette_lock.py assets/sprites` passes. `bash scripts/gates.sh g1 M7` exits 0.
+- Evidence: `feel.md` (each changed value, old and new), `light-shafts.png`.
+- MCP: scene tools; `runtime_set_property` for the toggles; runtime screenshots.
+- Risk: tuning has no end. Action: change only the values that the owner named at the M5 demo, plus the three extras. Park other ideas in BUILD_NOTES.
+
+#### S7-09 Evidence screenshots and the v1 tag command
 
 - Goal: One 1280x720 screenshot per screen, linked from the demo file. Write the `v1` tag command for the owner in the demo file. The builder does not tag.
 - Closes: REQ-UI-022.
@@ -1194,7 +1282,7 @@ Demo script (balance and lessons):
 - [ ] G2: `bash scripts/gates.sh g2 M7` exits 0, with every polish line of [GATES.md](GATES.md) section 4.3: full 5-stratum run, bot win bands, contrast and text tests, keyboard paths, evidence screenshots, Web export.
 - [ ] G3: the owner plays the demo and replies `continue`.
 
-**Evidence list.** `docs/evidence/M7/tests.txt`, `docs/evidence/M7/mcp-audit.txt`, `docs/evidence/M7/sweep.txt`, `docs/evidence/M7/full-run.txt`, `docs/evidence/M7/keyboard-paths.md`, `docs/evidence/M7/web-export.txt`, the 8 `docs/evidence/M7/screen-<id>.png` files, `docs/evidence/ui-021-web-export.md`, `docs/evidence/ui-022-screenshots.md`, `docs/evidence/M7/g2.txt`.
+**Evidence list.** `docs/evidence/M7/tests.txt`, `docs/evidence/M7/mcp-audit.txt`, `docs/evidence/M7/sweep.txt`, `docs/evidence/M7/full-run.txt`, `docs/evidence/M7/keyboard-paths.md`, `docs/evidence/M7/web-export.txt`, `docs/evidence/M7/feel.md`, `docs/evidence/M7/light-shafts.png`, the 8 `docs/evidence/M7/screen-<id>.png` files, `docs/evidence/ui-021-web-export.md`, `docs/evidence/ui-022-screenshots.md`, `docs/evidence/M7/g2.txt`.
 
 **DEMO GATE.** After G2 passes, the builder writes `docs/demo/M7.md` from the [DEMO.md](DEMO.md) template and STOPS until the owner replies `continue`.
 
@@ -1203,7 +1291,8 @@ Demo script (the full game):
 - Do the reset step of [DEMO.md](DEMO.md) section 2.1 (a fresh profile). Press F5.
 - Play lesson 1, then a full run with keys only (no mouse). Expected: each screen works with keys.
 - Listen. Expected: card, slide, pick-up, reveal, blackout, surface and stamp sounds. Each stratum has its own ambient loop.
-- In Settings, turn motion off and screen shake off. Expected: no particles, no slam, no shake.
+- Dive. Expected: light shafts from the top left that fade with depth, and screen transitions between screens.
+- In Settings, turn motion off and screen shake off. Expected: no particles, no slam, no shake, no light shaft motion.
 - In Settings, set music to 0 and SFX to half. Quit and start again. Expected: the volumes stay.
 - In Settings > Credits. Expected: the music credit line (or "Known issues" says the music files are missing).
 - Win or lose the run. On Run End, spend an Archive Pick. Expected: the tool shows as unlocked in the next run's trays.

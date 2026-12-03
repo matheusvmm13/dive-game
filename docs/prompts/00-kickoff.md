@@ -19,6 +19,7 @@ Finish No Oxygen Included v2, playable and polished, through the milestones M0 t
 3. [docs/GDD.md](../GDD.md) sections 1 and 2.
 4. [docs/GATES.md](../GATES.md) (all).
 5. [docs/ROADMAP.md](../ROADMAP.md) section 1, then the section of the current milestone only.
+6. At M4 and M5 only: [docs/ART_BIBLE.md](../ART_BIBLE.md), [docs/ASSET_REGISTRY.md](../ASSET_REGISTRY.md) and [20-art.md](20-art.md). Other milestones do not read them.
 
 ## Pre-flight (before M0, and at the start of each new session)
 

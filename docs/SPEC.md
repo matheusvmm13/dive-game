@@ -135,10 +135,10 @@ Milestones: M0 tooling and a green suite. M1 rule amendments in src/core. M2 run
 | REQ-SAVE-005 | Each save has a version number. An unreadable save is not loaded. The Title shows an error line and Continue is disabled. | NEW: tests/unit/core/test_profile_save.gd::test_req_save_005_broken_save_shows_error_state | new | M2 |
 | REQ-UI-001 | The game has exactly 8 screens: Title, Dive, Sorting Bench, Stratum Result, Run End, Codex, Settings, Pause. | `tests/unit/ui/test_scenes_smoke.gd::test_every_screen_draws_without_errors`; NEW: tests/unit/ui/test_scenes_smoke.gd::test_req_ui_001_all_eight_screens_open; evidence: MCP runtime screenshot of each of the 8 screens | change | M3 |
 | REQ-UI-002 | All screens live in one 16:9 shell of 1280x720: backdrop, play column, side meters, conveyor strip. | `tests/unit/ui/test_ui_metrics.gd::test_the_regions_stack_to_fill_the_portrait_canvas`; NEW: tests/unit/ui/test_shell_layout.gd::test_req_ui_002_shell_has_four_areas_at_1280x720; evidence: MCP runtime screenshot at 1280x720 | change | M3 |
-| REQ-UI-003 | A card preview uses the real turn simulation. Reachable tiles are cyan (6 or more O2 left), amber (1-5) or red (blackout). | `tests/unit/ui/test_preview_highlights.gd::test_amber_between_one_and_five_oxygen` (partial); NEW: tests/unit/ui/test_turn_planner.gd::test_req_ui_003_preview_equals_real_turn_over_seeds; evidence: MCP runtime screenshot of the three colours | exists | M0 |
+| REQ-UI-003 | A card preview uses the real turn simulation. Only the reachable ledge lip glows: `current` (6 or more O2 left), `amber` (1-5), or `amber` stripes on `oxblood` plus an X glyph (blackout). No ghost character. | `tests/unit/ui/test_preview_highlights.gd::test_amber_between_one_and_five_oxygen` (partial); NEW: tests/unit/ui/test_turn_planner.gd::test_req_ui_003_preview_equals_real_turn_over_seeds; evidence: MCP runtime screenshot of the three signals | exists | M0 |
 | REQ-UI-004 | Propellers and Tow Cable commit in two steps: select previews, a second select or CONFIRM commits. Esc or other click cancels. | `tests/unit/ui/test_tap_router.gd::test_tapping_a_highlighted_row_previews_it_and_a_second_tap_moves_there`; evidence: MCP runtime run of preview, cancel and commit | exists | M0 |
-| REQ-UI-005 | Each belt card shows name, icon and power. Sliding cards show a>b. Slots 3 and 4 have CYCLE, Slot 5 has +1 CELL. | `tests/unit/ui/test_flush_labels.gd::test_slot_five_is_labelled_for_the_battery_and_three_and_four_for_cycling`; NEW: tests/unit/ui/test_flush_labels.gd::test_req_ui_005_belt_labels_use_cycle_and_plus_one_cell; evidence: MCP runtime screenshot of the belt labels | change | M5 |
-| REQ-UI-006 | Each tile badge has a unique shape and colour pair. All hidden relics share one badge. | `tests/unit/ui/test_tile_badges.gd::test_no_two_tile_kinds_share_both_a_silhouette_and_a_colour`; NEW: tests/unit/ui/test_tile_badges.gd::test_req_ui_006_hidden_relics_share_one_badge; evidence: MCP runtime screenshot of all tile badges | change | M1 |
+| REQ-UI-005 | Each belt cartridge shows its slot plate (strength), 48 px card art and Power Cell pips. The tooltip holds name, effect and numbers. Hatches under Slots 3 to 5 flush. The Slot 5 hatch lamp shows +1 Power Cell. | `tests/unit/ui/test_flush_labels.gd::test_slot_five_is_labelled_for_the_battery_and_three_and_four_for_cycling`; NEW: tests/unit/ui/test_flush_labels.gd::test_req_ui_005_hatches_under_slots_three_to_five_and_slot_five_lamp; evidence: MCP runtime screenshot of the default belt and one tooltip | change | M5 |
+| REQ-UI-006 | Each tile type has a unique ledge silhouette and a 16 px glyph. All hidden relics share one ledge sprite. A revealed relic shows tier shape, numeral and pips. | `tests/unit/ui/test_tile_badges.gd::test_no_two_tile_kinds_share_both_a_silhouette_and_a_colour`; NEW: tests/unit/ui/test_tile_badges.gd::test_req_ui_006_hidden_relics_share_one_ledge_sprite; evidence: MCP runtime screenshot of all tile types | change | M1 |
 | REQ-UI-007 | The Dive HUD shows ledger gauge, stratum name, depth, O2 gauge, backpack, next drain, Power Cells and tool hand. | `tests/unit/ui/test_hud_model.gd::test_the_hud_reads_the_dive_and_run`; NEW: tests/unit/ui/test_hud_model.gd::test_req_ui_007_dive_hud_shows_every_element; evidence: MCP runtime screenshot of the Dive HUD | change | M5 |
 | REQ-UI-008 | The Brass Ledger Gauge shows Archived AP, a ghost of carried relics (exact or tier range with ?), pace ticks and dive bells. | `tests/unit/ui/test_ledger_model.gd::test_a_mixed_pack_adds_exact_points_to_the_range_of_the_rest`; evidence: MCP runtime screenshots of the three gauge cases | exists | M0 |
 | REQ-UI-009 | A Bench Confirm that archives AP slams the gold to the new total. A Confirm that meets the quota shows QUOTA MET. | `tests/unit/ui/test_ledger_snap.gd::test_the_stamp_lands_after_the_slam_only_when_the_quota_was_crossed`; evidence: MCP runtime run and owner demo of slam and stamp | exists | M0 |
@@ -150,12 +150,19 @@ Milestones: M0 tooling and a green suite. M1 rule amendments in src/core. M2 run
 | REQ-UI-015 | Settings has a screen-shake toggle and a motion toggle. With motion off, ambient motion and slam effects do not play. | NEW: tests/unit/ui/test_settings.gd::test_req_ui_015_motion_and_shake_toggles_stop_effects; evidence: MCP runtime run with each toggle off | new | M7 |
 | REQ-UI-016 | A refused play shows its reason as plain text near the belt. | `tests/unit/ui/test_hint_text.gd::test_a_refused_card_says_why` | exists | M0 |
 | REQ-UI-017 | Each screen shows the empty and error states listed in section 7.3. | NEW: tests/unit/ui/test_scenes_smoke.gd::test_req_ui_017_empty_and_error_states_show_text; evidence: MCP runtime screenshot of each listed state | new | M5 |
-| REQ-ART-001 | Every sprite has its native size from section 8.1 and draws at scale 1. | NEW: tests/unit/ui/test_art_assets.gd::test_req_art_001_sprite_native_size_and_scale; evidence: sprite sheet screenshot and MCP runtime screenshot | new | M4 |
-| REQ-ART-002 | Every sprite uses only master-palette colours. The palette-lock step fails on one off-palette pixel. | NEW: tests/unit/ui/test_art_assets.gd::test_req_art_002_palette_lock_rejects_off_palette_pixel; evidence: palette-lock step output | new | M4 |
-| REQ-ART-003 | Each stratum has its own palette, one backdrop silhouette and 3 props. Tile, hazard and UI sprites are shared. | NEW: tests/unit/ui/test_art_assets.gd::test_req_art_003_each_stratum_has_palette_backdrop_props; evidence: MCP runtime screenshot of each stratum | new | M4 |
-| REQ-ART-004 | Diver and backdrop layers come from the ansimuz pack. Tiles, relics, icons and props come from Sprite Fusion, each in the ledger. | NEW: tests/unit/ui/test_art_assets.gd::test_req_art_004_every_sprite_has_source_ledger; evidence: asset list sources and ledger rows | new | M4 |
-| REQ-ART-005 | The hidden relic has one sprite for all tiers. Each of the 15 relics has its own 64 px sprite. | NEW: tests/unit/ui/test_art_assets.gd::test_req_art_005_hidden_and_fifteen_relic_sprites; evidence: sprite sheet screenshot | new | M4 |
+| REQ-ART-001 | Every sprite has its native size from section 8.1 and draws at scale 1: character frame 32x38, ledge 64, cartridge 80, card and tool art 48, relic 64. | NEW: tests/unit/ui/test_art_assets.gd::test_req_art_001_sprite_native_size_and_scale; evidence: sprite sheet screenshot and MCP runtime screenshot | new | M4 |
+| REQ-ART-002 | Every pixel is one of the 16 palette colours or alpha 0. The palette-lock step fails on one off-palette pixel and on partial alpha. | NEW: tests/unit/ui/test_art_assets.gd::test_req_art_002_palette_lock_rejects_off_palette_pixel_and_partial_alpha; evidence: palette-lock step output | new | M4 |
+| REQ-ART-003 | Each stratum has its own ramp, one backdrop silhouette and 3 props. Ledges, cartridges and UI parts are shared. | NEW: tests/unit/ui/test_art_assets.gd::test_req_art_003_each_stratum_has_ramp_backdrop_props; evidence: MCP runtime screenshot of each stratum | new | M4 |
+| REQ-ART-004 | Pack art first. Sprite Fusion only for the `SF` gaps of ASSET_REGISTRY. Each sprite names a source. Each Sprite Fusion sprite has a ledger row. | NEW: tests/unit/ui/test_art_assets.gd::test_req_art_004_every_sprite_has_source_ledger; evidence: asset list sources and ledger rows | new | M4 |
+| REQ-ART-005 | The hidden relic has one 64 px sprite for all tiers and one 32 px orb in the dive. Each of the 15 relics has its own 64 px sprite. | NEW: tests/unit/ui/test_art_assets.gd::test_req_art_005_hidden_and_fifteen_relic_sprites; evidence: sprite sheet screenshot | new | M4 |
 | REQ-ART-006 | Icons are drawn shapes. The UI uses no emoji and no font star glyphs. | `tests/unit/ui/test_ui_text_is_font_safe.gd::test_ui_code_uses_only_ascii_outside_comments` | exists | M0 |
+| REQ-ART-007 | Each of the 12 tile types has its own 64x64 ledge sprite with a unique silhouette and a 16 px glyph. Ledges are drawn staggered from the run seed (offset -56 to +56 px, row pitch 96 to 128 px). The same seed gives the same layout. | NEW: tests/unit/ui/test_trench_layout.gd::test_req_art_007_layout_same_for_seed_and_within_ranges; evidence: MCP runtime screenshot of all 12 ledges in one dive | new | M5 |
+| REQ-ART-008 | The character stands on the ledge top face, faces the camera and plays the state map of ART_BIBLE 5.2 (hop, land, dive, tool, hurt, drown, collect treasure). The move is scripted. | evidence: MCP runtime run of each state; owner demo | new | M5 |
+| REQ-ART-009 | The belt is a deck conveyor of 5 square cartridges. A played cartridge arcs to the character, bursts bubbles and drops on Slot 1; the others slide right. The hatch under Slot 3, 4 or 5 flushes it. | evidence: MCP runtime run that plays and flushes each slot; owner demo | new | M5 |
+| REQ-ART-010 | Each HUD element is an object in the world (ART_BIBLE 10). | evidence: MCP runtime screenshot of the Dive screen with the O2 pipe, ledger plaque, satchel, depth marks and Power Cell rack | new | M5 |
+| REQ-ART-011 | Each event of the juice table (ART_BIBLE 12) plays its motion and particles. The motion and shake toggles turn them off. M7 tunes the values. | evidence: MCP runtime run of each event with the toggles on and off; owner demo | new | M5 |
+| REQ-ART-012 | Each stratum dims with depth in 3 dither steps, and a dither frame grows in from the screen edge as O2 falls (ART_BIBLE 4.6). Both are PNG overlays with no partial alpha. | evidence: MCP runtime screenshots at 3 depths and at O2 above half, at half and at 5 or less; palette lock on the overlays | new | M5 |
+| REQ-ART-013 | A Sonar or Ping scan sweeps a ring from the character. Reached orbs flare and show their tier badge. An orb in a Silt Cloud flickers and stays hidden. A revealed relic tooltip shows its 64 px sprite, name and points. | evidence: MCP runtime run of a scan, a blocked scan and a revealed tooltip; owner demo | new | M5 |
 | REQ-AUDIO-001 | Every event in the SFX bank list plays its sound. | `tests/unit/ui/test_sfx_bank.gd::test_every_feedback_cue_has_a_sound`; NEW: tests/unit/ui/test_sfx_bank.gd::test_req_audio_001_every_sfx_event_plays; evidence: owner demo (the owner hears each event) | change | M7 |
 | REQ-AUDIO-002 | Each stratum plays its own ambient loop. | NEW: tests/unit/ui/test_sfx_bank.gd::test_req_audio_002_each_stratum_plays_its_ambient_loop; evidence: owner demo (the owner hears each ambient loop) | new | M7 |
 | REQ-AUDIO-003 | The game runs with music files missing. With them present, Settings > Credits shows the credit line. | NEW: tests/unit/ui/test_scenes_smoke.gd::test_req_audio_003_runs_without_music_and_shows_credits; evidence: MCP runtime run with no music files, and a Credits screenshot | new | M7 |
@@ -181,15 +188,15 @@ A `NEW:` entry in the table is a suggestion. It is not a requirement. Write the 
 
 ## Summary
 
-Computed by script from the table above (152 rows).
+Computed by script from the table above (159 rows).
 
 | Status | Rows |
 | :--- | :-: |
 | exists | 66 |
 | change | 22 |
-| new | 62 |
+| new | 69 |
 | manual | 2 |
-| total | 152 |
+| total | 159 |
 
 | Milestone | Rows |
 | :--- | :-: |
@@ -198,10 +205,10 @@ Computed by script from the table above (152 rows).
 | M2 | 27 |
 | M3 | 4 |
 | M4 | 6 |
-| M5 | 5 |
+| M5 | 12 |
 | M6 | 3 |
 | M7 | 11 |
-| total | 152 |
+| total | 159 |
 
 Status by milestone:
 
@@ -209,5 +216,5 @@ Status by milestone:
 | :--- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
 | exists | 66 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | change | 0 | 10 | 4 | 2 | 1 | 2 | 2 | 1 |
-| new | 0 | 20 | 23 | 2 | 5 | 3 | 1 | 8 |
+| new | 0 | 20 | 23 | 2 | 5 | 10 | 1 | 8 |
 | manual | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |

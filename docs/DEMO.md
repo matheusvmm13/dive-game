@@ -4,6 +4,8 @@ The builder stops after each milestone. It writes a demo file `docs/demo/M<N>.md
 
 A demo needs no Web build and no extra script. The Godot 4.7.2 editor is sufficient.
 
+At the M4 and M5 demos only, the owner judges the look against [ART_BIBLE.md](ART_BIBLE.md) (section 15 is the checklist) and finds the source of each sprite in [ASSET_REGISTRY.md](ASSET_REGISTRY.md). The M4 demo starts with `docs/evidence/M4/board.png`.
+
 ## 1. Open the project
 
 1. Start Godot 4.7.2. Do not use a different version.

@@ -10,6 +10,7 @@ You build **No Oxygen Included** v2 (codename Trench Shift): a single-player, tu
 4. [docs/GATES.md](docs/GATES.md) (gates, evidence, stop rules, what you may decide alone).
 5. [docs/ROADMAP.md](docs/ROADMAP.md) section 1 (how to use it), then the section of the current milestone only (focus rule, section 3 below).
 6. When a tool is needed: [docs/SETUP.md](docs/SETUP.md), [docs/ASSETS.md](docs/ASSETS.md), [docs/DEMO.md](docs/DEMO.md).
+7. At M4 and M5 only: [docs/ART_BIBLE.md](docs/ART_BIBLE.md) (the look) and [docs/ASSET_REGISTRY.md](docs/ASSET_REGISTRY.md) (the source of each sprite). Other milestones do not read them.
 
 ## 2. Authority chain
 
@@ -30,7 +31,7 @@ Work on ONE milestone at a time. Read only:
 
 1. The section of that milestone in [ROADMAP.md](docs/ROADMAP.md).
 2. The rows of [SPEC.md](docs/SPEC.md) whose Milestone column is that milestone.
-3. The GDD and ARCHITECTURE sections that those rows and the "Read." line of the ROADMAP section name.
+3. The GDD and ARCHITECTURE sections that those rows and the "Read." line of the ROADMAP section name. At M4 and M5 the "Read." line also names ART_BIBLE and ASSET_REGISTRY.
 4. DECISIONS and the locked rules, when a rule conflicts.
 
 Do not read other milestones. Anything that is not in those rows is out of scope: no extra features, no refactors outside the migration map (ARCHITECTURE section 3g) and the backlog rows of the milestone, no new files outside the scope. The scope is the `[M<N>]` section of [docs/scope.txt](docs/scope.txt), which `scripts/scope_guard.sh` enforces in G1. `docs/SPEC.md` is in every scope, but you may change only the "Test or evidence" cell of a row (when a test moves). Never change the ID, rule, status or milestone of a row: `scope_guard.sh` fails on it. A good idea that is out of scope goes into BUILD_NOTES under Rulings as "parked: <idea>". It never goes into the code.
@@ -112,4 +113,4 @@ If a slice needs an item of the "must ask" column of [GATES.md](docs/GATES.md) s
 
 ## 11. Prompts
 
-[00-kickoff](docs/prompts/00-kickoff.md) starts the build. [10-milestone](docs/prompts/10-milestone.md) restarts a session on a whole milestone N. [20-art](docs/prompts/20-art.md) covers Sprite Fusion. [30-recovery](docs/prompts/30-recovery.md) covers failures and lost context.
+[00-kickoff](docs/prompts/00-kickoff.md) starts the build. [10-milestone](docs/prompts/10-milestone.md) restarts a session on a whole milestone N. [20-art](docs/prompts/20-art.md) covers the art work and Sprite Fusion (M4 and M5). [30-recovery](docs/prompts/30-recovery.md) covers failures and lost context.

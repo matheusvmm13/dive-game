@@ -3,7 +3,7 @@
 # Milestone: M0..M7 (or 0..7). Fallbacks: $MILESTONE, then the branch name m<N>-<slug>.
 # Exit 0: pass. Exit 1: a gate check failed. Exit 2: a required tool is missing (Godot);
 # exit 2 wins over exit 1, and every check that needs no Godot still runs first.
-# Each step prints PASS:, FAIL: or WARN:. docs/GATES.md defines the gates.
+# Each step prints PASS:, FAIL:, WARN: or SKIP:. docs/GATES.md defines the gates.
 # bash 3.2 compatible. Not "set -e" on purpose: every check must run.
 set -u
 cd "$(dirname "$0")/.." || exit 1
@@ -26,6 +26,7 @@ esac
 
 fails=0
 missing=0
+pymissing=0 # python3 missing for an art check (exit 2, like Godot)
 pass() { echo "PASS: $1"; }
 fail() { echo "FAIL: $1"; fails=$((fails + 1)); }
 warn() { echo "WARN: $1"; }
@@ -90,6 +91,14 @@ if [ "$lvl" -ge 1 ]; then
 		warn "scope_guard.sh skipped (file not present or milestone unknown)"
 	fi
 
+	# Art checks from M4 (docs/ART_BIBLE.md section 13). Slice S4-01 builds the scripts; until then: SKIP.
+	if [ -n "$n" ] && [ "$n" -ge 4 ]; then
+		art_check "palette lock: every pixel of assets/sprites on the 16 colours or alpha 0" scripts/art/palette_lock.py assets/sprites
+		rc=$?; [ "$rc" -eq 1 ] && fails=$((fails + 1)); [ "$rc" -eq 2 ] && pymissing=1
+		art_check "art audit: names, folders, sizes, no partial alpha" scripts/art/art_audit.py
+		rc=$?; [ "$rc" -eq 1 ] && fails=$((fails + 1)); [ "$rc" -eq 2 ] && pymissing=1
+	fi
+
 	# Traceability: one WARN line only, core areas only (owner policy: tests are optional).
 	if ! command -v python3 >/dev/null 2>&1; then
 		warn "traceability scan skipped: python3 not found"
@@ -139,7 +148,7 @@ if [ "$lvl" -ge 2 ]; then
 			0) need="$need godot-version.txt mcp-probe.txt" ;;
 			1) need="$need dive-hidden-relics.png" ;;
 			2) need="$need sweep.txt run-save.txt dive-stratum.png" ;;
-			4) need="$need palette-lock.txt sprites-sheet.png" ;;
+			4) need="$need palette-lock.txt sprites-sheet.png board.png" ;;
 			6) need="$need sweep-5-slot.txt sweep-4-slot.txt" ;;
 			7) need="$need sweep.txt full-run.txt keyboard-paths.md web-export.txt" ;;
 		esac
@@ -236,7 +245,8 @@ else
 	fi
 fi
 
-echo "summary: $fails failure(s)$([ "$missing" -eq 1 ] && echo ', Godot missing')"
+echo "summary: $fails failure(s)$([ "$missing" -eq 1 ] && echo ', Godot missing')$([ "$pymissing" -eq 1 ] && echo ', python3 missing')"
 [ "$missing" -eq 1 ] && exit 2
+[ "$pymissing" -eq 1 ] && exit 2
 [ "$fails" -gt 0 ] && exit 1
 exit 0

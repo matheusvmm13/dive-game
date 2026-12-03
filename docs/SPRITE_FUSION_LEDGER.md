@@ -25,7 +25,7 @@ This file logs every Sprite Fusion request. [ASSETS.md](ASSETS.md) says how to u
 | URL | The download link, or `none (saved locally)` for a snap |
 | Credits used | Credits the request cost |
 | Accepted | `yes` or `no` |
-| Notes | Free text, for example "based on `asset_...`" |
+| Notes | Free text, for example "based on `asset_...`". For a `style-reference` request, write the style anchor asset ID here: "anchor: `asset_...`" ([ART_BIBLE.md](ART_BIBLE.md) section 14). |
 
 **Ledger**
 
