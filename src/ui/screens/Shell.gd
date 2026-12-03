@@ -21,6 +21,7 @@ var _booted: bool = false
 
 
 func _ready() -> void:
+	theme = load("res://src/ui/theme/main_theme.tres")
 	if not Run.screen_requested.is_connected(_on_screen_requested):
 		Run.screen_requested.connect(_on_screen_requested)
 	if not Run.state_changed.is_connected(_on_state_changed):

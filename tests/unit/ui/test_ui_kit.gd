@@ -84,6 +84,30 @@ func test_contrast_follows_the_wcag_formula():
 	assert_almost_eq(UiKit.contrast(Color.WHITE, Color.WHITE), 1.0, 0.01)
 
 
+func test_req_ui_014_one_pair_list_meets_wcag_aa() -> void:
+	assert_eq(Palette.hexes().size(), 16)
+	assert_eq(UiKit.INK.r8, Palette.token("INK").r8)
+	assert_eq(UiKit.GLASS.r8, Palette.token("GLASS").r8)
+	assert_eq(UiKit.PARCHMENT_INK.r8, Palette.token("PARCHMENT_INK").r8)
+	assert_eq(UiKit.BAD.r8, Palette.token("BAD").r8)
+	assert_gt(Palette.text_pairs().size(), 8)
+	for pair in Palette.text_pairs():
+		assert_gte(UiKit.contrast(pair[0], pair[1]), 4.5, pair[2])
+	var theme := load("res://src/ui/theme/main_theme.tres") as Theme
+	assert_not_null(theme)
+	var allowed := {}
+	for colour in Palette.colours():
+		allowed[_key(colour)] = true
+	for type_name in theme.get_color_type_list():
+		for colour_name in theme.get_color_list(type_name):
+			var colour: Color = theme.get_color(colour_name, type_name)
+			assert_true(allowed.has(_key(colour)), "%s/%s is not a palette colour" % [type_name, colour_name])
+
+
+func _key(colour: Color) -> String:
+	return "%d,%d,%d" % [roundi(colour.r8), roundi(colour.g8), roundi(colour.b8)]
+
+
 func test_every_text_and_number_colour_pair_the_brass_ui_uses_reads_at_wcag_aa():
 	assert_gt(UiKit.TEXT_PAIRS.size(), 8)
 	for pair in UiKit.TEXT_PAIRS:

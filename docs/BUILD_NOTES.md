@@ -313,6 +313,7 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-03 | S4-02 | Character frames use `scripts/art/char_diver.map`, the eight colours of ART_BIBLE 5.1. Jump f02 is `char_diver_fall`. The other used states are idle, hop, land, tool, hurt, spin and smash. Every used frame is 32x38 and contains only those eight pack colours. | The state map in ART_BIBLE 5.2. A nearest-colour remap would move the suit off `amber`. | A wrong map makes the diver unreadable on dark water. |
 | 2026-12-03 | S4-02 | Bubble, coral-chip and blackout sheets stay whole. Their opaque cells are not a regular grid (measured: bubbles has 8 uneven runs, the fish sheets have 4 uneven runs). Fish and wall sheets are ramp-swapped once per stratum and keep the pack size in the file name. The empty `pick-feedback-7.png` is skipped. One `fx_explosion` set of 4 frames covers smash dust and the stamp slam. Big-Explosion and the `code/media` copies stay unused. | ASSET_REGISTRY sections 3 and 10. Cutting an irregular sheet would invent padding. | A cut frame with a guessed cell size would clip the sprite. |
 | 2026-12-03 | S4-02 | Backdrop layers call `ramp_swap.py` with `dark`, so they use the 3 darkest colours of the stratum ramp. Walls and fish use the full ramp of 5. Pick sparks map `#ffffff` to `parchment` and the other pack colours in those frames to `gold`. | ART_BIBLE 2.2 value rule, and the pick-up row "recolour to gold and parchment". | A backdrop that keeps the light end of the ramp fails the value check. |
+| 2026-12-03 | S4-03 | `UiKit` colour tokens stay `const Color` hex values of the 16 colours. Painters outside `[M4]` use them in constant expressions (`const OUTLINE := UiKit.GLASS`, default arguments). `Palette` reads the bible, and `test_req_ui_014` checks the tokens against it. `TEXT_PAIRS` is the section 2.4 list except `current` on `deep`, which the bible marks large text only (4.41). Body text `INK` is `parchment`. `BAD` is `brass`, because oxblood on `ink` is 1.32 and the palette has no bright red. | GDScript refuses a static var in a constant expression. Those painter files are outside this milestone. | A second hex that drifts fails the token check. |
 
 ### MCP calls
 
@@ -326,6 +327,9 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-03 | S4-02 | scene_get_tree | Read the ten children back. | docs/evidence/M4/board.png |
 | 2026-12-03 | S4-02 | game_start | Played `tests/art/ArtBoard.tscn`. The runtime did not connect. | docs/evidence/M4/board.png |
 | 2026-12-03 | S4-02 | game_stop | Stopped that play. | docs/evidence/M4/board.png |
+| 2026-12-03 | S4-03 | scene_open | Opened `src/ui/tutorial/CoachOverlay.tscn`. | docs/evidence/M4/screen-dive.png |
+| 2026-12-03 | S4-03 | node_set_property | Set BrassPanel, CaptionLabel and BrassButton type variations. | docs/evidence/M4/screen-dive.png |
+| 2026-12-03 | S4-03 | editor_save_scene | Saved `src/ui/tutorial/CoachOverlay.tscn`. | docs/evidence/M4/screen-dive.png |
 
 ### Hand-written fallback
 
@@ -333,6 +337,10 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | :--- | :--- | :--- | :--- |
 | 2026-12-03 | S4-01 | `tests/fixtures/off_palette.png` | A PNG fixture is bytes, not a scene. The Godot MCP has no image writer. `scripts/art/png_io.py` wrote it: pixel (0, 0) is `#ff00ff`, pixel (1, 0) is `ink` at alpha 128. |
 | 2026-12-03 | S4-02 | `docs/evidence/M4/board.png` | `game_start` launched the board, then reported that `GODOT_MCP_RUNTIME=0` is set on the editor, so `runtime_screenshot` has no channel. A one-shot windowed Godot script outside the repo saved the viewport at 1280x720. |
+| 2026-12-03 | S4-03 | `src/ui/theme/main_theme.tres` | `discover_tools` reported `theme_edit` and `resource_write` as loaded, and `CallDynamicTool` then said neither tool was registered. The setting name `gui/theme/custom` was confirmed on the 4.7.2 binary (`ProjectSettings.has_setting`). `project_set_setting` wrote it and dropped the `[input]` map, so that write was reverted and the one line was added by hand. | 
+| 2026-12-03 | S4-03 | `src/ui/theme/number_font.tres` | Same missing resource tool. A FontVariation on Atkinson with the `tnum` feature. |
+| 2026-12-03 | S4-03 | `docs/evidence/M4/screen-title.png` | The runtime screenshot channel is off, as in S4-02. A one-shot script instanced `TitleScreen.tscn` and `DiveScreen.tscn` and saved the viewports. It did not boot `Shell`, so it did not touch `user://`. |
+| 2026-12-03 | S4-03 | `docs/evidence/M4/screen-dive.png` | Same capture as the title shot. |
 
 ## M5 UI migration
 
