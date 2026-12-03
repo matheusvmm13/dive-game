@@ -5,3 +5,4 @@ extends RefCounted
 
 var hud: HudModel
 var ledger: LedgerModel
+var refusal: String = ""

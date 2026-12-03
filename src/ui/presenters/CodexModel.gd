@@ -5,3 +5,4 @@ extends RefCounted
 
 var entries: Dictionary = {}
 var progress_line: String = ""
+var next_pick_line: String = ""

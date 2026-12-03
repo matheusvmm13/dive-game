@@ -85,6 +85,23 @@ func apply_to_codex(codex: Codex) -> void:
 	_apply_entries(codex.found_strata, codex.new_strata, codex_strata)
 
 
+## Copies a finished run's finds into this profile. Training copies nothing.
+func absorb_run(state: RunState, cleared: bool) -> void:
+	if state == null or state.training:
+		return
+	ArchivePicks.bank_discoveries(self, state)
+	if cleared:
+		ArchivePicks.note_clear(self, state.stratum_index)
+	for key in state.codex.found_strata.keys():
+		if not state.codex.found_strata[key]:
+			continue
+		var row: Dictionary = codex_strata.get(key, {"found": false, "new": false})
+		row["found"] = true
+		if bool(state.codex.new_strata.get(key, false)):
+			row["new"] = true
+		codex_strata[key] = row
+
+
 func _apply_entries(found: Dictionary, fresh_flags: Dictionary, saved: Dictionary) -> void:
 	for key in found.keys():
 		var row: Dictionary = saved.get(key, {"found": false, "new": false})
