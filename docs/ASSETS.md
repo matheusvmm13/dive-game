@@ -108,25 +108,27 @@ Do these steps once, before the first batch.
 
 ### 5.4 Tool list and cost
 
-The tools come from the "AI Agents" page. The credit costs are blank. The builder fills them at the S4-06 pre-flight.
+The tools come from the "AI Agents" page. The costs below were filled in S4-06 (2026-12-04). The Sprite Fusion MCP is not in this machine's agent tool list, so S4-06 used the HTTP API (`scripts/art/sf_api.py`, key in the environment variable `SPRITE_FUSION_API_KEY`, never stored). "measured" means a real request of S4-06 showed the cost. "docs" means the cost comes from the Sprite Fusion credits page and API docs, and no request was made. Each MCP tool maps to one API call: `generate_sprites` is `generate` (`POST /generate`), `edit_sprite` is `edit`, `generate_sprites_in_style` is `style-reference`, `create_8_directions` is `direction-set`, `animate_sprite` is `animate`, `snap_to_palette` is `POST /palette-snaps`.
 
 | Tool | What it does | Used in this game | Credits per request | Checked on (date) |
 | :--- | :--- | :--- | :-: | :--- |
-| `generate_sprites` | Makes new sprites from a prompt (size, palette) | yes: anchors, ledges, relics, card and tool art, props, submarine | | |
-| `edit_sprite` | Changes an existing sprite (asset ID) | yes: fixes and the character poses | | |
-| `generate_sprites_in_style` | Makes new sprites in the style of a given sprite | yes: every sprite after the anchors | | |
-| `create_8_directions` | Makes 8 direction views of a sprite | no | | |
-| `animate_sprite` | Animates a sprite (frames) | yes: the 2 character poses, looped props | | |
-| `snap_to_palette` | Snaps a sprite to a given palette (Palette Snapper). The result is not saved in the library. | yes: every batch (section 3) | | |
-| `create_normal_map` | Makes a normal map | no: the game has no lighting | | |
-| `list_vfx`, `get_vfx` | Lists and gets ready-made effects | no, unless a slice says so | | |
+| `generate_sprites` | Makes new sprites from a prompt (size, palette) | yes: anchors, ledges, relics, card and tool art, props, submarine | 15 for a full set (12 sprites up to 80 px, 4 from 96 px, docs). One sprite (`count` 1): 3 up to 80 px (measured, 4 requests), 5 from 96 px (docs) | 2026-12-04 |
+| `edit_sprite` | Changes an existing sprite (asset ID) | yes: fixes and the character poses | 15 for 2 results (docs) | 2026-12-04 |
+| `generate_sprites_in_style` | Makes new sprites in the style of a given sprite | yes: every sprite after the anchors | 15 for 9 sprites up to 80 px, 4 from 96 px (docs) | 2026-12-04 |
+| `create_8_directions` | Makes 8 direction views of a sprite | no | 15 for 8 sprites (docs) | 2026-12-04 |
+| `animate_sprite` | Animates a sprite (frames) | yes: the 2 character poses, looped props | 15 for 1 animation (docs) | 2026-12-04 |
+| `snap_to_palette` | Snaps a sprite to a given palette (Palette Snapper). The result is not saved in the library. | yes: every batch (section 3) | 0, free (measured, 4 requests) | 2026-12-04 |
+| `create_normal_map` | Makes a normal map | no: the game has no lighting | 0, free (docs) | 2026-12-04 |
+| `list_vfx`, `get_vfx` | Lists and gets ready-made effects | no, unless a slice says so | 0, free (docs) | 2026-12-04 |
 
-Local PNG as input (step 4): TODO (the builder writes yes or no).
+Local PNG as input (step 4): **yes, by the API docs; not run.** `edit`, `style-reference`, `direction-set` and `animate` take `inputs` of `{"asset_id"}`, `{"data_url": "data:image/png;base64,..."}` (up to 1,000,000 bytes decoded each) or `{"upload_id"}` (a staged upload, up to 20 MiB). `generate` takes no input, so the ledge anchor could not be given the pack ledge as its shape: its prompt describes the shape in words (ledger row). `scripts/art/sf_api.py snap --file` already sends a local PNG as a `data_url` to `/palette-snaps`. A real `edit` or `style-reference` costs 15 credits, and the account held 3 after the batch, so the first send of a local PNG as a style source waits for the owner's credits and cap (S4-07).
+
+Palette: the 4 anchors were generated with the 16 colours of ART_BIBLE section 2.1 passed as `palette` on `generate` (the tool list above allows it), then snapped with `snap_to_palette`. The raw outputs already passed `palette_lock.py`, so the snap changed no pixel.
 
 ### 5.5 Credit cap
 
 - Credit cap: TODO (the owner writes the number here after the anchors are approved).
-- Credits used by the first batch of S4-06: TODO (the builder writes the number here, then stops).
+- Credits used by the first batch of S4-06: **12** (4 requests of `generate` with `count` 1 at 3 credits each, 4 free snaps). Account balance before: 15. After: 3. Ledger: [SPRITE_FUSION_LEDGER.md](SPRITE_FUSION_LEDGER.md). The batch made 4 sprites: `relic_usb_stick_64.png`, `tool_ping_48.png`, `prop_streets_phone_booth_64.png`, `ledge_cable_snag_64.png`. S4-06 stopped here (stop rule 3).
 - Rule: stop at the credit cap.
 - The first batch of slice S4-06 (the 4 anchors) is the only work that runs with no cap. After it, the builder writes the credits used above and stops (stop rule 3) until the owner approves the anchors and sets the cap here.
 - After that, before each request, add the credits used so far (the ledger total) and the cost of the next request. If the sum is above the cap, do not send the request. Stop (stop rule 3) and tell the owner the credits used, the sprites made and the sprites not made.

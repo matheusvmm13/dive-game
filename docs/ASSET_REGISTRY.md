@@ -135,15 +135,15 @@ About 68 sprites, plus retries. The cost per request is unknown until S4-06. The
 
 ## 9. Stratum prop sets
 
-The builder fills this table in S4-06 (the wall props of section 5 for each stratum).
+The wall props of section 5 for each stratum, filled in S4-06. `D` and `G` are the pack roots of section 1. All are `recolour` or `ramp` rows (no credits) unless the row says `SF`. The builder looks at each file before S4-08 relies on it.
 
 | Stratum | Wall props |
 | :--- | :--- |
-| Shallows | |
-| Streets | |
-| Tunnels | |
-| Foundations | |
-| Vault | |
+| Shallows | `D`environment/props.png: coral, kelp, arch, idol, rocks |
+| Streets | `D`environment/props.png: kelp, rocks. `G`Props/Sprites: crate, big-crate. `SF` anchor: `prop_streets_phone_booth_64.png` |
+| Tunnels | `G`Props/Sprites: pipes, metal-column, support, crate, ladder-metal |
+| Foundations | `G`Props/Sprites: pipes, vent-pipes, metal-column, big-crate, Fan/, Battery/ |
+| Vault | `G`Props/Sprites: support, floating-platform, back-panels, terminal, Fan/ |
 
 ## 10. Unused pack files
 
@@ -299,3 +299,7 @@ One row for each PNG in the game. The builder adds a row when a sprite passes th
 | `assets/sprites/fx/fx_tunnel_f01_128.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
 | `assets/sprites/fx/fx_tunnel_f02_128.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
 | `assets/sprites/fx/fx_tunnel_f03_128.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/ledges/ledge_cable_snag_64.png` | ledge | `SF` | req_1628fcbc-65c4-4095-b3ae-314a54665046 (asset 99dd958b-6a9a-4461-b690-854eb67f5165) | yes |
+| `assets/sprites/props/prop_streets_phone_booth_64.png` | prop | `SF` | req_4ed141f0-1fd9-4cf4-b1e5-099f7b98a0cb (asset fc8b5745-9f79-4233-9a60-d4f757852d2d) | yes |
+| `assets/sprites/relics/relic_usb_stick_64.png` | relic | `SF` | req_58a1f7bb-c81f-4dc0-bff1-2ecac269572e (asset be6dc986-68be-4185-9890-9e5dc998e2fd) | yes |
+| `assets/sprites/tools/tool_ping_48.png` | tool | `SF` | req_55a24b53-8969-4d51-86a4-ba6db0d1a55c (asset 7d80c1a5-592d-4b09-83b7-b65b5527689e) | yes |

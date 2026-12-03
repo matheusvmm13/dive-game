@@ -11,6 +11,14 @@
 [ext_resource type="Texture2D" uid="uid://8v2vrsfc7oom" path="res://assets/sprites/ui/ui_cartridge_idle_80.png" id="9_3btnh"]
 [ext_resource type="Texture2D" uid="uid://cvq8to36wqhjo" path="res://assets/sprites/ui/ui_wordmark_128x32.png" id="10_8r1ky"]
 [ext_resource type="Texture2D" uid="uid://xr5rqanx0nch" path="res://assets/sprites/ui/ui_badge_star_16.png" id="11_j3erl"]
+[ext_resource type="Texture2D" uid="uid://pi45kly48nh" path="res://assets/sprites/relics/relic_usb_stick_64.png" id="12_relic"]
+[ext_resource type="Texture2D" uid="uid://blqgtwswlueom" path="res://assets/sprites/tools/tool_ping_48.png" id="13_tool"]
+[ext_resource type="Texture2D" uid="uid://xaefsf8yv4se" path="res://assets/sprites/props/prop_streets_phone_booth_64.png" id="14_prop"]
+[ext_resource type="Texture2D" uid="uid://blw7x7ode0c11" path="res://assets/sprites/ledges/ledge_cable_snag_64.png" id="15_ledge"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slab"]
+atlas = ExtResource("8_dy42o")
+region = Rect2(16, 64, 64, 32)
 
 [node name="ArtBoard" type="Control" unique_id=166577678]
 layout_mode = 3
@@ -130,4 +138,67 @@ offset_top = 560.0
 offset_right = 272.0
 offset_bottom = 576.0
 texture = ExtResource("11_j3erl")
+expand_mode = 1
+
+[node name="AnchorCaption" type="Label" parent="." unique_id=701000001]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 352.0
+offset_right = 760.0
+offset_bottom = 380.0
+theme_override_colors/font_color = Color(0.929, 0.902, 0.796, 1)
+text = "S4-06 anchors at 1:1: relic, tool art, prop, ledge, then the pack diver and a pack ledge slab"
+
+[node name="AnchorRelic" type="TextureRect" parent="." unique_id=701000002]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 392.0
+offset_right = 80.0
+offset_bottom = 456.0
+texture = ExtResource("12_relic")
+expand_mode = 1
+
+[node name="AnchorTool" type="TextureRect" parent="." unique_id=701000003]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 400.0
+offset_right = 144.0
+offset_bottom = 448.0
+texture = ExtResource("13_tool")
+expand_mode = 1
+
+[node name="AnchorProp" type="TextureRect" parent="." unique_id=701000004]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 392.0
+offset_right = 224.0
+offset_bottom = 456.0
+texture = ExtResource("14_prop")
+expand_mode = 1
+
+[node name="AnchorLedge" type="TextureRect" parent="." unique_id=701000005]
+layout_mode = 0
+offset_left = 240.0
+offset_top = 392.0
+offset_right = 304.0
+offset_bottom = 456.0
+texture = ExtResource("15_ledge")
+expand_mode = 1
+
+[node name="PackDiver" type="TextureRect" parent="." unique_id=701000006]
+layout_mode = 0
+offset_left = 336.0
+offset_top = 418.0
+offset_right = 368.0
+offset_bottom = 456.0
+texture = ExtResource("1_8d2s2")
+expand_mode = 1
+
+[node name="PackSlab" type="TextureRect" parent="." unique_id=701000007]
+layout_mode = 0
+offset_left = 384.0
+offset_top = 424.0
+offset_right = 448.0
+offset_bottom = 456.0
+texture = SubResource("AtlasTexture_slab")
 expand_mode = 1
