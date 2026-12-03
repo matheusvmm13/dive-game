@@ -11,6 +11,20 @@ signal turn_resolved(view: TurnView)
 signal refused(reason: String)
 signal save_failed(message: String)
 
+var _session: RunSession
+
+
+func start_seed(seed_value: int) -> void:
+	_session = GameSession.new()
+	_session.start_stratum_run(seed_value)
+	_request(RunFlow.SCREEN_DIVE, {"seed": seed_value})
+
+
+func seed_value() -> int:
+	if _session == null:
+		return 0
+	return _session.seed_value
+
 
 func view_models() -> RunViews:
 	var views := RunViews.new()

@@ -172,6 +172,7 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-03 | S3-04 | `ContentLoader.ensure()` loads the catalog when `RelicSource.content` is still null. `LevelReader.read_scene_path` and `RunSession._init` call it. A global class runs `_static_init` only when some script names that class, so a level test that never names `ContentLoader` would read empty tier ranges. Core still does not call `load()`. | The painted-level test and a generated trench both need the bound catalog. Session and presenters are the layers that may know data. | Skipping the call leaves `points_for` returning `(0, 0)` whenever the loader class was never named. |
 | 2026-12-03 | S3-05 | The eight screen ids live on `RunFlow` as `StringName` (`title`, `dive`, `bench`, `stratum_result`, `run_end`, `codex`, `settings`, `pause`). The three hosts have no `class_name`. They do not load a profile or a run from `_ready`. A caller asks, and tests use `ProfileData`, `AudioDirector` and `RunFlow` instead of the autoload nodes. `view_models()` returns presenter objects only. | ARCHITECTURE 3c. An autoload `_ready` that writes `user://profile.json` would touch the owner's save during the suite. | A host that returns `ProfileData` or `RunSession` would leak a save or session type into a screen. |
 | 2026-12-03 | S3-06 | InputEventKey on Godot 4.7.2 stores `device`, `window_id`, the four modifier flags, `pressed`, `keycode`, `physical_keycode`, `key_label`, `unicode`, `location`, `echo`. The profile stores `type`, `keycode` and `physical_keycode` (both ints). A clash compares `physical_keycode` when it is not 0. Dive actions share one context. `archive_all` is its own context. The engine `ui_*` actions stay the built-in defaults and are not saved. | ARCHITECTURE 3e says to verify the event fields before use. A headless probe printed the storage properties and confirmed `ui_accept` already exists. | Saving a field the engine does not store would drop the key on load. |
+| 2026-12-03 | S3-07 | `scene_instantiate` is not registered, so `Shell.tscn` was written by hand and then opened with `scene_open`. The four areas are `Backdrop`, `PlayColumn`, `SideMeters` and `ConveyorStrip`. `Run.start_seed` builds a `GameSession`, because `TutorialCoach` is typed to that class and `RunSession.new()` cannot construct it. `--demo` starts that same seeded run. The watchable `DemoDriver` still needs the legacy shell. Lesson 1 hands off to `Shell.tscn`. The editor was started with `GODOT_MCP_RUNTIME=0`, so `game_start` cannot take `screen-dive.png` until that editor is restarted. S3-09 replaces that screenshot. | ARCHITECTURE 3c: the shell names no session type. The host owns the session. | A `RunSession` constructed on its own leaves the coach null and the first turn errors. |
 
 ### MCP calls
 
@@ -190,6 +191,8 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-03 | S3-05 | autoload_manage | Registered `Audio` at `res://src/audio/AudioHost.gd`. | docs/evidence/M3/tests.txt |
 | 2026-12-03 | S3-05 | autoload_manage | Registered `Run` at `res://src/session/RunHost.gd`. The toolkit autoload stays first. The three game autoloads follow in this order. | docs/evidence/M3/tests.txt |
 | 2026-12-03 | S3-06 | discover_tools | `input_map` reported available (`input_map_list`, `input_map_action`, `input_map_event`). `CallDynamicTool` then reported `input_map_action` was not found, same as `resource_write`. | docs/evidence/M3/tests.txt |
+| 2026-12-03 | S3-07 | project_set_setting | `application/run/main_scene` set to `res://src/ui/screens/Shell.tscn`. The previous value was `TutorialLesson1.tscn`. | docs/evidence/M3/tests.txt |
+| 2026-12-03 | S3-07 | scene_open | Opened `res://src/ui/screens/Shell.tscn`. The tree has `Backdrop`, `ScreenHost`, `ModalHost` and `Fade`. | docs/evidence/M3/tests.txt |
 
 ### Hand-written fallback
 
@@ -264,6 +267,7 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-03 | S3-03 | `assets/data/catalog.tres` | `resource_write` is still unregistered. Written by hand and loaded headless. |
 | 2026-12-03 | S3-04 | `assets/levels/lesson_1.tres` | `resource_write` is still unregistered. The script paths were rewritten by hand to `res://src/data/LevelData.gd` and `res://src/data/BackdropLayer.gd`. |
 | 2026-12-03 | S3-04 | `assets/levels/sample_level.tres` | `resource_write` is still unregistered. The script paths were rewritten by hand to `res://src/data/LevelData.gd` and `res://src/data/BackdropLayer.gd`. |
+| 2026-12-03 | S3-07 | `src/ui/screens/Shell.tscn` | `scene_instantiate` is not registered, so the backdrop, play column, side meters and conveyor could not be instanced through the toolkit. The scene was written by hand and opened with `scene_open`. |
 
 ## M4 Art foundation
 

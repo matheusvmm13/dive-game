@@ -10,7 +10,7 @@ extends Control
 signal handoff_requested(scene_path: String)
 signal lesson_completed
 
-const MAIN_SCENE_PATH := "res://src/ui/Main.tscn"
+const MAIN_SCENE_PATH := "res://src/ui/screens/Shell.tscn"
 
 @onready var backdrop: AbyssBackdrop = $AbyssBackdrop
 @onready var play_column: PlayColumn = $LayoutMargin/MainVBox/PlaySlot/PlayColumn
