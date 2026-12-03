@@ -181,6 +181,7 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-03 | S3-11 | The seed field uses `FOCUS_ALL`. Up and Down still move through the menu, and a focused field takes digits. Title Quit calls `get_tree().quit()`. Pause "Quit to Title" stays `quit_confirmed`. | GDD 7.3: type the seed. Quit on the Title leaves the game. | `FOCUS_NONE` blocked typing. Quit that only opened the Title never left the game. |
 | 2026-12-03 | S3-11 | Each bench relic is a `BenchRow`: numeral, name, points, Archive, Scrap. Scrap focuses that row and the tray is one `PickCard` per option. `show_state` reuses the row nodes, so the button that was pressed is not freed on that click. | GDD 7.3: one row per relic, Archive and Scrap. The status label was the only text, and the signals were never emitted. | A player could Archive All and could not Scrap. |
 | 2026-12-03 | S3-11 | The Codex lines in `docs/demo/M3.md` now name what `docs/evidence/M3/screen-codex.png` shows: USB stick, iPod, Shallows, Archive Picks: 1. The screenshot is the run. The code that fills the grid was not changed. | The write-up named USB Stick, Burned CD and Wired Earbuds. Those names are not on the shot. | A reviewer would think the Codex screen was wrong. |
+| 2026-12-03 | S3-11 | The owner replied `continue` to the M3 demo on 2026-12-03. | Owner reply, relayed by the coordinator. | None. |
 
 ### MCP calls
 
