@@ -309,6 +309,7 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 
 | Date | Slice | Ruling | Why | Cost if wrong |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-03 | S4-01 | The art scripts read the 16 colours and the stratum ramps from `docs/ART_BIBLE.md` sections 2.1 and 2.5. `Palette.gd` reads the same 2.1 table. There is no second list. Pack folders (`underwater-diving-files`, `Super Grotto Escape Files`, `underwater-fantasy-files`, `diving`, `fantasy`) are listed as `pack needs remap` and are not failed. A derived pixel fails when it is off the palette or its alpha is not 0 or 255. A recolour map is two tokens per line (`#ecb700 amber`); a line that starts with `;` is a comment. | ASSETS.md section 3. The owner chose the colours. A copied list would drift. | A script that hard-codes a colour would pass a sprite the bible no longer allows. |
 
 ### MCP calls
 
@@ -319,6 +320,7 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 
 | Date | Slice | File | Why the MCP could not |
 | :--- | :--- | :--- | :--- |
+| 2026-12-03 | S4-01 | `tests/fixtures/off_palette.png` | A PNG fixture is bytes, not a scene. The Godot MCP has no image writer. `scripts/art/png_io.py` wrote it: pixel (0, 0) is `#ff00ff`, pixel (1, 0) is `ink` at alpha 128. |
 
 ## M5 UI migration
 

@@ -1,0 +1,292 @@
+=== palette_lock.py tests/fixtures ===
+tests/fixtures/off_palette.png pixel (0, 0) colour #ff00ff
+tests/fixtures/off_palette.png pixel (1, 0) colour #111215 alpha 128
+exit:1
+=== palette_lock.py assets/sprites ===
+pack needs remap: assets/sprites/underwater-fantasy-files/Assets/PNG/underwater-fantasy-preview.png
+pack needs remap: assets/sprites/underwater-fantasy-files/Assets/PNG/layers/far.png
+pack needs remap: assets/sprites/underwater-fantasy-files/Assets/PNG/layers/foregound-merged.png
+pack needs remap: assets/sprites/underwater-fantasy-files/Assets/PNG/layers/foreground-1.png
+pack needs remap: assets/sprites/underwater-fantasy-files/Assets/PNG/layers/foreground-2.png
+pack needs remap: assets/sprites/underwater-fantasy-files/Assets/PNG/layers/sand.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Spritesheets/big-explosion.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Spritesheets/explosion.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Spritesheets/pick-feedback-2.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Spritesheets/pick-feedback.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Spritesheets/player-shoot-hit.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Spritesheets/player-shoot.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Player-shoot-hit/player-shoot-hit1.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Player-shoot-hit/player-shoot-hit2.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Player-shoot-hit/player-shoot-hit3.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Player-shoot-hit/player-shoot-hit4.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Pick Feedback/pick-feedback1.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Pick Feedback/pick-feedback2.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Pick Feedback/pick-feedback3.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Pick Feedback/pick-feedback4.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Pick Feedback/pick-feedback5.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Pick Feedback/pick-feedback6.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Pick Feedback/pick-feedback7.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Player-Shoot/player-shoot1.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Player-Shoot/player-shoot2.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Player-Shoot/player-shoot3.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Player-Shoot/player-shoot4.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Pick Feedback 2/pick-feedback-2.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Pick Feedback 2/pick-feedback-3.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Pick Feedback 2/pick-feedback-4.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Pick Feedback 2/pick-feedback-5.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Pick Feedback 2/pick-feedback-6.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Pick Feedback 2/pick-feedback-7.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Explosion/explosion1.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Explosion/explosion2.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Explosion/explosion3.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Explosion/explosion4.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Big-Explosion/big-explosion1.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Big-Explosion/big-explosion2.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Big-Explosion/big-explosion3.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Big-Explosion/big-explosion4.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Big-Explosion/big-explosion5.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Big-Explosion/big-explosion6.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Big-Explosion/big-explosion7.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Big-Explosion/big-explosion8.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Big-Explosion/big-explosion9.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Props/Spritesheets/fan.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/back-panels.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/big-crate.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/console.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/crate.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/floating-platform.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/gate.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/ladder-metal.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/metal-column.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/pipes.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/support.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/terminal.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/vent-pipes.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/Fan/fan1.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/Fan/fan2.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/Battery/battery1.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/Battery/battery2.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Props/Previews/all-sprites.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/back.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/far.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/middle.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/tiledemo.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/tileset-2.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/tileset.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/props/palm.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/props/plant-big.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/props/plant.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Environment/Force-Field/force-field1.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Environment/Force-Field/force-field2.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Environment/Force-Field/force-field3.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Environment/Force-Field/force-field4.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Environment/Force-Field/force-field5.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Previews/super-grotto.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Lizzard/sprites/lizard moves/lizard-move1.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Lizzard/sprites/lizard moves/lizard-move2.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Lizzard/sprites/lizard moves/lizard-move3.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Lizzard/sprites/Fireball/fireball1.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Lizzard/sprites/Fireball/fireball2.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Lizzard/sprites/Fireball/fireball3.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Lizzard/sprites/Fireball/fireball4.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Lizzard/sprites/lizard shoots/lizard-shoot1.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Lizzard/sprites/lizard shoots/lizard-shoot2.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Lizzard/sprites/lizard shoots/lizard-shoot3.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Lizzard/sprites/lizard shoots/lizard-shoot4.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Lizzard/spritesheet/fireball.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Lizzard/spritesheet/lizard-move.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Lizzard/spritesheet/lizard-shoot.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Crab/Spritesheets/crab-idle.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Crab/Spritesheets/crab-walk.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Crab/Sprites/Idle/crab-idle1.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Crab/Sprites/Idle/crab-idle2.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Crab/Sprites/Idle/crab-idle3.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Crab/Sprites/Idle/crab-idle4.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Crab/Sprites/Walk/crab-walk1.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Crab/Sprites/Walk/crab-walk2.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Crab/Sprites/Walk/crab-walk3.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Crab/Sprites/Walk/crab-walk4.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Crab/Sprites/Walk/crab-walk5.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Crab/Sprites/Walk/crab-walk6.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Slime/spritesheet.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Slime/Sprites/slime1.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Slime/Sprites/slime2.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Slime/Sprites/slime3.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Slime/Sprites/slime4.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Slime/Sprites/slime5.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Skeleton/Spritesheets/skeleton-idle.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Skeleton/Spritesheets/skeleton-walk.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Skeleton/Sprites/Skeleton-Walk/skeleton-walk1.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Skeleton/Sprites/Skeleton-Walk/skeleton-walk2.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Skeleton/Sprites/Skeleton-Walk/skeleton-walk3.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Skeleton/Sprites/Skeleton-Walk/skeleton-walk4.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Skeleton/Sprites/Skeleton-Walk/skeleton-walk5.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Skeleton/Sprites/Skeleton-Walk/skeleton-walk6.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Skeleton/Sprites/Skeleton-Walk/skeleton-walk7.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Skeleton/Sprites/Skeleton-Walk/skeleton-walk8.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Skeleton/Sprites/Skeleton-IDle/skeleton-idle1.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Skeleton/Sprites/Skeleton-IDle/skeleton-idle2.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Skeleton/Sprites/Skeleton-IDle/skeleton-idle3.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Skeleton/Sprites/Skeleton-IDle/skeleton-idle4.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Ghost/Spritesheets/ghost-fury.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Ghost/Spritesheets/ghost-shocked.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Ghost/Spritesheets/ghost.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Ghost/Sprites/Ghost/ghost1.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Ghost/Sprites/Ghost/ghost2.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Ghost/Sprites/Ghost/ghost3.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Ghost/Sprites/Ghost/ghost4.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Ghost/Sprites/Ghost-fury/ghost-fury-1.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Ghost/Sprites/Ghost-fury/ghost-fury-2.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Ghost/Sprites/Ghost-shocked/ghost-shocked.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Ghost/Previews/ghost-shocked.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Bat/Spritesheet.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Bat/Sprites/bat1.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Bat/Sprites/bat2.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Bat/Sprites/bat3.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Bat/Sprites/bat4.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Bat/Sprites/bat5.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Mini Demon/SpriteSheets/idle.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Mini Demon/SpriteSheets/run.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Mini Demon/Sprites/Idle/idle1.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Mini Demon/Sprites/Idle/idle2.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Mini Demon/Sprites/Idle/idle3.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Mini Demon/Sprites/Idle/idle4.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Mini Demon/Sprites/Run/run1.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Mini Demon/Sprites/Run/run2.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Mini Demon/Sprites/Run/run3.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Mini Demon/Sprites/Run/run4.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Mini Demon/Sprites/Run/run5.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Crystal Snail/SpriteSheets/hide.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Crystal Snail/SpriteSheets/move.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Crystal Snail/Sprites/Move/frame1.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Crystal Snail/Sprites/Move/frame2.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Crystal Snail/Sprites/Move/frame3.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Crystal Snail/Sprites/Hide/frame1.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Crystal Snail/Sprites/Hide/frame10.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Crystal Snail/Sprites/Hide/frame2.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Crystal Snail/Sprites/Hide/frame3.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Crystal Snail/Sprites/Hide/frame4.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Crystal Snail/Sprites/Hide/frame5.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Crystal Snail/Sprites/Hide/frame6.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Crystal Snail/Sprites/Hide/frame7.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Crystal Snail/Sprites/Hide/frame8.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/Crystal Snail/Sprites/Hide/frame9.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/FlyEye/fly-eye.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/FlyEye/Sprites/fly-eye1.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/FlyEye/Sprites/fly-eye2.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/FlyEye/Sprites/fly-eye3.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Enemies/FlyEye/Sprites/fly-eye4.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/atlas.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Idle/spritesheet.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Idle/sprites/f-01.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Idle/sprites/f-02.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Idle/sprites/f-03.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Idle/sprites/f-04.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Idle/sprites/f-05.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Idle/sprites/f-06.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Slide/spritesheet.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Slide/sprites/f-01.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Run Shoot/spritesheet.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Run Shoot/sprites/f-01.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Run Shoot/sprites/f-02.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Run Shoot/sprites/f-03.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Run Shoot/sprites/f-04.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Run Shoot/sprites/f-05.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Run Shoot/sprites/f-06.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Duck/spritesheet.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Duck/sprites/f-01.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Duck/sprites/f-02.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Duck/sprites/f-03.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Duck/sprites/f-04.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/LedgeGrab/spritesheet.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/LedgeGrab/sprites/f-01.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/LedgeGrab/sprites/f-02.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/LedgeGrab/sprites/f-03.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/LedgeGrab/sprites/f-04.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/LedgeGrab/sprites/f-05.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/LedgeGrab/sprites/f-06.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Ladder/spritesheet.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Ladder/sprites/f-01.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Ladder/sprites/f-02.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Ladder/sprites/f-03.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Ladder/sprites/f-04.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/WallShoot/spritesheet.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/WallShoot/sprites/f-01.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Jump/spritesheet.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Jump/sprites/f-01.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Jump/sprites/f-02.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Spin/spritesheet.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Spin/sprites/f-01.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Spin/sprites/f-02.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Spin/sprites/f-03.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Spin/sprites/f-04.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Spin/sprites/f-05.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Spin/sprites/f-06.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Spin/sprites/f-07.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Spin/sprites/f-08.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Hurt/spritesheet.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Hurt/sprites/f-01.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Hurt/sprites/f-02.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Hurt/sprites/f-03.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/WallSlide/spritesheet.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/WallSlide/sprites/f-01.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/WallSlide/sprites/f-02.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Run/spritesheet.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Run/sprites/f-01.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Run/sprites/f-02.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Run/sprites/f-03.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Run/sprites/f-04.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Run/sprites/f-05.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Run/sprites/f-06.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Shoot/spritesheet.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Shoot/sprites/f-01.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Shoot/sprites/f-02.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Shoot/sprites/f-03.png
+pack needs remap: assets/sprites/Super Grotto Escape Files/Assets/Characters/Player/Shoot/sprites/f-04.png
+pack needs remap: assets/sprites/underwater-diving-files/code/media/04b03.font.png
+pack needs remap: assets/sprites/underwater-diving-files/code/media/background.png
+pack needs remap: assets/sprites/underwater-diving-files/code/media/instructions.png
+pack needs remap: assets/sprites/underwater-diving-files/code/media/midground.png
+pack needs remap: assets/sprites/underwater-diving-files/code/media/props.png
+pack needs remap: assets/sprites/underwater-diving-files/code/media/start-screen-bg.png
+pack needs remap: assets/sprites/underwater-diving-files/code/media/start-screen-fg.png
+pack needs remap: assets/sprites/underwater-diving-files/code/media/start-screen-gradient.png
+pack needs remap: assets/sprites/underwater-diving-files/code/media/tiles.png
+pack needs remap: assets/sprites/underwater-diving-files/code/media/entities/bubbles.png
+pack needs remap: assets/sprites/underwater-diving-files/code/media/entities/enemy-death.png
+pack needs remap: assets/sprites/underwater-diving-files/code/media/entities/explosion-big.png
+pack needs remap: assets/sprites/underwater-diving-files/code/media/entities/explosion-small.png
+pack needs remap: assets/sprites/underwater-diving-files/code/media/entities/explosion.png
+pack needs remap: assets/sprites/underwater-diving-files/code/media/entities/fish-big.png
+pack needs remap: assets/sprites/underwater-diving-files/code/media/entities/fish-dart.png
+pack needs remap: assets/sprites/underwater-diving-files/code/media/entities/fish.png
+pack needs remap: assets/sprites/underwater-diving-files/code/media/entities/mine-big.png
+pack needs remap: assets/sprites/underwater-diving-files/code/media/entities/mine-small.png
+pack needs remap: assets/sprites/underwater-diving-files/code/media/entities/mine.png
+pack needs remap: assets/sprites/underwater-diving-files/code/media/entities/player.png
+pack needs remap: assets/sprites/underwater-diving-files/PNG/FX/bubbles.png
+pack needs remap: assets/sprites/underwater-diving-files/PNG/FX/enemy-death.png
+pack needs remap: assets/sprites/underwater-diving-files/PNG/FX/explosion-big.png
+pack needs remap: assets/sprites/underwater-diving-files/PNG/FX/explosion-small.png
+pack needs remap: assets/sprites/underwater-diving-files/PNG/FX/explosion.png
+pack needs remap: assets/sprites/underwater-diving-files/PNG/environment/background.png
+pack needs remap: assets/sprites/underwater-diving-files/PNG/environment/midground.png
+pack needs remap: assets/sprites/underwater-diving-files/PNG/environment/props.png
+pack needs remap: assets/sprites/underwater-diving-files/PNG/environment/tiles.png
+pack needs remap: assets/sprites/underwater-diving-files/PNG/enemies/fish-big.png
+pack needs remap: assets/sprites/underwater-diving-files/PNG/enemies/fish-dart.png
+pack needs remap: assets/sprites/underwater-diving-files/PNG/enemies/fish.png
+pack needs remap: assets/sprites/underwater-diving-files/PNG/enemies/mine-big.png
+pack needs remap: assets/sprites/underwater-diving-files/PNG/enemies/mine-small.png
+pack needs remap: assets/sprites/underwater-diving-files/PNG/enemies/mine.png
+pack needs remap: assets/sprites/underwater-diving-files/PNG/player/player-fast.png
+pack needs remap: assets/sprites/underwater-diving-files/PNG/player/player-hurt.png
+pack needs remap: assets/sprites/underwater-diving-files/PNG/player/player-idle.png
+pack needs remap: assets/sprites/underwater-diving-files/PNG/player/player-rush.png
+pack needs remap: assets/sprites/underwater-diving-files/PNG/player/player-swiming.png
+pack needs remap: assets/sprites/diving/PNG/FX/bubbles.png
+pack needs remap: assets/sprites/diving/PNG/environment/background.png
+pack needs remap: assets/sprites/diving/PNG/environment/midground.png
+pack needs remap: assets/sprites/fantasy/Assets/PNG/layers/far.png
+pack needs remap: assets/sprites/fantasy/Assets/PNG/layers/sand.png
+exit:0
