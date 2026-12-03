@@ -21,6 +21,7 @@ func _ready() -> void:
 	$Rows/MotionToggle.toggled.connect(func(on: bool) -> void: toggle_changed.emit(&"motion", on))
 	$ResetKeysButton.pressed.connect(func() -> void: reset_keys_pressed.emit())
 	$BackButton.pressed.connect(func() -> void: back_pressed.emit())
+	$BackButton.focus_mode = Control.FOCUS_ALL
 	$BackButton.grab_focus()
 
 

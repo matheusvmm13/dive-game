@@ -7,6 +7,7 @@ signal back_pressed
 
 func _ready() -> void:
 	$BackButton.pressed.connect(func() -> void: back_pressed.emit())
+	$BackButton.focus_mode = Control.FOCUS_ALL
 	$BackButton.grab_focus()
 
 

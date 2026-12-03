@@ -15,6 +15,7 @@ func _ready() -> void:
 	$Menu/TrainingButton.pressed.connect(func() -> void: training_pressed.emit())
 	$Menu/SettingsButton.pressed.connect(func() -> void: settings_pressed.emit())
 	$Menu/QuitButton.pressed.connect(func() -> void: quit_pressed.emit())
+	$Menu/NewRunButton.focus_mode = Control.FOCUS_ALL
 	$Menu/NewRunButton.grab_focus()
 
 

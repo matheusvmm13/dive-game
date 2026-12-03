@@ -20,6 +20,12 @@ func start_seed(seed_value: int) -> void:
 	_request(RunFlow.SCREEN_DIVE, {"seed": seed_value})
 
 
+func start_lesson(lesson: int) -> void:
+	_session = GameSession.new()
+	_session.start_tutorial(lesson)
+	_request(RunFlow.SCREEN_DIVE, {"lesson": lesson})
+
+
 func seed_value() -> int:
 	if _session == null:
 		return 0
