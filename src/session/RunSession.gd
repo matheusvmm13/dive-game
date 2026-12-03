@@ -61,6 +61,7 @@ var _save_previous: String = ""
 
 
 func _init(initial_seed: int = 0, store: TutorialProgress = null) -> void:
+	ContentLoader.ensure()
 	progress = store
 	tutorial = TutorialCoach.new(self, store)
 	restart(initial_seed)

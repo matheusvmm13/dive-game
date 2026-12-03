@@ -10,6 +10,14 @@ static func _static_init() -> void:
 	load_catalog("res://assets/data/catalog.tres")
 
 
+## A global class loads, and this static init runs, only when some script names
+## ContentLoader. Presenters and the session call this before they read rules
+## that come from the catalog.
+static func ensure() -> void:
+	if RelicSource.content == null:
+		load_catalog("res://assets/data/catalog.tres")
+
+
 static func load_catalog(path: String) -> GameContent:
 	last_error = ""
 	if not ResourceLoader.exists(path):

@@ -168,6 +168,8 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-03 | S3-02 | `RelicTable` is deleted. Rolls and the Codex list go through `RelicSource`, which reads the bound `GameContent`. Zone odds stay on `RelicSource` until S3-03. `ContentLoader._static_init` loads `catalog.tres` and binds it, so a trench can roll before a session calls the loader. Core still does not call `load()`. | The generator is static and has no content argument. Threading one through every test would be the S3-03 chunk move, not this table. | A catalog that fails to load leaves the relic pool empty and the roll errors. The loader test covers a missing file. |
 | 2026-12-03 | S3-02 | Relic ids stay the GDD snake_case draft (`usb_stick` through `tape_archive`). Affinity tools are the new snake_case tool ids. The three 5-dot relics are climate records. | GDD 5.4. The old core ids were the same relics with PascalCase tool ids. | A save written with `SpareO2Canister` would not match `spare_tank`. M3 has no shipped profile. |
 | 2026-12-03 | S3-03 | Zone odds stay as weights that sum to 1. The roll multiplies by 100, so the old 1-100 table and the seeds stay the same. A fork part is one string `left|right` because `PackedStringArray` cannot hold a pair. `StratumTable` is deleted. `Strata` reads the five stratum files. Point ranges are the tier rows, so `POINT_RANGES` is gone from `src/core`. | ROADMAP S3-03. Atlas coordinates in `TrenchTileset` are unchanged. | A different chunk order would change every seeded trench. The catalog lists chunks in the old pool order. |
+| 2026-12-03 | S3-04 | `LevelData.gd` and `BackdropLayer.gd` moved with `git mv`, so each `.uid` stayed with its script. The toolkit has no move-script tool. `scene_open` reopened `assets/levels/lesson_1.tscn`. The console errors during the move were the old class cache; `godot --headless --import` registered the new paths and the level tests passed. | ROADMAP S3-04: keep the uid. A copied script would get a new uid and break the level resources. | A new uid would leave `lesson_1.tres` pointing at a missing script. |
+| 2026-12-03 | S3-04 | `ContentLoader.ensure()` loads the catalog when `RelicSource.content` is still null. `LevelReader.read_scene_path` and `RunSession._init` call it. A global class runs `_static_init` only when some script names that class, so a level test that never names `ContentLoader` would read empty tier ranges. Core still does not call `load()`. | The painted-level test and a generated trench both need the bound catalog. Session and presenters are the layers that may know data. | Skipping the call leaves `points_for` returning `(0, 0)` whenever the loader class was never named. |
 
 ### MCP calls
 
@@ -179,6 +181,8 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-03 | S3-01 | folder_create | Created `res://src/data`. Status created. | docs/evidence/M3/tests.txt |
 | 2026-12-03 | S3-01 | folder_create | Created `res://src/core/content`. Status created. | docs/evidence/M3/tests.txt |
 | 2026-12-03 | S3-01 | folder_create | Created `res://assets/data/cards`. Status created. | docs/evidence/M3/tests.txt |
+| 2026-12-03 | S3-04 | scene_open | Reopened `res://assets/levels/lesson_1.tscn` after the scripts moved. Success. | docs/evidence/M3/tests.txt |
+| 2026-12-03 | S3-04 | editor_get_console | Console during the move reported the old class cache (`LevelData` still at `src/ui/presenters`). Headless import then registered `res://src/data/LevelData.gd` and `res://src/data/BackdropLayer.gd`. | docs/evidence/M3/tests.txt |
 
 ### Hand-written fallback
 
@@ -251,6 +255,8 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-03 | S3-03 | `assets/data/strata/vault.tres` | `resource_write` is still unregistered. Written by hand and loaded headless. |
 | 2026-12-03 | S3-03 | `assets/data/zone_odds.tres` | `resource_write` is still unregistered. Written by hand and loaded headless. |
 | 2026-12-03 | S3-03 | `assets/data/catalog.tres` | `resource_write` is still unregistered. Written by hand and loaded headless. |
+| 2026-12-03 | S3-04 | `assets/levels/lesson_1.tres` | `resource_write` is still unregistered. The script paths were rewritten by hand to `res://src/data/LevelData.gd` and `res://src/data/BackdropLayer.gd`. |
+| 2026-12-03 | S3-04 | `assets/levels/sample_level.tres` | `resource_write` is still unregistered. The script paths were rewritten by hand to `res://src/data/LevelData.gd` and `res://src/data/BackdropLayer.gd`. |
 
 ## M4 Art foundation
 

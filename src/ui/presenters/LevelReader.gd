@@ -16,6 +16,7 @@ const WALLS_NODE := "Walls"
 
 ## Load a level scene and read it. Returns null when the scene is missing or has no layers.
 static func read_scene_path(path: String) -> LevelData:
+	ContentLoader.ensure()
 	if not ResourceLoader.exists(path):
 		return null
 	var packed := load(path) as PackedScene
