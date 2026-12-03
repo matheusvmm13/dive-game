@@ -122,8 +122,8 @@ func test_the_deck_is_deterministic_for_a_seed():
 func test_the_deck_can_draw_from_the_common_or_rare_pool_only():
 	var deck := ToolDeck.new(3)
 	for _i in 20:
-		assert_true(Tools.COMMON.has(deck.draw_one(Tools.COMMON)))
-		assert_true(Tools.RARE.has(deck.draw_one(Tools.RARE)))
+		assert_true(Tools.COMMON.has(StringName(deck.draw_one(Tools.as_strings(Tools.COMMON)))))
+		assert_true(Tools.RARE.has(StringName(deck.draw_one(Tools.as_strings(Tools.RARE)))))
 
 
 func test_a_level_two_salvage_pickup_feeds_the_hand_through_the_deck():

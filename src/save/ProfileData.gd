@@ -21,7 +21,7 @@ static func fresh() -> ProfileData:
 	var profile := ProfileData.new()
 	profile.unlocked_tools = ToolUnlocks.fresh()
 	profile.settings = _default_settings()
-	for relic in RelicTable.all_relics():
+	for relic in RelicSource.all_relics():
 		profile.codex_relics[relic.id] = {"found": false, "new": false}
 	for row in StratumTable.all():
 		profile.codex_strata[Codex.stratum_id(row.index)] = {"found": false, "new": false}

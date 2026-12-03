@@ -48,9 +48,9 @@ const PLAYABLE_KINDS: Array[int] = [
 func belt_ids() -> Array[String]:
 	match belt:
 		Belt.LESSON_1:
-			return ConveyorState.TUTORIAL_ORDER.duplicate()
+			return ConveyorState.strings(ConveyorState.TUTORIAL_ORDER)
 		Belt.LESSON_2:
-			return ConveyorState.TUTORIAL_ORDER_SONAR.duplicate()
+			return ConveyorState.strings(ConveyorState.TUTORIAL_ORDER_SONAR)
 	return [] as Array[String]
 
 

@@ -13,7 +13,7 @@ var new_strata: Dictionary = {}
 
 
 func _init() -> void:
-	for relic in RelicTable.all_relics():
+	for relic in RelicSource.all_relics():
 		found_relics[relic.id] = false
 		new_relics[relic.id] = false
 	for row in StratumTable.all():

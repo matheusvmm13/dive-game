@@ -6,9 +6,9 @@ func test_req_codex_001_codex_has_twenty_lore_entries():
 	assert_eq(codex.entry_count(), 20)
 	assert_eq(codex.found_relics.size(), 15)
 	assert_eq(codex.found_strata.size(), 5)
-	assert_eq(RelicTable.all_relics().size(), 15)
-	for relic in RelicTable.all_relics():
-		assert_false(relic.flavor.is_empty(), relic.id)
+	assert_eq(RelicSource.all_relics().size(), 15)
+	for relic in RelicSource.all_relics():
+		assert_false(relic.flavor_line.is_empty(), relic.id)
 		assert_false(codex.found_relics[relic.id])
 	for row in StratumTable.all():
 		assert_false(row.story_beat.is_empty(), row.stratum_name)

@@ -241,7 +241,7 @@ func test_the_tutorial_level_starts_with_the_scripted_trench_and_three_card_belt
 	s.start_tutorial()
 	assert_true(s.is_tutorial)
 	assert_eq(s.screen, GameSession.SCREEN_DIVING)
-	assert_eq(s.resolver().conveyor.slot_names(), TutorialLevel.BELT)
+	assert_eq(s.resolver().conveyor.slot_names(), TutorialLevel.belt_cards())
 	assert_eq([s.resolver().depth, s.resolver().o2, s.run.state.dive_number], [0, 24, 1])
 	assert_eq(s.run.state.level.dives, LevelCatalog.lesson(1).dives)
 	assert_eq(s.run.trench.length(), LevelCatalog.lesson(1).length())
@@ -253,7 +253,7 @@ func test_a_restart_leaves_the_tutorial_and_gets_the_full_belt():
 	s.start_tutorial()
 	s.restart(5)
 	assert_false(s.is_tutorial)
-	assert_eq(s.resolver().conveyor.slot_names(), ConveyorState.DEFAULT_ORDER)
+	assert_eq(s.resolver().conveyor.slot_names(), ConveyorState.strings(ConveyorState.DEFAULT_ORDER))
 
 
 func test_a_new_run_after_the_last_lesson_is_a_normal_level():

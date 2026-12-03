@@ -50,6 +50,6 @@ func test_req_codex_007_pick_unlocks_tool_next_run():
 
 func _ids() -> Array:
 	var ids: Array = []
-	for relic in RelicTable.all_relics():
+	for relic in RelicSource.all_relics():
 		ids.append(relic.id)
 	return ids

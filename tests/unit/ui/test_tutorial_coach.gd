@@ -79,7 +79,7 @@ func test_after_the_first_card_the_shifted_cards_pulse_with_the_slide_message():
 	assert_eq(prompt.text, "Used cards reset to Slot 1. Unused cards slide right and grow stronger.")
 	assert_eq(prompt.pulse_slots, [2, 3] as Array[int])
 	assert_false(prompt.dim)
-	assert_eq(s.resolver().conveyor.slot_names(), [PROPS, REB, SALV])
+	assert_eq(s.resolver().conveyor.slot_names(), ConveyorState.strings([PROPS, REB, SALV]))
 	assert_false(s.tutorial.is_locked(), "the slide message teaches, it does not gate")
 
 

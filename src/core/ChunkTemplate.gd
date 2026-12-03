@@ -109,6 +109,6 @@ static func _tiles(text: String, rng: RandomNumberGenerator, depth_before: int) 
 			_:
 				var depth := depth_before + index + 1
 				var zone := ChunkAssembler.zone_of_depth(depth)
-				lane.append(TrenchTile.mystery(RelicTable.roll_treasure(zone, rng)))
+				lane.append(TrenchTile.mystery(RelicSource.roll_treasure(zone, rng)))
 		index += 1
 	return lane

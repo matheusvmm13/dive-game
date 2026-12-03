@@ -1,7 +1,7 @@
 extends GutTest
 
 
-func _belt(order: Array[String] = ConveyorState.DEFAULT_ORDER) -> ConveyorState:
+func _belt(order: Array[StringName] = ConveyorState.DEFAULT_ORDER) -> ConveyorState:
 	var c := ConveyorState.new()
 	c.reset_to_dive_default(order)
 	return c

@@ -289,7 +289,7 @@ func _assert_lesson_one_dive_one(main: Control) -> void:
 	assert_eq(s.tutorial_level, 1)
 	assert_eq(s.run.state.level.quota, LevelCatalog.lesson(1).quota)
 	assert_eq(s.run.state.level.dives, LevelCatalog.lesson(1).dives)
-	assert_eq(s.resolver().conveyor.slot_names(), ConveyorState.TUTORIAL_ORDER)
+	assert_eq(s.resolver().conveyor.slot_names(), ConveyorState.strings(ConveyorState.TUTORIAL_ORDER))
 	assert_eq(s.run.trench.length(), LevelCatalog.lesson(1).length())
 	for tile in s.run.trench.all_tiles():
 		assert_false(tile.has_coral, "lesson 1 has no coral")

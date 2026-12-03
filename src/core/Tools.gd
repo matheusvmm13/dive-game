@@ -2,31 +2,38 @@ class_name Tools
 extends RefCounted
 
 ## The 12 one-time Tool Cards (GDD section 5.5). Playing one does not shift the
-## conveyor. Six Common, six Rare. IDs stay String until M3.
+## conveyor. Six Common, six Rare. The ids match assets/data/tools.
 
-const CONVEYOR_CLUTCH := "ConveyorClutch"
-const REVERSE_GEAR := "ReverseGear"
-const BALLAST_BALLOON := "BallastBalloon"
-const HYDRO_ANCHOR := "HydroAnchor"
-const THERMAL_SIPHON := "ThermalSiphon"
-const SPARE_TANK := "SpareO2Canister"
-const MAGNETIC_GRAPPLE := "MagneticGrapple"
-const EMERGENCY_OVERCLOCK := "EmergencyOverclock"
-const PING := "Ping"
-const LOADED_DICE := "LoadedDice"
-const LIFT_BAG := "LiftBag"
-const CHARGE_PICK := "ChargePick"
+const CONVEYOR_CLUTCH: StringName = &"conveyor_clutch"
+const REVERSE_GEAR: StringName = &"reverse_gear"
+const BALLAST_BALLOON: StringName = &"ballast_balloon"
+const HYDRO_ANCHOR: StringName = &"hydro_anchor"
+const THERMAL_SIPHON: StringName = &"thermal_siphon"
+const SPARE_TANK: StringName = &"spare_tank"
+const MAGNETIC_GRAPPLE: StringName = &"magnetic_grapple"
+const EMERGENCY_OVERCLOCK: StringName = &"emergency_overclock"
+const PING: StringName = &"ping"
+const LOADED_DICE: StringName = &"loaded_dice"
+const LIFT_BAG: StringName = &"lift_bag"
+const CHARGE_PICK: StringName = &"charge_pick"
 
-const COMMON: Array[String] = [
+const COMMON: Array[StringName] = [
 	SPARE_TANK, THERMAL_SIPHON, REVERSE_GEAR, EMERGENCY_OVERCLOCK, PING, CHARGE_PICK,
 ]
-const RARE: Array[String] = [
+const RARE: Array[StringName] = [
 	CONVEYOR_CLUTCH, LOADED_DICE, BALLAST_BALLOON, MAGNETIC_GRAPPLE, LIFT_BAG, HYDRO_ANCHOR,
 ]
-const ALL: Array[String] = [
+const ALL: Array[StringName] = [
 	SPARE_TANK, THERMAL_SIPHON, REVERSE_GEAR, EMERGENCY_OVERCLOCK, PING, CHARGE_PICK,
 	CONVEYOR_CLUTCH, LOADED_DICE, BALLAST_BALLOON, MAGNETIC_GRAPPLE, LIFT_BAG, HYDRO_ANCHOR,
 ]
+
+
+static func as_strings(ids: Array[StringName] = ALL) -> Array[String]:
+	var out: Array[String] = []
+	for id in ids:
+		out.append(String(id))
+	return out
 
 const CLUTCH_SLOTS := 2
 const HYDRO_RANGE := 4
@@ -41,7 +48,7 @@ const DICE_RANGE := 3
 
 
 ## Validates the target first and only then mutates, so a refused use changes nothing.
-static func use(dive: TurnResolver, tool_id: String, target: ToolTarget) -> bool:
+static func use(dive: TurnResolver, tool_id: StringName, target: ToolTarget) -> bool:
 	match tool_id:
 		CONVEYOR_CLUTCH:
 			return dive.conveyor.slide_right(target.slot, CLUTCH_SLOTS)
@@ -123,7 +130,7 @@ static func _loaded_dice(dive: TurnResolver, target: ToolTarget) -> bool:
 		return false
 	var depth := dive.trench.depth_of(target.tile)
 	var zone := ChunkAssembler.zone_of_depth(depth)
-	var rolled := RelicTable.roll_treasure(zone, dive.run.rng)
+	var rolled := RelicSource.roll_treasure(zone, dive.run.rng)
 	rolled.known_identity = true
 	rolled.known = false
 	target.tile.treasures = [rolled] as Array[Treasure]

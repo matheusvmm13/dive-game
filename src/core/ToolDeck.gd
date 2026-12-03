@@ -21,7 +21,7 @@ func rng() -> RandomNumberGenerator:
 	return _rng
 
 
-func draw_one(pool: Array[String]) -> String:
+func draw_one(pool: Array) -> String:
 	return pool[_rng.randi_range(0, pool.size() - 1)]
 
 
@@ -36,11 +36,13 @@ func pick(candidates: Array[RewardCard], count: int) -> Array[RewardCard]:
 
 func _pool(resolver: TurnResolver) -> Array[String]:
 	if resolver.run.unlocked_tools.is_empty():
-		return Tools.ALL
+		return Tools.as_strings()
 	return resolver.run.unlocked_tools
 
 
-func _draw(count: int, pool: Array[String] = Tools.ALL) -> Array[String]:
+func _draw(count: int, pool: Array[String] = []) -> Array[String]:
+	if pool.is_empty():
+		pool = Tools.as_strings()
 	var options: Array[String] = []
 	for _i in count:
 		options.append(draw_one(pool))

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ToolDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/ToolDef.gd" id="1_tool"]
+
+[resource]
+script = ExtResource("1_tool")
+id = &"spare_tank"
+display_name = "Spare Tank"
+type = &"air"
+tier = &"common"
+effect_text = "+5 O2. If O2 is 6 or less, also +1 Power Cell."
+number = 5
+unlocked_at_start = true
+tooltip = "+5 O2. If O2 is 6 or less, also +1 Power Cell."

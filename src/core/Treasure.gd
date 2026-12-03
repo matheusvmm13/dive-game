@@ -14,7 +14,7 @@ const POINT_RANGES := {
 
 var dots: int
 var points: int
-## Relic identity from RelicTable (empty for ad-hoc test treasures).
+## Relic identity from RelicSource (empty for ad-hoc test treasures).
 var relic_id: String = ""
 var relic_name: String = ""
 var affinity: String = ""

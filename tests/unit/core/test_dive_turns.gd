@@ -16,7 +16,7 @@ func _dive(spec: String = "......", depth: int = 0) -> TurnResolver:
 func test_a_dive_starts_at_the_submarine_with_full_oxygen():
 	var tr := _dive()
 	assert_eq([tr.depth, tr.o2, tr.extracted, tr.blacked_out], [0, 25, false, false])
-	assert_eq(tr.conveyor.slot_names(), ConveyorState.DEFAULT_ORDER)
+	assert_eq(tr.conveyor.slot_names(), ConveyorState.strings(ConveyorState.DEFAULT_ORDER))
 
 
 func test_suit_boosts_raise_starting_oxygen_and_the_battery_cap():
@@ -158,7 +158,7 @@ func test_req_loop_005_dive_two_starts_with_defaults():
 	for dive in [1, 2]:
 		assert_eq([tr.depth, tr.o2, tr.extracted, tr.blacked_out], [0, 25, false, false], "dive %d" % dive)
 		assert_eq(tr.backpack_slots_used(), 0, "dive %d" % dive)
-		assert_eq(tr.conveyor.slot_names(), ConveyorState.DEFAULT_ORDER, "dive %d" % dive)
+		assert_eq(tr.conveyor.slot_names(), ConveyorState.strings(ConveyorState.DEFAULT_ORDER), "dive %d" % dive)
 		tr.set_carried(Factory.loot(2))
 		tr.o2 = 3
 		tr.depth = 4

@@ -6,6 +6,10 @@ extends RefCounted
 static var last_error: String = ""
 
 
+static func _static_init() -> void:
+	load_catalog("res://assets/data/catalog.tres")
+
+
 static func load_catalog(path: String) -> GameContent:
 	last_error = ""
 	if not ResourceLoader.exists(path):
@@ -17,7 +21,7 @@ static func load_catalog(path: String) -> GameContent:
 	var error := _validate(catalog)
 	if error != "":
 		return _fail(error)
-	return _build(catalog)
+	return _build(catalog, path)
 
 
 static func _fail(message: String) -> GameContent:
@@ -84,7 +88,7 @@ static func _validate(catalog: ContentCatalog) -> String:
 	return ""
 
 
-static func _build(catalog: ContentCatalog) -> GameContent:
+static func _build(catalog: ContentCatalog, path: String) -> GameContent:
 	var content := GameContent.new()
 	for card in catalog.cards:
 		var info := GameContent.CardInfo.new()
@@ -173,4 +177,6 @@ static func _build(catalog: ContentCatalog) -> GameContent:
 	content.tool_hand = start.tool_hand
 	content.belt_size = start.belt_size
 	content.default_belt = start.default_belt.duplicate()
+	if path == "res://assets/data/catalog.tres":
+		RelicSource.bind(content)
 	return content

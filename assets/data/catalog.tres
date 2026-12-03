@@ -1,16 +1,45 @@
 [gd_resource type="Resource" script_class="ContentCatalog" format=3]
 
 [ext_resource type="Script" path="res://src/data/ContentCatalog.gd" id="1_catalog"]
-[ext_resource type="Resource" path="res://assets/data/cards/tow_cable.tres" id="2_tow"]
-[ext_resource type="Resource" path="res://assets/data/cards/rebreather.tres" id="3_reb"]
-[ext_resource type="Resource" path="res://assets/data/cards/salvage.tres" id="4_sal"]
-[ext_resource type="Resource" path="res://assets/data/cards/sonar.tres" id="5_son"]
-[ext_resource type="Resource" path="res://assets/data/cards/propellers.tres" id="6_prop"]
-[ext_resource type="Resource" path="res://assets/data/tiers.tres" id="7_tiers"]
-[ext_resource type="Resource" path="res://assets/data/start_values.tres" id="8_start"]
+[ext_resource type="Resource" path="res://assets/data/cards/tow_cable.tres" id="2_card"]
+[ext_resource type="Resource" path="res://assets/data/cards/rebreather.tres" id="3_card"]
+[ext_resource type="Resource" path="res://assets/data/cards/salvage.tres" id="4_card"]
+[ext_resource type="Resource" path="res://assets/data/cards/sonar.tres" id="5_card"]
+[ext_resource type="Resource" path="res://assets/data/cards/propellers.tres" id="6_card"]
+[ext_resource type="Resource" path="res://assets/data/tools/spare_tank.tres" id="7_tool"]
+[ext_resource type="Resource" path="res://assets/data/tools/thermal_siphon.tres" id="8_tool"]
+[ext_resource type="Resource" path="res://assets/data/tools/reverse_gear.tres" id="9_tool"]
+[ext_resource type="Resource" path="res://assets/data/tools/emergency_overclock.tres" id="10_tool"]
+[ext_resource type="Resource" path="res://assets/data/tools/conveyor_clutch.tres" id="11_tool"]
+[ext_resource type="Resource" path="res://assets/data/tools/ping.tres" id="12_tool"]
+[ext_resource type="Resource" path="res://assets/data/tools/loaded_dice.tres" id="13_tool"]
+[ext_resource type="Resource" path="res://assets/data/tools/ballast_balloon.tres" id="14_tool"]
+[ext_resource type="Resource" path="res://assets/data/tools/magnetic_grapple.tres" id="15_tool"]
+[ext_resource type="Resource" path="res://assets/data/tools/lift_bag.tres" id="16_tool"]
+[ext_resource type="Resource" path="res://assets/data/tools/hydro_anchor.tres" id="17_tool"]
+[ext_resource type="Resource" path="res://assets/data/tools/charge_pick.tres" id="18_tool"]
+[ext_resource type="Resource" path="res://assets/data/relics/01_usb_stick.tres" id="19_relic"]
+[ext_resource type="Resource" path="res://assets/data/relics/02_burned_cd.tres" id="20_relic"]
+[ext_resource type="Resource" path="res://assets/data/relics/03_wired_earbuds.tres" id="21_relic"]
+[ext_resource type="Resource" path="res://assets/data/relics/04_flip_phone.tres" id="22_relic"]
+[ext_resource type="Resource" path="res://assets/data/relics/05_digital_camera.tres" id="23_relic"]
+[ext_resource type="Resource" path="res://assets/data/relics/06_game_boy_advance.tres" id="24_relic"]
+[ext_resource type="Resource" path="res://assets/data/relics/07_ipod.tres" id="25_relic"]
+[ext_resource type="Resource" path="res://assets/data/relics/08_camcorder.tres" id="26_relic"]
+[ext_resource type="Resource" path="res://assets/data/relics/09_netbook.tres" id="27_relic"]
+[ext_resource type="Resource" path="res://assets/data/relics/10_games_console.tres" id="28_relic"]
+[ext_resource type="Resource" path="res://assets/data/relics/11_external_hard_drive.tres" id="29_relic"]
+[ext_resource type="Resource" path="res://assets/data/relics/12_gps_unit.tres" id="30_relic"]
+[ext_resource type="Resource" path="res://assets/data/relics/13_weather_logger.tres" id="31_relic"]
+[ext_resource type="Resource" path="res://assets/data/relics/14_seed_vault.tres" id="32_relic"]
+[ext_resource type="Resource" path="res://assets/data/relics/15_tape_archive.tres" id="33_relic"]
+[ext_resource type="Resource" path="res://assets/data/tiers.tres" id="34_tiers"]
+[ext_resource type="Resource" path="res://assets/data/start_values.tres" id="35_start"]
 
 [resource]
 script = ExtResource("1_catalog")
-cards = Array[CardDef]([ExtResource("2_tow"), ExtResource("3_reb"), ExtResource("4_sal"), ExtResource("5_son"), ExtResource("6_prop")])
-tiers = ExtResource("7_tiers")
-start_values = ExtResource("8_start")
+cards = Array[CardDef]([ExtResource("2_card"), ExtResource("3_card"), ExtResource("4_card"), ExtResource("5_card"), ExtResource("6_card")])
+tools = Array[ToolDef]([ExtResource("7_tool"), ExtResource("8_tool"), ExtResource("9_tool"), ExtResource("10_tool"), ExtResource("11_tool"), ExtResource("12_tool"), ExtResource("13_tool"), ExtResource("14_tool"), ExtResource("15_tool"), ExtResource("16_tool"), ExtResource("17_tool"), ExtResource("18_tool")])
+relics = Array[RelicDef]([ExtResource("19_relic"), ExtResource("20_relic"), ExtResource("21_relic"), ExtResource("22_relic"), ExtResource("23_relic"), ExtResource("24_relic"), ExtResource("25_relic"), ExtResource("26_relic"), ExtResource("27_relic"), ExtResource("28_relic"), ExtResource("29_relic"), ExtResource("30_relic"), ExtResource("31_relic"), ExtResource("32_relic"), ExtResource("33_relic")])
+tiers = ExtResource("34_tiers")
+start_values = ExtResource("35_start")

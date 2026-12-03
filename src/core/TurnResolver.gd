@@ -182,7 +182,7 @@ func adjacent_tiles() -> Array[TrenchTile]:
 func use_tool(tool_id: String, target: ToolTarget) -> bool:
 	if is_over() or tool_used_this_turn or not run.hand.has(tool_id):
 		return false
-	if not Tools.use(self, tool_id, target):
+	if not Tools.use(self, StringName(tool_id), target):
 		return false
 	run.hand.remove(tool_id)
 	tool_used_this_turn = true

@@ -63,12 +63,12 @@ func test_the_paint_scene_ships_a_playable_sample_with_every_obstacle_kind():
 		assert_true(data.path_kinds.has(kind), "sample paints kind %d" % kind)
 	var loop := RunLoop.new(data.to_graph(), data.to_config(), 1)
 	loop.begin_dive()
-	assert_eq(loop.resolver.conveyor.slot_names(), ConveyorState.DEFAULT_ORDER, "FULL belt keeps the normal five cards")
+	assert_eq(loop.resolver.conveyor.slot_names(), ConveyorState.strings(ConveyorState.DEFAULT_ORDER), "FULL belt keeps the normal five cards")
 
 
 func test_lesson_one_keeps_its_teaching_beats():
 	var data := LevelCatalog.lesson(1)
-	assert_eq(data.belt_ids(), TutorialLevel.BELT)
+	assert_eq(data.belt_ids(), TutorialLevel.belt_cards())
 	assert_eq(data.path_kinds[0], K.SAND)
 	assert_eq(data.path_kinds[1], K.SAND)
 	assert_eq(data.path_kinds[2], K.RELIC_1, "Propellers in Slot 3 reach the 1-dot relic")
@@ -172,9 +172,9 @@ func test_belt_presets_map_to_the_scripted_belts():
 	var data := LevelData.new()
 	assert_eq(data.belt_ids().size(), 0, "full belt is the default")
 	data.belt = LevelData.Belt.LESSON_1
-	assert_eq(data.belt_ids(), ConveyorState.TUTORIAL_ORDER)
+	assert_eq(data.belt_ids(), ConveyorState.strings(ConveyorState.TUTORIAL_ORDER))
 	data.belt = LevelData.Belt.LESSON_2
-	assert_eq(data.belt_ids(), ConveyorState.TUTORIAL_ORDER_SONAR)
+	assert_eq(data.belt_ids(), ConveyorState.strings(ConveyorState.TUTORIAL_ORDER_SONAR))
 
 
 func test_lesson_one_is_played_from_the_authored_level():

@@ -164,6 +164,9 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-03 | S3-01 | The relic row inside `RelicTable` is named `Row`. `class_name RelicDef` is the resource. Godot 4.7 refuses an inner class with the same name as a global script class, and that refusal stopped `RelicTable` compiling (740 tests). S3-02 deletes `RelicTable`. | ARCHITECTURE 3b names the resource `RelicDef`. The inner class was private to this file. | Leaving the old name makes the suite fail to compile. |
 | 2026-12-03 | S3-01 | The affinity check runs only when the catalog lists all 12 tools. S3-01 ships the five cards, the five tiers and the start values. S3-02 adds the tools and relics, and then every tool must be an affinity. | The acceptance test for 12 affinities belongs to S3-02, one table per commit. | Shipping tools in this commit would mix two slices. |
 | 2026-12-03 | S3-01 | Tier badge colours are the `UiKit` palette: mint `#4FE0C0`, gold `#FFD34D`, orange `#FF9A3C`, magenta `#E85AD9`, bad `#FF6B5E`. | GDD 5.3 names the colours. The UI already uses these values. | A second palette would drift from the shell. |
+| 2026-12-03 | S3-02 | Tool and card id constants in core are `StringName` (`spare_tank`, `tow_cable`). Belts, the tool hand and unlock lists stay `Array[String]` because screens outside this milestone type those arrays as `String`. `ConveyorState.strings` and `Tools.as_strings` copy the ids at that boundary. | Acceptance: no `String` tool or card id constant in `src/core`. Editing `src/ui/GameScreen.gd` and `src/ui/draw` is outside `[M3]`. | A screen that compares a slot to the old `TowCable` literal would miss. Those screens use the constants. |
+| 2026-12-03 | S3-02 | `RelicTable` is deleted. Rolls and the Codex list go through `RelicSource`, which reads the bound `GameContent`. Zone odds stay on `RelicSource` until S3-03. `ContentLoader._static_init` loads `catalog.tres` and binds it, so a trench can roll before a session calls the loader. Core still does not call `load()`. | The generator is static and has no content argument. Threading one through every test would be the S3-03 chunk move, not this table. | A catalog that fails to load leaves the relic pool empty and the roll errors. The loader test covers a missing file. |
+| 2026-12-03 | S3-02 | Relic ids stay the GDD snake_case draft (`usb_stick` through `tape_archive`). Affinity tools are the new snake_case tool ids. The three 5-dot relics are climate records. | GDD 5.4. The old core ids were the same relics with PascalCase tool ids. | A save written with `SpareO2Canister` would not match `spare_tank`. M3 has no shipped profile. |
 
 ### MCP calls
 
@@ -188,6 +191,34 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-03 | S3-01 | `assets/data/tiers.tres` | Same unregistered `resource_write`. |
 | 2026-12-03 | S3-01 | `assets/data/start_values.tres` | Same unregistered `resource_write`. |
 | 2026-12-03 | S3-01 | `assets/data/catalog.tres` | Same unregistered `resource_write`. The loader reads this file. |
+| 2026-12-03 | S3-02 | `assets/data/catalog.tres` | `resource_write` is still unregistered. The catalog now lists the 12 tools and 15 relics. |
+| 2026-12-03 | S3-02 | `assets/data/tools/spare_tank.tres` | Same unregistered `resource_write`. |
+| 2026-12-03 | S3-02 | `assets/data/tools/thermal_siphon.tres` | Same unregistered `resource_write`. |
+| 2026-12-03 | S3-02 | `assets/data/tools/reverse_gear.tres` | Same unregistered `resource_write`. |
+| 2026-12-03 | S3-02 | `assets/data/tools/emergency_overclock.tres` | Same unregistered `resource_write`. |
+| 2026-12-03 | S3-02 | `assets/data/tools/conveyor_clutch.tres` | Same unregistered `resource_write`. |
+| 2026-12-03 | S3-02 | `assets/data/tools/ping.tres` | Same unregistered `resource_write`. |
+| 2026-12-03 | S3-02 | `assets/data/tools/loaded_dice.tres` | Same unregistered `resource_write`. |
+| 2026-12-03 | S3-02 | `assets/data/tools/ballast_balloon.tres` | Same unregistered `resource_write`. |
+| 2026-12-03 | S3-02 | `assets/data/tools/magnetic_grapple.tres` | Same unregistered `resource_write`. |
+| 2026-12-03 | S3-02 | `assets/data/tools/lift_bag.tres` | Same unregistered `resource_write`. |
+| 2026-12-03 | S3-02 | `assets/data/tools/hydro_anchor.tres` | Same unregistered `resource_write`. |
+| 2026-12-03 | S3-02 | `assets/data/tools/charge_pick.tres` | Same unregistered `resource_write`. |
+| 2026-12-03 | S3-02 | `assets/data/relics/01_usb_stick.tres` | Same unregistered `resource_write`. |
+| 2026-12-03 | S3-02 | `assets/data/relics/02_burned_cd.tres` | Same unregistered `resource_write`. |
+| 2026-12-03 | S3-02 | `assets/data/relics/03_wired_earbuds.tres` | Same unregistered `resource_write`. |
+| 2026-12-03 | S3-02 | `assets/data/relics/04_flip_phone.tres` | Same unregistered `resource_write`. |
+| 2026-12-03 | S3-02 | `assets/data/relics/05_digital_camera.tres` | Same unregistered `resource_write`. |
+| 2026-12-03 | S3-02 | `assets/data/relics/06_game_boy_advance.tres` | Same unregistered `resource_write`. |
+| 2026-12-03 | S3-02 | `assets/data/relics/07_ipod.tres` | Same unregistered `resource_write`. |
+| 2026-12-03 | S3-02 | `assets/data/relics/08_camcorder.tres` | Same unregistered `resource_write`. |
+| 2026-12-03 | S3-02 | `assets/data/relics/09_netbook.tres` | Same unregistered `resource_write`. |
+| 2026-12-03 | S3-02 | `assets/data/relics/10_games_console.tres` | Same unregistered `resource_write`. |
+| 2026-12-03 | S3-02 | `assets/data/relics/11_external_hard_drive.tres` | Same unregistered `resource_write`. |
+| 2026-12-03 | S3-02 | `assets/data/relics/12_gps_unit.tres` | Same unregistered `resource_write`. |
+| 2026-12-03 | S3-02 | `assets/data/relics/13_weather_logger.tres` | Same unregistered `resource_write`. |
+| 2026-12-03 | S3-02 | `assets/data/relics/14_seed_vault.tres` | Same unregistered `resource_write`. |
+| 2026-12-03 | S3-02 | `assets/data/relics/15_tape_archive.tres` | Same unregistered `resource_write`. |
 
 ## M4 Art foundation
 

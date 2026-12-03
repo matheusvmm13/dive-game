@@ -202,8 +202,8 @@ func test_req_tile_002_tier_rolls_follow_zone_odds():
 		var rng := RandomNumberGenerator.new()
 		rng.seed = 42 + zone
 		for _i in 10000:
-			counts[RelicTable.roll_tier(zone, rng) - 1] += 1
-		var odds: Array = RelicTable.ZONE_ODDS[zone]
+			counts[RelicSource.roll_tier(zone, rng) - 1] += 1
+		var odds: Array = RelicSource.ZONE_ODDS[zone]
 		for index in 5:
 			var expected: float = float(odds[index])
 			if expected == 0.0:
@@ -214,21 +214,21 @@ func test_req_tile_002_tier_rolls_follow_zone_odds():
 
 
 func test_req_relic_004_identity_is_picked_within_the_tier():
-	assert_eq(RelicTable.all_relics().size(), 15)
+	assert_eq(RelicSource.all_relics().size(), 15)
 	for tier in range(1, 6):
-		assert_eq(RelicTable.of_tier(tier).size(), 3)
+		assert_eq(RelicSource.of_tier(tier).size(), 3)
 	var seen := {}
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 99
 	for tier in range(1, 6):
 		for _i in 200:
-			var def := RelicTable.pick_def(tier, rng)
+			var def := RelicSource.pick_def(tier, rng)
 			assert_eq(def.tier, tier)
 			seen[def.id] = true
-			var treasure := RelicTable.roll_treasure(ChunkTemplate.Zone.B, rng)
+			var treasure := RelicSource.roll_treasure(ChunkTemplate.Zone.B, rng)
 			assert_false(treasure.relic_id.is_empty())
 			var def_tier := -1
-			for relic in RelicTable.all_relics():
+			for relic in RelicSource.all_relics():
 				if relic.id == treasure.relic_id:
 					def_tier = relic.tier
 					break
