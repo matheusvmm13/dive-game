@@ -6,6 +6,9 @@ extends Control
 const _SCREENS := {
 	&"title": preload("res://src/ui/screens/TitleScreen.tscn"),
 	&"dive": preload("res://src/ui/screens/DiveScreen.tscn"),
+	&"bench": preload("res://src/ui/screens/BenchScreen.tscn"),
+	&"stratum_result": preload("res://src/ui/screens/StratumResultScreen.tscn"),
+	&"run_end": preload("res://src/ui/screens/RunEndScreen.tscn"),
 	&"codex": preload("res://src/ui/screens/CodexScreen.tscn"),
 	&"settings": preload("res://src/ui/screens/SettingsScreen.tscn"),
 	&"pause": preload("res://src/ui/screens/PauseScreen.tscn"),
@@ -75,4 +78,12 @@ func _model_for(screen: StringName) -> Variant:
 		return views.dive
 	if screen == &"title":
 		return views.title
+	if screen == &"bench":
+		return views.bench
+	if screen == &"stratum_result":
+		return views.stratum_result
+	if screen == &"run_end":
+		return views.run_end
+	if screen == &"pause":
+		return views.pause
 	return null

@@ -202,6 +202,9 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-03 | S3-08 | scene_create | Created `src/ui/screens/PauseScreen.tscn`. | docs/evidence/M3/tests.txt |
 | 2026-12-03 | S3-08 | scene_create_node | Pause nodes: InfoLabel, ResumeButton, SettingsButton, QuitButton, ConfirmQuit. | docs/evidence/M3/tests.txt |
 | 2026-12-03 | S3-09 | scene_open | Opened `src/ui/screens/DiveScreen.tscn` after it was written. `scene_instantiate` is still unregistered, so the play column, meters, conveyor and coach are instanced in the file. | docs/evidence/M3/tests.txt |
+| 2026-12-03 | S3-10 | scene_open | Opened `src/ui/screens/BenchScreen.tscn`. | docs/evidence/M3/tests.txt |
+| 2026-12-03 | S3-10 | scene_open | Opened `src/ui/screens/StratumResultScreen.tscn`. | docs/evidence/M3/tests.txt |
+| 2026-12-03 | S3-10 | scene_open | Opened `src/ui/screens/RunEndScreen.tscn`. | docs/evidence/M3/tests.txt |
 
 ### Hand-written fallback
 
@@ -278,6 +281,9 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-03 | S3-04 | `assets/levels/sample_level.tres` | `resource_write` is still unregistered. The script paths were rewritten by hand to `res://src/data/LevelData.gd` and `res://src/data/BackdropLayer.gd`. |
 | 2026-12-03 | S3-07 | `src/ui/screens/Shell.tscn` | `scene_instantiate` is not registered, so the backdrop, play column, side meters and conveyor could not be instanced through the toolkit. The scene was written by hand and opened with `scene_open`. |
 | 2026-12-03 | S3-09 | `src/ui/screens/DiveScreen.tscn` | `scene_instantiate` is still unregistered. The dive scene instances the tutorial play column, side meters, conveyor and coach, and names the architecture nodes beside them. |
+| 2026-12-03 | S3-10 | `src/ui/screens/BenchScreen.tscn` | `scene_instantiate` is still unregistered, and the open editor scene is the dive screen. Written by hand, then opened. |
+| 2026-12-03 | S3-10 | `src/ui/screens/StratumResultScreen.tscn` | `scene_instantiate` is still unregistered, and the open editor scene is the dive screen. Written by hand, then opened. |
+| 2026-12-03 | S3-10 | `src/ui/screens/RunEndScreen.tscn` | `scene_instantiate` is still unregistered, and the open editor scene is the dive screen. Written by hand, then opened. |
 
 ## M4 Art foundation
 

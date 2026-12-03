@@ -28,3 +28,11 @@ func test_req_ui_002_shell_has_four_areas_at_1280x720():
 	host.start_seed(7)
 	assert_eq(host.seed_value(), 7)
 	host.free()
+
+
+func test_req_ui_001_all_eight_screens_open():
+	var shell := (load("res://src/ui/screens/Shell.tscn") as PackedScene).instantiate()
+	add_child_autofree(shell)
+	for screen in RunFlow.SCREEN_IDS:
+		shell.go_to(screen)
+		assert_eq(shell.get_node("ScreenHost").get_child_count(), 1, String(screen))
