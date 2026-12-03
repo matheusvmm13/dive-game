@@ -266,6 +266,37 @@ add_row M1 "MCP calls" "| 2026-01-01 | S1-02 | scene_open | src/ui/tutorial/Side
 if notes_has_rows 1 docs/BUILD_NOTES.md; then ok; else bad "notes: a filled row counts"; fi
 reset
 
+# --- gate_lib.sh: art_check (G1 art checks, from M4) ----------------------------------------
+. scripts/gate_lib.sh
+expect "art: a missing script gives SKIP and exit 0" 0 "SKIP: lock: scripts/art/palette_lock.py not built yet" \
+	art_check lock scripts/art/palette_lock.py assets/sprites
+put scripts/art/palette_lock.py 'import sys
+sys.exit(0 if sys.argv[1:] == ["assets/sprites"] else 3)'
+expect "art: a passing script gives PASS and exit 0 (arguments passed on)" 0 "PASS: lock" \
+	art_check lock scripts/art/palette_lock.py assets/sprites
+put scripts/art/palette_lock.py 'import sys
+print("off palette: a.png 3,4 #ff0000")
+sys.exit(1)'
+expect "art: a failing script gives FAIL and exit 1" 1 "FAIL: lock" art_check lock scripts/art/palette_lock.py assets/sprites
+expect "art: a failing script shows its output" 1 "  art: off palette: a.png 3,4 #ff0000" \
+	art_check lock scripts/art/palette_lock.py assets/sprites
+put scripts/art/palette_lock.py 'import sys
+sys.exit(2)'
+expect "art: any other non-zero exit is a FAIL" 1 "FAIL: lock" art_check lock scripts/art/palette_lock.py assets/sprites
+put scripts/art/palette_lock.py 'import os, sys
+sys.exit(0 if os.environ.get("PYTHONPATH") is None or sys.flags.isolated else 1)'
+expect "art: the script runs with python3 -I" 0 "PASS: lock" env PYTHONPATH=/x bash -c '. scripts/gate_lib.sh; art_check lock scripts/art/palette_lock.py'
+expect "art: no python3 gives TOOL MISSING and exit 2" 2 "TOOL MISSING: python3" \
+	env PATH=/nonexistent "$BASH" -c '. scripts/gate_lib.sh; art_check lock scripts/art/palette_lock.py'
+reset
+# gates.sh wiring: both art checks run in G1 from M4, and M4 G2 needs board.png. The gate never gets weaker.
+gs="$src_root/scripts/gates.sh"
+if grep -qF 'art_check "palette lock' "$gs" && grep -qF 'scripts/art/palette_lock.py assets/sprites' "$gs"; then ok; else bad "gates: G1 does not run palette_lock.py on assets/sprites"; fi
+if grep -qF 'scripts/art/art_audit.py' "$gs"; then ok; else bad "gates: G1 does not run art_audit.py"; fi
+if grep -qE '\[ "\$n" -ge 4 \]' "$gs"; then ok; else bad "gates: the art checks are not limited to M4 and later"; fi
+if grep -qE '\[ "\$rc" -eq 1 \] && fails=' "$gs"; then ok; else bad "gates: an art check FAIL does not count as a failure"; fi
+if grep -qE '4\) need=.*palette-lock\.txt.*sprites-sheet\.png.*board\.png' "$gs"; then ok; else bad "gates: the M4 evidence list lacks palette-lock.txt, sprites-sheet.png or board.png"; fi
+
 # --- run_tests.sh and export_web.sh find Godot and set GODOT_MCP_RUNTIME=0 (fake godot) -----------
 fake="$tmp/fakebin"
 mkdir -p "$fake"

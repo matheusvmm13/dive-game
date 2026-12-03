@@ -15,14 +15,14 @@ Use this prompt to start or restart a session on a whole milestone. Do not give 
 2. The `## M<N>` section of [docs/BUILD_NOTES.md](../BUILD_NOTES.md) and `git log --oneline -20` on the branch `m<N>-<slug>`. A slice is finished only when its G1 passed, its BUILD_NOTES rows exist and its commit exists. Never redo a finished slice.
 3. [docs/ROADMAP.md](../ROADMAP.md) section 1, then the section `## M<N>` only.
 4. The rows of [docs/SPEC.md](../SPEC.md) whose Milestone column is `M<N>`.
-5. The GDD and ARCHITECTURE sections that the "Read." line of the milestone and those rows name. Nothing else.
+5. The GDD and ARCHITECTURE sections that the "Read." line of the milestone and those rows name. At M4 and M5 also [ART_BIBLE.md](../ART_BIBLE.md) and [ASSET_REGISTRY.md](../ASSET_REGISTRY.md), as the "Read." line names them. Nothing else.
 6. [docs/DECISIONS/](../DECISIONS/README.md) and [the locked rules](../core-rules-mvp-constraints.md) only when a rule conflicts.
 
 Do not read other milestones. Anything that is not in those rows is out of scope: no extra features, no refactors outside the migration map and the backlog rows of the milestone, no new files outside the `[M<N>]` section of [docs/scope.txt](../scope.txt). In `docs/SPEC.md` change only the "Test or evidence" cell of a row. A good idea that is out of scope goes into BUILD_NOTES under Rulings as "parked: <idea>". It never goes into the code.
 
 ## Steps
 
-1. Pre-flight: the checks of [00-kickoff.md](00-kickoff.md) section "Pre-flight". At M4, also [20-art.md](20-art.md).
+1. Pre-flight: the checks of [00-kickoff.md](00-kickoff.md) section "Pre-flight". At M4 and M5, also [20-art.md](20-art.md).
 2. Check out `m<N>-<slug>`, or create it (ROADMAP section 1.3; sync `main` first with `git fetch origin` and `git merge --ff-only origin/main`).
 3. For each slice that is not finished, in order:
    1. `bash scripts/gates.sh g0 M<N>`. Fix a red G0 before new work.

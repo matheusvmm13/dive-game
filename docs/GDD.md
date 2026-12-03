@@ -435,30 +435,34 @@ Default belt at the start of every dive: Tow Cable (1), Rebreather (2), Salvage 
 
 ### 5.2 Tiles
 
-| Tile | Where | Rule | Badge (shape and colour) | Caption |
+| Tile | Where | Rule | Ledge look ([ART_BIBLE](ART_BIBLE.md) section 6) | Caption |
 | :--- | :--- | :--- | :--- | :--- |
-| Hidden relic | All strata | Rock with a glitter. No dots. Tier set at generation. Salvage X >= dots picks it up. Becomes Empty Sand. | Grey rock with a white glint | `HIDDEN RELIC` |
-| Revealed relic | All strata | Same rules. The tier shows. | Tier shape (section 5.3), numeral, one pip per dot | `RELIC 8 PTS` or `RELIC ? PTS` |
-| Empty Sand | All strata | Costs 1 movement. Vanishes between dives. | Tan dune | (none) |
-| Ocean Current | All strata | End a turn here: pushed exactly 1 tile in the arrow direction. | Blue chevron that points the push way | `CURRENT` |
-| Brittle Coral | All strata | Blocks. 1 extra movement smashes it. Then Empty Sand for good. | Pink branches | `CORAL +1 MOVE` |
-| Thermal Vent | All strata | Enter: +2 O2, +1 weight next turn. | Orange cone with a rising puff | `VENT +2 O2` |
-| Lost Loot | Trench floor | All blackout drops. 1 Backpack Slot. Salvage X >= highest dot. Pays all points if surfaced. | Gold chest | `LOST LOOT x3 37 PTS` |
-| Sealed Case | Strata 2-4 (1), Vault (2) | Salvage X >= 2 opens it: +1 Power Cell, no slot, no drain. Becomes Empty Sand. | Steel box with a lock (designer's call) | `CASE +1 CELL` |
-| Silt Cloud | Streets, Vault | Sonar cannot read a relic tile inside it. | Brown haze over the tile (designer's call) | `SILT: NO SONAR` |
-| Cable Snag | Tunnels, Vault | Enter: 1 extra movement, every time. Never clears. | Black coiled loop (designer's call) | `SNAG +1 MOVE` |
-| Toxic Pocket | Foundations, Vault | Enter (cross or stop): -2 O2. | Green bubble cluster (designer's call) | `TOXIC -2 O2` |
-| Fork | Zone B of every trench | Two parallel lanes. Pick one. Locked once inside. | Two lanes side by side, short captions | (lane captions) |
+| Hidden relic | All strata | Rock with a glitter. No dots. Tier set at generation. Salvage X >= dots picks it up. Becomes Empty Sand. | A glowing orb buried in the front face. All tiers look the same. | `HIDDEN RELIC` |
+| Revealed relic | All strata | Same rules. The tier shows. | Same ledge. The orb shows the tier shape (section 5.3), numeral, one pip per dot | `RELIC 8 PTS` or `RELIC ? PTS` |
+| Empty Sand | All strata | Costs 1 movement. Vanishes between dives. | Plain ledge with an `amber` sandy top | (none) |
+| Ocean Current | All strata | End a turn here: pushed exactly 1 tile in the arrow direction. | Flow lines and arrows on the front that point the push way | `CURRENT` |
+| Brittle Coral | All strata | Blocks. 1 extra movement smashes it. Then Empty Sand for good. | Coral grows on the ledge | `CORAL +1 MOVE` |
+| Thermal Vent | All strata | Enter: +2 O2, +1 weight next turn. | A vent hole in the top face and a steam column | `VENT +2 O2` |
+| Lost Loot | Trench floor | All blackout drops. 1 Backpack Slot. Salvage X >= highest dot. Pays all points if surfaced. | A scatter of dropped relics on the top | `LOST LOOT x3 37 PTS` |
+| Sealed Case | Strata 2-4 (1), Vault (2) | Salvage X >= 2 opens it: +1 Power Cell, no slot, no drain. Becomes Empty Sand. | A locked case set in the rock | `CASE +1 CELL` |
+| Silt Cloud | Streets, Vault | Sonar cannot read a relic tile inside it. | A drifting silt puff over the ledge | `SILT: NO SONAR` |
+| Cable Snag | Tunnels, Vault | Enter: 1 extra movement, every time. Never clears. | A cable wraps the ledge and hangs loose | `SNAG +1 MOVE` |
+| Toxic Pocket | Foundations, Vault | Enter (cross or stop): -2 O2. | A pocket in the front face that bubbles | `TOXIC -2 O2` |
+| Fork | Zone B of every trench | Two parallel lanes. Pick one. Locked once inside. | Two ledges side by side with a split marker, short captions | (lane captions) |
+
+Each tile type is one 64x64 ledge sprite with a unique silhouette and a 16 px glyph on its front face. This replaces the old colour-and-shape badge.
 
 ### 5.3 Tiers and points
 
 | Tier | Points | Badge shape | Badge colour | Numeral |
 | :---: | :---: | :--- | :--- | :---: |
-| 1-dot | 2-3 | Circle | Mint | I |
-| 2-dot | 4-6 | Diamond | Yellow | II |
-| 3-dot | 7-10 | Triangle | Orange | III |
-| 4-dot | 12-15 | Square | Magenta | IV |
-| 5-dot | 18-24 | Star (drawn shape) | Red | V |
+| 1-dot | 2-3 | Circle | `current` | I |
+| 2-dot | 4-6 | Diamond | `sage` | II |
+| 3-dot | 7-10 | Triangle | `amber` | III |
+| 4-dot | 12-15 | Square | `gold` | IV |
+| 5-dot | 18-24 | Star (drawn shape) | `parchment` | V |
+
+The badge colours are the tier ramp of [ART_BIBLE.md](ART_BIBLE.md) section 6.1. The numeral is drawn in `ink` on the colour. The scan and reveal stages are in ART_BIBLE section 6.1.
 
 Every carried relic costs -1 movement and -1 O2 per turn, whatever its tier.
 
@@ -565,14 +569,15 @@ The generator stitches hand-authored chunks of 2-4 tiles. Each pick and each rol
 
 | # | Stratum | Depth (tiles) | Dives | Careful-bot win target | Start quota (AP) | Palette | Backdrop silhouette | 3 props | Story beat | Signature hazard |
 | :-: | :--- | :-: | :-: | :-: | :-: | :--- | :--- | :--- | :--- | :--- |
-| 1 | Shallows | 10 | 3 | 90% or more | 27 | TODO | Drowned rooftops and an empty billboard frame | Satellite dish, rooftop water tank, bus-stop sign | People painted arrows on the roofs. The arrows point inland. | Brittle Coral and currents (no new tile) |
-| 2 | Streets | 14 | 3 | about 75% | 32 | TODO | A row of shopfronts with a bent traffic light | Traffic light, phone booth, shopping trolley | Sandbags sit at every door. The water came in anyway. | Silt Cloud |
-| 3 | Tunnels | 18 | 3 | about 65% | 32 | TODO | A metro tunnel mouth with rails | Station sign, ticket gate, stopped escalator | A train waits with its doors open. Nobody is inside. | Cable Snag |
-| 4 | Foundations | 18 | 4 | about 55% | 44 | TODO | Concrete piles and a pump hall | Pump valve, generator, server rack | The pumps ran until the end. Their switches are still on. | Toxic Pocket |
-| 5 | Vault | 18 | 4 | about 45% | 44 | TODO | A round vault door, half open | Tape shelf, sealed door wheel, climate display panel | Someone sealed the records in. Someone meant them to be found. | All hazards mixed, plus the 5-dot hoard |
+| 1 | Shallows | 10 | 3 | 90% or more | 27 | `deep`, `trench`, `sea`, `current`, `parchment` (accent `gold`) | Drowned rooftops and an empty billboard frame | Satellite dish, rooftop water tank, bus-stop sign | People painted arrows on the roofs. The arrows point inland. | Brittle Coral and currents (no new tile) |
+| 2 | Streets | 14 | 3 | about 75% | 32 | `ink-plum`, `kelp`, `moss`, `sage`, `parchment` (accent `amber`) | A row of shopfronts with a bent traffic light | Traffic light, phone booth, shopping trolley | Sandbags sit at every door. The water came in anyway. | Silt Cloud |
+| 3 | Tunnels | 18 | 3 | about 65% | 32 | `ink`, `deep`, `kelp-teal`, `trench`, `current` (accent `sage`) | A metro tunnel mouth with rails | Station sign, ticket gate, stopped escalator | A train waits with its doors open. Nobody is inside. | Cable Snag |
+| 4 | Foundations | 18 | 4 | about 55% | 44 | `ink-plum`, `oxblood`, `bronze`, `brass`, `amber` (accent `gold`) | Concrete piles and a pump hall | Pump valve, generator, server rack | The pumps ran until the end. Their switches are still on. | Toxic Pocket |
+| 5 | Vault | 18 | 4 | about 45% | 44 | `ink`, `deep`, `kelp-teal`, `brass`, `gold` (accent `parchment`) | A round vault door, half open | Tape shelf, sealed door wheel, climate display panel | Someone sealed the records in. Someone meant them to be found. | All hazards mixed, plus the 5-dot hoard |
 
 - Start quota is a starting value only (designer's call). It comes from the old formula `12 x dives - 4`, with the 10-tile cap of 27. The balance sweep replaces it (section 10).
-- Each stratum uses the same tile, hazard and UI sprites. Each stratum has its own palette, one backdrop silhouette and 3 props.
+- The Palette column is the stratum ramp, dark to light, of [ART_BIBLE](ART_BIBLE.md) section 2.5. That table wins.
+- Each stratum uses the same ledge, cartridge and UI sprites. Each stratum has its own ramp of the 16 colours, one backdrop silhouette and 3 props. Ledges and wall rock get the stratum ramp by ramp swap.
 
 ### 5.10 Training lessons
 
@@ -655,15 +660,15 @@ One 16:9 shell at 1280x720: abyss backdrop, centered play column, side meters, c
 
 ### 7.2 Dive interaction rules
 
-- **Preview, then commit.** Selecting a card highlights the reachable tiles. Highlight colour: cyan when 6 or more O2 is left after the move, amber for 1-5, red for a blackout. For Propellers and Tow Cable, the first click (or Enter) on a tile previews it. The tile is ringed and a chip strip shows the result, for example `DEPTH 0>3`, `O2 24>23`, `RELIC +1`, `CELL +1`. A second click on the same tile, or CONFIRM, commits. CONFIRM and the red X (cancel) sit on the conveyor rail over Slots 1-2. They never cover the trench's bottom rows. A click on empty water or another card drops the preview.
-- **Rebreather chips.** A Rebreather preview shows `BREATHE +X`, `DRAIN -N` and `O2 a>b`. After the turn the floating numbers show the breath and the next drain as two numbers. A breath that the drain cancels never reads as nothing.
-- **Conveyor.** Each card shows its name, a drawn icon and its power (the slot) as the big number. The selected card lifts. Cards that will slide right show the strength they grow into (`3>4`). Tabs hang over Slots 3-5: `CYCLE` on 3 and 4, `+1 CELL` on 5. Used cards slide to Slot 1 with an eased animation.
-- **HUD.** Row 1: the Brass Ledger Gauge, with the stratum name and depth beside it. Then the O2 gauge, one cell per breath (the previewed drain flashes). Then the 3-slot backpack (Lost Loot is one gold slot with `xN`), the next drain (`-2 O2/TURN`) and the Power Cells. The tool hand sits bottom right.
-- **Brass Ledger Gauge.** A brass-and-glass tube shows the stratum quota. Solid gold is AP Archived. A hatched ghost is what the backpack can add, only while carried. A carried relic with known points adds them exactly. A relic with unknown points adds its tier's whole range as a lighter hatched stretch that ends in `?`. Figures: `6/27`, `6+21/27`, or `6+5/?/27`. Brass pace ticks cut the quota into one equal slice per dive. Dive bells show the dives (used, current, left). On the last dive, while Archived AP plus the certain part of the ghost cannot fill the tube, its empty stretch pulses amber to red. The same painter draws the gauge on the Dive HUD, the Sorting Bench, the blackout panel and the Stratum Result.
-- **Snap timing.** The ghost stays ghost until a Bench Confirm archives it. On Confirm the gold slams from the old total to the new one (a flash and a light screen shake). Scrapped relics never enter the gold. A Confirm with only Scraps does not slam. If the Confirm crosses the quota, a green `QUOTA MET` stamp lands on the bar.
-- **O2 warning.** With a relic in the pack and half the O2 gone, the gauge frame pulses amber, the banner says `LOW O2 - HEAD HOME` and the submarine pulses. When the next drain would take the last O2: red `BLACKOUT NEXT TURN`.
+- **Preview, then commit.** Selecting a card lights the lip of each reachable ledge. Only the ledge lip glows. There is no ghost character. Signals ([ART_BIBLE](ART_BIBLE.md) section 2.3): the lip glows `current` (teal) when 6 or more O2 is left after the move, `amber` for 1-5, and shows diagonal stripes of `amber` on `oxblood` plus an X glyph on the ledge front for a blackout. For Propellers and Tow Cable, the first click (or Enter) on a ledge lip previews it. The ledge lip gets a `gold` outline and a chip strip shows the result, for example `DEPTH 0>3`, `O2 24>23`, `RELIC +1`, `CELL +1`. A second click on the same tile, or CONFIRM, commits. CONFIRM and the X glyph (cancel) sit on the deck over Slots 1-2. They never cover the trench's bottom rows. A click on empty water or another card drops the preview.
+- **Rebreather chips.** A Rebreather preview shows `BREATHE +X`, `DRAIN -N` and the O2 before and after (for example `O2 20>23`). After the turn the floating numbers show the breath and the next drain as two numbers. A breath that the drain cancels never reads as nothing.
+- **Conveyor.** The belt is a deck conveyor of 5 square cartridges, 80x80 px ([ART_BIBLE](ART_BIBLE.md) section 7). Each cartridge shows its slot plate (the slot number is the strength), its 48 px card art and its Power Cell pips. The name, the effect and the numbers are in the tooltip on hover or select. The selected cartridge lifts. There is no slide preview on the cartridges: the played card always goes to Slot 1. A hatch button on the deck under Slots 3, 4 and 5 flushes that cartridge. The hatch under Slot 5 has a lamp that lights when the flush earns +1 Power Cell. Input is click and keys only. There is no drag and drop. A played cartridge lifts, arcs to the character, bursts bubbles at the helmet and drops on Slot 1. The others slide right on the rollers.
+- **HUD.** Each HUD element is an object in the world ([ART_BIBLE](ART_BIBLE.md) section 10). The Brass Ledger Gauge is a brass plaque on the submarine hull at the top, with the stratum name beside it. Depth is painted depth marks on the wall that scroll. The O2 gauge is a vertical brass pipe on the left wall, one step per breath (the previewed drain flashes). The 3-slot backpack is a satchel on the right wall (Lost Loot is one gold pocket with `xN`). The next drain (`-2 O2/TURN`) shows on the pipe. The Power Cells sit in a rack on the hull. The tool hand sits bottom right.
+- **Brass Ledger Gauge.** A brass-and-glass tube shows the stratum quota. Solid gold is AP Archived. A hatched ghost is what the backpack can add, only while carried. A carried relic with known points adds them exactly. A relic with unknown points adds its tier's whole range as a lighter hatched stretch that ends in `?`. Figures: `6/27`, `6+21/27`, or `6+5/?/27`. Brass pace ticks cut the quota into one equal slice per dive. Dive bells show the dives (used, current, left). On the last dive, while Archived AP plus the certain part of the ghost cannot fill the tube, its empty stretch pulses `amber` and `oxblood`. The same gauge shows on the Dive HUD (the plaque on the hull), the Sorting Bench, the blackout panel and the Stratum Result.
+- **Snap timing.** The ghost stays ghost until a Bench Confirm archives it. On Confirm the gold slams from the old total to the new one (a flash and a light screen shake). Scrapped relics never enter the gold. A Confirm with only Scraps does not slam. If the Confirm crosses the quota, a `gold` `QUOTA MET` stamp lands on the bar.
+- **O2 warning.** With a relic in the pack and half the O2 gone, the O2 pipe flashes `amber`, the helmet hisses bubbles faster, the banner says `LOW O2 - HEAD HOME` and the submarine pulses. When the next drain would take the last O2: the O2 pipe flashes `parchment` and `oxblood` and the banner says `BLACKOUT NEXT TURN`.
 - **Blackout panel (dives left).** `BLACKOUT!`, the number of relics and points that dropped into Lost Loot, the ledger gauge (gold only), the dive bells and one `CONTINUE >>` button.
-- **Feedback.** Floating `O2 -1` and `+1 RELIC` numbers after each turn. The collapse animation opens every dive after the first. A title slam on `SURFACED!` and `BLACKOUT!`. Three ambient motions only: light shafts and kelp sway, marine snow, the rippling surface.
+- **Feedback.** Floating `O2 -1` and `+1 RELIC` numbers after each turn. The collapse animation opens every dive after the first. A title slam on `SURFACED!` and `BLACKOUT!`. The juice table of [ART_BIBLE](ART_BIBLE.md) section 12 lists the motion, particles and camera shake of each event. M5 builds it. M7 tunes it. Ambient motions: kelp sway, fish, rising bubbles, the rippling surface. Light shafts come in M7.
 - **Refusals.** A refused play shows its reason in plain words, for example "Backpack is full".
 
 ### 7.3 Screens
@@ -672,7 +677,7 @@ One 16:9 shell at 1280x720: abyss backdrop, centered play column, side meters, c
 | :-: | :--- | :--- | :--- | :--- | :--- | :--- |
 | 1 | Title | Game title, backdrop, menu | New Run (with an optional seed field), Continue, Codex, Training, Settings. Quit on PC only (designer's call). | Up/Down move focus, Enter opens, type digits in the seed field | No run save: Continue is disabled and says "No run saved" | Save cannot be read: one error line, Continue disabled, New Run works |
 | 2 | Dive | Trench column, HUD, belt, tool hand, coach prompts in Training | Select card, preview, confirm, cancel, flush, add Power Cell, play tool, pick backpack relic | 1-5, Up/Down, Enter, Esc, F, B, G, Tab (section 7.4) | Empty tool hand shows "No tools". Empty backpack slots show outlines. | A refused play shows its reason. The state does not change. |
-| 3 | Sorting Bench | One row per relic: tier badge, name, points, ARCHIVE and SCRAP buttons. Ledger gauge with the Archive ghost. Tray of the selected Scrap. Status line. | Archive, Scrap, pick a tray option, Archive All, Confirm | Up/Down pick a row, Left = Archive, Right = Scrap, Tab moves to the tray, Left/Right pick an option, Enter takes it, A = Archive All, Enter on CONFIRM | A tray with fewer options shows fewer cards. A tray with 0 options disables SCRAP for that row. | CONFIRM stays dim. The status line says what is left, for example "2 relics need a choice". |
+| 3 | Sorting Bench | One row per relic: relic sprite (64 px) with its tier shape, name, points, ARCHIVE and SCRAP buttons. Ledger gauge with the Archive ghost. Tray of the selected Scrap. Status line. | Archive, Scrap, pick a tray option, Archive All, Confirm | Up/Down pick a row, Left = Archive, Right = Scrap, Tab moves to the tray, Left/Right pick an option, Enter takes it, A = Archive All, Enter on CONFIRM | A tray with fewer options shows fewer cards. A tray with 0 options disables SCRAP for that row. | CONFIRM stays dim. The status line says what is left, for example "2 relics need a choice". |
 | 4 | Stratum Result | Won: `QUOTA MET`, AP against quota, dives used, relics Archived and Scrapped, lasting upgrades, then the next stratum's name, depth, dives and quota. Lost: `BLACKOUT` or `QUOTA FAILED`, dives used, AP Archived, relics Scrapped, points lost. | One button: `NEXT STRATUM >>` (won) or `RUN END >>` (lost or stratum 5 won) | Enter | (none: always has a result) | Save write fails: a warning line. The button still works. |
 | 5 | Run End | Run won or lost, last stratum reached, AP total, relics found (new types marked), Codex entries unlocked this run, the seed (as text the player can copy), Archive Picks earned this run (from new relic types and first clears of strata 3 and 5) and unspent picks, with the list of locked tools | Spend a pick on a locked tool, keep picks, Done | Up/Down pick a tool, Enter unlock, Tab to DONE, Enter | No picks: "No Archive Picks this run". All tools unlocked: "Every tool is unlocked. Picks are kept." Picks show their source: "2 new relic types", "First clear: Tunnels" or "First clear: Vault". | Profile write fails: a warning line. Done still works. |
 | 6 | Codex | Grid of 15 relic entries and 5 stratum entries. Silhouettes for unfound. NEW tag. Progress percent. Picks earned from relic types (for example "Next Archive Pick: 1 more new relic type"). Detail card with the name, tier, sprite and flavor line or story beat. | Open an entry, Back | Arrow keys move in the grid, Enter opens the detail card, Esc closes it or goes back | Nothing found: all silhouettes, 0%, "Dive to find relics" | Profile cannot be read: "Codex cannot load" and Back |
@@ -699,10 +704,10 @@ On all other screens: arrow keys move focus, Enter activates, Esc goes back.
 ### 7.5 Accessibility
 
 - Text contrast meets WCAG AA (4.5:1). Every text and background pair is listed in one table in code and checked by a test. The existing contrast tests stay gates.
-- Tier colours read against the numeral ink at 3:1.
-- Every tile has a shape plus a colour. Colour is never the only cue.
+- Tier colours (`current`, `sage`, `amber`, `gold`, `parchment`) read against the numeral ink (`ink`) at 3:1.
+- Every tile has a unique ledge silhouette and a 16 px glyph. Signals use a pattern or a glyph too. Colour is never the only cue.
 - Settings has a toggle for screen shake and a toggle for motion (the ambient motions and the slam effects).
-- All icons are drawn shapes. No emoji and no font star glyphs.
+- All icons and glyphs are drawn art. No emoji and no font star glyphs.
 
 ### 7.6 UI requirements
 
@@ -710,13 +715,13 @@ On all other screens: arrow keys move focus, Enter activates, Esc goes back.
 
 **REQ-UI-002** All screens live in one 16:9 shell with a base size of 1280x720: abyss backdrop, centered play column, side meters, conveyor strip below. Done when: an MCP runtime screenshot at 1280x720 shows the four areas of the shell.
 
-**REQ-UI-003** A card preview uses the same simulation as the real turn. Reachable tiles are cyan (6 or more O2 left), amber (1-5) or red (blackout). Done when: a test compares the preview result with the executed turn for 50 seeded turns, and an MCP runtime screenshot shows the three colours at O2 6, 3 and 0.
+**REQ-UI-003** A card preview uses the same simulation as the real turn. Only the lip of each reachable ledge glows: `current` (6 or more O2 left), `amber` (1-5), or diagonal stripes of `amber` on `oxblood` plus an X glyph on the ledge front (blackout). There is no ghost character. Done when: a test compares the preview result with the executed turn for 50 seeded turns, and an MCP runtime screenshot shows the three signals at O2 6, 3 and 0.
 
 **REQ-UI-004** Propellers and Tow Cable commit in two steps: the first select previews (ring and chip strip), and a second select of the same tile or CONFIRM commits. A click on empty water, another card or Esc drops the preview. Done when: an MCP runtime run previews, cancels, previews again and commits, and the owner sees it in the demo.
 
-**REQ-UI-005** Each belt card shows its name, a drawn icon and its power. Cards that will slide show `a>b`. Slots 3 and 4 have a `CYCLE` tab. Slot 5 has a `+1 CELL` tab. Done when: an MCP runtime screenshot shows these labels on the default belt.
+**REQ-UI-005** Each belt cartridge shows its slot plate (the strength), its 48 px card art and its Power Cell pips. Its tooltip holds the name, the effect and the numbers. A hatch on the deck under Slots 3, 4 and 5 flushes that cartridge. The Slot 5 hatch has a lamp for +1 Power Cell. Done when: an MCP runtime screenshot shows the default belt with these parts and one open tooltip.
 
-**REQ-UI-006** Each tile badge has a unique shape and colour pair. All hidden relics share one badge. A revealed relic shows its tier shape, colour, numeral and pips (section 5.3). Done when: an MCP runtime screenshot of all tile types shows no two with the same shape and colour pair.
+**REQ-UI-006** Each tile type has a unique ledge silhouette and a 16 px glyph. All hidden relics share one ledge sprite. A revealed relic shows its tier shape, numeral and pips (section 5.3). Done when: an MCP runtime screenshot of all tile types shows no two with the same silhouette or glyph.
 
 **REQ-UI-007** The Dive HUD shows the ledger gauge, the stratum name, depth, the O2 gauge, the backpack, the next drain, the Power Cells and the tool hand. Done when: an MCP runtime screenshot of the Dive screen shows each element with the right value.
 
@@ -744,20 +749,24 @@ On all other screens: arrow keys move focus, Enter activates, Esc goes back.
 
 ### 8.1 Pixel rules
 
-All art is drawn at native size and shown 1:1. Nothing is scaled.
+All art is drawn at native size and shown 1:1. Nothing is scaled. The look is in [ART_BIBLE.md](ART_BIBLE.md). This table is a copy of [ASSETS.md](ASSETS.md) section 1. That table wins.
 
-| Asset | Size (px) |
-| :--- | :-: |
-| Glyphs | 16 |
-| Icons | 32 |
-| Tiles, relics, backpack slots | 64 |
-| Diver | 80 |
-| Submarine, large props | 128 |
-| Backdrop layers | 1280x720 (designer's call) |
+| Asset | Size (px) | Source |
+| :--- | :-: | :--- |
+| Glyphs | 16 | Local script |
+| Character frame | 32x38 | Super Grotto pack, recoloured |
+| Hidden relic in the dive (the orb) | 32 | Super Grotto pack (compose) |
+| Card art and tool art (cartridge and chips) | 48 | Sprite Fusion |
+| Ledges (tiles) | 64 | Pack pieces (compose) and Sprite Fusion |
+| Relics, backpack slots | 64 | Sprite Fusion |
+| Cartridge | 80 | Local script |
+| Submarine, large props | 128 | Sprite Fusion and pack |
+| Backdrop layers | native size of the pack layer, tiled | Pack, ramp swapped |
+| Backdrops, room backdrops | 1280x720 | Pack layers composed, and Sprite Fusion |
 
-- **One master palette** of about 32 colours. Each stratum palette is a subset or a ramp of the master palette (designer's call). The palette values live in [ASSETS.md](ASSETS.md) (TODO until the first sprite batch).
-- **Palette-lock step.** A script checks every pixel of every sprite against the master palette. A pixel off the palette fails the step. [ASSETS.md](ASSETS.md) owns the script and its command.
-- **Look.** Atmospheric water: a depth gradient, light shafts that fade with depth, parallax rock and kelp down both edges. Instruments are weathered brass and parchment: dark brass plates with a bright rim and rivets, brass-rimmed glass wells, parchment cards with ink text, brass buttons (green when active).
+- **One palette of 16 colours.** The owner chose them. The values, the signals, the text pairs and the stratum ramps are in [ART_BIBLE.md](ART_BIBLE.md) section 2. No red, no bright cyan, no green signals.
+- **Palette-lock step.** `scripts/art/palette_lock.py` checks every pixel of every sprite against the 16 colours. One pixel off the palette fails the step. A pixel with partial alpha fails the step. [ASSETS.md](ASSETS.md) section 3 owns the script and its command.
+- **Look.** A dark, wet pixel world ([ART_BIBLE.md](ART_BIBLE.md) section 4). The trench is one rock face. Each tile is a ledge that sticks out of it. Pack backdrop layers sit behind it at native size, ramp swapped and tiled. Wall props, fish and bubbles fill the shaft. The character is heavy and every action bursts bubbles. The instruments are weathered brass objects in the world: the O2 pipe, the ledger plaque, the Power Cell rack, the satchel and the deck conveyor (ART_BIBLE section 10). Tooltips are parchment notes with `oxblood` ink. The other 7 screens are rooms of the submarine (ART_BIBLE section 4.5).
 - **Type.** Silkscreen (8 px grid, small caps labels), Press Start 2P (titles), Atkinson Hyperlegible Bold with tabular digits for every number that must read fast. All three are SIL Open Font License. Pixel faces draw unsmoothed at exact sizes. The sans face draws greyscale-smoothed at 9-20 px.
 - **Story in the background.** Each stratum backdrop holds its silhouette and its 3 props (section 5.9). No text and no dialogue tell the story.
 
@@ -765,12 +774,15 @@ All art is drawn at native size and shown 1:1. Nothing is scaled.
 
 | Asset group | Source | Notes |
 | :--- | :--- | :--- |
-| Diver, backdrop layers | ansimuz pack in `assets/sprites/diving` | Public domain ([license](../assets/sprites/diving/public-license.txt)). Credit is optional. |
-| Tiles, relics, icons, props | Sprite Fusion (MCP, OAuth) | Log every call with its credits in [SPRITE_FUSION_LEDGER.md](SPRITE_FUSION_LEDGER.md) |
+| Character, FX, fish | ansimuz Super Grotto Escape pack (character, recoloured) and diving pack (FX, fish) | Public domain, credit welcome. Licence files sit in each pack folder ([ASSETS.md](ASSETS.md) section 4). |
+| Ledges | Composed from pack pieces by script, Sprite Fusion for the gaps | Ramp swapped for each stratum |
+| Backdrop layers, wall rock | ansimuz pack layers, ramp swapped | Native size, tiled |
+| Relics, card art, tool art, silhouettes, story props, submarine | Sprite Fusion (MCP, OAuth) | Log every call with its credits in [SPRITE_FUSION_LEDGER.md](SPRITE_FUSION_LEDGER.md) |
+| UI parts, glyphs | Local script (`scripts/art/`) | No credits |
 | Fonts | `assets/fonts` | SIL Open Font License |
 
-- TODO: the Sprite Fusion MCP tool list and its credit costs. The builder lists the tools at the art milestone pre-flight.
-- TODO: the credit cap per milestone. The owner sets it after the tool list is known.
+- The source of each sprite is in [ASSET_REGISTRY.md](ASSET_REGISTRY.md). Sprite Fusion makes only the rows marked `SF`.
+- The Sprite Fusion tool list, the credit costs and the credit cap are in [ASSETS.md](ASSETS.md) sections 5.4 and 5.5.
 
 ### 8.3 Audio
 
@@ -785,17 +797,31 @@ All art is drawn at native size and shown 1:1. Nothing is scaled.
 
 ### 8.4 Art and audio requirements
 
-**REQ-ART-001** Every sprite has the native size from section 8.1 and draws at scale 1. Done when: the sprite sheet screenshot and an MCP runtime screenshot show each sprite at its native size and scale 1.
+**REQ-ART-001** Every sprite has the native size from section 8.1 and draws at scale 1: character frame 32x38, ledge 64, cartridge 80, card and tool art 48, relic 64. Done when: the sprite sheet screenshot and an MCP runtime screenshot show each sprite at its native size and scale 1.
 
-**REQ-ART-002** Every sprite uses only master-palette colours. Done when: the palette-lock step passes on all sprites and fails on a test sprite with one off-palette pixel.
+**REQ-ART-002** Every pixel of every sprite is one of the 16 palette colours or fully transparent. Done when: the palette-lock step passes on all sprites, and fails on a test sprite with one off-palette pixel and on a pixel with partial alpha.
 
-**REQ-ART-003** Each stratum has its own palette, one backdrop silhouette and 3 props. Tile, hazard and UI sprites are shared by all strata. Done when: one MCP runtime screenshot of each of the 5 strata shows its palette, backdrop and 3 props.
+**REQ-ART-003** Each stratum has its own ramp (section 5.9), one backdrop silhouette and 3 props. Ledges, cartridges and UI parts are shared by all strata. Done when: one MCP runtime screenshot of each of the 5 strata shows its ramp, backdrop, silhouette and 3 props.
 
-**REQ-ART-004** The diver and the backdrop layers come from the ansimuz pack. Tiles, relics, icons and props come from Sprite Fusion. Done when: every sprite in the asset list names a source, and every Sprite Fusion sprite has a ledger row.
+**REQ-ART-004** Pack art comes first. Sprite Fusion makes only the gaps that [ASSET_REGISTRY.md](ASSET_REGISTRY.md) marks `SF`. Done when: every sprite in the asset list (ASSET_REGISTRY section 11) names a source, and every Sprite Fusion sprite has a ledger row.
 
-**REQ-ART-005** The hidden relic has one sprite for all tiers. Each of the 15 relics has its own 64 px sprite. Done when: the sprite sheet screenshot shows 1 hidden sprite and 15 relic sprites at 64 px.
+**REQ-ART-005** The hidden relic has one 64 px sprite for all tiers. In the dive a relic is one 32 px orb. Each of the 15 relics has its own 64 px sprite. Done when: the sprite sheet screenshot shows 1 hidden sprite and 15 relic sprites at 64 px, and the 32 px orb.
 
 **REQ-ART-006** Icons are drawn shapes. The UI uses no emoji and no font star glyphs. Done when: a test scans the UI strings and finds no emoji or star code points.
+
+**REQ-ART-007** Each of the 12 tile types has its own 64x64 ledge sprite with a unique silhouette and a 16 px glyph. Ledges are drawn staggered from the run seed (sideways offset -56 to +56 px, row pitch 96 to 128 px). The same seed gives the same layout. The core never sees the layout. Done when: a test checks that the layout is the same for one seed and stays within the ranges, and an MCP runtime screenshot shows all 12 ledges in one dive.
+
+**REQ-ART-008** The character stands on the top face of a ledge, faces the camera, and plays the state map of [ART_BIBLE.md](ART_BIBLE.md) section 5.2 (hop, land, dive, tool, hurt, drown, collect treasure). The move is scripted. There is no physics. Done when: an MCP runtime run shows each state and the owner sees them in the demo.
+
+**REQ-ART-009** The belt is a deck conveyor of 5 square cartridges. A played cartridge arcs to the character, bursts bubbles at the helmet, and drops on Slot 1 while the others slide right. A click on the hatch under Slot 3, 4 or 5 flushes it. Done when: an MCP runtime run plays and flushes each slot and the owner sees it in the demo.
+
+**REQ-ART-010** Each HUD element is an object in the world ([ART_BIBLE.md](ART_BIBLE.md) section 10). Done when: an MCP runtime screenshot of the Dive screen shows the O2 pipe, the ledger plaque, the satchel, the depth marks and the Power Cell rack.
+
+**REQ-ART-011** Each event of the juice table ([ART_BIBLE.md](ART_BIBLE.md) section 12) plays its motion and particles. The motion toggle and the shake toggle turn them off. Done when: an MCP runtime run triggers each event with the toggles on and off, and the owner sees the feel in the demo.
+
+**REQ-ART-012** Each stratum dims with depth in 3 dither steps, and a dither frame grows in from the screen edge as O2 falls ([ART_BIBLE.md](ART_BIBLE.md) section 4.6). Both are PNG overlays with no partial alpha. Done when: an MCP runtime screenshot at 3 depths, and at O2 above half, at half and at 5 or less, shows each step, and the palette lock passes on the overlays.
+
+**REQ-ART-013** A Sonar or Ping scan sweeps a ring from the character. Each orb that the ring reaches flares and shows its tier badge. An orb inside a Silt Cloud flickers and stays hidden. The tooltip of a revealed relic shows its 64 px sprite, name and points ([ART_BIBLE.md](ART_BIBLE.md) section 6.1). Done when: an MCP runtime run shows a scan, a blocked scan and a revealed tooltip, and the owner sees it in the demo.
 
 **REQ-AUDIO-001** Every event in the SFX bank table plays its sound. Done when: the owner hears each event of the SFX bank table in the demo.
 
@@ -840,7 +866,7 @@ Summary:
 | Gate | Checks | Who |
 | :--- | :--- | :--- |
 | G0 | `scripts/run_tests.sh` passes. `scripts/check_docs.sh` passes. No `extends Node` or `extends Control` in `src/core`. | Script |
-| G1 | G0, plus the scope guard when it is present. A missing test for core logic gives a warning, not a failure. | Script |
+| G1 | G0, plus the scope guard when it is present, plus the art checks (palette lock, art audit) from M4. A missing test for core logic gives a warning, not a failure. | Script |
 | G2 | G1, plus the evidence files of the milestone, plus the balance sweep inside the bands below (from M6), plus a Web export build (a failure only at M7). | Script |
 | G3 | The owner plays the milestone demo and replies `continue`. The builder stops until then. | Owner |
 
@@ -915,8 +941,8 @@ Note: the controller brief said "never below depth 6 on dive 1". The current cod
 
 | # | Question | Owner | Status |
 | :-: | :--- | :--- | :--- |
-| 1 | TODO: Sprite Fusion MCP tool list and credit costs. | Builder lists them at the art milestone pre-flight | Open |
-| 2 | TODO: Credit cap per milestone. | Owner, after question 1 | Open |
+| 1 | Sprite Fusion MCP tool list and credit costs ([ASSETS.md](ASSETS.md) section 5.4). | Builder fills them at the S4-06 pre-flight | Open |
+| 2 | Credit cap ([ASSETS.md](ASSETS.md) section 5.5). | Owner, after the 4 anchors of S4-06 are approved | Open |
 | 3 | TODO: Music files from the ansimuz pack. They are not in the repo. | Owner adds them | Open |
 | 4 | 4-slot belt experiment: keep 5 slots or change to 4? | Owner, at the balance milestone (rule BELT-010) | Open |
 | 5 | Archive Picks: 1 pick per 2 new relic types gives at most 7 picks for 9 locked tools. Answer: add 1 pick for the first clear of stratum 3 and 1 for the first clear of stratum 5 (rule CODEX-006). | Controller | Decided (controller ruling 2026-12-02) |
@@ -954,13 +980,13 @@ Each line fills a gap in the spec. The owner can change any of them.
 | 22 | (Replaced by controller ruling 2026-12-02: a quit during a dive restores the dive-start save.) | SAVE-002 |
 | 23 | The run also saves after each Bench Confirm (part of "saves at the Sorting Bench"). | SAVE-001 |
 | 24 | Lesson 1 depth 8 relic is 2-dot. Lesson prompts for step 3 and lesson 2 are rewritten for hidden tiles. | 5.10 |
-| 25 | Badges and captions of the four new tiles. | 5.2 |
+| 25 | Captions of the four new tiles. (The ledge looks now come from [ART_BIBLE.md](ART_BIBLE.md) section 6.) | 5.2 |
 | 26 | The zone odds set every relic tier. The tier digit in chunk text is not used. | 5.7 |
 | 27 | Start quotas 27, 32, 32, 44, 44 before the sweep. | 5.9 |
 | 28 | Action names, Esc with no selection opens Pause, the G focus model and the Bench keys. | 7.3, 7.4 |
 | 29 | Title has Quit on PC only. New Run has an optional seed field. | 7.3 |
 | 30 | Stratum Result shows the next stratum's depth, dives and quota (the Stratum Brief is removed). A lost stratum goes through Stratum Result to Run End. | 3.1, 7.3 |
-| 31 | Backdrop layers are 1280x720. Each stratum palette is a subset or a ramp of the master palette. | 8.1 |
+| 31 | (Replaced by [ART_BIBLE.md](ART_BIBLE.md): backdrop layers are native size and tiled, and each stratum has a ramp of the 16 colours.) | 8.1 |
 | 32 | Ambient loops crossfade on a stratum change. | 8.3 |
 | 33 | Accepted bands of plus or minus 5 points around each win target. | 10.2 |
 | 34 | Moving 0 tiles with Propellers is legal. | CARD-001 |
@@ -1011,8 +1037,10 @@ Old code identifiers that the refactor renames (see [ARCHITECTURE.md](ARCHITECTU
 | Archive Pick | A profile reward: 1 per 2 new relic types found, plus 1 for the first clear of stratum 3 and 1 for the first clear of stratum 5 (9 in all). Spend it at Run End to unlock a tool. |
 | Affinity | The tool that a relic's Scrap tray offers as option 1. |
 | Backpack Slot | Room for one relic or one Lost Loot. 3 per dive. |
+| Anchor | An approved Sprite Fusion sprite that is the style source for later Sprite Fusion work. |
 | Belt | The 5-slot row of cards. Slot number is strength. |
 | Blackout | O2 reaches 0. The dive ends. Carried relics drop into Lost Loot. |
+| Cartridge | How a belt card looks: a square 80x80 sprite on the deck conveyor. Rule text says "card". |
 | Chunk | A hand-authored piece of trench, 2-4 tiles tall. The generator stitches chunks. |
 | Codex | The lore book. Relic flavor and stratum story beats. It stays across runs. |
 | Depth | The tile count from the submarine along the route. Depth 0 is the submarine. |
@@ -1024,6 +1052,7 @@ Old code identifiers that the refactor renames (see [ARCHITECTURE.md](ARCHITECTU
 | Hidden relic | A relic tile with its tier not yet known. All look the same. |
 | Lane | One of the two paths in a fork. Locked once you are inside it. |
 | Lasting upgrade | +3 Max O2, +1 Power Cell Slot or a Level II card. It stays for the run. |
+| Ledge | The sprite of one tile: a 64x64 rock that sticks out of the trench wall. |
 | Level II | The one upgrade step of a card. |
 | Lost Loot | See 12.1. |
 | Power Cell | See 12.1. |

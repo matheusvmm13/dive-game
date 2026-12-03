@@ -10,6 +10,7 @@ Single-player turn-based push-your-luck roguelike (Godot **4.7.2**). Working tit
 | The owner, first time | [docs/SETUP.md](docs/SETUP.md) (Godot 4.7.2, MCP servers, music files) |
 | The owner, at a demo | [docs/DEMO.md](docs/DEMO.md) |
 | Looking for the design | [docs/GDD.md](docs/GDD.md), [docs/SPEC.md](docs/SPEC.md), [docs/ROADMAP.md](docs/ROADMAP.md), [docs/GATES.md](docs/GATES.md) |
+| Looking for the look (M4 and M5) | [docs/ART_BIBLE.md](docs/ART_BIBLE.md), [docs/ASSET_REGISTRY.md](docs/ASSET_REGISTRY.md), [docs/ASSETS.md](docs/ASSETS.md) |
 
 The text below describes the game as it is today (v1). The GDD describes v2. The old snapshot GDD and TDD overview are deleted; git history keeps them.
 

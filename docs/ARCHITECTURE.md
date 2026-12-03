@@ -93,7 +93,7 @@ grep -rEn 'draw_(rect|string|line|circle|polygon|colored_polygon|texture)' src/u
 | `src/core` | All rules. `TurnMachine`, `TurnResolver`, `TrenchGraph`, cards, tools, bench, run and stratum flow. Plain content objects that the data layer fills (`proposed:src/core/content/`). | `RefCounted` only | core |
 | `proposed:src/data` | All `Resource` classes (section 3b, including `SfxDef`), `ContentLoader`, `LevelData` and `BackdropLayer` (moved from presenters) | `Resource`, `RefCounted` | data |
 | `proposed:src/session` | `RunSession` (the renamed and split `GameSession`), `RunFlow` (the 8-state machine of GDD section 3.1), `DemoBot`, the `Run` autoload host | `RefCounted`; the host extends `Node` | session |
-| `src/ui/presenters` | View models. They stay. They read `RunSession` and core objects and return plain values. New presenters: `TurnView` (built from `TurnReport`), `StratumView` (name, palette tokens, backdrop layer textures, prop textures; built from `StratumDef`), `TileView` (badge texture, tier badge, numeral, caption; built from `TileDef` and `TierDef`) and `CardView` (name, icon, power; built from `CardDef`). Scenes get these, never the `*Def` resources. `LevelReader` and `TrenchTileset` stay here: `LevelReader` is the one scene-aware presenter (it reads painted levels). | `RefCounted` | presenters |
+| `src/ui/presenters` | View models. They stay. They read `RunSession` and core objects and return plain values. New presenters: `TurnView` (built from `TurnReport`), `StratumView` (name, palette tokens, backdrop layer textures, prop textures; built from `StratumDef`), `TileView` (ledge sprite, glyph, tier overlay, numeral, caption; built from `TileDef` and `TierDef`), `CardView` (name, 48 px tool art, power, tooltip; built from `CardDef`) and `TrenchLayout` (the seeded sideways offset and row pitch of each ledge, from the run seed and the row number; [ART_BIBLE.md](ART_BIBLE.md) section 4.2). The core never sees the layout. Scenes get these, never the `*Def` resources. `LevelReader` and `TrenchTileset` stay here: `LevelReader` is the one scene-aware presenter (it reads painted levels). | `RefCounted` | presenters |
 | `proposed:src/save` | `SaveStore` (JSON read and atomic write), `RunSave`, `ProfileSave` (schema to and from `Dictionary`), the `Profile` autoload host | `RefCounted`; the host extends `Node` | session |
 | `proposed:src/audio` | `AudioDirector` logic, the `Audio` autoload host and its scene (`SfxDef` lives in `proposed:src/data`) | `RefCounted`; the host extends `Node` | session |
 | `proposed:src/ui/screens` | One scene and one script per screen (section 3d) plus `Shell.tscn` | `Control` | scenes |
@@ -101,6 +101,7 @@ grep -rEn 'draw_(rect|string|line|circle|polygon|colored_polygon|texture)' src/u
 | `proposed:src/ui/theme` | `main_theme.tres`, `Palette.gd` (colour tokens and `TEXT_PAIRS`), font variation resources | `Theme`, `RefCounted` | scenes |
 | `proposed:assets/data` | Content `.tres` files: `cards/`, `tools/`, `relics/`, `tiles/`, `chunks/`, `strata/`, `zone_odds.tres`, `sfx/`, `catalog.tres` | - | data |
 | `src/dev` | Demo and screenshot drivers. They stay out of the Web export (backlog R-31). | `Node` | dev |
+| `proposed:scripts/art` | Art scripts (`python3 -I`, standard library only): palette lock, remap, recolour, ramp swap, art audit, value check ([ASSETS.md](ASSETS.md) section 3). Not part of the game. | - | tools |
 
 ### 3b. Resource classes
 
@@ -108,14 +109,14 @@ Each class is a `Resource` with `class_name` in `proposed:src/data/`. IDs are `S
 
 | Class | Exported fields (typed) | GDD table | Files |
 | :--- | :--- | :--- | :--- |
-| `CardDef` | `id: StringName`; `display_name: String`; `level_one_text: String`; `level_two_text: String`; `icon: Texture2D`; `tooltip: String`; `default_slot: int` (1-5) | 5.1 | `proposed:assets/data/cards/<id>.tres` (5) |
-| `ToolDef` | `id: StringName`; `display_name: String`; `type: StringName` (`air`, `tempo`, `scout`, `loot`, `terrain`); `tier: StringName` (`common`, `rare`); `effect_text: String`; `number: int` (the one number, 0 for "-"); `unlocked_at_start: bool`; `icon: Texture2D`; `tooltip: String` | 5.5 | `proposed:assets/data/tools/<id>.tres` (12) |
+| `CardDef` | `id: StringName`; `display_name: String`; `level_one_text: String`; `level_two_text: String`; `icon: Texture2D` (48 px card art on the cartridge); `tooltip: String`; `default_slot: int` (1-5) | 5.1 | `proposed:assets/data/cards/<id>.tres` (5) |
+| `ToolDef` | `id: StringName`; `display_name: String`; `type: StringName` (`air`, `tempo`, `scout`, `loot`, `terrain`); `tier: StringName` (`common`, `rare`); `effect_text: String`; `number: int` (the one number, 0 for "-"); `unlocked_at_start: bool`; `sprite: Texture2D` (48 px tool art); `tooltip: String` | 5.5 | `proposed:assets/data/tools/<id>.tres` (12) |
 | `RelicDef` | `id: StringName`; `number: int` (1-15); `display_name: String`; `tier: int` (1-5); `flavor_line: String`; `affinity_tool: StringName` (a `ToolDef.id`); `sprite: Texture2D` (64 px); `climate_record: bool` | 5.4 | `proposed:assets/data/relics/<nn>_<id>.tres` (15) |
 | `TierDef` | `tier: int`; `points_min: int`; `points_max: int`; `badge_shape: StringName`; `badge_colour: Color`; `numeral: String` | 5.3 | inside `proposed:assets/data/tiers.tres` (`TierTable` with `tiers: Array[TierDef]`) |
-| `TileDef` | `id: StringName`; `display_name: String`; `strata: PackedInt32Array` (where it can appear; empty means all); `badge_shape: StringName`; `badge_colour: Color`; `caption: String`; `tooltip: String`; `sprite: Texture2D` (64 px); `atlas_coords: Vector2i` (link to `TrenchTileset`) | 5.2 | `proposed:assets/data/tiles/<id>.tres` (12) |
+| `TileDef` | `id: StringName`; `display_name: String`; `strata: PackedInt32Array` (where it can appear; empty means all); `badge_shape: StringName`; `badge_colour: Color`; `caption: String`; `tooltip: String`; `sprite: Texture2D` (64x64 ledge); `stand_point: Vector2i` (the landing point on the top face of the ledge); `atlas_coords: Vector2i` (link to `TrenchTileset`) | 5.2 | `proposed:assets/data/tiles/<id>.tres` (12) |
 | `ChunkDef` | `id: StringName` (for example `&"B_FORK_01"`); `title: String`; `zone: StringName` (`a`, `b`, `c`, `d`); `tag: StringName` (`entry`, `fork`, `obstacle`, `risk`, `risk_lite`, `jackpot`); `height: int` (2-4); `parts: PackedStringArray` (the chunk text that `ChunkTemplate` reads today) | 5.7 | `proposed:assets/data/chunks/<id>.tres` (12) |
 | `ZoneOdds` | `zone: StringName`; `depth_from: int`; `depth_to: int`; `tier_weights: PackedFloat32Array` (5 values, 1-dot to 5-dot) | 5.6 | inside `proposed:assets/data/zone_odds.tres` (`ZoneOddsTable` with `zones: Array[ZoneOdds]`) |
-| `StratumDef` | `index: int` (1-5); `id: StringName`; `display_name: String`; `depth: int`; `dives: int`; `start_quota: int`; `careful_bot_target: float`; `palette: PackedColorArray`; `backdrop: Texture2D` (1280x720); `props: Array[Texture2D]` (3); `ambient_loop: AudioStream`; `story_beat: String`; `signature_hazard: StringName` (a `TileDef.id`, or empty for stratum 1) | 5.9 | `proposed:assets/data/strata/<n>_<id>.tres` (5) |
+| `StratumDef` | `index: int` (1-5); `id: StringName`; `display_name: String`; `depth: int`; `dives: int`; `start_quota: int`; `careful_bot_target: float`; `palette: PackedColorArray` (the stratum ramp of [ART_BIBLE.md](ART_BIBLE.md) section 2.5); `backdrop: Texture2D` (1280x720); `props: Array[Texture2D]` (3); `ambient_loop: AudioStream`; `story_beat: String`; `signature_hazard: StringName` (a `TileDef.id`, or empty for stratum 1) | 5.9 | `proposed:assets/data/strata/<n>_<id>.tres` (5) |
 | `StartValues` | `max_o2: int`; `backpack_slots: int`; `power_cell_cap: int`; `tool_hand: int`; `belt_size: int`; `default_belt: Array[StringName]` | 5.11 and 5.1 | `proposed:assets/data/start_values.tres` |
 | `SfxDef` | `event: StringName`; `stream: AudioStream`; `volume_db: float`; `haptic_ms: int` | 8.3 | `proposed:assets/data/sfx/<event>.tres` (25) |
 
@@ -182,6 +183,8 @@ All screens are in `proposed:src/ui/screens/<Name>.tscn` with `<Name>.gd`. Each 
 | Settings | `Control` `SettingsScreen` | `Rows` (`MasterSlider`, `MusicSlider`, `SfxSlider`, `ShakeToggle`, `MotionToggle`), `KeyMap` (one `KeyRow` per remappable action: `ActionLabel`, `KeyButton`), `ResetKeysButton`, `CreditsPanel`, `ErrorLabel`, `BackButton` | `volume_changed(bus: StringName, linear: float)`, `toggle_changed(name: StringName, on: bool)`, `remap_requested(action: StringName, event: InputEvent)`, `reset_keys_pressed`, `back_pressed` | `show_state(model: SettingsModel)`, `show_remap_error(text: String)` |
 | Pause | `Control` `PauseScreen` (in `ModalHost`) | `InfoLabel` (run name, stratum, dive), `ResumeButton`, `SettingsButton`, `QuitButton`, `ConfirmQuit` (`ConfirmationDialog` or a panel) | `resume_pressed`, `settings_pressed`, `quit_confirmed` | `show_state(model: PauseModel)` |
 
+From M5 each Dive HUD element is an object in the world ([ART_BIBLE.md](ART_BIBLE.md) section 10): `O2Gauge` is the brass pipe on the left wall, `LedgerGauge` the plaque on the submarine hull, `Backpack` the satchel on the right wall, `DepthTrack` the painted depth marks, `PowerCells` the rack on the hull. The node names stay. The other 7 screens are rooms of the submarine (ART_BIBLE section 4.5).
+
 Training uses `DiveScreen` with `CoachOverlay` active (GDD section 5.10). There is no Stratum Brief overlay. Every argument type in this table is a presenter type. The `*Model`, `*View` and `TutorialCoach.Prompt` classes are presenters in `src/ui/presenters` (new ones are `proposed:`). `HudModel`, `LedgerModel`, `WorkbenchModel` and `ResultModel` are the start of `DiveModel`, `BenchModel` and `StratumResultModel`.
 
 #### Components
@@ -190,10 +193,10 @@ All in `proposed:src/ui/components/<Name>.tscn`. Each child keeps its name, so t
 
 | Component | Root type | Named children | Signal | Replaces today |
 | :--- | :--- | :--- | :--- | :--- |
-| `Tile` | `Control` (64x64 well plus caption) | `Plate` (`NinePatchRect` or `Panel`), `Badge` (`TextureRect`), `Numeral` (`Label`), `Pips` (`HBoxContainer`), `Caption` (`Label`), `Highlight` (`Panel`), `Ring` (`Panel`) | - | `TilePainter`, `BadgePainter` |
+| `Tile` | `Control` (64x64 ledge plus caption) | `Ledge` (`TextureRect`, 64x64 ledge sprite), `Glyph` (`TextureRect`, 16 px), `Numeral` (`Label`), `Pips` (`HBoxContainer`), `Caption` (`Label`), `Lip` (the 2 px lip that shows the preview signal), `Ring` (`Panel`) | - | `TilePainter`, `BadgePainter` |
 | `RelicTile` | `Control` | `Sprite` (`TextureRect`, 64 px), `TierBadge`, `PointsLabel`, `NewTag` | - | part of `BadgePainter` |
-| `ConveyorCard` | `Button` | `Icon` (`TextureRect`), `PowerLabel`, `NameLabel`, `GrowLabel` (`3>4`), `LevelTag` (` II`), `Tab` (`CYCLE` or `+1 CELL`) | `pressed` | `ConvoyCard`, `ConveyorPainter`, `CardArt` |
-| `ConveyorStrip` | `Control` | `BeltDeck`, `Cards` (`HBoxContainer` of 5 `ConveyorCard`), `ConfirmButton`, `CancelButton`, `FlushTabs` | `card_pressed(slot)`, `flush_pressed(slot)`, `confirm_pressed`, `cancel_pressed` | `src/ui/tutorial/ConveyorStrip.tscn` (moves) |
+| `Cartridge` | `Button` (80x80) | `Frame` (`TextureRect`), `ToolArt` (`TextureRect`, 48 px), `SlotPlate` (`Label`, the slot number), `Pips` (Power Cell pips), `LevelTag` (` II`). Name, effect and numbers go in the tooltip panel of the screen. | `pressed` | `ConvoyCard`, `ConveyorPainter`, `CardArt` |
+| `ConveyorStrip` | `Control` | `BeltDeck` (deck and rollers), `Cards` (5 `Cartridge`), `ConfirmButton`, `CancelButton`, `Hatches` (hatch buttons under Slots 3, 4 and 5; the Slot 5 hatch has a `Lamp`) | `card_pressed(slot)`, `flush_pressed(slot)`, `confirm_pressed`, `cancel_pressed` | `src/ui/tutorial/ConveyorStrip.tscn` (moves) |
 | `O2Gauge` | `Control` | `Frame` (`Panel`), `Cells` (`HBoxContainer` or a `TextureProgressBar`), `ValueLabel`, `DrainChevrons`, `WarningBanner` | - | `O2Gauge` (chrome), part of `HudPainter` |
 | `LedgerGauge` | `Control` | `Tube` (`Panel`), `Gold` (`ColorRect`), `Ghost` (`TextureRect` hatch), `Unknown` (`TextureRect`), `PaceTicks` (`Control`), `Figures` (`Label`), `DiveBells` (`HBoxContainer`), `Stamp` (`Label` `QUOTA MET`) | - | `LedgerPainter`, `QuotaGauge` |
 | `BackpackSlot` | `Button` | `Well` (`Panel`), `Relic` (`TextureRect`), `CountLabel` (`xN` for Lost Loot), `SelectRing` | `pressed` | part of `HudPainter`, `SideMeters` |
@@ -203,7 +206,8 @@ All in `proposed:src/ui/components/<Name>.tscn`. Each child keeps its name, so t
 | `CodexCard` | `Button` | `Sprite` (`TextureRect`, silhouette when unfound), `NameLabel`, `NewTag` | `pressed` | new |
 | `PickCard` | `Button` | `Icon`, `TitleLabel`, `BodyLabel`, `TierTag` | `pressed` | `RewardArt`, `OfferOverlay` |
 | `DepthTrack` | `Control` | `Track`, `Marker`, `ValueLabel` | - | `DepthTrack` (chrome) |
-| `PlayColumn` | `Control` | keeps `src/ui/tutorial/PlayColumn.tscn` nodes: `TerrainMap` and `TileMap` (`TileMapLayer`), diver, submarine | `row_tapped(row, column)` | `TrenchPainter` |
+| `PlayColumn` | `Control` | keeps `src/ui/tutorial/PlayColumn.tscn` nodes: `TerrainMap` and `TileMap` (`TileMapLayer`), `CharacterView`, submarine. Ledge positions come from the TrenchLayout presenter. | `row_tapped(row, column)` | `TrenchPainter` |
+| `CharacterView` | `Node2D` | `Sprite` (`AnimatedSprite2D`, 32x38 frames), `Bubbles` (particles at the helmet). Plays the state map of [ART_BIBLE.md](ART_BIBLE.md) section 5.2 with scripted tweens, no physics. | - | the drawn diver |
 | `CoachOverlay` | `Control` | keeps `src/ui/tutorial/CoachOverlay.tscn` nodes | `dismiss_pressed`, `skip_pressed` | `TutorialPainter` |
 
 ### 3e. InputMap
@@ -244,9 +248,9 @@ One `Theme` at `proposed:src/ui/theme/main_theme.tres`. Set it as the project th
 | `BrassPanel` | `PanelContainer` | - | Dark brass plate, bright rim |
 | `ParchmentPanel` | `PanelContainer` | - | Parchment card |
 | `GlassWell` | `Panel` | - | Brass-rimmed glass well |
-| `BrassButton` | `Button` | Silkscreen | Brass; pressed and toggled are green (`ACTIVE_FILL`) |
+| `BrassButton` | `Button` | Silkscreen | Brass; pressed and toggled are `gold` (`ACTIVE_FILL`) |
 | `ChromeButton` | `Button` | Silkscreen | Glass chip with an icon |
-| `SlotTab` | `Button` | Silkscreen 8 px | `CYCLE` and `+1 CELL` tabs |
+| `HatchButton` | `Button` | - | Deck hatch under Slots 3, 4 and 5 (flush); the Slot 5 hatch has a lamp for +1 Power Cell |
 | `Chip` | `Label` | Atkinson | Preview chip |
 | `StatusLabel` | `Label` | Silkscreen | Refusal, empty and error lines |
 | `Stamp` | `Label` | Press Start 2P | `QUOTA MET`, `SURFACED!`, `BLACKOUT!` |
@@ -256,7 +260,7 @@ One `Theme` at `proposed:src/ui/theme/main_theme.tres`. Set it as the project th
 | Fonts | `assets/fonts/Silkscreen-Regular.ttf`, `assets/fonts/Silkscreen-Bold.ttf`, `assets/fonts/PressStart2P-Regular.ttf`, `assets/fonts/AtkinsonHyperlegible-Bold.ttf`. All SIL OFL. They ship in the export. The Web build has no system fonts. Every UI string must draw with these four faces. |
 | Pixel faces | Silkscreen and Press Start 2P draw unsmoothed at exact sizes. Set antialiasing off in the font import or in a `FontVariation`; verify in the 4.7 docs before use. |
 | Number face | `proposed:src/ui/theme/number_font.tres` is a `FontVariation` on Atkinson with the tabular-digits OpenType feature. `UiKit.number_font()` builds the same thing in code today. |
-| Palette tokens | `proposed:src/ui/theme/Palette.gd` holds the colour constants that `UiKit.gd` lines 10-28 hold today (`INK`, `DIM`, `PANEL`, `PANEL_EDGE`, `GOOD`, `WARN`, `BAD`, `GOLD`, `BRASS_*`, `VERDIGRIS`, `PARCHMENT*`, `GLASS`, `ACTIVE_FILL`, `DOT_COLOURS`) and the one `TEXT_PAIRS` list (REQ-UI-014). At M4 the values change to the master palette (GDD section 8.1). |
+| Palette tokens | `proposed:src/ui/theme/Palette.gd` holds the colour constants that `UiKit.gd` lines 10-28 hold today (`INK`, `DIM`, `PANEL`, `PANEL_EDGE`, `GOOD`, `WARN`, `BAD`, `GOLD`, `BRASS_*`, `VERDIGRIS`, `PARCHMENT*`, `GLASS`, `ACTIVE_FILL`, `DOT_COLOURS`) and the one `TEXT_PAIRS` list (REQ-UI-014). `DOT_COLOURS` become the tier colours of [ART_BIBLE.md](ART_BIBLE.md) section 6.1 (1-dot `current`, 2-dot `sage`, 3-dot `amber`, 4-dot `gold`, 5-dot `parchment`; numeral in `ink`). At M4 the values change to the 16 colours of [ART_BIBLE.md](ART_BIBLE.md) section 2.1, read from the same table as `scripts/art/`, and `TEXT_PAIRS` becomes the pair list of ART_BIBLE section 2.4. |
 | Sync test | A test reads `main_theme.tres` and checks that each theme colour is a `Palette` token and each text pair is in `TEXT_PAIRS`. |
 | Glyphs | ASCII only in UI strings. Icons are textures or drawn shapes. `tests/unit/ui/test_ui_text_is_font_safe.gd` stays a gate (REQ-ART-006). |
 
@@ -267,9 +271,9 @@ Each painter goes when its replacement scene shows correctly in an MCP runtime s
 | File | Lines | Replaced by | Milestone |
 | :--- | :-: | :--- | :-: |
 | `src/ui/draw/AtmospherePainter.gd` | 85 | `Shell/Backdrop` (`AbyssBackdrop.tscn`) layers from `StratumView` (a presenter built from `StratumDef`); light shafts and snow as `GPUParticles2D` or `CPUParticles2D` (Web: prefer CPU; verify in the 4.7 docs before use) | M5 |
-| `src/ui/draw/BadgePainter.gd` | 112 | `Tile/Badge` and `RelicTile/TierBadge` textures from `TileView` (a presenter built from `TileDef` and `TierDef`) | M5 (sprites from M4) |
-| `src/ui/draw/CardArt.gd` | 64 | `ConveyorCard/Icon` texture from `CardView` (a presenter built from `CardDef`) | M5 |
-| `src/ui/draw/ConveyorPainter.gd` | 87 | `ConveyorStrip.tscn` with 5 `ConveyorCard.tscn` | M5 |
+| `src/ui/draw/BadgePainter.gd` | 112 | `Tile/Ledge`, `Tile/Glyph` and `RelicTile/TierBadge` textures from `TileView` (a presenter built from `TileDef` and `TierDef`) | M5 (sprites from M4) |
+| `src/ui/draw/CardArt.gd` | 64 | `Cartridge/ToolArt` texture (48 px) from `CardView` (a presenter built from `CardDef`) | M5 |
+| `src/ui/draw/ConveyorPainter.gd` | 87 | `ConveyorStrip.tscn` with 5 `Cartridge.tscn` | M5 |
 | `src/ui/draw/HudPainter.gd` | 107 | `DiveScreen/SideMeters`: `O2Gauge`, `Backpack` of `BackpackSlot`, `DrainLabel`, `PowerCells` | M5 |
 | `src/ui/draw/LedgerPainter.gd` | 152 | `LedgerGauge.tscn`, used on Dive, Bench, blackout panel and Stratum Result (GDD section 7.2) | M5 |
 | `src/ui/draw/PreviewPainter.gd` | 58 | `ChipStrip.tscn` plus `ConveyorStrip/ConfirmButton` and `CancelButton` | M5 |
@@ -284,7 +288,7 @@ Each painter goes when its replacement scene shows correctly in an MCP runtime s
 | `src/ui/tutorial/chrome/ChromeButton.gd` | 86 | `ChromeButton` theme variation on `Button` with an `icon` texture | M4 (variation), M5 (callers) |
 | `src/ui/tutorial/chrome/ChromeGlyph.gd` | 23 | `TextureRect` with a 16 px glyph sprite | M5 |
 | `src/ui/tutorial/chrome/ChromeStyle.gd` | 72 | `GlassWell` and `BrassPanel` StyleBoxes in `main_theme.tres` | M4 |
-| `src/ui/tutorial/chrome/ConvoyCard.gd` | 81 | `ConveyorCard.tscn` | M5 |
+| `src/ui/tutorial/chrome/ConvoyCard.gd` | 81 | `Cartridge.tscn` | M5 |
 | `src/ui/tutorial/chrome/DepthTrack.gd` | 38 | `DepthTrack.tscn` | M5 |
 | `src/ui/tutorial/chrome/O2Gauge.gd` | 88 | `O2Gauge.tscn` | M5 |
 | `src/ui/tutorial/chrome/QuotaGauge.gd` | 56 | `LedgerGauge.tscn` (merged with `LedgerPainter`) | M5 |

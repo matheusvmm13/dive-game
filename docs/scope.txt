@@ -92,8 +92,10 @@ docs/ASSETS.md
 docs/SPEC.md
 
 [M4]
+scripts/art/**
 assets/sprites/**
 assets/data/relics/**
+assets/data/tools/**
 assets/data/tiles/**
 assets/data/strata/**
 assets/tiles/trench_tileset.tres
@@ -103,7 +105,9 @@ src/ui/tutorial/chrome/ChromeStyle.gd
 src/ui/tutorial/CoachOverlay.tscn
 src/ui/tutorial/PlayColumn.tscn
 src/ui/tutorial/SubmarineArt.gd
+src/ui/tutorial/AbyssBackdrop.gd
 src/ui/tutorial/AbyssBackdrop.tscn
+docs/ASSET_REGISTRY.md
 src/ui/presenters/StratumView.gd
 src/ui/screens/Shell.gd
 project.godot
@@ -164,8 +168,13 @@ src/ui/presenters/FeedbackCues.gd
 src/ui/presenters/LaunchOptions.gd
 src/ui/screens/**
 src/ui/components/LedgerGauge.tscn
+src/ui/components/LightShafts.tscn
+src/ui/presenters/JuiceTable.gd
 src/ui/tutorial/AbyssBackdrop.tscn
 src/dev/DemoDriver.gd
+scripts/art/**
+assets/sprites/fx/**
+docs/ASSET_REGISTRY.md
 assets/data/sfx/**
 assets/data/audio_bus_layout.tres
 assets/data/strata/**
