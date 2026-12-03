@@ -22,8 +22,7 @@ func test_req_ui_002_shell_has_four_areas_at_1280x720():
 	event.pressed = true
 	dive._unhandled_input(event)
 	assert_eq(picked, [0])
-	var script := FileAccess.get_file_as_string("res://src/ui/screens/Shell.gd")
-	assert_false(script.contains("Main.tscn"))
+	assert_eq(TutorialLesson1.MAIN_SCENE_PATH, "res://src/ui/screens/Shell.tscn")
 	var host = load("res://src/session/RunHost.gd").new()
 	host.start_seed(7)
 	assert_eq(host.seed_value(), 7)

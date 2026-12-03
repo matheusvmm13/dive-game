@@ -22,7 +22,7 @@ func test_tutorial_flag_after_double_dash_starts_lesson_one_even_when_completed(
 
 func test_tutorial_flag_without_double_dash_also_starts_lesson_one():
 	_progress.mark_completed()
-	var options := LaunchOptions.from_args(PackedStringArray(), PackedStringArray(["res://src/ui/Main.tscn", "--tutorial"]))
+	var options := LaunchOptions.from_args(PackedStringArray(), PackedStringArray(["res://src/ui/screens/Shell.tscn", "--tutorial"]))
 	assert_eq(options.tutorial_lesson(_progress), 1)
 
 
