@@ -8,6 +8,9 @@
 [ext_resource type="Texture2D" uid="uid://bgdxoecmc7oim" path="res://assets/sprites/backdrops/backdrop_streets_far_288x256.png" id="6_j3erl"]
 [ext_resource type="Texture2D" uid="uid://dnyx7vhet026p" path="res://assets/sprites/backdrops/backdrop_tunnels_far_304x240.png" id="7_02u17"]
 [ext_resource type="Texture2D" uid="uid://bgqyh06a61523" path="res://assets/sprites/walls/wall_grotto_shallows_208x224.png" id="8_dy42o"]
+[ext_resource type="Texture2D" uid="uid://8v2vrsfc7oom" path="res://assets/sprites/ui/ui_cartridge_idle_80.png" id="9_3btnh"]
+[ext_resource type="Texture2D" uid="uid://cvq8to36wqhjo" path="res://assets/sprites/ui/ui_wordmark_128x32.png" id="10_8r1ky"]
+[ext_resource type="Texture2D" uid="uid://xr5rqanx0nch" path="res://assets/sprites/ui/ui_badge_star_16.png" id="11_j3erl"]
 
 [node name="ArtBoard" type="Control" unique_id=166577678]
 layout_mode = 3
@@ -101,3 +104,30 @@ offset_right = 700.0
 offset_bottom = 708.0
 theme_override_colors/font_color = Color(0.929, 0.902, 0.796, 1)
 text = "S4-02 pack art at 1:1"
+
+[node name="Cartridge" type="TextureRect" parent="." unique_id=881416225]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 560.0
+offset_right = 96.0
+offset_bottom = 640.0
+texture = ExtResource("9_3btnh")
+expand_mode = 1
+
+[node name="Wordmark" type="TextureRect" parent="." unique_id=1618093572]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 560.0
+offset_right = 240.0
+offset_bottom = 592.0
+texture = ExtResource("10_8r1ky")
+expand_mode = 1
+
+[node name="Badge" type="TextureRect" parent="." unique_id=1815483469]
+layout_mode = 0
+offset_left = 256.0
+offset_top = 560.0
+offset_right = 272.0
+offset_bottom = 576.0
+texture = ExtResource("11_j3erl")
+expand_mode = 1

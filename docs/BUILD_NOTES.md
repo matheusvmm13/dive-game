@@ -315,6 +315,7 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-03 | S4-02 | Backdrop layers call `ramp_swap.py` with `dark`, so they use the 3 darkest colours of the stratum ramp. Walls and fish use the full ramp of 5. Pick sparks map `#ffffff` to `parchment` and the other pack colours in those frames to `gold`. | ART_BIBLE 2.2 value rule, and the pick-up row "recolour to gold and parchment". | A backdrop that keeps the light end of the ramp fails the value check. |
 | 2026-12-03 | S4-03 | `UiKit` colour tokens stay `const Color` hex values of the 16 colours. Painters outside `[M4]` use them in constant expressions (`const OUTLINE := UiKit.GLASS`, default arguments). `Palette` reads the bible, and `test_req_ui_014` checks the tokens against it. `TEXT_PAIRS` is the section 2.4 list except `current` on `deep`, which the bible marks large text only (4.41). Body text `INK` is `parchment`. `BAD` is `brass`, because oxblood on `ink` is 1.32 and the palette has no bright red. | GDScript refuses a static var in a constant expression. Those painter files are outside this milestone. | A second hex that drifts fails the token check. |
 | 2026-12-03 | S4-04 | `display/window/stretch/scale_mode`, `rendering/2d/snap/snap_2d_transforms_to_pixel` and `rendering/2d/snap/snap_2d_vertices_to_pixel` exist on the 4.7.2 binary. They were written by hand. `project_set_setting` dropped `[input]` when it wrote the theme in S4-03. Stretch aspect stays `expand`. The backdrop layers tile the S4-02 ramp swaps. `PlayColumn.gd` still scales the tile map; that file is outside `[M4]`. | The binary probe printed the three keys. A second `project_set_setting` would risk the input map again. | A wrong key name is ignored and the window stays fractional. |
+| 2026-12-03 | S4-05 | The local kit is drawn by `scripts/art/draw_kit.py` from the 16 colours. Depth dim is an `ink` dither at 25, 50 and 75 percent. Tunnel vision is an `ink` dither frame, thicker each step, with a clear centre. Scan rings are `gold` dither. Tier badges use the section 6.1 colours. The 9-slice sources are 48 px plates. | ASSET_REGISTRY section 6 marks these `script`. No Sprite Fusion request. | A partial-alpha dither would fail the palette lock. |
 
 ### MCP calls
 
@@ -334,6 +335,10 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-03 | S4-04 | scene_open | Opened `src/ui/tutorial/AbyssBackdrop.tscn`. | docs/evidence/M4/screen-dive.png |
 | 2026-12-03 | S4-04 | node_set_property | Set FarLayer, WaterLayer, MidgroundLayer and SeabedLayer stretch to tile. | docs/evidence/M4/screen-dive.png |
 | 2026-12-03 | S4-04 | editor_save_scene | Saved `src/ui/tutorial/AbyssBackdrop.tscn`. | docs/evidence/M4/screen-dive.png |
+| 2026-12-03 | S4-05 | scene_open | Opened `tests/art/ArtBoard.tscn`. | docs/evidence/M4/board.png |
+| 2026-12-03 | S4-05 | scene_create_node | Added Cartridge, Wordmark and Badge at native size. | docs/evidence/M4/board.png |
+| 2026-12-03 | S4-05 | node_set_property | Set those three textures after the import. | docs/evidence/M4/board.png |
+| 2026-12-03 | S4-05 | editor_save_scene | Saved `tests/art/ArtBoard.tscn`. | docs/evidence/M4/board.png |
 
 ### Hand-written fallback
 
@@ -345,6 +350,7 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-03 | S4-03 | `src/ui/theme/number_font.tres` | Same missing resource tool. A FontVariation on Atkinson with the `tnum` feature. |
 | 2026-12-03 | S4-03 | `docs/evidence/M4/screen-title.png` | The runtime screenshot channel is off, as in S4-02. A one-shot script instanced `TitleScreen.tscn` and `DiveScreen.tscn` and saved the viewports. It did not boot `Shell`, so it did not touch `user://`. |
 | 2026-12-03 | S4-03 | `docs/evidence/M4/screen-dive.png` | Same capture as the title shot. |
+| 2026-12-03 | S4-05 | `docs/evidence/M4/board.png` | Same missing runtime channel as S4-02. The one-shot script saved the updated board at 1280x720. |
 
 ## M5 UI migration
 
