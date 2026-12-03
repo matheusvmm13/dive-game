@@ -89,6 +89,14 @@ func close_modal() -> void:
 
 
 func _on_screen_requested(screen: StringName, args: Dictionary) -> void:
+	# The click that asked for this screen is still on the stack. Freeing that
+	# screen now is refused ("Object is locked"). Show it on the next idle.
+	call_deferred("_show_requested", screen, args)
+
+
+func _show_requested(screen: StringName, args: Dictionary) -> void:
+	if not is_inside_tree():
+		return
 	if screen == &"pause":
 		_back_to_pause = false
 		open_modal(screen)
@@ -177,11 +185,11 @@ func _connect(view: Node, signal_name: StringName, target: Callable) -> void:
 
 func _on_settings_pressed() -> void:
 	_back_to_pause = _screen == &"dive" or _modal_is(&"pause")
-	open_modal(&"settings")
+	call_deferred("open_modal", &"settings")
 
 
 func _on_resume() -> void:
-	close_modal()
+	call_deferred("close_modal")
 
 
 func _on_back() -> void:
@@ -192,6 +200,12 @@ func _on_back() -> void:
 
 
 func _on_settings_back() -> void:
+	call_deferred("_finish_settings_back")
+
+
+func _finish_settings_back() -> void:
+	if not is_inside_tree():
+		return
 	if _back_to_pause:
 		_back_to_pause = false
 		open_modal(&"pause")
