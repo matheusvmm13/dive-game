@@ -23,7 +23,7 @@ func _init(carried: Array[Treasure], run: RunState, deck: ToolDeck) -> void:
 	_deck = deck
 	for relic in carried:
 		relics.append(relic.clone())
-		if not relic.relic_id.is_empty():
+		if not relic.relic_id.is_empty() and not run.training:
 			run.codex.note_bench(relic.relic_id)
 		_choices.append(Choice.UNDECIDED)
 		_trays.append([] as Array[RewardCard])

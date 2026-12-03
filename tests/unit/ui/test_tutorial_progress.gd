@@ -81,3 +81,32 @@ func test_reset_also_forgets_the_finished_lessons():
 	progress.mark_level_done(3)
 	progress.reset()
 	assert_eq(progress.levels_done(), 0)
+
+
+func test_req_run_008_training_does_not_touch_the_codex():
+	var training := GameSession.new(1)
+	training.start_tutorial(2)
+	_surface_relic(training)
+	assert_true(training.run.state.training)
+	assert_false(training.run.state.codex.found_relics["usb_stick"])
+	var profile := ProfileData.fresh()
+	assert_eq(ArchivePicks.bank_discoveries(profile, training.run.state), 0)
+	assert_eq(profile.archive_picks_unspent, 0)
+	assert_false(profile.codex_relics["usb_stick"]["found"])
+
+	var normal := GameSession.new(1)
+	_surface_relic(normal)
+	assert_false(normal.run.state.training)
+	assert_true(normal.run.state.codex.found_relics["usb_stick"])
+	assert_eq(ArchivePicks.bank_discoveries(profile, normal.run.state), 0, "one type is not yet a pick")
+	assert_true(profile.codex_relics["usb_stick"]["found"])
+	assert_eq(profile.archive_picks_unspent, 0, "one new type waits in the carry")
+	assert_eq(profile.relic_types_carry, 1)
+
+
+func _surface_relic(session: GameSession) -> void:
+	var relic := Treasure.of_dots(1, 2)
+	relic.relic_id = "usb_stick"
+	session.resolver().carried.append(relic)
+	session.resolver().extracted = true
+	session.finish_dive_if_over()

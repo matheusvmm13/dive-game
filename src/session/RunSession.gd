@@ -53,6 +53,11 @@ var bench_focus: int = -1
 ## Totals for the end-of-level screen.
 var level_melted: int = 0
 var level_lost_points: int = 0
+## Empty until a caller sets a directory. Tests pass a temp folder. The game
+## passes `user://` (S2-11). Unset means no write, so other tests never touch user://.
+var save_store: SaveStore = null
+var _dive_snapshot: Dictionary = {}
+var _save_previous: String = ""
 
 
 func _init(initial_seed: int = 0, store: TutorialProgress = null) -> void:
@@ -89,6 +94,15 @@ func start_tutorial(lesson: int = 1) -> void:
 		TutorialCampaign.belt(tutorial_level))
 
 
+## Stratum 1 of a five-stratum run. The legacy shell uses this until the Title exists.
+func start_stratum_run(new_seed: int) -> void:
+	tutorial_level = 0
+	level_index = 0
+	level_data = null
+	var level := StratumTable.at(1)
+	_begin(new_seed, StratumTable.trench_for(new_seed, 1), level, [] as Array[String])
+
+
 ## A painted level scene played as a plain level (no coach), for trying a level out.
 func start_authored(data: LevelData) -> void:
 	tutorial_level = 0
@@ -101,6 +115,10 @@ func _begin(new_seed: int, graph: TrenchGraph, level: StratumConfig, belt: Array
 	seed_value = new_seed
 	run = RunLoop.new(graph, level, seed_value)
 	run.state.starting_belt = belt
+	run.state.training = tutorial_level > 0
+	if level.index >= 1 and not run.state.training:
+		run.state.run_seed = new_seed
+		run.state.begin_stratum(level.index)
 	if planner == null:
 		planner = TurnPlanner.new(run.resolver)
 	else:
@@ -114,6 +132,7 @@ func _begin(new_seed: int, graph: TrenchGraph, level: StratumConfig, belt: Array
 	brief.show_for(graph.length(), level)
 	_show(SCREEN_DIVING, false)
 	tutorial.begin_level()
+	_save_point("dive_start")
 
 
 ## The next level: the next lesson after a won one, the same lesson again after a
@@ -127,6 +146,15 @@ func new_run() -> void:
 			start_tutorial(tutorial_level + 1)
 			return
 		restart(seed_value + 1)
+		return
+	if run.state.stratum_index >= 1:
+		if run.run_over or not won():
+			start_stratum_run(seed_value + 1)
+			return
+		if run.advance_stratum():
+			_start_next_dive()
+			return
+		start_stratum_run(seed_value + 1)
 		return
 	start_free_level(seed_value + 1, 0 if is_tutorial else level_index + 1)
 
@@ -149,6 +177,10 @@ func result_label() -> String:
 			return "RETRY LESSON >>"
 		if tutorial_level < TutorialCampaign.LEVEL_COUNT:
 			return "NEXT LESSON >>"
+	if run.state.stratum_index >= 1 and (won() or run.run_over):
+		if run.run_over or not won():
+			return "NEW RUN >>"
+		return "NEXT STRATUM >>"
 	return "NEW LEVEL >>"
 
 
@@ -255,8 +287,14 @@ func confirm_workbench() -> bool:
 	last_dive.relics_melted = run.last_melted_count
 	level_melted += run.last_melted_count
 	bench_focus = -1
+	## Confirm leaves the bench in the same moment the next save is written.
+	## That save carries previous_point bench_confirm.
+	_save_previous = "bench_confirm"
 	if run.phase == RunLoop.Phase.BETWEEN:
-		return _start_next_dive()
+		var started := _start_next_dive()
+		if not started:
+			_save_previous = ""
+		return started
 	_show_after_dive()
 	return true
 
@@ -291,6 +329,7 @@ func _start_next_dive() -> bool:
 		return false
 	planner.clear()
 	_show(SCREEN_DIVING)
+	_save_point("dive_start")
 	return true
 
 
@@ -301,6 +340,84 @@ func _show_after_dive() -> void:
 	screen = flow.screen
 	screen_changed.emit(screen)
 	tutorial.on_screen(screen)
+	_save_after_phase()
+
+
+func use_save_dir(directory: String, capture: bool = true) -> void:
+	save_store = SaveStore.new(directory)
+	if capture and screen == SCREEN_DIVING and run != null and run.phase == RunLoop.Phase.DIVING:
+		_save_point("dive_start")
+
+
+## Writes the dive-start snapshot. Turns played in the open dive are not stored.
+func quit_dive() -> bool:
+	if save_store == null:
+		return false
+	if _dive_snapshot.is_empty():
+		_save_point("dive_start")
+	var payload: Dictionary = _dive_snapshot.duplicate(true)
+	payload["point"] = "quit"
+	return save_store.write_document("run", payload)
+
+
+## Replaces this session's loop with the run file. A quit file restores the dive start.
+func load_run() -> bool:
+	if save_store == null:
+		return false
+	var loaded := save_store.read_document("run")
+	if not loaded["ok"]:
+		return false
+	var data: Dictionary = loaded["data"]
+	var loop := RunSave.build(data)
+	if loop == null:
+		return false
+	run = loop
+	seed_value = int(data.get("seed", 0))
+	level_index = int(data.get("level_index", 0))
+	tutorial_level = int(data.get("training_lesson", 0))
+	planner.bind(run.resolver)
+	_dive_snapshot = data.duplicate(true)
+	var point := String(data.get("point", ""))
+	if point == "quit":
+		_dive_snapshot["point"] = "dive_start"
+	if point == "bench":
+		_show(SCREEN_WORKBENCH)
+	elif point == "stratum_end":
+		_show(SCREEN_RESULT)
+	else:
+		_show(SCREEN_DIVING)
+	return true
+
+
+func _save_meta() -> Dictionary:
+	return {
+		"seed": seed_value,
+		"level_index": level_index,
+		"training_lesson": tutorial_level,
+	}
+
+
+func _save_point(point: String) -> void:
+	if save_store == null or run == null:
+		return
+	var payload := RunSave.capture(run, point, _save_meta())
+	if point == "dive_start":
+		_dive_snapshot = payload.duplicate(true)
+	if _save_previous != "":
+		payload["previous_point"] = _save_previous
+		_save_previous = ""
+	save_store.write_document("run", payload)
+
+
+func _save_after_phase() -> void:
+	if save_store == null:
+		return
+	if run.phase == RunLoop.Phase.WORKBENCH:
+		_save_point("bench")
+	elif run.phase == RunLoop.Phase.WON or run.phase == RunLoop.Phase.LOST:
+		_save_point("stratum_end")
+		if run.run_over:
+			save_store.remove_document("run")
 
 
 func _committed(report: TurnReport) -> TurnReport:

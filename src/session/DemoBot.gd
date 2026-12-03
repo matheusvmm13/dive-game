@@ -45,6 +45,8 @@ func plan() -> String:
 	_pending = Callable()
 	match session.screen:
 		RunSession.SCREEN_RESULT:
+			if session.run.state.stratum_index >= 1 and session.won() and not session.run.run_over:
+				return _arm(session.new_run, "next stratum")
 			return DONE
 		RunSession.SCREEN_WORKBENCH:
 			return _arm(_press, "press")
