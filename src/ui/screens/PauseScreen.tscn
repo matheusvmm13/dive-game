@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dldkfhllj1wpk"]
+
+[ext_resource type="Script" path="res://src/ui/screens/PauseScreen.gd" id="1_75dk3"]
+
+[node name="PauseScreen" type="Control" unique_id=86644096]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_75dk3")
+
+[node name="InfoLabel" type="Label" parent="." unique_id=239964330]
+layout_mode = 0
+
+[node name="ResumeButton" type="Button" parent="." unique_id=897386286]
+layout_mode = 0
+text = "Resume"
+
+[node name="SettingsButton" type="Button" parent="." unique_id=1023338009]
+layout_mode = 0
+text = "Settings"
+
+[node name="QuitButton" type="Button" parent="." unique_id=1045350376]
+layout_mode = 0
+text = "Quit to Title"
+
+[node name="ConfirmQuit" type="ConfirmationDialog" parent="." unique_id=686198096]
+dialog_text = "Quit to the title?"

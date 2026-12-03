@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://gxnrwoxoqis6"]
+
+[ext_resource type="Script" path="res://src/ui/screens/TitleScreen.gd" id="1_6fdqv"]
+
+[node name="TitleScreen" type="Control" unique_id=1883629534]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_6fdqv")
+
+[node name="Menu" type="VBoxContainer" parent="." unique_id=1406261738]
+layout_mode = 0
+
+[node name="NewRunButton" type="Button" parent="Menu" unique_id=1813380317]
+layout_mode = 2
+text = "New Run"
+
+[node name="SeedEdit" type="LineEdit" parent="Menu" unique_id=797464558]
+layout_mode = 2
+placeholder_text = "Seed"
+
+[node name="ContinueButton" type="Button" parent="Menu" unique_id=44254276]
+layout_mode = 2
+text = "Continue"
+
+[node name="CodexButton" type="Button" parent="Menu" unique_id=485667782]
+layout_mode = 2
+text = "Codex"
+
+[node name="TrainingButton" type="Button" parent="Menu" unique_id=2105041090]
+layout_mode = 2
+text = "Training"
+
+[node name="SettingsButton" type="Button" parent="Menu" unique_id=48828931]
+layout_mode = 2
+text = "Settings"
+
+[node name="QuitButton" type="Button" parent="Menu" unique_id=1576241689]
+layout_mode = 2
+text = "Quit"
+
+[node name="TitleLabel" type="Label" parent="." unique_id=767472664]
+layout_mode = 0
+text = "NO OXYGEN INCLUDED"
+
+[node name="StatusLabel" type="Label" parent="." unique_id=7681432]
+layout_mode = 0
+text = "No run saved"

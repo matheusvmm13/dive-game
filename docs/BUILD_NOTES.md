@@ -193,6 +193,14 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-03 | S3-06 | discover_tools | `input_map` reported available (`input_map_list`, `input_map_action`, `input_map_event`). `CallDynamicTool` then reported `input_map_action` was not found, same as `resource_write`. | docs/evidence/M3/tests.txt |
 | 2026-12-03 | S3-07 | project_set_setting | `application/run/main_scene` set to `res://src/ui/screens/Shell.tscn`. The previous value was `TutorialLesson1.tscn`. | docs/evidence/M3/tests.txt |
 | 2026-12-03 | S3-07 | scene_open | Opened `res://src/ui/screens/Shell.tscn`. The tree has `Backdrop`, `ScreenHost`, `ModalHost` and `Fade`. | docs/evidence/M3/tests.txt |
+| 2026-12-03 | S3-08 | scene_create | Created `src/ui/screens/TitleScreen.tscn`. | docs/evidence/M3/tests.txt |
+| 2026-12-03 | S3-08 | scene_create_node | Title nodes: Menu, NewRunButton, SeedEdit, ContinueButton, CodexButton, TrainingButton, SettingsButton, QuitButton, StatusLabel, TitleLabel. | docs/evidence/M3/tests.txt |
+| 2026-12-03 | S3-08 | scene_create | Created `src/ui/screens/CodexScreen.tscn`. | docs/evidence/M3/tests.txt |
+| 2026-12-03 | S3-08 | scene_create_node | Codex nodes: ProgressLabel, NextPickLabel, Grid, Detail, Sprite, NameLabel, TierBadge, TextLabel, EmptyLabel, ErrorLabel, BackButton. | docs/evidence/M3/tests.txt |
+| 2026-12-03 | S3-08 | scene_create | Created `src/ui/screens/SettingsScreen.tscn`. | docs/evidence/M3/tests.txt |
+| 2026-12-03 | S3-08 | scene_create_node | Settings nodes: Rows, MasterSlider, MusicSlider, SfxSlider, ShakeToggle, MotionToggle, KeyMap, ResetKeysButton, CreditsPanel, ErrorLabel, BackButton. | docs/evidence/M3/tests.txt |
+| 2026-12-03 | S3-08 | scene_create | Created `src/ui/screens/PauseScreen.tscn`. | docs/evidence/M3/tests.txt |
+| 2026-12-03 | S3-08 | scene_create_node | Pause nodes: InfoLabel, ResumeButton, SettingsButton, QuitButton, ConfirmQuit. | docs/evidence/M3/tests.txt |
 
 ### Hand-written fallback
 
