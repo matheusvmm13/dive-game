@@ -59,7 +59,7 @@ def registry_files():
     block = text[start:] if start >= 0 else ""
     found = set()
     for line in block.splitlines():
-        if not line.startswith("|") or "File" in line or ":---" in line:
+        if not line.startswith("|") or line.startswith("| File") or ":---" in line:
             continue
         cells = [cell.strip().strip("`") for cell in line.strip().strip("|").split("|")]
         if cells and cells[0].endswith(".png"):

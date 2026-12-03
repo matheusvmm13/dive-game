@@ -155,3 +155,92 @@ One row for each PNG in the game. The builder adds a row when a sprite passes th
 
 | File | Group | Source type | Origin (pack file or ledger request ID) | Palette-lock |
 | :--- | :--- | :--- | :--- | :-: |
+| `assets/sprites/characters/char_diver_fall_f01_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
+| `assets/sprites/characters/char_diver_hop_f01_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
+| `assets/sprites/characters/char_diver_hurt_f01_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
+| `assets/sprites/characters/char_diver_hurt_f02_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
+| `assets/sprites/characters/char_diver_hurt_f03_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
+| `assets/sprites/characters/char_diver_idle_f01_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
+| `assets/sprites/characters/char_diver_idle_f02_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
+| `assets/sprites/characters/char_diver_idle_f03_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
+| `assets/sprites/characters/char_diver_idle_f04_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
+| `assets/sprites/characters/char_diver_idle_f05_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
+| `assets/sprites/characters/char_diver_idle_f06_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
+| `assets/sprites/characters/char_diver_land_f01_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
+| `assets/sprites/characters/char_diver_land_f02_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
+| `assets/sprites/characters/char_diver_land_f03_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
+| `assets/sprites/characters/char_diver_land_f04_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
+| `assets/sprites/characters/char_diver_smash_f01_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
+| `assets/sprites/characters/char_diver_smash_f02_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
+| `assets/sprites/characters/char_diver_smash_f03_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
+| `assets/sprites/characters/char_diver_smash_f04_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
+| `assets/sprites/characters/char_diver_smash_f05_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
+| `assets/sprites/characters/char_diver_smash_f06_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
+| `assets/sprites/characters/char_diver_spin_f01_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
+| `assets/sprites/characters/char_diver_spin_f02_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
+| `assets/sprites/characters/char_diver_spin_f03_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
+| `assets/sprites/characters/char_diver_spin_f04_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
+| `assets/sprites/characters/char_diver_spin_f05_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
+| `assets/sprites/characters/char_diver_spin_f06_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
+| `assets/sprites/characters/char_diver_spin_f07_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
+| `assets/sprites/characters/char_diver_spin_f08_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
+| `assets/sprites/characters/char_diver_tool_f01_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
+| `assets/sprites/characters/char_diver_tool_f02_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
+| `assets/sprites/characters/char_diver_tool_f03_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
+| `assets/sprites/characters/char_diver_tool_f04_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
+| `assets/sprites/fx/fx_blackout_flare_312x53.png` | fx | `pack` | `assets/sprites/underwater-diving-files/PNG/FX/enemy-death.png` | yes |
+| `assets/sprites/fx/fx_bubbles_92x40.png` | fx | `pack` | `assets/sprites/underwater-diving-files/PNG/FX/bubbles.png` | yes |
+| `assets/sprites/fx/fx_coral_chips_484x53.png` | fx | `pack` | `assets/sprites/underwater-diving-files/PNG/FX/explosion-small.png` | yes |
+| `assets/sprites/fx/fx_explosion_f01_32.png` | fx | `pack` | `assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Explosion` | yes |
+| `assets/sprites/fx/fx_explosion_f02_32.png` | fx | `pack` | `assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Explosion` | yes |
+| `assets/sprites/fx/fx_explosion_f03_32.png` | fx | `pack` | `assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Explosion` | yes |
+| `assets/sprites/fx/fx_explosion_f04_32.png` | fx | `pack` | `assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Explosion` | yes |
+| `assets/sprites/fx/fx_pick_burst_f01_16x24.png` | fx | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Pick Feedback` | yes |
+| `assets/sprites/fx/fx_pick_burst_f02_16x24.png` | fx | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Pick Feedback` | yes |
+| `assets/sprites/fx/fx_pick_burst_f03_16x24.png` | fx | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Pick Feedback` | yes |
+| `assets/sprites/fx/fx_pick_burst_f04_16x24.png` | fx | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Pick Feedback` | yes |
+| `assets/sprites/fx/fx_pick_burst_f05_16x24.png` | fx | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Pick Feedback` | yes |
+| `assets/sprites/fx/fx_pick_burst_f06_16x24.png` | fx | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Pick Feedback` | yes |
+| `assets/sprites/fx/fx_pick_burst_f07_16x24.png` | fx | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Pick Feedback` | yes |
+| `assets/sprites/fx/fx_relic_pop_f01_16x16.png` | fx | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Pick Feedback 2` | yes |
+| `assets/sprites/fx/fx_relic_pop_f02_16x16.png` | fx | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Pick Feedback 2` | yes |
+| `assets/sprites/fx/fx_relic_pop_f03_16x16.png` | fx | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Pick Feedback 2` | yes |
+| `assets/sprites/fx/fx_relic_pop_f04_16x16.png` | fx | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Pick Feedback 2` | yes |
+| `assets/sprites/fx/fx_relic_pop_f05_16x16.png` | fx | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Pick Feedback 2` | yes |
+| `assets/sprites/fish/fish_big_foundations_216x49.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish-big.png` | yes |
+| `assets/sprites/fish/fish_big_shallows_216x49.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish-big.png` | yes |
+| `assets/sprites/fish/fish_big_streets_216x49.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish-big.png` | yes |
+| `assets/sprites/fish/fish_big_tunnels_216x49.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish-big.png` | yes |
+| `assets/sprites/fish/fish_big_vault_216x49.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish-big.png` | yes |
+| `assets/sprites/fish/fish_dart_foundations_156x20.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish-dart.png` | yes |
+| `assets/sprites/fish/fish_dart_shallows_156x20.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish-dart.png` | yes |
+| `assets/sprites/fish/fish_dart_streets_156x20.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish-dart.png` | yes |
+| `assets/sprites/fish/fish_dart_tunnels_156x20.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish-dart.png` | yes |
+| `assets/sprites/fish/fish_dart_vault_156x20.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish-dart.png` | yes |
+| `assets/sprites/fish/fish_school_foundations_128x32.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish.png` | yes |
+| `assets/sprites/fish/fish_school_shallows_128x32.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish.png` | yes |
+| `assets/sprites/fish/fish_school_streets_128x32.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish.png` | yes |
+| `assets/sprites/fish/fish_school_tunnels_128x32.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish.png` | yes |
+| `assets/sprites/fish/fish_school_vault_128x32.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish.png` | yes |
+| `assets/sprites/walls/wall_grotto_foundations_208x224.png` | wall | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/tileset-2.png` | yes |
+| `assets/sprites/walls/wall_grotto_shallows_208x224.png` | wall | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/tileset-2.png` | yes |
+| `assets/sprites/walls/wall_grotto_streets_208x224.png` | wall | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/tileset-2.png` | yes |
+| `assets/sprites/walls/wall_grotto_tunnels_208x224.png` | wall | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/tileset-2.png` | yes |
+| `assets/sprites/walls/wall_grotto_vault_208x224.png` | wall | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/tileset-2.png` | yes |
+| `assets/sprites/walls/wall_rock_foundations_480x656.png` | wall | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/tiles.png` | yes |
+| `assets/sprites/walls/wall_rock_shallows_480x656.png` | wall | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/tiles.png` | yes |
+| `assets/sprites/walls/wall_rock_streets_480x656.png` | wall | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/tiles.png` | yes |
+| `assets/sprites/walls/wall_rock_tunnels_480x656.png` | wall | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/tiles.png` | yes |
+| `assets/sprites/walls/wall_rock_vault_480x656.png` | wall | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/tiles.png` | yes |
+| `assets/sprites/backdrops/backdrop_foundations_far_352x240.png` | backdrop | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/far.png` | yes |
+| `assets/sprites/backdrops/backdrop_foundations_mid_368x240.png` | backdrop | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/middle.png` | yes |
+| `assets/sprites/backdrops/backdrop_shallows_edge_256x192.png` | backdrop | `ramp` | `assets/sprites/underwater-fantasy-files/Assets/PNG/layers/foreground-1.png` | yes |
+| `assets/sprites/backdrops/backdrop_shallows_far_256x192.png` | backdrop | `ramp` | `assets/sprites/underwater-fantasy-files/Assets/PNG/layers/far.png` | yes |
+| `assets/sprites/backdrops/backdrop_shallows_mid_256x192.png` | backdrop | `ramp` | `assets/sprites/underwater-fantasy-files/Assets/PNG/layers/sand.png` | yes |
+| `assets/sprites/backdrops/backdrop_streets_far_288x256.png` | backdrop | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/background.png` | yes |
+| `assets/sprites/backdrops/backdrop_streets_mid_960x512.png` | backdrop | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/midground.png` | yes |
+| `assets/sprites/backdrops/backdrop_tunnels_edge_368x240.png` | backdrop | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/middle.png` | yes |
+| `assets/sprites/backdrops/backdrop_tunnels_far_304x240.png` | backdrop | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/back.png` | yes |
+| `assets/sprites/backdrops/backdrop_tunnels_mid_352x240.png` | backdrop | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/far.png` | yes |
+| `assets/sprites/backdrops/backdrop_vault_far_960x512.png` | backdrop | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/midground.png` | yes |
+| `assets/sprites/backdrops/backdrop_vault_mid_288x256.png` | backdrop | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/background.png` | yes |

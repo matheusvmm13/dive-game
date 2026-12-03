@@ -12,8 +12,8 @@ def luminance(r, g, b):
 
 
 def main(argv):
-    if len(argv) != 4:
-        print("usage: ramp_swap.py <in> <out> <stratum>", file=sys.stderr)
+    if len(argv) not in (4, 5) or (len(argv) == 5 and argv[4] != "dark"):
+        print("usage: ramp_swap.py <in> <out> <stratum> [dark]", file=sys.stderr)
         return 2
     ramps = png_io.read_ramps()
     stratum = argv[3].strip().lower()
@@ -22,6 +22,8 @@ def main(argv):
         return 2
     named = {name: (r, g, b) for name, r, g, b in png_io.read_palette()}
     ramp = [named[name] for name in ramps[stratum]]
+    if len(argv) == 5:
+        ramp = ramp[:3]
     width, height, rgba = png_io.read_png(argv[1])
     seen = {}
     for i in range(0, len(rgba), 4):

@@ -310,17 +310,29 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | Date | Slice | Ruling | Why | Cost if wrong |
 | :--- | :--- | :--- | :--- | :--- |
 | 2026-12-03 | S4-01 | The art scripts read the 16 colours and the stratum ramps from `docs/ART_BIBLE.md` sections 2.1 and 2.5. `Palette.gd` reads the same 2.1 table. There is no second list. Pack folders (`underwater-diving-files`, `Super Grotto Escape Files`, `underwater-fantasy-files`, `diving`, `fantasy`) are listed as `pack needs remap` and are not failed. A derived pixel fails when it is off the palette or its alpha is not 0 or 255. A recolour map is two tokens per line (`#ecb700 amber`); a line that starts with `;` is a comment. | ASSETS.md section 3. The owner chose the colours. A copied list would drift. | A script that hard-codes a colour would pass a sprite the bible no longer allows. |
+| 2026-12-03 | S4-02 | Character frames use `scripts/art/char_diver.map`, the eight colours of ART_BIBLE 5.1. Jump f02 is `char_diver_fall`. The other used states are idle, hop, land, tool, hurt, spin and smash. Every used frame is 32x38 and contains only those eight pack colours. | The state map in ART_BIBLE 5.2. A nearest-colour remap would move the suit off `amber`. | A wrong map makes the diver unreadable on dark water. |
+| 2026-12-03 | S4-02 | Bubble, coral-chip and blackout sheets stay whole. Their opaque cells are not a regular grid (measured: bubbles has 8 uneven runs, the fish sheets have 4 uneven runs). Fish and wall sheets are ramp-swapped once per stratum and keep the pack size in the file name. The empty `pick-feedback-7.png` is skipped. One `fx_explosion` set of 4 frames covers smash dust and the stamp slam. Big-Explosion and the `code/media` copies stay unused. | ASSET_REGISTRY sections 3 and 10. Cutting an irregular sheet would invent padding. | A cut frame with a guessed cell size would clip the sprite. |
+| 2026-12-03 | S4-02 | Backdrop layers call `ramp_swap.py` with `dark`, so they use the 3 darkest colours of the stratum ramp. Walls and fish use the full ramp of 5. Pick sparks map `#ffffff` to `parchment` and the other pack colours in those frames to `gold`. | ART_BIBLE 2.2 value rule, and the pick-up row "recolour to gold and parchment". | A backdrop that keeps the light end of the ramp fails the value check. |
 
 ### MCP calls
 
 | Date | Slice | Tool | What | Evidence file |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-03 | S4-02 | scene_create | Created `tests/art/ArtBoard.tscn` with a Control root. | docs/evidence/M4/board.png |
+| 2026-12-03 | S4-02 | scene_open | Reopened `tests/art/ArtBoard.tscn`. | docs/evidence/M4/board.png |
+| 2026-12-03 | S4-02 | scene_create_node | Added Ink, Character, Fish, Bubbles, Burst, Shallows, Streets, Tunnels, Wall and Caption. Each texture rect is the sprite's native size. | docs/evidence/M4/board.png |
+| 2026-12-03 | S4-02 | node_set_property | Set the root to 1280x720 and the caption colour to parchment. | docs/evidence/M4/board.png |
+| 2026-12-03 | S4-02 | editor_save_scene | Saved `tests/art/ArtBoard.tscn`. | docs/evidence/M4/board.png |
+| 2026-12-03 | S4-02 | scene_get_tree | Read the ten children back. | docs/evidence/M4/board.png |
+| 2026-12-03 | S4-02 | game_start | Played `tests/art/ArtBoard.tscn`. The runtime did not connect. | docs/evidence/M4/board.png |
+| 2026-12-03 | S4-02 | game_stop | Stopped that play. | docs/evidence/M4/board.png |
 
 ### Hand-written fallback
 
 | Date | Slice | File | Why the MCP could not |
 | :--- | :--- | :--- | :--- |
 | 2026-12-03 | S4-01 | `tests/fixtures/off_palette.png` | A PNG fixture is bytes, not a scene. The Godot MCP has no image writer. `scripts/art/png_io.py` wrote it: pixel (0, 0) is `#ff00ff`, pixel (1, 0) is `ink` at alpha 128. |
+| 2026-12-03 | S4-02 | `docs/evidence/M4/board.png` | `game_start` launched the board, then reported that `GODOT_MCP_RUNTIME=0` is set on the editor, so `runtime_screenshot` has no channel. A one-shot windowed Godot script outside the repo saved the viewport at 1280x720. |
 
 ## M5 UI migration
 

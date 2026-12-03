@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://dc6l1anj1145o"]
+
+[ext_resource type="Texture2D" uid="uid://cewqkkolcd2jh" path="res://assets/sprites/characters/char_diver_idle_f01_32x38.png" id="1_8d2s2"]
+[ext_resource type="Texture2D" uid="uid://dw15sgyic8dv8" path="res://assets/sprites/fish/fish_school_shallows_128x32.png" id="2_0mln4"]
+[ext_resource type="Texture2D" uid="uid://b4nr4ubeqi7wu" path="res://assets/sprites/fx/fx_bubbles_92x40.png" id="3_ykd0j"]
+[ext_resource type="Texture2D" uid="uid://bmh8rsed83tbf" path="res://assets/sprites/fx/fx_explosion_f01_32.png" id="4_3btnh"]
+[ext_resource type="Texture2D" uid="uid://s6277ae803bk" path="res://assets/sprites/backdrops/backdrop_shallows_far_256x192.png" id="5_8r1ky"]
+[ext_resource type="Texture2D" uid="uid://bgdxoecmc7oim" path="res://assets/sprites/backdrops/backdrop_streets_far_288x256.png" id="6_j3erl"]
+[ext_resource type="Texture2D" uid="uid://dnyx7vhet026p" path="res://assets/sprites/backdrops/backdrop_tunnels_far_304x240.png" id="7_02u17"]
+[ext_resource type="Texture2D" uid="uid://bgqyh06a61523" path="res://assets/sprites/walls/wall_grotto_shallows_208x224.png" id="8_dy42o"]
+
+[node name="ArtBoard" type="Control" unique_id=166577678]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+
+[node name="Ink" type="ColorRect" parent="." unique_id=210399509]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.06666667, 0.07058824, 0.08235294, 1)
+
+[node name="Character" type="TextureRect" parent="." unique_id=553589189]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 48.0
+offset_bottom = 54.0
+texture = ExtResource("1_8d2s2")
+expand_mode = 1
+
+[node name="Fish" type="TextureRect" parent="." unique_id=2133648614]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 16.0
+offset_right = 192.0
+offset_bottom = 48.0
+texture = ExtResource("2_0mln4")
+expand_mode = 1
+
+[node name="Bubbles" type="TextureRect" parent="." unique_id=1998723851]
+layout_mode = 0
+offset_left = 208.0
+offset_top = 16.0
+offset_right = 300.0
+offset_bottom = 56.0
+texture = ExtResource("3_ykd0j")
+expand_mode = 1
+
+[node name="Burst" type="TextureRect" parent="." unique_id=1417578233]
+layout_mode = 0
+offset_left = 316.0
+offset_top = 16.0
+offset_right = 348.0
+offset_bottom = 48.0
+texture = ExtResource("4_3btnh")
+expand_mode = 1
+
+[node name="Shallows" type="TextureRect" parent="." unique_id=4061183]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 80.0
+offset_right = 272.0
+offset_bottom = 272.0
+texture = ExtResource("5_8r1ky")
+expand_mode = 1
+
+[node name="Streets" type="TextureRect" parent="." unique_id=110162784]
+layout_mode = 0
+offset_left = 288.0
+offset_top = 80.0
+offset_right = 576.0
+offset_bottom = 336.0
+texture = ExtResource("6_j3erl")
+expand_mode = 1
+
+[node name="Tunnels" type="TextureRect" parent="." unique_id=1530968188]
+layout_mode = 0
+offset_left = 592.0
+offset_top = 80.0
+offset_right = 896.0
+offset_bottom = 320.0
+texture = ExtResource("7_02u17")
+expand_mode = 1
+
+[node name="Wall" type="TextureRect" parent="." unique_id=224015568]
+layout_mode = 0
+offset_left = 912.0
+offset_top = 80.0
+offset_right = 1120.0
+offset_bottom = 304.0
+texture = ExtResource("8_dy42o")
+expand_mode = 1
+
+[node name="Caption" type="Label" parent="." unique_id=1588086541]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 680.0
+offset_right = 700.0
+offset_bottom = 708.0
+theme_override_colors/font_color = Color(0.929, 0.902, 0.796, 1)
+text = "S4-02 pack art at 1:1"
