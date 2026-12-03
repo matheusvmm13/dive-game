@@ -13,7 +13,7 @@ func _ready() -> void:
 	$Menu.custom_minimum_size = Vector2(320, 0)
 	$TitleLabel.position = Vector2(480, 140)
 	$StatusLabel.position = Vector2(480, 560)
-	$Menu/SeedEdit.focus_mode = Control.FOCUS_NONE
+	$Menu/SeedEdit.focus_mode = Control.FOCUS_ALL
 	$Menu/NewRunButton.pressed.connect(_on_new_run)
 	$Menu/ContinueButton.pressed.connect(func() -> void: continue_pressed.emit())
 	$Menu/CodexButton.pressed.connect(func() -> void: codex_pressed.emit())

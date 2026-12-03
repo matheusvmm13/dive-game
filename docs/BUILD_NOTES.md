@@ -177,6 +177,10 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-03 | S3-11 | The shell wires each screen's intent signals to `Run`. `Shell.gd` is the only scene script that names the autoloads. A first launch runs lesson 1 and does not write `run.json`, so Skip lands on a Title whose Continue is disabled and reads "No run saved". Quit writes the dive-start snapshot. Continue loads that snapshot and does not capture a new dive over it. A loss or a finished run opens Stratum Result, then Run End. The codex grid is 15 relics plus 5 strata, instanced from `CodexCard.tscn`. | ROADMAP demo script. Screens emit intents. The host owns the session. | Capturing a save on Continue would replace the quit snapshot with a seed of 0. |
 | 2026-12-03 | S3-11 | A screen change is deferred to the next idle. The button that asked for it is still on the call stack, and freeing that screen in the same call is refused. | A Skip click left the dive on screen. Godot reported "Object is locked". | An immediate free drops the click and the next screen never opens. |
 | 2026-12-03 | S3-11 | Before the builder's demo run, `run.json` and `tutorial.cfg` were renamed to `.demo-bak`. There was no `profile.json` (a `profile.json.corrupt` from earlier was left in place). After the run the new `profile.json`, `run.json` and `tutorial.cfg` were removed and the two backups were renamed back. | DEMO.md section 2.1. Deleting the owner's saves is stop rule 6. | Leaving the demo's `tutorial.cfg` would skip lesson 1 on the owner's next launch. |
+| 2026-12-03 | S3-11 | `Shell.apply_options` builds one `TutorialProgress` and `Run.set_tutorial` keeps it. `start_lesson` passes that object into `GameSession`, so Skip writes `user://tutorial.cfg` and the next launch reads it. `--demo` passes none, so a demo run cannot mark the tutorial done. | A second `TutorialProgress.new()` in the shell read the file and then dropped the object. The coach's copy was null, so Skip never saved. | The next F5 would open lesson 1 again after Skip. |
+| 2026-12-03 | S3-11 | The seed field uses `FOCUS_ALL`. Up and Down still move through the menu, and a focused field takes digits. Title Quit calls `get_tree().quit()`. Pause "Quit to Title" stays `quit_confirmed`. | GDD 7.3: type the seed. Quit on the Title leaves the game. | `FOCUS_NONE` blocked typing. Quit that only opened the Title never left the game. |
+| 2026-12-03 | S3-11 | Each bench relic is a `BenchRow`: numeral, name, points, Archive, Scrap. Scrap focuses that row and the tray is one `PickCard` per option. `show_state` reuses the row nodes, so the button that was pressed is not freed on that click. | GDD 7.3: one row per relic, Archive and Scrap. The status label was the only text, and the signals were never emitted. | A player could Archive All and could not Scrap. |
+| 2026-12-03 | S3-11 | The Codex lines in `docs/demo/M3.md` now name what `docs/evidence/M3/screen-codex.png` shows: USB stick, iPod, Shallows, Archive Picks: 1. The screenshot is the run. The code that fills the grid was not changed. | The write-up named USB Stick, Burned CD and Wired Earbuds. Those names are not on the shot. | A reviewer would think the Codex screen was wrong. |
 
 ### MCP calls
 
@@ -210,6 +214,11 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-03 | S3-10 | scene_open | Opened `src/ui/screens/StratumResultScreen.tscn`. | docs/evidence/M3/tests.txt |
 | 2026-12-03 | S3-10 | scene_open | Opened `src/ui/screens/RunEndScreen.tscn`. | docs/evidence/M3/tests.txt |
 | 2026-12-03 | S3-11 | editor_get_console | Read after the smoke tests were removed. No missing-script error for the brief. | docs/evidence/M3/tests.txt |
+| 2026-12-03 | S3-11 | scene_create | Created `src/ui/screens/BenchRow.tscn` (HBoxContainer). | docs/evidence/M3/tests.txt |
+| 2026-12-03 | S3-11 | scene_create_node | BenchRow nodes: Badge, NameLabel, PointsLabel, ArchiveButton, ScrapButton. | docs/evidence/M3/tests.txt |
+| 2026-12-03 | S3-11 | node_set_script | Attached `src/ui/screens/BenchRow.gd` and saved `src/ui/screens/BenchRow.tscn`. `scene_open` then showed those five children. | docs/evidence/M3/tests.txt |
+| 2026-12-03 | S3-11 | scene_create | Created `src/ui/screens/PickCard.tscn` (Button). | docs/evidence/M3/tests.txt |
+| 2026-12-03 | S3-11 | node_set_script | Attached `src/ui/screens/PickCard.gd` and saved `src/ui/screens/PickCard.tscn`. | docs/evidence/M3/tests.txt |
 
 ### Hand-written fallback
 

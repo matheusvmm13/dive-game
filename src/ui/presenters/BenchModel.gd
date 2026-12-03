@@ -14,6 +14,8 @@ class Row:
 	var dots: int
 	var points: int
 	var numeral: String
+	var relic_name: String = ""
+	var choice_label: String = ""
 	var badge: TileBadges.Badge
 	var choice: int
 	var focused: bool
@@ -79,6 +81,8 @@ static func _row(bench: SortingBench, index: int, focus: int, choice: int, unfin
 	row.dots = relic.dots
 	row.points = relic.points
 	row.numeral = TileBadges.roman(relic.dots)
+	row.relic_name = relic.relic_name
+	row.choice_label = _choice_label(choice)
 	row.badge = TileBadges.for_dots(relic.dots)
 	row.choice = choice
 	row.focused = index == focus
@@ -99,6 +103,14 @@ static func _options(bench: SortingBench, index: int) -> Array[Option]:
 		option.selected = chosen != null and chosen.key() == card.key()
 		options.append(option)
 	return options
+
+
+static func _choice_label(choice: int) -> String:
+	if choice == SortingBench.Choice.BANK:
+		return "Archived"
+	if choice == SortingBench.Choice.MELT:
+		return "Scrap"
+	return ""
 
 
 static func _status(bench: SortingBench, model: BenchModel) -> String:

@@ -17,6 +17,7 @@ var _refusal: String = ""
 var _preview: int = 0
 var _pack: int = -1
 var _picks: int = 0
+var _progress: TutorialProgress
 
 
 func use_save_dir(directory: String) -> void:
@@ -31,8 +32,12 @@ func start_seed(seed_value: int) -> void:
 	session.start_stratum_run(seed_value)
 
 
+func set_tutorial(progress: TutorialProgress) -> void:
+	_progress = progress
+
+
 func start_lesson(lesson: int) -> void:
-	var session := GameSession.new()
+	var session := GameSession.new(0, _progress)
 	_open(session, false)
 	session.start_tutorial(lesson)
 
@@ -108,7 +113,9 @@ func settings_pressed() -> void:
 
 
 func quit_pressed() -> void:
-	_request(RunFlow.SCREEN_TITLE, {})
+	var tree := get_tree()
+	if tree != null:
+		tree.quit()
 
 
 func pause_requested() -> void:
@@ -254,6 +261,13 @@ func scrap_pressed(row: int) -> void:
 	if _session == null:
 		return
 	_session.melt_relic(row)
+	state_changed.emit()
+
+
+func tray_pick(row: int, option: int) -> void:
+	if _session == null:
+		return
+	_session.pick_melt(row, option)
 	state_changed.emit()
 
 

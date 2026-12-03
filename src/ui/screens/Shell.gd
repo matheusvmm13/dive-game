@@ -39,7 +39,13 @@ func _boot_disk() -> void:
 
 
 func apply_options(options: LaunchOptions) -> void:
-	var lesson := options.tutorial_lesson(TutorialProgress.new())
+	# One progress object: the lesson check and the coach share it, so Skip
+	# writes the same file the next launch reads. A demo run must not touch it.
+	var progress: TutorialProgress = null
+	if not options.is_automated():
+		progress = TutorialProgress.new()
+	Run.set_tutorial(progress)
+	var lesson := options.tutorial_lesson(progress)
 	if options.arg("--seed") != null or options.arg("--demo") != null:
 		Run.start_seed(options.seed_value(1))
 	elif lesson > 0:
@@ -170,6 +176,7 @@ func _wire(view: Node) -> void:
 	_connect(view, &"archive_all_pressed", Callable(Run, &"archive_all_pressed"))
 	_connect(view, &"archive_pressed", Callable(Run, &"archive_pressed"))
 	_connect(view, &"scrap_pressed", Callable(Run, &"scrap_pressed"))
+	_connect(view, &"tray_pick", Callable(Run, &"tray_pick"))
 	_connect(view, &"action_pressed", Callable(Run, &"result_action"))
 	_connect(view, &"done_pressed", Callable(Run, &"run_end_done"))
 	_connect(view, &"remap_captured", _on_remap)
