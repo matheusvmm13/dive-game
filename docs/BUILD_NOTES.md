@@ -129,6 +129,7 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-03 | S2-11 | A non-lesson launch of the legacy shell calls `start_stratum_run` (Shallows, then Next Stratum). A loss or a Vault win starts a new run, not a retry. The stratum name, dive count and quota are a `StratumLine` label on `Main`, because the HUD painter is outside the M2 scope. M5 deletes that shell. A real launch (no injected `launch_options`) writes `profile.json`, and writes `run.json` only when one is not already there, so a second F6 leaves the saved run for M3 Continue. The demo bot advances a won stratum until `run_over`. A free-level result and a lost stratum stop. | The owner plays five strata before the M3 screens exist. | Overwriting `run.json` on every launch would drop a quit mid-dive. |
 | 2026-12-03 | S2-11 | The stratum line uses ASCII hyphens: `Shallows - 3 dives - quota 27`. A middle dot fails `test_ui_text_is_font_safe.gd` (it renders as a box on the Web). | The legacy shell has to name the stratum before M3. | A non-ASCII glyph would fail the font gate. |
 | 2026-12-03 | S2-11 | Before the builder's demo run, `profile.json`, `run.json` and `tutorial.cfg` in the Godot user data folder were renamed to `<name>.demo-bak`. The run wrote a new `profile.json` and a seed-7 `run.json` (`point` dive_start). A second launch with the same args left `run.json` byte-identical. `--demo --seed=7` also left it unchanged. After the run the new files were removed and the `.demo-bak` files were renamed back. | DEMO.md section 2.1. Deleting the owner's saves is stop rule 6. | Restoring the wrong file would drop the owner's run. |
+| 2026-12-03 | S3-01 | The owner replied `continue` to the M2 demo on 2026-12-03. | Owner reply, relayed by the coordinator. | None. |
 
 ### MCP calls
 
@@ -155,16 +156,38 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 
 | Date | Slice | Ruling | Why | Cost if wrong |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-03 | pre-flight | Godot 4.7.2.stable.official.ed1daf0bf. Node v24.13.1. `project_get_settings` and `editor_get_console` each returned data. Main scene is `res://src/ui/tutorial/TutorialLesson1.tscn`. `bash scripts/gates.sh g0 M3` exited 0 on a clean tree. | Kickoff pre-flight. | A red suite before the slice would be stop rule 7. |
+| 2026-12-03 | S3-01 | M3 is cut from `origin/m1-rules` (`c0bdbd5`, the squash of PR 20). `git diff --stat 641d4fc c0bdbd5` is empty. `641d4fc` is not an ancestor of `m1-rules`, so a branch from it would replay the whole M2 diff. The remote `cursor/m2-s2-07-4fd4` still exists and was not deleted. PR 20 stays closed. | The PR base is `m1-rules`. The user said to use that base when the M2 branch was gone; the trees match, so the same base is right while the branch still exists. | Branching from `641d4fc` would show M2 again in the M3 pull request. |
+| 2026-12-03 | S3-01 | `GameContent` stores plain `Dictionary` maps and returns inner record types from getters. A typed `Dictionary[StringName, CardInfo]` needs `CardInfo` to be a `class_name`. These records stay inner classes so they live next to the maps. | ROADMAP S3-01 risk: verify typed dictionaries, else a plain Dictionary with a typed getter. | Callers that assume a typed dictionary would fail to compile. The getters are what the tests use. |
+| 2026-12-03 | S3-01 | Existing core constructors do not take `GameContent` yet. A class gets it when that class starts reading the table (S3-02 for tools and relics, S3-03 for tiles, chunks and strata). | Passing it through every call site now would edit classes that still read `RelicTable` and `StratumTable`. The suite would change for no new behaviour. | A class that reads a `.tres` without the object would call `load()` from core. `grep load( src/core` is empty. |
+| 2026-12-03 | S3-01 | `ContentLoader.load_catalog` returns null and sets `last_error`. It does not call `push_error`. GUT counts `push_error` as a failed test, so the broken-file case would turn the suite red. | The slice asks for a load error, not a silent fallback. The error string is that error. | A caller that only watches the debugger would miss a bad catalog. Tests assert `last_error`. |
+| 2026-12-03 | S3-01 | The relic row inside `RelicTable` is named `Row`. `class_name RelicDef` is the resource. Godot 4.7 refuses an inner class with the same name as a global script class, and that refusal stopped `RelicTable` compiling (740 tests). S3-02 deletes `RelicTable`. | ARCHITECTURE 3b names the resource `RelicDef`. The inner class was private to this file. | Leaving the old name makes the suite fail to compile. |
+| 2026-12-03 | S3-01 | The affinity check runs only when the catalog lists all 12 tools. S3-01 ships the five cards, the five tiers and the start values. S3-02 adds the tools and relics, and then every tool must be an affinity. | The acceptance test for 12 affinities belongs to S3-02, one table per commit. | Shipping tools in this commit would mix two slices. |
+| 2026-12-03 | S3-01 | Tier badge colours are the `UiKit` palette: mint `#4FE0C0`, gold `#FFD34D`, orange `#FF9A3C`, magenta `#E85AD9`, bad `#FF6B5E`. | GDD 5.3 names the colours. The UI already uses these values. | A second palette would drift from the shell. |
 
 ### MCP calls
 
 | Date | Slice | Tool | What | Evidence file |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-03 | pre-flight | project_get_settings | `application/run/main_scene` is `res://src/ui/tutorial/TutorialLesson1.tscn`. | docs/evidence/M3/tests.txt |
+| 2026-12-03 | pre-flight | editor_get_console | Returned the live editor console. | docs/evidence/M3/tests.txt |
+| 2026-12-03 | S3-01 | discover_tools | Activated `resource_io` (`resource_load`, `resource_write`) and `editor_advanced` (`editor_refresh`). | docs/evidence/M3/tests.txt |
+| 2026-12-03 | S3-01 | folder_create | Created `res://src/data`. Status created. | docs/evidence/M3/tests.txt |
+| 2026-12-03 | S3-01 | folder_create | Created `res://src/core/content`. Status created. | docs/evidence/M3/tests.txt |
+| 2026-12-03 | S3-01 | folder_create | Created `res://assets/data/cards`. Status created. | docs/evidence/M3/tests.txt |
 
 ### Hand-written fallback
 
 | Date | Slice | File | Why the MCP could not |
 | :--- | :--- | :--- | :--- |
+| 2026-12-03 | S3-01 | `assets/data/cards/tow_cable.tres` | `resource_write` and `editor_refresh` stay unregistered after `discover_tools`. `CallDynamicTool` reports the tool was not found. The `.tres` was written by hand and loaded headless. |
+| 2026-12-03 | S3-01 | `assets/data/cards/rebreather.tres` | Same unregistered `resource_write`. |
+| 2026-12-03 | S3-01 | `assets/data/cards/salvage.tres` | Same unregistered `resource_write`. |
+| 2026-12-03 | S3-01 | `assets/data/cards/sonar.tres` | Same unregistered `resource_write`. |
+| 2026-12-03 | S3-01 | `assets/data/cards/propellers.tres` | Same unregistered `resource_write`. |
+| 2026-12-03 | S3-01 | `assets/data/tiers.tres` | Same unregistered `resource_write`. |
+| 2026-12-03 | S3-01 | `assets/data/start_values.tres` | Same unregistered `resource_write`. |
+| 2026-12-03 | S3-01 | `assets/data/catalog.tres` | Same unregistered `resource_write`. The loader reads this file. |
 
 ## M4 Art foundation
 

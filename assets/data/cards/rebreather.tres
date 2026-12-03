@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/CardDef.gd" id="1_card"]
+
+[resource]
+script = ExtResource("1_card")
+id = &"rebreather"
+display_name = "Rebreather"
+level_one_text = "Restore +X O2 (up to Max O2)."
+level_two_text = "Restore +X O2 and ignore relic O2 drain on the next turn."
+tooltip = "Restore O2, up to Max O2."
+default_slot = 2

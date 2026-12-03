@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/CardDef.gd" id="1_card"]
+
+[resource]
+script = ExtResource("1_card")
+id = &"tow_cable"
+display_name = "Tow Cable"
+level_one_text = "Pull X tiles upward (ignores weight; costs 1 O2 per tile pulled)."
+level_two_text = "Pull X+2 tiles upward (ignores weight; costs 1 O2 per 2 tiles pulled, rounded up)."
+tooltip = "Pull tiles upward. Ignores weight."
+default_slot = 1

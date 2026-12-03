@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ContentCatalog" format=3]
+
+[ext_resource type="Script" path="res://src/data/ContentCatalog.gd" id="1_catalog"]
+[ext_resource type="Resource" path="res://assets/data/cards/tow_cable.tres" id="2_tow"]
+[ext_resource type="Resource" path="res://assets/data/cards/rebreather.tres" id="3_reb"]
+[ext_resource type="Resource" path="res://assets/data/cards/salvage.tres" id="4_sal"]
+[ext_resource type="Resource" path="res://assets/data/cards/sonar.tres" id="5_son"]
+[ext_resource type="Resource" path="res://assets/data/cards/propellers.tres" id="6_prop"]
+[ext_resource type="Resource" path="res://assets/data/tiers.tres" id="7_tiers"]
+[ext_resource type="Resource" path="res://assets/data/start_values.tres" id="8_start"]
+
+[resource]
+script = ExtResource("1_catalog")
+cards = Array[CardDef]([ExtResource("2_tow"), ExtResource("3_reb"), ExtResource("4_sal"), ExtResource("5_son"), ExtResource("6_prop")])
+tiers = ExtResource("7_tiers")
+start_values = ExtResource("8_start")

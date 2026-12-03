@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/CardDef.gd" id="1_card"]
+
+[resource]
+script = ExtResource("1_card")
+id = &"salvage"
+display_name = "Salvage"
+level_one_text = "Pick up the relic (or Lost Loot) on the current tile with dots <= X. On a hidden relic with dots > X: the tier is revealed, the tile stays, the turn is spent. Or drop 1 carried relic onto an Empty Sand tile for +X O2."
+level_two_text = "Pick up with dots <= X+2 (draw 1 tool if dots >= 4). Or drop 1 for +X+2 O2."
+tooltip = "Pick up a relic whose dots are within X, or drop one for O2."
+default_slot = 3
