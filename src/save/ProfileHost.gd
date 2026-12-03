@@ -34,6 +34,7 @@ func load_from(store: SaveStore) -> void:
 		_profile = ProfileData.fresh()
 		return
 	_profile = loaded["profile"]
+	ProfileSave.apply_input(_profile)
 	changed.emit()
 
 

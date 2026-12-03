@@ -59,6 +59,94 @@ static func _ok(profile: ProfileData) -> Dictionary:
 	}
 
 
+## Dive keys share one context. Archive All is the bench context.
+const DIVE_ACTIONS: Array[StringName] = [
+	&"slot_1", &"slot_2", &"slot_3", &"slot_4", &"slot_5",
+	&"preview_up", &"preview_down", &"confirm", &"cancel",
+	&"flush", &"add_power_cell", &"tools", &"cycle_backpack", &"pause",
+]
+const BENCH_ACTIONS: Array[StringName] = [&"archive_all"]
+
+
+## Empty string when the key is stored. A clash returns "Key already used by <action>".
+static func remap(profile: ProfileData, action: StringName, event: InputEventKey) -> String:
+	var used := _clash(profile, action, event)
+	if used != &"":
+		return "Key already used by %s" % String(used)
+	if profile.input_map == null:
+		profile.input_map = {}
+	profile.input_map[String(action)] = [_event_dict(event)]
+	apply_input(profile)
+	return ""
+
+
+## Replace each stored action's events. Actions missing from the profile keep the project default.
+static func apply_input(profile: ProfileData) -> void:
+	if profile == null:
+		return
+	for action in profile.input_map:
+		if not InputMap.has_action(String(action)):
+			continue
+		InputMap.action_erase_events(String(action))
+		for data in profile.input_map[action]:
+			if typeof(data) != TYPE_DICTIONARY or String(data.get("type", "")) != "key":
+				continue
+			InputMap.action_add_event(String(action), _event_from(data))
+
+
+static func _clash(profile: ProfileData, action: StringName, event: InputEventKey) -> StringName:
+	var code := _code_of(event)
+	if code == 0:
+		return &""
+	for other in _context(action):
+		if other == action:
+			continue
+		for existing in _events_of(profile, other):
+			if _code_of(existing) == code:
+				return other
+	return &""
+
+
+static func _context(action: StringName) -> Array[StringName]:
+	if BENCH_ACTIONS.has(action):
+		return BENCH_ACTIONS
+	return DIVE_ACTIONS
+
+
+static func _events_of(profile: ProfileData, action: StringName) -> Array[InputEventKey]:
+	var found: Array[InputEventKey] = []
+	if profile.input_map.has(String(action)):
+		for data in profile.input_map[String(action)]:
+			if typeof(data) == TYPE_DICTIONARY:
+				found.append(_event_from(data))
+		return found
+	for event in InputMap.action_get_events(String(action)):
+		if event is InputEventKey:
+			found.append(event)
+	return found
+
+
+static func _event_dict(event: InputEventKey) -> Dictionary:
+	return {
+		"type": "key",
+		"keycode": int(event.keycode),
+		"physical_keycode": int(event.physical_keycode),
+	}
+
+
+static func _event_from(data: Dictionary) -> InputEventKey:
+	var event := InputEventKey.new()
+	event.keycode = int(data.get("keycode", 0))
+	event.physical_keycode = int(data.get("physical_keycode", 0))
+	return event
+
+
+static func _code_of(event: InputEventKey) -> int:
+	if event.physical_keycode != 0:
+		return int(event.physical_keycode)
+	return int(event.keycode)
+
+
 static func _error(code: String, message: String) -> Dictionary:
 	return {
 		"ok": false,

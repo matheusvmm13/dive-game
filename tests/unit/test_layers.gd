@@ -50,6 +50,12 @@ func test_screens_do_not_name_the_autoloads():
 	_assert_dir_clean("res://src/ui/components")
 
 
+func test_raw_keys_only_in_the_settings_screen():
+	var hits: Array[String] = []
+	_raw_key_files("res://src/ui", hits)
+	assert_eq(hits, ["res://src/ui/screens/SettingsScreen.gd"])
+
+
 func test_audio_director_is_the_object_tests_use():
 	var director := AudioDirector.new()
 	director.play_sfx(&"flush")
@@ -73,3 +79,20 @@ func _assert_dir_clean(dir_path: String) -> void:
 				assert_false(text.contains(token), "%s names %s" % [file, token])
 		file = dir.get_next()
 	assert_gte(checked, 0, dir_path)
+
+
+func _raw_key_files(dir_path: String, hits: Array[String]) -> void:
+	var dir := DirAccess.open(dir_path)
+	if dir == null:
+		return
+	dir.list_dir_begin()
+	var file := dir.get_next()
+	while file != "":
+		var full := dir_path.path_join(file)
+		if dir.current_is_dir() and not file.begins_with("."):
+			_raw_key_files(full, hits)
+		elif file.ends_with(".gd"):
+			var text := FileAccess.get_file_as_string(full)
+			if text.contains("InputEventKey") or text.contains("KEY_"):
+				hits.append(full)
+		file = dir.get_next()
