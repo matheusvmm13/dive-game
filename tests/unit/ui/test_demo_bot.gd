@@ -188,6 +188,21 @@ func test_b4_the_turnaround_threshold_is_half_the_depth_times_the_drain_plus_fiv
 	assert_eq(bot._turnaround_o2(dive), 2 * dive.next_turn_drain() + 5)
 
 
+func test_b4_the_bot_adds_two_oxygen_per_toxic_pocket_above_the_diver_and_none_for_the_tile_it_stands_on():
+	var session := _dive_session("....", 4, 25)
+	var dive := session.resolver()
+	var bot := DemoBot.new(session)
+	var plain := bot._turnaround_o2(dive)
+	dive.trench.tile_at(2).has_toxic_pocket = true
+	dive.trench.tile_at(3).has_toxic_pocket = true
+	assert_eq(bot._turnaround_o2(dive), plain + 2 * TurnResolver.TOXIC_OXYGEN, "two pockets above depth 4")
+	dive.trench.tile_at(4).has_toxic_pocket = true
+	assert_eq(bot._turnaround_o2(dive), plain + 2 * TurnResolver.TOXIC_OXYGEN, "the pocket under the diver is not entered again")
+	dive.trench.tile_at(1).has_toxic_pocket = true
+	dive.depth = 3
+	assert_eq(bot._toxic_oxygen_above(dive), 2 * TurnResolver.TOXIC_OXYGEN, "at depth 3 only the pockets at 1 and 2 are above")
+
+
 func test_b4_the_bot_heads_home_at_the_threshold_but_not_above_it():
 	var session := _dive_session("....", 4, 25)
 	var bot := DemoBot.new(session)
