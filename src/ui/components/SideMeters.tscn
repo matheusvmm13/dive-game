@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cekcb3d8q0ie0"]
 
-[ext_resource type="Script" path="res://src/ui/tutorial/SideMeters.gd" id="1_meters"]
+[ext_resource type="Script" path="res://src/ui/components/SideMeters.gd" id="1_meters"]
 [ext_resource type="PackedScene" path="res://src/ui/components/O2Gauge.tscn" id="2_o2"]
 [ext_resource type="PackedScene" path="res://src/ui/components/DepthTrack.tscn" id="3_depth"]
 [ext_resource type="PackedScene" path="res://src/ui/components/LedgerGauge.tscn" id="4_ledger"]

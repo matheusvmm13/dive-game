@@ -503,11 +503,13 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-04 | S5-08 | Tests removed with the UI they tested: `test_ui_metrics.gd` (all), `test_ledger_painter.gd` (all), 33 pixel-hit tests of `test_tap_router.gd` (`test_tapping_a_slot_selects_then_confirms`, the flush tab, cancel, confirm banner, bench, result, offer and tutorial prompt tap tests), `test_every_label_fits_its_tab` of `test_flush_labels.gd`, the font and wrap tests of `test_ui_kit.gd`. Kept or ported: `test_ui_kit.gd` now checks Palette contrast and the theme colours (REQ-UI-014), the `TapRouter` logic tests use `trench_tap`, `tray_tap` and `loot_tap`. SPEC REQ-UI-002 test cell now names `test_shell_layout.gd`. | AGENTS.md section 6: the tests of legacy UI go with it. | Low |
 | 2026-12-04 | S5-06 | The legend (owner decision, key `L`) is `LegendPanel`: ten rows, the real icon and one line each (`DisplayNames.legend_line`), opened by the `legend` InputMap action (hand-added to `project.godot`, not in the remap list because `src/save` is out of scope) or the `?` button, closed by L, Escape, pause or Close. | ui-clarity proposal 3.1. | Low: not rebindable until M7 |
 | 2026-12-04 | S5-08 | ARCHITECTURE section 3 node names are met by renaming, not by new nodes: PlayColumn `WallProps`->`TerrainMap`, `Ledges`->`TileMap`, `Diver`->`CharacterView` (they are Controls and scene instances, not the `TileMapLayer`s of the legacy plan: the world-pixel layout of S5-01 needs no tile map); `CodexCard/Art`->`Sprite`; `PickCard` is a Button with `Icon`, `TitleLabel`, `BodyLabel` and `TierTag` children. | arch_lint (a) checks the names in the scene text; G2 `--final` needs the four scenes under `src/ui/components`. | Low |
+| 2026-12-04 | S5-fix-M2 | [M5] of docs/scope.txt gained `docs/ARCHITECTURE.md`: the Dive row of the Screens table no longer lists the HUD nodes (they were a duplicate inline tree) and the Components table gets a `SideMeters` row with them. `SideMeters.tscn` and `.gd` moved from `src/ui/tutorial` to `src/ui/components`; `DiveScreen` and `TutorialLesson1` instance the one scene. | Review finding M2 (a duplicated 41-node HUD tree). arch_lint (a) reads the node names from ARCHITECTURE.md, so the table must follow the move. | Low: the doc edit is a table move, no rule changes |
 
 ### MCP calls
 
 | Date | Slice | Tool | What | Evidence file |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-04 | S5-fix-B1 | scene_get_tree, project_get_settings, extensions_refresh | First calls after the owner reported the bridge connected (16:37-16:45 Madrid): all failed with `Invalid URL: ws://127.0.0.1:-1` from the client side (the editors listen on 6550 and 6551; the server process of this session found no port). Nothing was re-saved through the MCP. Retried later in the slice. | none |
 
 ### Hand-written fallback
 
@@ -575,6 +577,9 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-04 | S5-05 | `src/ui/tutorial/PlayColumn.tscn (DitherOverlay instance)` | Godot MCP bridge dead (ws://127.0.0.1:-1); hand-written, loaded by a one-shot windowed script and screenshotted |
 | 2026-12-04 | S5-05 | `src/ui/screens/DiveScreen.tscn (TunnelVision, Fade, three SparkBurst racks, wider left column)` | Godot MCP bridge dead (ws://127.0.0.1:-1); hand-written, loaded by a one-shot windowed script and screenshotted |
 | 2026-12-04 | S5-05 | `src/ui/tutorial/SideMeters.tscn (wider left column)` | Godot MCP bridge dead (ws://127.0.0.1:-1); hand-written, loaded by a one-shot windowed script and screenshotted |
+| 2026-12-04 | S5-fix-M2 | `src/ui/components/SideMeters.tscn` (moved from src/ui/tutorial; the one HUD scene, instanced by DiveScreen and TutorialLesson1) | Godot MCP bridge dead (ws://127.0.0.1:-1); hand-written, loaded by a one-shot windowed script and screenshotted |
+| 2026-12-04 | S5-fix-M2 | `src/ui/screens/DiveScreen.tscn` (the 41 inline HUD nodes replaced by one SideMeters instance) | Godot MCP bridge dead (ws://127.0.0.1:-1); hand-written, loaded by a one-shot windowed script and screenshotted |
+| 2026-12-04 | S5-fix-M2 | `src/ui/tutorial/TutorialLesson1.tscn` (SideMeters path update) | Godot MCP bridge dead (ws://127.0.0.1:-1); hand-written, loaded by a one-shot windowed script and screenshotted |
 
 ## M6 Balance and content
 

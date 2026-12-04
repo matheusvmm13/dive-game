@@ -139,6 +139,7 @@ assets/sprites/**
 scripts/art/**
 docs/ASSET_REGISTRY.md
 docs/scope.txt
+docs/ARCHITECTURE.md
 project.godot
 tests/**
 # shared
