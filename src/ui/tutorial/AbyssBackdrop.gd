@@ -155,16 +155,19 @@ func set_depth_and_alert(depth_row: float, oxygen_vignette: float) -> void:
 func _process(delta: float) -> void:
 	if not visible:
 		return
-	_time += delta
+	var moving := MotionSetting.enabled
+	if moving:
+		_time += delta
 	var h := maxf(size.y, 720.0)
 	for entry in _bubbles:
 		var node: TextureRect = entry.node
-		entry.y -= entry.speed * delta
-		if entry.y < -44.0:
-			entry.y = h + 20.0
-		node.position = Vector2(entry.x + sin(_time * entry.sway + entry.phase) * 8.0, entry.y)
+		if moving:
+			entry.y -= entry.speed * delta
+			if entry.y < -44.0:
+				entry.y = h + 20.0
+		node.position = Vector2(entry.x + (sin(_time * entry.sway + entry.phase) * 8.0 if moving else 0.0), entry.y)
 	if _vignette > 0.0:
-		var pulse := 0.5 + 0.5 * sin(_time * 6.5)
+		var pulse := 0.5 + 0.5 * sin(_time * 6.5) if moving else 1.0
 		var oxblood := Palette.colour("oxblood")
 		_vignette_rect.color = Color(oxblood.r, oxblood.g, oxblood.b, _vignette * (0.14 + 0.16 * pulse))
 	else:
