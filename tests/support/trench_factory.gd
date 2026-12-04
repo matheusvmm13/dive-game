@@ -28,14 +28,14 @@ static func trench(spec: String) -> TrenchGraph:
 				g.add(TrenchTile.current(Direction.DOWN))
 			_:
 				var dots := int(ch)
-				g.add(TrenchTile.mystery(Treasure.of_dots(dots, Treasure.POINT_RANGES[dots].x)))
+				g.add(TrenchTile.mystery(Treasure.of_dots(dots, Treasure.points_for(dots).x)))
 	return g
 
 
 static func loot(count: int, dots: int = 1) -> Array[Treasure]:
 	var items: Array[Treasure] = []
 	for _i in count:
-		items.append(Treasure.of_dots(dots, Treasure.POINT_RANGES[dots].x))
+		items.append(Treasure.of_dots(dots, Treasure.points_for(dots).x))
 	return items
 
 

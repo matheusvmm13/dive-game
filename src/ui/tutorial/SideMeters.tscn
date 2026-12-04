@@ -1,12 +1,12 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene format=3 uid="uid://cekcb3d8q0ie0"]
 
-[ext_resource type="Script" path="res://src/ui/tutorial/SideMeters.gd" id="1_meters"]
-[ext_resource type="Script" path="res://src/ui/tutorial/chrome/O2Gauge.gd" id="2_o2"]
-[ext_resource type="Script" path="res://src/ui/tutorial/chrome/DepthTrack.gd" id="3_depth"]
-[ext_resource type="Script" path="res://src/ui/tutorial/chrome/QuotaGauge.gd" id="4_quota"]
-[ext_resource type="Script" path="res://src/ui/tutorial/chrome/ChromeGlyph.gd" id="5_glyph"]
+[ext_resource type="Script" uid="uid://coyvllwdd2sur" path="res://src/ui/tutorial/SideMeters.gd" id="1_meters"]
+[ext_resource type="Script" uid="uid://xf1k1jrascem" path="res://src/ui/tutorial/chrome/O2Gauge.gd" id="2_o2"]
+[ext_resource type="Script" uid="uid://wvfsyh5u6h6t" path="res://src/ui/tutorial/chrome/DepthTrack.gd" id="3_depth"]
+[ext_resource type="Script" uid="uid://clkfhy2hjb3yb" path="res://src/ui/tutorial/chrome/QuotaGauge.gd" id="4_quota"]
+[ext_resource type="Script" uid="uid://cp1tnw1wy8jen" path="res://src/ui/tutorial/chrome/ChromeGlyph.gd" id="5_glyph"]
 
-[node name="SideMeters" type="Control"]
+[node name="SideMeters" type="Control" unique_id=1043144396]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,7 +16,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_meters")
 
-[node name="Margin" type="MarginContainer" parent="."]
+[node name="Margin" type="MarginContainer" parent="." unique_id=434414507]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -29,78 +29,78 @@ theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 184
 
-[node name="Row" type="HBoxContainer" parent="Margin"]
+[node name="Row" type="HBoxContainer" parent="Margin" unique_id=379157843]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 20
 
-[node name="LeftColumn" type="VBoxContainer" parent="Margin/Row"]
+[node name="LeftColumn" type="VBoxContainer" parent="Margin/Row" unique_id=123176417]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 0
 mouse_filter = 2
 theme_override_constants/separation = 10
 
-[node name="MeterRow" type="HBoxContainer" parent="Margin/Row/LeftColumn"]
+[node name="MeterRow" type="HBoxContainer" parent="Margin/Row/LeftColumn" unique_id=1359713871]
 layout_mode = 2
 size_flags_horizontal = 0
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="O2Gauge" type="Control" parent="Margin/Row/LeftColumn/MeterRow"]
+[node name="O2Gauge" type="Control" parent="Margin/Row/LeftColumn/MeterRow" unique_id=1206836243]
 layout_mode = 2
 script = ExtResource("2_o2")
 
-[node name="DepthTrack" type="Control" parent="Margin/Row/LeftColumn/MeterRow"]
+[node name="DepthTrack" type="Control" parent="Margin/Row/LeftColumn/MeterRow" unique_id=927410611]
 layout_mode = 2
 script = ExtResource("3_depth")
 
-[node name="CenterGap" type="Control" parent="Margin/Row"]
+[node name="CenterGap" type="Control" parent="Margin/Row" unique_id=1824545569]
 custom_minimum_size = Vector2(460, 0)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="RightColumn" type="VBoxContainer" parent="Margin/Row"]
+[node name="RightColumn" type="VBoxContainer" parent="Margin/Row" unique_id=1277693626]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 0
 mouse_filter = 2
 theme_override_constants/separation = 10
 
-[node name="QuotaGauge" type="Control" parent="Margin/Row/RightColumn"]
+[node name="QuotaGauge" type="Control" parent="Margin/Row/RightColumn" unique_id=487042340]
 layout_mode = 2
 size_flags_horizontal = 8
 script = ExtResource("4_quota")
 
-[node name="PackPanel" type="PanelContainer" parent="Margin/Row/RightColumn"]
+[node name="PackPanel" type="PanelContainer" parent="Margin/Row/RightColumn" unique_id=1099121366]
 layout_mode = 2
 size_flags_horizontal = 8
 
-[node name="PackRow" type="HBoxContainer" parent="Margin/Row/RightColumn/PackPanel"]
+[node name="PackRow" type="HBoxContainer" parent="Margin/Row/RightColumn/PackPanel" unique_id=1339080300]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="PackGlyph" type="Control" parent="Margin/Row/RightColumn/PackPanel/PackRow"]
+[node name="PackGlyph" type="Control" parent="Margin/Row/RightColumn/PackPanel/PackRow" unique_id=1158871783]
 layout_mode = 2
 script = ExtResource("5_glyph")
 
-[node name="PackSlots" type="HBoxContainer" parent="Margin/Row/RightColumn/PackPanel/PackRow"]
+[node name="PackSlots" type="HBoxContainer" parent="Margin/Row/RightColumn/PackPanel/PackRow" unique_id=109079391]
 layout_mode = 2
 theme_override_constants/separation = 5
 
-[node name="ToolsPanel" type="PanelContainer" parent="Margin/Row/RightColumn"]
+[node name="ToolsPanel" type="PanelContainer" parent="Margin/Row/RightColumn" unique_id=1428590448]
 visible = false
 layout_mode = 2
 size_flags_horizontal = 8
 
-[node name="ToolsBox" type="VBoxContainer" parent="Margin/Row/RightColumn/ToolsPanel"]
+[node name="ToolsBox" type="VBoxContainer" parent="Margin/Row/RightColumn/ToolsPanel" unique_id=2061430819]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="BatButtons" type="HBoxContainer" parent="Margin/Row/RightColumn/ToolsPanel/ToolsBox"]
+[node name="BatButtons" type="HBoxContainer" parent="Margin/Row/RightColumn/ToolsPanel/ToolsBox" unique_id=1616007222]
 layout_mode = 2
 theme_override_constants/separation = 5
 
-[node name="GadgetButtons" type="HBoxContainer" parent="Margin/Row/RightColumn/ToolsPanel/ToolsBox"]
+[node name="ToolButtons" type="HBoxContainer" parent="Margin/Row/RightColumn/ToolsPanel/ToolsBox" unique_id=315670556]
 layout_mode = 2
 theme_override_constants/separation = 5

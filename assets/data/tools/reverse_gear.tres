@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ToolDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/ToolDef.gd" id="1_tool"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tools/tool_reverse_gear_48.png" id="2_sprite"]
+
+[resource]
+script = ExtResource("1_tool")
+id = &"reverse_gear"
+display_name = "Reverse Gear"
+type = &"tempo"
+tier = &"common"
+effect_text = "Swap belt slots 1 and 5 (the first and the last slot)."
+number = 0
+unlocked_at_start = true
+tooltip = "Swap belt slots 1 and 5 (the first and the last slot)."
+icon = ExtResource("2_sprite")

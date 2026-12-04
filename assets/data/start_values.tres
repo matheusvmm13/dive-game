@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StartValues" format=3]
+
+[ext_resource type="Script" path="res://src/data/StartValues.gd" id="1_start"]
+
+[resource]
+script = ExtResource("1_start")
+max_o2 = 25
+backpack_slots = 3
+power_cell_cap = 3
+tool_hand = 3
+belt_size = 5
+default_belt = Array[StringName]([&"tow_cable", &"rebreather", &"salvage", &"sonar", &"propellers"])

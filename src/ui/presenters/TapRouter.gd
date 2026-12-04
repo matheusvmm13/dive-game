@@ -49,12 +49,12 @@ static func intermission_tap(session: GameSession, pos: Vector2) -> bool:
 
 ## A tap on the Salvage Press. Returns true when it changed anything (a prompt tap,
 ## a bank or melt, a pick, Bank All, or CONFIRM).
-static func workbench_tap(session: GameSession, pos: Vector2) -> bool:
+static func bench_tap(session: GameSession, pos: Vector2) -> bool:
 	if session.tutorial.handle_panel_tap(pos):
 		return true
-	if not session.has_workbench():
+	if not session.has_bench():
 		return false
-	var count := mini(session.workbench().relic_count(), WorkbenchModel.MAX_ROWS)
+	var count := mini(session.bench().relic_count(), BenchModel.MAX_ROWS)
 	if UiMetrics.bench_confirm_rect().has_point(pos):
 		return session.confirm_workbench()
 	if UiMetrics.bench_bank_all_rect().has_point(pos):
@@ -70,7 +70,7 @@ static func workbench_tap(session: GameSession, pos: Vector2) -> bool:
 	if melted >= 0:
 		return session.melt_relic(melted)
 	var row := UiMetrics.bench_row_at(pos, count)
-	if row >= 0 and session.workbench().choice_of(row) == Workbench.Choice.MELT:
+	if row >= 0 and session.bench().choice_of(row) == SortingBench.Choice.MELT:
 		session.bench_focus = row
 		return true
 	return false
@@ -104,7 +104,7 @@ static func offer_tap(model: OfferModel, pos: Vector2) -> bool:
 ## lane; a plain row answers to any column.
 static func trench_tap(session: GameSession, row: int, column: int = TrenchLayout.CENTRE) -> TurnReport:
 	var planner := session.planner
-	if planner.gadget_needs() == TurnPlanner.NEED_TILE:
+	if planner.tool_needs() == TurnPlanner.NEED_TILE:
 		planner.tap_tile(TrenchLayout.depth_at(session.resolver(), row, column))
 		return null
 	if planner.is_targeted():
@@ -122,11 +122,11 @@ static func tray_tap(session: GameSession, kind: int, index: int) -> void:
 	var planner := session.planner
 	match kind:
 		UiMetrics.BTN_GADGET:
-			var hand := session.run.state.hand.gadgets
+			var hand := session.run.state.hand.tools
 			if index >= 0 and index < hand.size():
-				planner.toggle_gadget(hand[index])
-		UiMetrics.BTN_BATTERY:
-			planner.set_batteries(0 if planner.batteries == index else index)
+				planner.toggle_tool(hand[index])
+		UiMetrics.BTN_POWER_CELL:
+			planner.set_power_cells(0 if planner.power_cells == index else index)
 		UiMetrics.BTN_MODE:
 			_cycle_mode(planner)
 

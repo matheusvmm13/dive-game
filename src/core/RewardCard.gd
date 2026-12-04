@@ -3,23 +3,23 @@ extends RefCounted
 
 ## One option on a Salvage Press melt tray.
 
-enum Kind { GADGET, SUIT_O2, SUIT_BATTERY, UPGRADE, MODULE }
+enum Kind { GADGET, SUIT_O2, SUIT_POWER_CELL, UPGRADE, MODULE }
 
 var kind: Kind
-## Gadget id, card id (upgrade) or module id; empty for suit boosts.
+## Tool id, card id (upgrade) or module id; empty for suit boosts.
 var id: String = ""
 
 
-static func gadget(gadget_id: String) -> RewardCard:
-	return _make(Kind.GADGET, gadget_id)
+static func tool(tool_id: String) -> RewardCard:
+	return _make(Kind.GADGET, tool_id)
 
 
 static func suit_o2() -> RewardCard:
 	return _make(Kind.SUIT_O2, "")
 
 
-static func suit_battery() -> RewardCard:
-	return _make(Kind.SUIT_BATTERY, "")
+static func suit_power_cell() -> RewardCard:
+	return _make(Kind.SUIT_POWER_CELL, "")
 
 
 static func upgrade(card_id: String) -> RewardCard:
@@ -45,11 +45,11 @@ func key() -> String:
 func label() -> String:
 	match kind:
 		Kind.GADGET:
-			return "Gadget: " + humanize(id)
+			return "Tool: " + humanize(id)
 		Kind.SUIT_O2:
 			return "Suit: +3 Max O2"
-		Kind.SUIT_BATTERY:
-			return "Suit: +1 Battery Slot"
+		Kind.SUIT_POWER_CELL:
+			return "Suit: +1 Power Cell Slot"
 		Kind.UPGRADE:
 			return "Upgrade: %s to II" % humanize(id)
 		Kind.MODULE:

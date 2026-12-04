@@ -60,16 +60,16 @@ func test_scrolled_rows_shift_the_tiles():
 
 func test_tray_buttons_are_distinct_hit_targets_inside_the_tray():
 	for i in 3:
-		assert_true(UiMetrics.TRAY.encloses(UiMetrics.gadget_rect(i)))
-		assert_eq(UiMetrics.tray_hit(UiMetrics.gadget_rect(i).get_center()), Vector2i(UiMetrics.BTN_GADGET, i))
+		assert_true(UiMetrics.TRAY.encloses(UiMetrics.tool_rect(i)))
+		assert_eq(UiMetrics.tray_hit(UiMetrics.tool_rect(i).get_center()), Vector2i(UiMetrics.BTN_GADGET, i))
 	for spend in [1, 2, 3]:
-		assert_true(UiMetrics.TRAY.encloses(UiMetrics.battery_button_rect(spend)))
-		assert_eq(UiMetrics.tray_hit(UiMetrics.battery_button_rect(spend).get_center()), Vector2i(UiMetrics.BTN_BATTERY, spend))
+		assert_true(UiMetrics.TRAY.encloses(UiMetrics.power_cell_button_rect(spend)))
+		assert_eq(UiMetrics.tray_hit(UiMetrics.power_cell_button_rect(spend).get_center()), Vector2i(UiMetrics.BTN_POWER_CELL, spend))
 	assert_true(UiMetrics.TRAY.encloses(UiMetrics.mode_button_rect()))
 	assert_eq(UiMetrics.tray_hit(UiMetrics.mode_button_rect().get_center()), Vector2i(UiMetrics.BTN_MODE, 0))
 	assert_eq(UiMetrics.tray_hit(Vector2(1, 1)), Vector2i(-1, -1))
-	assert_false(UiMetrics.battery_button_rect(3).intersects(UiMetrics.battery_button_rect(2)))
-	assert_false(UiMetrics.gadget_rect(2).intersects(UiMetrics.battery_button_rect(1)))
+	assert_false(UiMetrics.power_cell_button_rect(3).intersects(UiMetrics.power_cell_button_rect(2)))
+	assert_false(UiMetrics.tool_rect(2).intersects(UiMetrics.power_cell_button_rect(1)))
 
 
 func test_confirm_sits_on_the_conveyor_rail_clear_of_the_trench_the_flush_tab_and_the_lifted_card():
@@ -135,7 +135,7 @@ func test_tile_rows_can_be_fractional_for_animation():
 	assert_eq(between.position.y, (UiMetrics.tile_rect(2, 0).position.y + UiMetrics.tile_rect(3, 0).position.y) / 2.0)
 
 
-# --- lanes, tooltip and gadget tray ------------------------------------------------------
+# --- lanes, tooltip and tool tray ------------------------------------------------------
 
 func test_lane_tiles_sit_side_by_side_inside_the_trench_and_the_centre_tile_spans_both():
 	var left := UiMetrics.tile_rect(2, 0, TrenchLayout.LEFT)
@@ -172,11 +172,11 @@ func test_the_hazard_tooltip_sits_under_a_level_four_sized_trench_above_the_conf
 
 
 func test_the_gadget_tray_spotlight_covers_all_three_gadget_slots_and_stays_in_the_tray():
-	var tray := UiMetrics.gadget_tray_rect()
+	var tray := UiMetrics.tool_tray_rect()
 	for i in 3:
-		assert_true(tray.encloses(UiMetrics.gadget_rect(i)))
+		assert_true(tray.encloses(UiMetrics.tool_rect(i)))
 	assert_true(UiMetrics.TRAY.grow(2).encloses(tray))
-	assert_false(tray.intersects(UiMetrics.battery_button_rect(1)))
+	assert_false(tray.intersects(UiMetrics.power_cell_button_rect(1)))
 
 
 func test_the_cancel_button_sits_beside_confirm_without_overlapping_it():
@@ -191,7 +191,7 @@ func test_the_cancel_button_sits_beside_confirm_without_overlapping_it():
 # --- salvage press and end-of-level buttons -------------------------------------------
 
 func test_bench_rows_fit_above_the_tray_for_every_relic_count():
-	for count in range(1, WorkbenchModel.MAX_ROWS + 1):
+	for count in range(1, BenchModel.MAX_ROWS + 1):
 		var last := UiMetrics.bench_row_rect(count - 1, count)
 		assert_lte(last.end.y, UiMetrics.BENCH_TRAY_TOP - 4.0, "%d relics" % count)
 		assert_true(CANVAS.encloses(last))
@@ -199,7 +199,7 @@ func test_bench_rows_fit_above_the_tray_for_every_relic_count():
 
 func test_bench_rows_are_never_shorter_than_a_finger_target_allows_and_shrink_with_count():
 	assert_eq(UiMetrics.bench_row_height(1), UiMetrics.BENCH_MAX_ROW)
-	assert_eq(UiMetrics.bench_row_height(WorkbenchModel.MAX_ROWS), UiMetrics.BENCH_MIN_ROW)
+	assert_eq(UiMetrics.bench_row_height(BenchModel.MAX_ROWS), UiMetrics.BENCH_MIN_ROW)
 	assert_gte(UiMetrics.bench_row_height(9), UiMetrics.bench_row_height(10))
 
 

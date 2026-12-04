@@ -38,7 +38,7 @@ static func _holes(prompt: TutorialCoach.Prompt, first_row: int) -> Array[Rect2]
 	if prompt.tile_row > 0:
 		holes.append(UiMetrics.tile_rect(prompt.tile_row, first_row).grow(3))
 	if prompt.tray:
-		holes.append(UiMetrics.gadget_tray_rect())
+		holes.append(UiMetrics.tool_tray_rect())
 	if prompt.slot > 0:
 		holes.append(UiMetrics.spotlight_slot_rect(prompt.slot))
 	if prompt.o2:

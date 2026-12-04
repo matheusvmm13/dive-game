@@ -31,17 +31,26 @@ class Cell:
 	var has_coral: bool = false
 	var has_vent: bool = false
 	var current_dir: int = 0
-	var current_strength: int = 1
+	var has_cable_snag: bool = false
+	var has_toxic_pocket: bool = false
+	var has_sealed_case: bool = false
+	var has_silt_cloud: bool = false
+	## True once the tier is shown (Sonar, failed Salvage, pick-up, Lost Loot).
+	var revealed: bool = false
 
 	func _init(tile_ref: TrenchTile, tile_depth: int) -> void:
 		tile = tile_ref
 		depth = tile_depth
-		is_stack = tile.is_ruin_stack
+		is_stack = tile.is_lost_loot
 		is_sand = tile.is_empty_sand()
 		has_coral = tile.has_coral
 		has_vent = tile.has_vent
 		current_dir = tile.current_dir
-		current_strength = tile.current_strength
+		has_cable_snag = tile.has_cable_snag
+		has_toxic_pocket = tile.has_toxic_pocket
+		has_sealed_case = tile.has_sealed_case
+		has_silt_cloud = tile.has_silt_cloud
+		revealed = tile.revealed or tile.is_lost_loot
 		treasure_count = tile.treasures.size()
 		dots = tile.highest_dots()
 		if tile.revealed and not tile.treasures.is_empty():

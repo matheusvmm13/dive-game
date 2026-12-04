@@ -16,15 +16,21 @@ func _dive(spec: String, depth: int, level: int = 1, card: String = "") -> TurnR
 	_revealed = []
 	_draws = []
 	tr.tiles_revealed.connect(func(tiles: Array[TrenchTile]) -> void: _revealed.append(tiles.size()))
-	tr.gadgets_drawn.connect(func(draw: int, keep: int) -> void: _draws.append([draw, keep]))
+	tr.tools_drawn.connect(func(draw: int, keep: int) -> void: _draws.append([draw, keep]))
 	return tr
+
+
+func _fingerprint(tr: TurnResolver) -> Array:
+	return [tr.depth, tr.o2, tr.conveyor.slot_names(), tr.conveyor.power_cells, tr.carried.size(),
+		tr.extracted, tr.blacked_out, tr.trench.tile_at(tr.depth).revealed if tr.current_tile() else false]
 
 
 # --- Salvage: picking up ---------------------------------------------------------
 
 func test_salvage_picks_up_treasure_up_to_the_strength_in_dots():
 	var tr := _dive("..3..", 3)
-	assert_ne(SalvageCard.pickup_check(tr, 2), "", "a 3-dot treasure needs strength 3")
+	tr.trench.tile_at(3).revealed = true
+	assert_ne(SalvageCard.pickup_check(tr, 2), "", "a revealed 3-dot treasure needs strength 3")
 	assert_eq(SalvageCard.pickup_check(tr, 3), "")
 	SalvageCard.play_pickup(tr, 3)
 	assert_eq(tr.carried.size(), 1)
@@ -34,6 +40,7 @@ func test_salvage_picks_up_treasure_up_to_the_strength_in_dots():
 
 func test_level_two_salvage_reaches_two_dots_higher():
 	var tr := _dive("..5..", 3, 2, ConveyorState.ID_SALVAGE)
+	tr.trench.tile_at(3).revealed = true
 	assert_ne(SalvageCard.pickup_check(tr, 2), "")
 	assert_eq(SalvageCard.pickup_check(tr, 3), "")
 
@@ -65,13 +72,12 @@ func test_lower_dots_or_level_one_draw_no_gadget():
 	assert_eq(_draws, [])
 
 
-func test_the_salvage_magnet_makes_only_the_first_pickup_weightless():
+func test_pickups_keep_their_weight_without_modules():
 	var tr := _dive("12", 1)
-	tr.run.modules.append(SuitModules.SALVAGE_MAGNET)
 	SalvageCard.play_pickup(tr, 1)
 	tr.depth = 2
 	SalvageCard.play_pickup(tr, 2)
-	assert_true(tr.carried[0].weightless)
+	assert_false(tr.carried[0].weightless)
 	assert_false(tr.carried[1].weightless)
 
 
@@ -80,7 +86,7 @@ func test_the_salvage_magnet_makes_only_the_first_pickup_weightless():
 func _stack_dive(strength_level: int = 1) -> TurnResolver:
 	var tr := _dive("..", 2, strength_level, ConveyorState.ID_SALVAGE)
 	var loot: Array[Treasure] = [Treasure.of_dots(2, 5), Treasure.of_dots(4, 13), Treasure.of_dots(1, 2)]
-	tr.trench.deposit_ruin_stack(loot)
+	tr.trench.deposit_lost_loot(loot)
 	return tr
 
 
@@ -212,22 +218,22 @@ func test_level_two_sonar_reveals_two_more_tiles():
 func test_level_two_sonar_awards_a_battery_for_a_four_or_five_dot_reveal():
 	var tr := _dive("14", 0, 2, ConveyorState.ID_SONAR)
 	SonarCard.play(tr, 1)
-	assert_eq(tr.conveyor.batteries, 1)
+	assert_eq(tr.conveyor.power_cells, 1)
 	var five := _dive("15", 0, 2, ConveyorState.ID_SONAR)
 	SonarCard.play(five, 1)
-	assert_eq(five.conveyor.batteries, 1)
+	assert_eq(five.conveyor.power_cells, 1)
 
 
 func test_level_two_sonar_without_a_high_dot_gives_no_battery():
 	var tr := _dive("13", 0, 2, ConveyorState.ID_SONAR)
 	SonarCard.play(tr, 1)
-	assert_eq(tr.conveyor.batteries, 0)
+	assert_eq(tr.conveyor.power_cells, 0)
 
 
 func test_level_one_sonar_never_awards_batteries():
 	var tr := _dive("55", 0)
 	SonarCard.play(tr, 2)
-	assert_eq(tr.conveyor.batteries, 0)
+	assert_eq(tr.conveyor.power_cells, 0)
 
 
 func test_sonar_with_nothing_to_reveal_is_legal_and_silent():
@@ -235,3 +241,57 @@ func test_sonar_with_nothing_to_reveal_is_legal_and_silent():
 	SonarCard.play(tr, 3)
 	assert_eq(_revealed, [])
 	assert_eq(SonarCard.targets(tr, 3).size(), 0)
+
+
+func test_req_card_003_salvage_takes_relic_within_strength():
+	var tr := _dive("..2...", 3)
+	tr.trench.tile_at(3).revealed = true
+	assert_eq(SalvageCard.pickup_check(tr, 2), "")
+	SalvageCard.play_pickup(tr, 2)
+	assert_eq(tr.carried.size(), 1)
+	assert_true(tr.trench.tile_at(3).is_empty_sand())
+	assert_true(tr.carried[0].known_identity)
+
+
+func test_req_card_004_failed_salvage_reveals_tier_spends_turn():
+	var tr := _dive("..4...", 3)
+	assert_false(tr.trench.tile_at(3).revealed)
+	assert_eq(SalvageCard.pickup_check(tr, 2), "")
+	var before := tr.conveyor.slot_names()
+	var report := TurnMachine.execute(tr, TurnAction.salvage(3, 0, true))
+	assert_true(report.legal, report.reason)
+	assert_true(tr.trench.tile_at(3).revealed, "tier shows")
+	assert_true(tr.trench.tile_at(3).is_mystery(), "relic stays")
+	assert_eq(tr.carried.size(), 0)
+	assert_false(tr.trench.tile_at(3).treasures[0].known, "points stay hidden")
+	assert_false(tr.trench.tile_at(3).treasures[0].known_identity)
+	assert_ne(tr.conveyor.slot_names(), before, "belt shifted: the turn was spent")
+
+
+func test_req_card_005_salvage_refusal_cases_spend_no_turn():
+	var heavy := _dive("..4...", 3)
+	heavy.trench.tile_at(3).revealed = true
+	var before := _fingerprint(heavy)
+	var report := TurnMachine.execute(heavy, TurnAction.salvage(3, 0, true))
+	assert_false(report.legal)
+	assert_true(report.detail.contains("cannot lift") or report.reason == TurnReport.REASON_CARD)
+	assert_eq(_fingerprint(heavy), before)
+	var full := _dive("..2...", 3)
+	full.set_carried(Factory.loot(3))
+	before = _fingerprint(full)
+	report = TurnMachine.execute(full, TurnAction.salvage(3, 0, true))
+	assert_false(report.legal)
+	assert_eq(report.detail, "Backpack is full")
+	assert_false(full.trench.tile_at(3).revealed, "hidden stays hidden when refused for a full pack")
+	assert_eq(_fingerprint(full), before)
+
+
+func test_req_card_010_sonar_reveals_tier_identity_and_points():
+	var tr := _dive("1.2.3....", 0)
+	SonarCard.play(tr, 2)
+	assert_true(tr.trench.tile_at(1).revealed)
+	assert_true(tr.trench.tile_at(3).revealed)
+	assert_false(tr.trench.tile_at(5).revealed)
+	assert_true(tr.trench.tile_at(1).treasures[0].known)
+	assert_true(tr.trench.tile_at(1).treasures[0].known_identity)
+	assert_true(tr.trench.tile_at(3).treasures[0].known)

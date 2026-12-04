@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TileDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/TileDef.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ledges/ledge_ocean_current_64.png" id="2_sprite"]
+
+[resource]
+script = ExtResource("1")
+id = &"ocean_current"
+display_name = "Ocean Current"
+strata = PackedInt32Array()
+badge_shape = &"chevron"
+badge_colour = Color(1, 1, 1, 1)
+caption = "CURRENT"
+tooltip = "Pushes 1 tile."
+atlas_coords = Vector2i(2, 2)
+sprite = ExtResource("2_sprite")
+stand_point = Vector2i(20, 24)

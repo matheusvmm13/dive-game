@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="StratumDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/StratumDef.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/backdrops/backdrop_foundations_far_352x240.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/backdrops/backdrop_foundations_silhouette_256x128.png" id="3_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_foundations_pump_valve_80x32.png" id="4_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_foundations_generator_24x24.png" id="5_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_foundations_server_rack_44x37.png" id="6_tex"]
+
+[resource]
+script = ExtResource("1")
+index = 4
+id = &"foundations"
+display_name = "Foundations"
+depth = 18
+dives = 4
+start_quota = 44
+careful_bot_target = 0.55
+story_beat = "The pumps ran until the end. Their switches are still on."
+signature_hazard = &"toxic_pocket"
+palette = PackedColorArray(0.082353, 0.062745, 0.082353, 1, 0.250980, 0.137255, 0.117647, 1, 0.439216, 0.301961, 0.168627, 1, 0.713725, 0.513725, 0.298039, 1, 0.909804, 0.698039, 0.435294, 1)
+backdrop = ExtResource("2_tex")
+silhouette = ExtResource("3_tex")
+props = Array[Texture2D]([ExtResource("4_tex"), ExtResource("5_tex"), ExtResource("6_tex")])

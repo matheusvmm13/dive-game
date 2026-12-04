@@ -1,8 +1,8 @@
 class_name ResultModel
 extends RefCounted
 
-## The end-of-level screen: a win, a missed quota, or a blackout on the last dive,
-## with the haul summary and the buttons that apply (retry only after a loss).
+## The end-of-level screen: a win, a missed quota, or a blackout on the last dive.
+## A lost stratum has no retry. A lost lesson still says RETRY LESSON on its one button.
 
 enum Kind { WON, QUOTA_FAILED, BLACKOUT }
 enum Action { NEXT, RETRY }
@@ -41,21 +41,19 @@ static func from(session: GameSession) -> ResultModel:
 		model.kind = Kind.QUOTA_FAILED
 		model.title = "QUOTA FAILED"
 		model.subtitle = "OUT OF DIVES BELOW THE QUOTA"
-	model.progress = "%d / %d" % [state.research_points, state.level.quota]
-	model.share = clampf(float(state.research_points) / maxf(state.level.quota, 1.0), 0.0, 1.0)
+	model.progress = "%d / %d" % [state.archive_points, state.level.quota]
+	model.share = clampf(float(state.archive_points) / maxf(state.level.quota, 1.0), 0.0, 1.0)
 	if model.kind == Kind.BLACKOUT:
 		model.lines.append("%d PTS LOST IN THE RUIN STACK" % session.last_dive.points_lost)
 	model.lines.append("%d OF %d DIVES USED" % [state.dive_number, state.level.dives])
-	model.lines.append("%d PTS BANKED" % state.research_points)
+	model.lines.append("%d PTS BANKED" % state.archive_points)
 	model.lines.append("%d RELIC%s MELTED" % [session.level_melted, "" if session.level_melted == 1 else "S"])
 	model.buttons = _buttons(session, won)
 	return model
 
 
-static func _buttons(session: GameSession, won: bool) -> Array[ResultButton]:
+static func _buttons(session: GameSession, _won: bool) -> Array[ResultButton]:
 	var found: Array[ResultButton] = []
-	if not won and not session.is_tutorial:
-		found.append(_button("RETRY LEVEL", Action.RETRY))
 	found.append(_button(session.result_label(), Action.NEXT))
 	return found
 

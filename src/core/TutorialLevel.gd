@@ -15,7 +15,8 @@ const SEED := 0
 const DIVES := 3
 const QUOTA := 8
 
-const BELT: Array[String] = ConveyorState.TUTORIAL_ORDER
+static func belt_cards() -> Array[String]:
+	return ConveyorState.strings(ConveyorState.TUTORIAL_ORDER)
 
 ## Depth 1..8: sand, sand, 1-dot, sand, 2-dot, sand, 2-dot, 3-dot.
 const LAYOUT: Array[int] = [0, 0, 1, 0, 2, 0, 2, 3]
@@ -23,8 +24,8 @@ const LAYOUT: Array[int] = [0, 0, 1, 0, 2, 0, 2, 3]
 const POINTS := {1: 3, 2: 5, 3: 8}
 
 
-static func level() -> LevelConfig:
-	return LevelConfig.new(DIVES, QUOTA)
+static func level() -> StratumConfig:
+	return StratumConfig.new(DIVES, QUOTA)
 
 
 static func trench() -> TrenchGraph:

@@ -37,14 +37,14 @@ static func title(level_number: int) -> String:
 	return TITLES.get(level_number, "")
 
 
-static func level(level_number: int) -> LevelConfig:
+static func level(level_number: int) -> StratumConfig:
 	match level_number:
 		2:
-			return LevelConfig.new(3, 12)
+			return StratumConfig.new(3, 12)
 		3:
-			return LevelConfig.new(3, 14)
+			return StratumConfig.new(3, 14)
 		4:
-			return LevelConfig.new(3, 10)
+			return StratumConfig.new(3, 10)
 	return TutorialLevel.level()
 
 
@@ -52,9 +52,9 @@ static func level(level_number: int) -> LevelConfig:
 static func belt(level_number: int) -> Array[String]:
 	match level_number:
 		1:
-			return ConveyorState.TUTORIAL_ORDER.duplicate()
+			return ConveyorState.strings(ConveyorState.TUTORIAL_ORDER)
 		2:
-			return ConveyorState.TUTORIAL_ORDER_SONAR.duplicate()
+			return ConveyorState.strings(ConveyorState.TUTORIAL_ORDER_SONAR)
 	return [] as Array[String]
 
 
@@ -78,7 +78,8 @@ static func _add_all(graph: TrenchGraph, spec: String) -> void:
 		graph.add(tile)
 
 
-## "." sand, "1".."5" mystery, "c" coral, "S" strength-2 current down.
+## "." sand, "1".."5" mystery, "c" coral, "S" current down (legacy strength mark
+## ignored; every current pushes 1, DECISIONS 0005).
 static func _lane(spec: String) -> Array[TrenchTile]:
 	var lane: Array[TrenchTile] = []
 	for symbol in spec:
@@ -88,7 +89,7 @@ static func _lane(spec: String) -> Array[TrenchTile]:
 			"c":
 				lane.append(TrenchTile.coral())
 			"S":
-				lane.append(TrenchTile.current(Direction.DOWN, 2))
+				lane.append(TrenchTile.current(Direction.DOWN))
 			_:
 				var dots := int(symbol)
 				lane.append(TrenchTile.mystery(Treasure.of_dots(dots, POINTS[dots])))

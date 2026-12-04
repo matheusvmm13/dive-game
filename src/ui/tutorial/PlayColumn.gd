@@ -9,8 +9,7 @@ extends Control
 
 signal row_tapped(row: int, column: int)
 
-const TEX_DIVER_IDLE := preload("res://assets/sprites/diving/PNG/player/player-idle.png")
-const TEX_DIVER_SWIM := preload("res://assets/sprites/diving/PNG/player/player-swiming.png")
+const DIVER_PLACEHOLDER_COLOR := Color(0.95, 0.78, 0.25)
 
 const DIVER_IDLE_FRAMES := 6
 const DIVER_SWIM_FRAMES := 7
@@ -33,6 +32,10 @@ const FLOOR_ROWS := 4
 const HIT_WIDTH_SHARE := 1.5
 const SHAFT_RIM := Color("#8FE3F5")
 const VISIBLE_ROWS := 6
+## The window zooms out to fit every highlighted target and the diver, down to this
+## tile size (rows); a longer reach than this scrolls toward the diver's side.
+const MAX_VISIBLE_ROWS := 18
+const REACH_MARGIN_ROWS := 0.5
 const DIVER_ROWS_ABOVE := 2
 const DIVER_LAND_SCALE := 1.3
 const DIVER_SWIM_SCALE := 1.4
@@ -54,11 +57,14 @@ const MAX_EDGE_SHARE_OF_WIDTH := 0.4
 
 var _session: GameSession
 var _destinations: Array[TurnPlanner.Destination] = []
-var _cells_by_row: Dictionary = {}
+var _fork_rows: Dictionary = {}
 var _hit_buttons: Dictionary = {}
 var _highlights: Dictionary = {}
 var _labels: Dictionary = {}
 var _layout_rows: int = 1
+var _view_rows: int = VISIBLE_ROWS
+var _reach_lo: int = 0
+var _reach_hi: int = 0
 var _scroll: float = 0.0
 var _edge: float = 0.0
 var _collapse_nodes: Array[TextureRect] = []
@@ -72,12 +78,16 @@ var _diver_atlas: AtlasTexture = null
 var _anim_time: float = 0.0
 var _swimming: bool = false
 var _swim_dir: float = 1.0
+var _tex_idle: Texture2D = null
+var _tex_swim: Texture2D = null
 
 
 func _ready() -> void:
 	_style_shaft()
+	_tex_idle = _placeholder_sheet(DIVER_IDLE_FRAMES)
+	_tex_swim = _placeholder_sheet(DIVER_SWIM_FRAMES)
 	_diver_atlas = AtlasTexture.new()
-	_diver_atlas.atlas = TEX_DIVER_IDLE
+	_diver_atlas.atlas = _tex_idle
 	_diver_atlas.region = Rect2(Vector2.ZERO, DIVER_FRAME_SIZE)
 	_diver_sprite.texture = _diver_atlas
 	_style_halo()
@@ -95,7 +105,11 @@ func bind(session: GameSession) -> void:
 func refresh() -> void:
 	if _session == null or not is_node_ready():
 		return
-	_destinations = _session.planner.destinations()
+	_destinations = []
+	for d in _session.planner.destinations():
+		if _session.tutorial.permits_row(d.row):
+			_destinations.append(d)
+	_fit_reach()
 	_rebuild_rows()
 	_layout()
 
@@ -144,9 +158,9 @@ func is_collapsing() -> bool:
 	return _collapse_plan != null
 
 
-func get_row_global_rect(row: int) -> Rect2:
+func get_row_global_rect(row: int, column: int = TrenchLayout.CENTRE) -> Rect2:
 	if _edge > 0.0 and row >= 0 and row < _layout_rows:
-		var rect := _cell_global_rect(row)
+		var rect := _cell_global_rect(row, column)
 		if get_column_global_rect().grow(1.0).encloses(rect):
 			return rect
 	return get_column_global_rect()
@@ -181,6 +195,35 @@ func get_cell_edge() -> float:
 	return _edge
 
 
+## (row, column) of every highlighted tile: the targets the player may actually tap now.
+func highlighted_cells() -> Array[Vector2i]:
+	var found: Array[Vector2i] = []
+	for key in _highlights:
+		if _highlights[key].visible and _is_destination(key):
+			found.append(key)
+	return found
+
+
+func _is_destination(key: Vector2i) -> bool:
+	for d in _destinations:
+		if d.row == key.x and d.column == key.y:
+			return true
+	return false
+
+
+## Rows the window currently shows (VISIBLE_ROWS normally, more while a card's reach
+## is highlighted beyond that).
+func view_rows() -> int:
+	return _view_rows
+
+
+## First and last row drawn completely inside the shaft.
+func visible_row_range() -> Vector2i:
+	var first := ceili(_scroll - HEAD_ROWS)
+	var last := floori(_scroll - HEAD_ROWS + float(_view_rows)) - 1
+	return Vector2i(first, last)
+
+
 func _process(delta: float) -> void:
 	if not visible:
 		return
@@ -195,10 +238,29 @@ func _process(delta: float) -> void:
 			refresh()
 
 
+## A plain pixel diver (a rounded body and a visor) on a sheet of `frames` equal cells.
+## The sprite sheets were removed from the repo; the art pass of M4 replaces this.
+func _placeholder_sheet(frames: int) -> Texture2D:
+	var cell := Vector2i(DIVER_FRAME_SIZE)
+	var image := Image.create(cell.x * frames, cell.y, false, Image.FORMAT_RGBA8)
+	var visor := Color(0.18, 0.27, 0.36)
+	for frame in frames:
+		var origin := frame * cell.x
+		var bob := int(round(sin(float(frame) / float(frames) * TAU) * 2.0))
+		for y in cell.y:
+			for x in cell.x:
+				var offset := Vector2(x - cell.x * 0.5, y - cell.y * 0.5 - bob)
+				if Vector2(offset.x / 20.0, offset.y / 28.0).length() <= 1.0:
+					image.set_pixel(origin + x, y, DIVER_PLACEHOLDER_COLOR)
+				if Vector2(offset.x / 11.0, (offset.y + 12.0) / 8.0).length() <= 1.0:
+					image.set_pixel(origin + x, y, visor)
+	return ImageTexture.create_from_image(image)
+
+
 func _tick_diver_sprite() -> void:
 	if _diver_atlas == null:
 		return
-	var tex := TEX_DIVER_SWIM if _swimming else TEX_DIVER_IDLE
+	var tex := _tex_swim if _swimming else _tex_idle
 	var count := DIVER_SWIM_FRAMES if _swimming else DIVER_IDLE_FRAMES
 	var fps := 10.0 if _swimming else 6.0
 	if _diver_atlas.atlas != tex:
@@ -211,21 +273,32 @@ func _current_row() -> int:
 	return _session.run.trench.row_of(_session.resolver().depth)
 
 
+## The lane column while the diver is inside a fork, the swim column otherwise.
+func _diver_column() -> int:
+	if _session == null:
+		return TrenchLayout.CENTRE
+	var depth := _session.resolver().depth
+	for cell in TrenchLayout.cells(_session.resolver()):
+		if cell.depth == depth and cell.on_route and cell.column != TrenchLayout.CENTRE:
+			return cell.column
+	return TrenchLayout.CENTRE
+
+
 # --- geometry (all derived from the TileMapLayer cells) ----------------------------
 
-func _cell_local_rect(row: int) -> Rect2:
+func _cell_local_rect(row: int, column: int = TrenchLayout.CENTRE) -> Rect2:
 	var tile_scale := _tile_map.scale.x
-	var centre := _tile_map.position + _tile_map.map_to_local(Vector2i(0, row)) * tile_scale
+	var centre := _tile_map.position + _tile_map.map_to_local(Vector2i(column - TrenchLayout.CENTRE, row)) * tile_scale
 	return Rect2(centre - Vector2(_edge, _edge) * 0.5, Vector2(_edge, _edge))
 
 
-func _cell_global_rect(row: int) -> Rect2:
-	var local := _cell_local_rect(row)
+func _cell_global_rect(row: int, column: int = TrenchLayout.CENTRE) -> Rect2:
+	var local := _cell_local_rect(row, column)
 	return Rect2(_tile_host.get_global_transform() * local.position, local.size)
 
 
-func _row_centre(row: float) -> Vector2:
-	var lo := _cell_local_rect(0)
+func _row_centre(row: float, column: int = TrenchLayout.CENTRE) -> Vector2:
+	var lo := _cell_local_rect(0, column)
 	return Vector2(lo.get_center().x, lo.get_center().y + row * _edge)
 
 
@@ -235,7 +308,7 @@ func _layout() -> void:
 	var host := _tile_host.size
 	if host.x <= 0.0 or host.y <= 0.0:
 		return
-	_edge = maxf(floorf(minf(host.y / float(VISIBLE_ROWS), host.x * MAX_EDGE_SHARE_OF_WIDTH)), 16.0)
+	_edge = maxf(floorf(minf(host.y / float(_view_rows), host.x * MAX_EDGE_SHARE_OF_WIDTH)), 16.0)
 	_tile_map.scale = Vector2.ONE * (_edge / float(TrenchTileset.TILE_PX))
 	_terrain_map.scale = _tile_map.scale
 	_place_diver(_diver_row)
@@ -243,10 +316,31 @@ func _layout() -> void:
 		_update_collapse_overlay()
 
 
-## Rows scrolled off the top, following the diver so it stays ~2 rows below the top.
+## The rows that must be on screen: the diver and every highlighted target. The window
+## zooms out to hold them (never past MAX_VISIBLE_ROWS) so no reachable tile hides.
+func _fit_reach() -> void:
+	var diver := _current_row()
+	_reach_lo = diver
+	_reach_hi = diver
+	for d in _destinations:
+		_reach_lo = mini(_reach_lo, d.row)
+		_reach_hi = maxi(_reach_hi, d.row)
+	var needed := ceili(float(_reach_hi - _reach_lo + 1) + REACH_MARGIN_ROWS)
+	_view_rows = clampi(needed, VISIBLE_ROWS, MAX_VISIBLE_ROWS)
+
+
+## Rows scrolled off the top, following the diver so it stays ~2 rows below the top, then
+## nudged so the whole reach (when it fits) stays inside the window.
 func _scroll_rows(diver_row: float) -> float:
-	var span := maxf(float(_layout_rows - VISIBLE_ROWS) + FLOOR_PEEK_ROWS + HEAD_ROWS, 0.0)
-	return clampf(diver_row - float(DIVER_ROWS_ABOVE), 0.0, span)
+	var span := maxf(float(_layout_rows - _view_rows) + FLOOR_PEEK_ROWS + HEAD_ROWS, 0.0)
+	var follow := diver_row - float(DIVER_ROWS_ABOVE)
+	if _destinations.is_empty() or not is_equal_approx(diver_row, float(_current_row())):
+		return clampf(follow, 0.0, span)
+	var lowest := float(_reach_hi + 1) + HEAD_ROWS - float(_view_rows)
+	var highest := float(_reach_lo) + HEAD_ROWS
+	if lowest <= highest:
+		follow = clampf(follow, lowest, highest)
+	return clampf(follow, 0.0, span)
 
 
 func _position_rows(host: Vector2) -> void:
@@ -262,18 +356,18 @@ func _position_rows(host: Vector2) -> void:
 	_sub_art.berth_top = _tile_map.position.y
 	_sub_art.queue_redraw()
 	_terrain_rim.queue_redraw()
-	for row in _hit_buttons:
-		var rect := _cell_local_rect(row)
-		var btn: Button = _hit_buttons[row]
-		var hit_w := _edge * HIT_WIDTH_SHARE
+	for key in _hit_buttons:
+		var rect := _cell_local_rect(key.x, key.y)
+		var btn: Button = _hit_buttons[key]
+		var hit_w := _edge * (1.0 if _fork_rows.has(key.x) else HIT_WIDTH_SHARE)
 		btn.position = Vector2(rect.get_center().x - hit_w * 0.5, rect.position.y)
 		btn.size = Vector2(hit_w, _edge)
-		if _highlights.has(row):
-			var hl: Panel = _highlights[row]
+		if _highlights.has(key):
+			var hl: Panel = _highlights[key]
 			hl.position = rect.position
 			hl.size = rect.size
-		if _labels.has(row):
-			var lbl: Label = _labels[row]
+		if _labels.has(key):
+			var lbl: Label = _labels[key]
 			lbl.position = rect.position + Vector2(0.0, _edge * 0.04)
 			lbl.size = Vector2(_edge * 0.92, _edge * 0.92)
 
@@ -288,10 +382,11 @@ func _place_diver(row: float) -> void:
 	_diver_sprite.size = Vector2(edge, edge)
 	_diver_sprite.pivot_offset = _diver_sprite.size * 0.5
 	_diver_sprite.rotation = _swim_dir * PI * 0.5 if _swimming else 0.0
-	_diver_sprite.position = _row_centre(row) - _diver_sprite.size * 0.5
+	var at := _row_centre(row, _diver_column())
+	_diver_sprite.position = at - _diver_sprite.size * 0.5
 	var halo := _edge * DIVER_HALO_SHARE
 	_diver_halo.size = Vector2(halo, halo)
-	_diver_halo.position = _row_centre(row) - _diver_halo.size * 0.5
+	_diver_halo.position = at - _diver_halo.size * 0.5
 
 
 func _style_halo() -> void:
@@ -324,28 +419,32 @@ func _rebuild_rows() -> void:
 	_hit_buttons.clear()
 	_highlights.clear()
 	_labels.clear()
-	_cells_by_row.clear()
+	_fork_rows.clear()
 	_tile_map.clear()
 	var dive := _session.resolver()
 	_layout_rows = TrenchLayout.total_rows(dive)
 	if _collapse_plan != null:
 		_layout_rows = maxi(_layout_rows, _collapse_plan.entries.size() + 1)
+	var cells := TrenchLayout.cells(dive)
+	for cell in cells:
+		if cell.column != TrenchLayout.CENTRE:
+			_fork_rows[cell.row] = true
 	_build_terrain()
-	var dest_by_row := {}
+	var dest_by_cell := {}
 	for d in _destinations:
-		dest_by_row[d.row] = d
-	_add_row(0, null, dest_by_row.get(0, null))
+		dest_by_cell[Vector2i(d.row, d.column)] = d
+	_add_cell(0, TrenchLayout.CENTRE, null, dest_by_cell.get(Vector2i(0, TrenchLayout.CENTRE), null))
 	if _collapse_plan != null:
 		return
-	for cell in TrenchLayout.cells(dive):
-		if cell.row > 0 and cell.column == TrenchLayout.CENTRE:
-			_add_row(cell.row, cell, dest_by_row.get(cell.row, null))
+	for cell in cells:
+		if cell.row > 0:
+			_add_cell(cell.row, cell.column, cell, dest_by_cell.get(Vector2i(cell.row, cell.column), null))
 
 
-func _add_row(row: int, cell: TrenchLayout.Cell, dest: TurnPlanner.Destination) -> void:
+func _add_cell(row: int, column: int, cell: TrenchLayout.Cell, dest: TurnPlanner.Destination) -> void:
+	var key := Vector2i(row, column)
 	var kind := TrenchTileset.Kind.SUB_BERTH if cell == null else TrenchTileset.kind_for(cell)
-	_tile_map.set_cell(Vector2i(0, row), TrenchTileset.SOURCE_ID, TrenchTileset.atlas_coords(kind))
-	_cells_by_row[row] = cell
+	_tile_map.set_cell(Vector2i(column - TrenchLayout.CENTRE, row), TrenchTileset.SOURCE_ID, TrenchTileset.atlas_coords(kind))
 	var focused := dest != null and _session.planner.is_focus(dest)
 	var btn := Button.new()
 	btn.flat = true
@@ -353,17 +452,16 @@ func _add_row(row: int, cell: TrenchLayout.Cell, dest: TurnPlanner.Destination) 
 	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	for state_name in ["normal", "hover", "pressed", "focus"]:
 		btn.add_theme_stylebox_override(state_name, StyleBoxEmpty.new())
-	var target_col := TrenchLayout.CENTRE
-	btn.pressed.connect(func() -> void: row_tapped.emit(row, target_col))
+	btn.pressed.connect(func() -> void: row_tapped.emit(row, column))
 	_hit_layer.add_child(btn)
-	_hit_buttons[row] = btn
+	_hit_buttons[key] = btn
 	var warn_sub := cell == null and TurnaroundWarning.pulses_submarine(HudModel.from(_session).warning)
 	if dest != null or warn_sub:
 		var hl := Panel.new()
 		hl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		hl.add_theme_stylebox_override("panel", _highlight_style(dest, focused, warn_sub))
 		_highlight_layer.add_child(hl)
-		_highlights[row] = hl
+		_highlights[key] = hl
 	var badge := _badge_text(cell)
 	if badge != "":
 		var lbl := Label.new()
@@ -377,7 +475,7 @@ func _add_row(row: int, cell: TrenchLayout.Cell, dest: TurnPlanner.Destination) 
 		lbl.add_theme_color_override("font_outline_color", Color(0.02, 0.04, 0.09, 1.0))
 		lbl.add_theme_constant_override("outline_size", 6)
 		_label_layer.add_child(lbl)
-		_labels[row] = lbl
+		_labels[key] = lbl
 
 
 func _highlight_style(dest: TurnPlanner.Destination, focused: bool, warn_sub: bool) -> StyleBoxFlat:
@@ -441,6 +539,8 @@ func _place_authored_walls(authored: LevelData, row: int) -> void:
 
 ## First terrain column from the path: 1 hugs the swim tile, 2 leaves a water gap.
 func _wall_inner_edge(row: int, side: int) -> int:
+	if _fork_rows.has(row):
+		return 2
 	return 2 if UiKit.noise(row * 13 + side * 7 + 3) < 0.38 else 1
 
 

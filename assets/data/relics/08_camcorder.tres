@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RelicDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/RelicDef.gd" id="1_relic"]
+[ext_resource type="Texture2D" path="res://assets/sprites/relics/relic_camcorder_64.png" id="2_sprite"]
+
+[resource]
+script = ExtResource("1_relic")
+id = &"camcorder"
+number = 8
+display_name = "Camcorder"
+tier = 3
+flavor_line = "A birthday on tape. The dog gets the cake in the end."
+affinity_tool = &"loaded_dice"
+climate_record = false
+sprite = ExtResource("2_sprite")

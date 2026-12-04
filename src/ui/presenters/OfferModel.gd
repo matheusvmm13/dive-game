@@ -1,8 +1,8 @@
 class_name OfferModel
 extends RefCounted
 
-## The "you drew gadgets" dialog: tap options to keep (up to the offered
-## number) and, when the hand would overflow, tap hand gadgets to discard.
+## The "you drew tools" dialog: tap options to keep (up to the offered
+## number) and, when the hand would overflow, tap hand tools to discard.
 
 var session: GameSession
 var options: Array[String]
@@ -16,7 +16,7 @@ func _init(game: GameSession) -> void:
 	session = game
 	options = game.pending_offer()
 	keep_limit = game.run.state.hand.current_keep_count()
-	hand = game.run.state.hand.gadgets.duplicate()
+	hand = game.run.state.hand.tools.duplicate()
 
 
 func toggle_keep(option_index: int) -> bool:
@@ -42,7 +42,7 @@ func toggle_discard(hand_index: int) -> bool:
 
 
 func can_finish() -> bool:
-	return hand.size() - discarded.size() + kept.size() <= GadgetHand.LIMIT
+	return hand.size() - discarded.size() + kept.size() <= ToolHand.LIMIT
 
 
 func finish() -> bool:

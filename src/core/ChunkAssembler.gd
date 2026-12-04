@@ -10,7 +10,7 @@ extends RefCounted
 ##   C Deep          depths 11-16  2 different high-risk chunks
 ##   D Abyss Floor   depths 17-18  1 jackpot chunk
 ##
-## Early levels are shallower (the depth ramp, see LevelConfig): 10 tiles is zones A and
+## Early levels are shallower (the depth ramp, see StratumConfig): 10 tiles is zones A and
 ## B; 14 adds one trimmed, four-tall deep chunk (no abyss floor); 18 is the full stitch.
 ## The same seed always draws the same chunks and rolls the top of the trench the same
 ## way, so a deeper level only continues the shallower one. Nothing is padded.
@@ -55,12 +55,88 @@ static func plan(seed_value: int, length: int = LENGTH) -> Array[ChunkTemplate]:
 	return _chosen(_pick_all(_rng(seed_value)), length)
 
 
-static func assemble(seed_value: int, length: int = LENGTH) -> TrenchGraph:
+## `stratum_number` 0 keeps the free-level stitch (no signature hazards). 1-5 place
+## that stratum's hazards after the stitch, on a second RNG, so chunk picks and
+## tier rolls stay on the original stream. The first 10 tiles of one seed still
+## match across depths (REQ-TILE-017).
+static func assemble(seed_value: int, length: int = LENGTH, stratum_number: int = 0) -> TrenchGraph:
 	var rng := _rng(seed_value)
 	var graph := TrenchGraph.new()
 	for chunk in _chosen(_pick_all(rng), length):
 		chunk.build_into(graph, rng)
+	_apply_stratum(graph, stratum_number, seed_value)
 	return graph
+
+
+## Home strata: Silt Cloud 3 (Streets), Cable Snag 2 (Tunnels), Toxic Pocket 2
+## (Foundations). The Vault has one of each, and its Zone D relics are 5-dot.
+## Silt covers relic tiles in zones B-C. Snag and toxic replace Empty Sand in B-D.
+static func _apply_stratum(graph: TrenchGraph, stratum_number: int, seed_value: int) -> void:
+	if stratum_number <= 1:
+		return
+	var rng := _rng(seed_value + 900000 + stratum_number)
+	match stratum_number:
+		2:
+			_mark_silt(graph, 3, rng)
+		3:
+			_mark_sand(graph, "snag", 2, rng)
+		4:
+			_mark_sand(graph, "toxic", 2, rng)
+		5:
+			_mark_silt(graph, 1, rng)
+			_mark_sand(graph, "snag", 1, rng)
+			_mark_sand(graph, "toxic", 1, rng)
+			_force_jackpot(graph, rng)
+
+
+static func _mark_silt(graph: TrenchGraph, count: int, rng: RandomNumberGenerator) -> void:
+	var pool: Array[TrenchTile] = []
+	for placed in graph.placements():
+		if placed.depth < 5 or placed.depth > ChunkAssembler.ZONE_C_END:
+			continue
+		if placed.tile.is_mystery() and not placed.tile.has_silt_cloud:
+			pool.append(placed.tile)
+	for tile in _take(pool, count, rng):
+		tile.has_silt_cloud = true
+
+
+static func _mark_sand(graph: TrenchGraph, kind: String, count: int, rng: RandomNumberGenerator) -> void:
+	var pool: Array[TrenchTile] = []
+	for placed in graph.placements():
+		if placed.depth < 5 or placed.depth > ChunkAssembler.LENGTH:
+			continue
+		if placed.tile.is_empty_sand():
+			pool.append(placed.tile)
+	for tile in _take(pool, count, rng):
+		tile.empty_sand = false
+		if kind == "snag":
+			tile.has_cable_snag = true
+		else:
+			tile.has_toxic_pocket = true
+
+
+static func _force_jackpot(graph: TrenchGraph, rng: RandomNumberGenerator) -> void:
+	for placed in graph.placements():
+		if placed.depth < 17 or not placed.tile.is_mystery():
+			continue
+		for relic in placed.tile.treasures:
+			var def := RelicSource.pick_def(5, rng)
+			var range_: Vector2i = Treasure.points_for(5)
+			relic.dots = 5
+			relic.points = rng.randi_range(range_.x, range_.y)
+			relic.relic_id = String(def.id)
+			relic.relic_name = def.display_name
+			relic.affinity = String(def.affinity_tool)
+
+
+static func _take(pool: Array[TrenchTile], count: int, rng: RandomNumberGenerator) -> Array[TrenchTile]:
+	var chosen: Array[TrenchTile] = []
+	var rest := pool.duplicate()
+	while chosen.size() < count and not rest.is_empty():
+		var index := rng.randi_range(0, rest.size() - 1)
+		chosen.append(rest[index])
+		rest.remove_at(index)
+	return chosen
 
 
 static func _rng(seed_value: int) -> RandomNumberGenerator:

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TileDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/TileDef.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ledges/ledge_toxic_pocket_64.png" id="2_sprite"]
+
+[resource]
+script = ExtResource("1")
+id = &"toxic_pocket"
+display_name = "Toxic Pocket"
+strata = PackedInt32Array(4, 5)
+badge_shape = &"bubbles"
+badge_colour = Color(1, 1, 1, 1)
+caption = "TOXIC -2 O2"
+tooltip = "Enter: -2 O2."
+atlas_coords = Vector2i(-1, -1)
+sprite = ExtResource("2_sprite")
+stand_point = Vector2i(38, 28)

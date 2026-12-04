@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TileDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/TileDef.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ledges/ledge_hidden_relic_64.png" id="2_sprite"]
+
+[resource]
+script = ExtResource("1")
+id = &"hidden_relic"
+display_name = "Hidden relic"
+strata = PackedInt32Array()
+badge_shape = &"rock"
+badge_colour = Color(1, 1, 1, 1)
+caption = "HIDDEN RELIC"
+tooltip = "Rock with a glitter. No dots."
+atlas_coords = Vector2i(-1, -1)
+sprite = ExtResource("2_sprite")
+stand_point = Vector2i(34, 26)

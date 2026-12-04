@@ -37,11 +37,11 @@ func test_the_first_tile_is_safe_and_the_bottom_is_a_rich_mystery():
 		assert_false(first.has_coral or first.has_current() or first.has_vent)
 		var bottom := graph.tile_at(graph.length())
 		assert_true(bottom.is_mystery())
-		assert_gte(bottom.highest_dots(), 4)
+		assert_between(bottom.highest_dots(), 3, 5, "zone D odds")
 
 
 func test_a_generated_dive_can_be_played_end_to_end():
-	var loop := RunLoop.new(TrenchGenerator.generate(3), LevelConfig.for_level(0), 3)
+	var loop := RunLoop.new(TrenchGenerator.generate(3), StratumConfig.for_level(0), 3)
 	loop.begin_dive()
 	var report := TurnMachine.execute(loop.resolver, TurnAction.propellers(5, 0, Direction.DOWN, 5))
 	assert_true(report.legal, report.detail)

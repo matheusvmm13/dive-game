@@ -42,6 +42,12 @@ func refresh() -> void:
 	_rebuild_cards()
 
 
+## Power printed on the card in `slot`: what it will do, after Power Cells and, for
+## Propellers, after the carried weight.
+func card_power(slot: int) -> int:
+	return (_slot_buttons[slot] as ConvoyCard).power if _slot_buttons.has(slot) else 0
+
+
 func get_slot_global_rect(slot: int) -> Rect2:
 	if _slot_buttons.has(slot):
 		var card: ConvoyCard = _slot_buttons[slot]
@@ -101,11 +107,11 @@ func _make_flush_button(slot: int, conveyor: ConveyorState, planner: TurnPlanner
 	var btn := ChromeButton.new()
 	btn.custom_minimum_size = Vector2(56, 20)
 	btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	var battery := ConveyorState.earns_battery(slot)
+	var power_cell := ConveyorState.earns_power_cell(slot)
 	var active := planner.flushing and planner.slot == slot
-	btn.set_look(ChromeButton.Kind.BOLT_FLUSH if battery else ChromeButton.Kind.CYCLE, UiKit.GOLD if battery else UiKit.GOOD, "", active)
+	btn.set_look(ChromeButton.Kind.BOLT_FLUSH if power_cell else ChromeButton.Kind.CYCLE, UiKit.GOLD if power_cell else UiKit.GOOD, "", active)
 	btn.tooltip_text = FlushLabels.hint(slot)
-	btn.struck = FlushLabels.battery_wasted(slot, conveyor)
+	btn.struck = FlushLabels.power_cell_wasted(slot, conveyor)
 	var target_slot := slot
 	btn.pressed.connect(func() -> void: flush_tapped.emit(target_slot))
 	return btn
@@ -114,10 +120,14 @@ func _make_flush_button(slot: int, conveyor: ConveyorState, planner: TurnPlanner
 func _make_card_button(slot: int, card_id: String, grows_to: int) -> ConvoyCard:
 	var planner := _session.planner
 	var selected := planner.slot == slot and not planner.flushing
-	var strength := slot + (planner.batteries if selected else 0)
+	var strength := slot + (planner.power_cells if selected else 0)
+	var penalty := 0
+	if card_id == ConveyorState.ID_PROPELLERS:
+		penalty = strength - PropellersCard.budget(_session.resolver(), strength)
+		strength -= penalty
 	var btn := ConvoyCard.new()
 	btn.custom_minimum_size = Vector2(100, 80)
-	btn.set_card(card_id, slot, strength, grows_to, _session.run.state.level_of(card_id), selected, _session.tutorial.permits_slot(slot))
+	btn.set_card(card_id, slot, strength, grows_to, _session.run.state.level_of(card_id), selected, _session.tutorial.permits_slot(slot), penalty)
 	var target_slot := slot
 	btn.pressed.connect(func() -> void: card_tapped.emit(target_slot))
 	return btn

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ChunkDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/ChunkDef.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"B_FORK_02"
+title = "Coral Split"
+zone = &"b"
+tag = &"fork"
+height = 3
+parts = PackedStringArray(".1.|2c3")

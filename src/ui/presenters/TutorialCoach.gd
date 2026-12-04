@@ -12,7 +12,7 @@ extends RefCounted
 ##            Salvage Press (Bank scores a relic, Melt trades it for a tool)
 ##   level 2: Sonar clicks onto Slot 4
 ##   level 3: the first two-lane fork
-##   any:     the first gadget gained (spotlight the gadget tray)
+##   any:     the first tool gained (spotlight the tool tray)
 ## Level 4 teaches with hazard tooltips instead (see HazardTooltips).
 ## The belt, pickup and Sonar steps wait for the spotlighted action; the others only
 ## teach. Tapping a prompt dismisses it; SKIP ends the tutorial for good.
@@ -29,11 +29,11 @@ const TEXT := {
 	Step.COLLAPSE: "Empty tiles vanish between dives, pulling deeper relics closer to the surface.",
 	Step.SONAR: "Sonar reveals the exact point values of hidden relics ahead.",
 	Step.FORK: "The trench splits! Choose the safe fast lane or the risky relic lane.",
-	Step.GADGET: "Gadgets are free single-use tools. Play them anytime without shifting your belt.",
+	Step.GADGET: "Tools are free single-use tools. Play them anytime without shifting your belt.",
 	Step.WORKBENCH: "BANK scores a relic toward the quota. MELT trades it for a new tool. Choose one for every relic.",
 }
 
-## Which lessons each scripted level can teach (the gadget lesson is open to all).
+## Which lessons each scripted level can teach (the tool lesson is open to all).
 const LESSONS := {
 	1: [Step.BELT, Step.SLIDE, Step.PICKUP, Step.LOW_AIR, Step.COLLAPSE, Step.WORKBENCH],
 	2: [Step.SONAR],
@@ -66,7 +66,7 @@ class Prompt:
 	var tile_row: int = 0
 	## First row and row count of a fork whose two lanes pulse, or (0, 0).
 	var fork_rows: Vector2i = Vector2i.ZERO
-	## Spotlight the gadget tray.
+	## Spotlight the tool tray.
 	var tray: bool = false
 	## Dim the rest of the screen around the spotlight.
 	var dim: bool = false
@@ -83,8 +83,8 @@ var _current: Prompt = null
 var _queue: Array[int] = []
 var _shown: Dictionary = {}
 var _collapse: CollapsePlan = null
-## A gadget was gained while another prompt was up; teach it next.
-var _gadget_pending: bool = false
+## A tool was gained while another prompt was up; teach it next.
+var _tool_pending: bool = false
 
 ## The player skipped: this campaign is over and later levels are normal ones.
 var skipped: bool = false
@@ -150,7 +150,7 @@ func begin_level() -> void:
 	skipped = false
 	if session.tutorial_level <= 1:
 		_shown.clear()
-		_gadget_pending = false
+		_tool_pending = false
 	if _active:
 		_queue_opening_lessons()
 		_advance()
@@ -184,12 +184,12 @@ func skip() -> void:
 		_finish()
 
 
-## The first gadget landed in the hand (a reward pick or a Salvage draw).
-func on_gadget_gained() -> void:
+## The first tool landed in the hand (a reward pick or a Salvage draw).
+func on_tool_gained() -> void:
 	if not _active or _shown.has(Step.GADGET):
 		return
 	if _current != null or session.screen != GameSession.SCREEN_DIVING:
-		_gadget_pending = true
+		_tool_pending = true
 	else:
 		_present(Step.GADGET)
 
@@ -290,7 +290,7 @@ func _low_air(dive: TurnResolver) -> bool:
 func _advance() -> void:
 	if not _queue.is_empty():
 		_present(_queue.pop_front())
-	elif _gadget_pending and session.screen == GameSession.SCREEN_DIVING:
+	elif _tool_pending and session.screen == GameSession.SCREEN_DIVING:
 		_present(Step.GADGET)
 	else:
 		changed.emit()
@@ -299,7 +299,7 @@ func _advance() -> void:
 func _present(step: int) -> void:
 	_shown[step] = true
 	if step == Step.GADGET:
-		_gadget_pending = false
+		_tool_pending = false
 	_current = _build(step)
 	changed.emit()
 

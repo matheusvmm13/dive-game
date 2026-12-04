@@ -4,16 +4,18 @@ extends RefCounted
 ## A treasure instance. Its Dot Level (1-5) sets its point range; carrying any
 ## treasure costs 1 move and 1 oxygen per turn, whatever its dots (locked rules §4).
 
-const POINT_RANGES := {
-	1: Vector2i(2, 3),
-	2: Vector2i(4, 6),
-	3: Vector2i(7, 10),
-	4: Vector2i(12, 15),
-	5: Vector2i(18, 24),
-}
+static func points_for(dot_level: int) -> Vector2i:
+	for row in RelicSource.content.tiers:
+		if row.tier == dot_level:
+			return Vector2i(row.points_min, row.points_max)
+	return Vector2i(0, 0)
 
 var dots: int
 var points: int
+## Relic identity from RelicSource (empty for ad-hoc test treasures).
+var relic_id: String = ""
+var relic_name: String = ""
+var affinity: String = ""
 
 ## Per-dive effects (Ballast Balloon, Salvage Magnet). Reset when a dive starts.
 var weightless: bool = false
@@ -22,14 +24,14 @@ var o2_free: bool = false
 ## True while the treasure is part of the Abyssal Ruin Stack (one backpack slot).
 var stacked: bool = false
 
-## Its exact points are known to the player (Sonar showed them, it came out of a
-## face-up Ruin Stack, or it lay face-up). Otherwise only the Dot Level is known, so
-## the point range is all the HUD can promise.
+## Exact points known (Sonar, face-up Lost Loot, Bench). Tier alone can show without this.
 var known: bool = false
+## Identity known (Sonar, Ping, Loaded Dice, or a pick-up).
+var known_identity: bool = false
 
 
 static func of_dots(dot_level: int, point_value: int) -> Treasure:
-	assert(POINT_RANGES.has(dot_level))
+	assert(dot_level >= 1 and dot_level <= 5)
 	var treasure := Treasure.new()
 	treasure.dots = dot_level
 	treasure.points = point_value
@@ -51,8 +53,12 @@ func reset_dive_effects() -> void:
 
 func clone() -> Treasure:
 	var copy := Treasure.of_dots(dots, points)
+	copy.relic_id = relic_id
+	copy.relic_name = relic_name
+	copy.affinity = affinity
 	copy.weightless = weightless
 	copy.o2_free = o2_free
 	copy.stacked = stacked
 	copy.known = known
+	copy.known_identity = known_identity
 	return copy

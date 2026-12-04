@@ -79,7 +79,7 @@ func test_after_the_first_card_the_shifted_cards_pulse_with_the_slide_message():
 	assert_eq(prompt.text, "Used cards reset to Slot 1. Unused cards slide right and grow stronger.")
 	assert_eq(prompt.pulse_slots, [2, 3] as Array[int])
 	assert_false(prompt.dim)
-	assert_eq(s.resolver().conveyor.slot_names(), [PROPS, REB, SALV])
+	assert_eq(s.resolver().conveyor.slot_names(), ConveyorState.strings([PROPS, REB, SALV]))
 	assert_false(s.tutorial.is_locked(), "the slide message teaches, it does not gate")
 
 
@@ -270,7 +270,7 @@ func test_a_normal_level_has_no_tutorial():
 
 func test_losing_the_lesson_does_not_complete_it():
 	var s := _tutorial()
-	s.run.state.level = LevelConfig.new(1, 99)
+	s.run.state.level = StratumConfig.new(1, 99)
 	s.resolver().blacked_out = true
 	s.finish_dive_if_over()
 	assert_eq(s.screen, GameSession.SCREEN_RESULT)
@@ -280,7 +280,7 @@ func test_losing_the_lesson_does_not_complete_it():
 
 func test_winning_the_lesson_marks_it_done():
 	var s := _tutorial()
-	s.run.state.level = LevelConfig.new(3, 1)
+	s.run.state.level = StratumConfig.new(3, 1)
 	s.resolver().set_carried([Treasure.of_dots(2, 5)] as Array[Treasure])
 	s.resolver().extracted = true
 	s.finish_dive_if_over()

@@ -96,7 +96,10 @@ scripts/art/**
 assets/sprites/**
 assets/data/relics/**
 assets/data/tools/**
+assets/data/cards/**
 assets/data/tiles/**
+src/data/TileDef.gd
+src/data/StratumDef.gd
 assets/data/strata/**
 assets/tiles/trench_tileset.tres
 src/ui/theme/**
@@ -110,6 +113,15 @@ src/ui/tutorial/AbyssBackdrop.tscn
 docs/ASSET_REGISTRY.md
 src/ui/presenters/StratumView.gd
 src/ui/screens/Shell.gd
+src/ui/screens/**
+src/ui/tutorial/PlayColumn.gd
+src/ui/tutorial/ConveyorStrip.gd
+src/ui/tutorial/SideMeters.gd
+src/ui/tutorial/chrome/ConvoyCard.gd
+src/ui/tutorial/chrome/O2Gauge.gd
+src/ui/presenters/TutorialCoach.gd
+docs/proposals/**
+docs/scope.txt
 project.godot
 tests/**
 # shared

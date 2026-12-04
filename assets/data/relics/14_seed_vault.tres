@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RelicDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/RelicDef.gd" id="1_relic"]
+[ext_resource type="Texture2D" path="res://assets/sprites/relics/relic_seed_vault_64.png" id="2_sprite"]
+
+[resource]
+script = ExtResource("1_relic")
+id = &"seed_vault"
+number = 14
+display_name = "Seed-vault drive"
+tier = 5
+flavor_line = "An index of every seed in the vault. A spare for the whole world."
+affinity_tool = &"spare_tank"
+climate_record = true
+sprite = ExtResource("2_sprite")

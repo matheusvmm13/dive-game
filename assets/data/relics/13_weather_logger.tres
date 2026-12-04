@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RelicDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/RelicDef.gd" id="1_relic"]
+[ext_resource type="Texture2D" path="res://assets/sprites/relics/relic_weather_logger_64.png" id="2_sprite"]
+
+[resource]
+script = ExtResource("1_relic")
+id = &"weather_logger"
+number = 13
+display_name = "Weather-station logger"
+tier = 5
+flavor_line = "Ten years of wind and rain, one line per hour. It saw this coming."
+affinity_tool = &"hydro_anchor"
+climate_record = true
+sprite = ExtResource("2_sprite")

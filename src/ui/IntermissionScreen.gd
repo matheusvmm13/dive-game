@@ -3,7 +3,7 @@ extends Control
 
 ## The pause between dives when there is nothing to press: a blackout (the relics
 ## wait in the Ruin Stack) or a safe return with an empty backpack. Shows what
-## happened, the Research Point gauge, the dives left, and CONTINUE. A surfaced
+## happened, the Archive Point gauge, the dives left, and CONTINUE. A surfaced
 ## backpack goes to the Salvage Press instead, and a blackout on the last dive is the
 ## end-of-run result screen.
 
@@ -44,6 +44,8 @@ func _draw() -> void:
 	var summary := session.last_dive
 	var surfaced := summary.outcome == TurnResolver.OUTCOME_EXTRACTED
 	AtmospherePainter.paint(self, Rect2(0, 0, 270, 480), DepthPalette.background(surfaced as int * 2 + 6), 4.0, _time)
+	if state.stratum_index >= 1:
+		UiKit.text(self, Vector2(0, 22), state.level.stratum_name.to_upper(), 8, UiKit.DIM, 270.0, HORIZONTAL_ALIGNMENT_CENTER)
 	var tone := UiKit.GOOD if surfaced else UiKit.BAD
 	var slam := clampf(_age / 0.25, 0.0, 1.0)
 	UiKit.text(self, Vector2(0, 38 - (1.0 - slam) * 14.0), "SURFACED!" if surfaced else "BLACKOUT!", UiKit.LARGE, Color(tone, slam), 270.0, HORIZONTAL_ALIGNMENT_CENTER)
@@ -59,7 +61,7 @@ func _draw() -> void:
 	UiKit.button(self, UiMetrics.continue_rect(), "CONTINUE >>", true, false, 12)
 
 
-static func _lost_line(summary: GameSession.DiveSummary) -> String:
+static func _lost_line(summary: RunSession.DiveSummary) -> String:
 	var relics := "%d RELIC%s" % [summary.relics_lost, "" if summary.relics_lost == 1 else "S"]
 	return "%s, %d PTS DROPPED IN THE RUIN STACK" % [relics, summary.points_lost]
 

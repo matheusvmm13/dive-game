@@ -1,0 +1,65 @@
+sweep seeds=300 informational before M6
+===== level 0 =====
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+seeds: 300
+level 0: depth 10, 3 dives, quota 27: win rate 76%, haul mean 31.3 p10 20 p50 32 p90 41, best first dive 21
+dive 1: n=300 mean=8.0 p10=3 p50=8 p90=13 max=21 blackouts=4
+dive 2: n=300 mean=11.6 p10=0 p50=12 p90=19 max=24 blackouts=37
+dive 3: n=300 mean=11.7 p10=6 p50=11 p90=18 max=35 blackouts=6
+dive 4: n=262 mean=8.7 p10=0 p50=7 p90=19 max=33 blackouts=0
+cumulative 2 dives: mean=19.6 p10=11 p50=20 p90=27 max=35
+cumulative 3 dives: mean=31.3 p10=20 p50=32 p90=41 max=49
+cumulative 4 dives: mean=39.3 p10=31 p50=39 p90=47 max=57
+win rate 2 dives: 10:92% 12:89% 14:86% 16:81% 18:70% 20:53% 22:40% 24:25% 26:13% 28:9% 30:5% 32:1% 34:0% 36:0% 38:0% 40:0% 42:0% 44:0% 46:0% 48:0% 50:0% 52:0% 54:0% 56:0% 58:0% 60:0% 62:0% 64:0% 66:0% 68:0%
+win rate 3 dives: 10:99% 12:99% 14:97% 16:94% 18:92% 20:90% 22:87% 24:82% 26:77% 28:74% 30:67% 32:54% 34:45% 36:32% 38:23% 40:13% 42:8% 44:5% 46:4% 48:1% 50:0% 52:0% 54:0% 56:0% 58:0% 60:0% 62:0% 64:0% 66:0% 68:0%
+win rate 4 dives: 10:87% 12:87% 14:87% 16:87% 18:87% 20:87% 22:87% 24:87% 26:86% 28:83% 30:80% 32:77% 34:73% 36:65% 38:56% 40:42% 42:29% 44:21% 46:15% 48:8% 50:5% 52:3% 54:2% 56:1% 58:0% 60:0% 62:0% 64:0% 66:0% 68:0%
+[MCPRuntimeServer] off (GODOT_MCP_RUNTIME=0): not listening or registering this run.
+===== level 1 =====
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+seeds: 300
+level 1: depth 14, 4 dives, quota 44: win rate 41%, haul mean 39.6 p10 24 p50 40 p90 53, best first dive 21
+dive 1: n=300 mean=8.0 p10=3 p50=8 p90=13 max=21 blackouts=4
+dive 2: n=300 mean=11.2 p10=0 p50=12 p90=18 max=24 blackouts=45
+dive 3: n=300 mean=11.9 p10=0 p50=12 p90=19 max=25 blackouts=22
+dive 4: n=300 mean=8.4 p10=0 p50=9 p90=17 max=31 blackouts=52
+cumulative 2 dives: mean=19.2 p10=9 p50=19 p90=28 max=35
+cumulative 3 dives: mean=31.1 p10=19 p50=32 p90=42 max=53
+cumulative 4 dives: mean=39.6 p10=24 p50=40 p90=53 max=71
+win rate 2 dives: 10:89% 12:85% 14:82% 16:77% 18:66% 20:49% 22:38% 24:26% 26:14% 28:10% 30:5% 32:2% 34:1% 36:0% 38:0% 40:0% 42:0% 44:0% 46:0% 48:0% 50:0% 52:0% 54:0% 56:0% 58:0% 60:0% 62:0% 64:0% 66:0% 68:0%
+win rate 3 dives: 10:98% 12:97% 14:97% 16:95% 18:93% 20:89% 22:86% 24:82% 26:75% 28:69% 30:61% 32:52% 34:43% 36:32% 38:23% 40:16% 42:11% 44:7% 46:5% 48:2% 50:1% 52:1% 54:0% 56:0% 58:0% 60:0% 62:0% 64:0% 66:0% 68:0%
+win rate 4 dives: 10:98% 12:98% 14:98% 16:97% 18:97% 20:94% 22:92% 24:90% 26:88% 28:85% 30:80% 32:76% 34:72% 36:67% 38:60% 40:51% 42:48% 44:41% 46:33% 48:28% 50:21% 52:15% 54:9% 56:7% 58:4% 60:3% 62:2% 64:1% 66:1% 68:0%
+[MCPRuntimeServer] off (GODOT_MCP_RUNTIME=0): not listening or registering this run.
+===== level 2 =====
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+seeds: 300
+level 2: depth 18, 2 dives, quota 20: win rate 48%, haul mean 18.7 p10 9 p50 19 p90 27, best first dive 21
+dive 1: n=300 mean=8.0 p10=3 p50=8 p90=13 max=21 blackouts=4
+dive 2: n=300 mean=10.7 p10=0 p50=12 p90=18 max=24 blackouts=52
+dive 3: n=299 mean=10.7 p10=0 p50=12 p90=19 max=25 blackouts=57
+dive 4: n=287 mean=8.0 p10=0 p50=8 p90=19 max=30 blackouts=106
+cumulative 2 dives: mean=18.7 p10=9 p50=19 p90=27 max=35
+cumulative 3 dives: mean=29.5 p10=18 p50=30 p90=41 max=53
+cumulative 4 dives: mean=37.8 p10=20 p50=38 p90=55 max=73
+win rate 2 dives: 10:87% 12:83% 14:80% 16:75% 18:64% 20:48% 22:36% 24:24% 26:13% 28:9% 30:5% 32:1% 34:1% 36:0% 38:0% 40:0% 42:0% 44:0% 46:0% 48:0% 50:0% 52:0% 54:0% 56:0% 58:0% 60:0% 62:0% 64:0% 66:0% 68:0%
+win rate 3 dives: 10:96% 12:95% 14:95% 16:93% 18:91% 20:85% 22:80% 24:74% 26:67% 28:61% 30:54% 32:44% 34:35% 36:26% 38:18% 40:13% 42:9% 44:6% 46:3% 48:1% 50:1% 52:1% 54:0% 56:0% 58:0% 60:0% 62:0% 64:0% 66:0% 68:0%
+win rate 4 dives: 10:93% 12:93% 14:93% 16:92% 18:90% 20:86% 22:83% 24:80% 26:76% 28:73% 30:69% 32:65% 34:60% 36:56% 38:51% 40:42% 42:39% 44:34% 46:29% 48:24% 50:19% 52:15% 54:11% 56:9% 58:7% 60:4% 62:3% 64:3% 66:2% 68:1%
+[MCPRuntimeServer] off (GODOT_MCP_RUNTIME=0): not listening or registering this run.
+===== level 3 =====
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+seeds: 300
+level 3: depth 18, 3 dives, quota 32: win rate 44%, haul mean 29.5 p10 18 p50 30 p90 41, best first dive 21
+dive 1: n=300 mean=8.0 p10=3 p50=8 p90=13 max=21 blackouts=4
+dive 2: n=300 mean=10.7 p10=0 p50=12 p90=18 max=24 blackouts=52
+dive 3: n=299 mean=10.7 p10=0 p50=12 p90=19 max=25 blackouts=57
+dive 4: n=287 mean=8.0 p10=0 p50=8 p90=19 max=30 blackouts=106
+cumulative 2 dives: mean=18.7 p10=9 p50=19 p90=27 max=35
+cumulative 3 dives: mean=29.5 p10=18 p50=30 p90=41 max=53
+cumulative 4 dives: mean=37.8 p10=20 p50=38 p90=55 max=73
+win rate 2 dives: 10:87% 12:83% 14:80% 16:75% 18:64% 20:48% 22:36% 24:24% 26:13% 28:9% 30:5% 32:1% 34:1% 36:0% 38:0% 40:0% 42:0% 44:0% 46:0% 48:0% 50:0% 52:0% 54:0% 56:0% 58:0% 60:0% 62:0% 64:0% 66:0% 68:0%
+win rate 3 dives: 10:96% 12:95% 14:95% 16:93% 18:91% 20:85% 22:80% 24:74% 26:67% 28:61% 30:54% 32:44% 34:35% 36:26% 38:18% 40:13% 42:9% 44:6% 46:3% 48:1% 50:1% 52:1% 54:0% 56:0% 58:0% 60:0% 62:0% 64:0% 66:0% 68:0%
+win rate 4 dives: 10:93% 12:93% 14:93% 16:92% 18:90% 20:86% 22:83% 24:80% 26:76% 28:73% 30:69% 32:65% 34:60% 36:56% 38:51% 40:42% 42:39% 44:34% 46:29% 48:24% 50:19% 52:15% 54:11% 56:9% 58:7% 60:4% 62:3% 64:3% 66:2% 68:1%
+[MCPRuntimeServer] off (GODOT_MCP_RUNTIME=0): not listening or registering this run.

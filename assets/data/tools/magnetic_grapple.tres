@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ToolDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/ToolDef.gd" id="1_tool"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tools/tool_magnetic_grapple_48.png" id="2_sprite"]
+
+[resource]
+script = ExtResource("1_tool")
+id = &"magnetic_grapple"
+display_name = "Magnetic Grapple"
+type = &"loot"
+tier = &"rare"
+effect_text = "Pick up a relic within 2 tiles."
+number = 2
+unlocked_at_start = false
+tooltip = "Pick up a relic within 2 tiles."
+icon = ExtResource("2_sprite")

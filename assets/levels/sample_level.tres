@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="LevelData" format=3]
 
-[ext_resource type="Script" path="res://src/ui/presenters/BackdropLayer.gd" id="1_4a144"]
-[ext_resource type="Script" path="res://src/ui/presenters/LevelData.gd" id="2_cy5xn"]
+[ext_resource type="Script" path="res://src/data/BackdropLayer.gd" id="1_4a144"]
+[ext_resource type="Script" path="res://src/data/LevelData.gd" id="2_cy5xn"]
 
 [resource]
 script = ExtResource("2_cy5xn")

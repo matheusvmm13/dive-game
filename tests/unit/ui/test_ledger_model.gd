@@ -6,7 +6,7 @@ extends GutTest
 
 func _session(dives: int = 3, quota: int = 27) -> GameSession:
 	var s := GameSession.new(3)
-	s.run.state.level = LevelConfig.new(dives, quota)
+	s.run.state.level = StratumConfig.new(dives, quota)
 	return s
 
 
@@ -31,7 +31,7 @@ func test_an_empty_pack_has_no_ghost():
 
 func test_known_relics_add_their_exact_points():
 	var s := _session()
-	s.run.state.research_points = 6
+	s.run.state.archive_points = 6
 	_carry(s, [Vector3i(3, 8, 1), Vector3i(4, 13, 1)])
 	var model := LedgerModel.for_dive(s)
 	assert_eq([model.banked, model.ghost_known, model.ghost_min, model.ghost_max], [6, 21, 21, 21])
@@ -53,7 +53,7 @@ func test_unknown_relics_show_the_point_range_of_their_tier():
 
 func test_a_mixed_pack_adds_exact_points_to_the_range_of_the_rest():
 	var s := _session()
-	s.run.state.research_points = 4
+	s.run.state.archive_points = 4
 	_carry(s, [Vector3i(2, 5, 1), Vector3i(1, 2, 0), Vector3i(5, 20, 0)])
 	var model := LedgerModel.for_dive(s)
 	assert_eq(model.ghost_known, 5)
@@ -72,9 +72,9 @@ func test_the_range_ignores_the_stored_points_of_an_unknown_relic():
 
 func test_a_ruin_stack_in_the_pack_is_exact():
 	var s := _session()
-	s.run.state.level = LevelConfig.new(3, 99)
+	s.run.state.level = StratumConfig.new(3, 99)
 	var loot: Array[Treasure] = [Treasure.of_dots(2, 5), Treasure.of_dots(4, 13)]
-	s.run.trench.deposit_ruin_stack(loot)
+	s.run.trench.deposit_lost_loot(loot)
 	var dive := s.resolver()
 	dive.depth = s.run.trench.length()
 	SalvageCard.play_pickup(dive, 4)
@@ -118,7 +118,7 @@ func test_pips_between_dives_count_the_finished_dive_as_used():
 func test_the_last_dive_warns_while_the_bar_cannot_fill_from_what_is_banked_and_certain():
 	var s := _session(1, 27)
 	assert_true(LedgerModel.for_dive(s).last_dive_warning)
-	s.run.state.research_points = 10
+	s.run.state.archive_points = 10
 	_carry(s, [Vector3i(4, 13, 1)])
 	assert_true(LedgerModel.for_dive(s).last_dive_warning, "10 + 13 is short of 27")
 	_carry(s, [Vector3i(5, 20, 1)])
@@ -127,7 +127,7 @@ func test_the_last_dive_warns_while_the_bar_cannot_fill_from_what_is_banked_and_
 
 func test_unknown_relics_count_at_their_minimum_for_the_warning():
 	var s := _session(1, 27)
-	s.run.state.research_points = 10
+	s.run.state.archive_points = 10
 	_carry(s, [Vector3i(5, 20, 0)])
 	assert_false(LedgerModel.for_dive(s).last_dive_warning, "10 + 18 at the least is 28")
 	_carry(s, [Vector3i(4, 13, 0)])
@@ -143,7 +143,7 @@ func test_earlier_dives_never_warn():
 
 func test_the_press_shows_gold_and_the_pending_banks_as_an_exact_ghost():
 	var s := _session(3, 27)
-	s.run.state.research_points = 6
+	s.run.state.archive_points = 6
 	var loot: Array[Treasure] = [Treasure.of_dots(3, 8), Treasure.of_dots(4, 13), Treasure.of_dots(1, 3)]
 	s.resolver().set_carried(loot)
 	s.resolver().extracted = true
@@ -168,7 +168,7 @@ func test_the_press_ghost_never_includes_melted_relics():
 
 func test_level_screens_show_gold_only():
 	var s := _session(3, 27)
-	s.run.state.research_points = 12
+	s.run.state.archive_points = 12
 	var model := LedgerModel.for_level(s)
 	assert_eq([model.banked, model.has_ghost, model.last_dive_warning], [12, false, false])
 	assert_eq(model.label, "12/27")
@@ -216,7 +216,7 @@ func test_a_fresh_level_clears_the_stamp():
 
 func test_the_gauge_fill_shares_clamp_to_the_tube():
 	var s := _session(3, 10)
-	s.run.state.research_points = 4
+	s.run.state.archive_points = 4
 	_carry(s, [Vector3i(5, 20, 1)])
 	var model := LedgerModel.for_dive(s)
 	assert_almost_eq(model.gold_share(), 0.4, 0.001)
@@ -228,7 +228,7 @@ func test_the_gauge_fill_shares_clamp_to_the_tube():
 
 func test_without_a_slam_the_gold_is_what_is_banked():
 	var s := _session(3, 20)
-	s.run.state.research_points = 7
+	s.run.state.archive_points = 7
 	var model := LedgerModel.for_level(s)
 	assert_eq(model.gold_points(), 7.0)
 	assert_eq(model.snap_flash, 0.0)
@@ -236,7 +236,7 @@ func test_without_a_slam_the_gold_is_what_is_banked():
 
 func test_a_slam_frame_replaces_the_gold_and_carries_its_flash():
 	var s := _session(3, 20)
-	s.run.state.research_points = 12
+	s.run.state.archive_points = 12
 	var snap := LedgerSnap.new()
 	snap.begin(4, 12, false)
 	var model := LedgerModel.for_level(s).with_snap(snap.frame(0.0))
@@ -266,7 +266,7 @@ func test_the_stamp_alpha_follows_the_slam_and_needs_the_crossing():
 
 func test_an_idle_snap_never_overrides_the_banked_gold():
 	var s := _session(3, 27)
-	s.run.state.research_points = 6
+	s.run.state.archive_points = 6
 	var model := LedgerModel.for_dive(s).with_snap(s.ledger_snap.frame(10.0))
 	assert_eq(model.gold_points(), 6.0, "a fresh level's still snap holds 0 but 6 are banked")
 	assert_eq(model.snap_flash, 0.0)
@@ -276,7 +276,7 @@ func test_an_idle_snap_never_overrides_the_banked_gold():
 
 func test_the_warning_clears_exactly_when_the_certain_total_meets_the_quota():
 	var s := _session(1, 27)
-	s.run.state.research_points = 10
+	s.run.state.archive_points = 10
 	_carry(s, [Vector3i(5, 17, 1)])
 	assert_false(LedgerModel.for_dive(s).last_dive_warning, "10 + 17 is exactly 27")
 	_carry(s, [Vector3i(5, 16, 1)])

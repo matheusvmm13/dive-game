@@ -17,12 +17,22 @@ func test_a_face_down_mystery_shows_only_its_dots():
 	assert_eq(cell.dots, 3)
 	assert_eq(cell.points, -1)
 	assert_eq(cell.treasure_count, 1)
+	assert_false(cell.revealed)
+
+
+func test_req_tile_001_hidden_relics_share_one_badge():
+	var badges := {}
+	for dots in range(1, 6):
+		var dive := Factory.dive(str(dots), 0)
+		var badge := TileBadges.for_cell(TrenchLayout.cells(dive)[0])
+		badges["%d|%s" % [badge.shape, badge.colour.to_html(false)]] = true
+	assert_eq(badges.size(), 1)
 
 
 func test_sonar_reveals_the_points():
 	var dive := Factory.dive("..3", 0)
 	dive.trench.tile_at(3).revealed = true
-	assert_eq(TrenchLayout.cells(dive)[2].points, Treasure.POINT_RANGES[3].x)
+	assert_eq(TrenchLayout.cells(dive)[2].points, Treasure.points_for(3).x)
 
 
 func test_terrain_flags_come_through():
@@ -39,7 +49,7 @@ func test_terrain_flags_come_through():
 func test_a_ruin_stack_is_face_up_with_its_combined_points():
 	var dive := Factory.dive("...", 0)
 	var loot: Array[Treasure] = [Treasure.of_dots(2, 5), Treasure.of_dots(4, 13)]
-	dive.trench.deposit_ruin_stack(loot)
+	dive.trench.deposit_lost_loot(loot)
 	var cell := TrenchLayout.cells(dive)[2]
 	assert_true(cell.is_stack)
 	assert_eq([cell.dots, cell.points, cell.treasure_count], [4, 18, 2])

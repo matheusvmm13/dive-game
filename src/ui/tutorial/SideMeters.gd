@@ -8,8 +8,8 @@ extends Control
 ## across 1152x648, 1280x720, and 1920x1080.
 
 signal loot_tapped(index: int)
-signal battery_tapped(spend: int)
-signal gadget_tapped(index: int)
+signal power_cell_tapped(spend: int)
+signal tool_tapped(index: int)
 
 @onready var _left_column: VBoxContainer = $Margin/Row/LeftColumn
 @onready var _right_column: VBoxContainer = $Margin/Row/RightColumn
@@ -20,12 +20,12 @@ signal gadget_tapped(index: int)
 @onready var _pack_box: HBoxContainer = $Margin/Row/RightColumn/PackPanel/PackRow/PackSlots
 @onready var _tools_panel: PanelContainer = $Margin/Row/RightColumn/ToolsPanel
 @onready var _bat_row: HBoxContainer = $Margin/Row/RightColumn/ToolsPanel/ToolsBox/BatButtons
-@onready var _gadget_row: HBoxContainer = $Margin/Row/RightColumn/ToolsPanel/ToolsBox/GadgetButtons
+@onready var _tool_row: HBoxContainer = $Margin/Row/RightColumn/ToolsPanel/ToolsBox/ToolButtons
 
 var _session: GameSession
 var _pack_buttons: Array[ChromeButton] = []
 var _bat_buttons: Array[ChromeButton] = []
-var _gadget_buttons: Array[ChromeButton] = []
+var _tool_buttons: Array[ChromeButton] = []
 
 
 func _ready() -> void:
@@ -53,11 +53,49 @@ func refresh() -> void:
 	_update_tools(hud)
 
 
+## The little "O2 +2", "O2 -1" notes beside the tube, and the tube's own refill
+## animation, for the turn that just resolved. `o2_before` is the air before the action.
+func show_turn(report: TurnReport, o2_before: int, relics_before: int) -> void:
+	if report == null or not report.legal or not is_node_ready():
+		return
+	if report.o2_restored > 0 and report.outcome != TurnResolver.OUTCOME_EXTRACTED:
+		_o2_gauge.play_turn(o2_before, report.o2 + report.o2_drain)
+	var delay := 0.0
+	for floater in TurnFloaters.for_turn(report, o2_before, relics_before):
+		if floater.anchor == TurnFloaters.AIR:
+			_float_air(floater, delay)
+			delay += 0.4
+
+
+func _float_air(floater: TurnFloaters.Floater, delay: float) -> void:
+	var note := Label.new()
+	note.text = floater.text
+	note.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	note.add_theme_font_override("font", UiKit.number_font())
+	note.add_theme_font_size_override("font_size", 16)
+	note.add_theme_color_override("font_color", UiKit.GOOD if floater.tone == PreviewSummary.GOOD else UiKit.BAD)
+	note.add_theme_color_override("font_outline_color", Color(0.02, 0.04, 0.09, 1.0))
+	note.add_theme_constant_override("outline_size", 6)
+	note.modulate.a = 0.0
+	add_child(note)
+	var rect := _o2_gauge.get_global_rect()
+	var clear_of_tracks := maxf(rect.end.x, _depth_track.get_global_rect().end.x) + 8.0
+	var start := Vector2(clear_of_tracks, rect.position.y + rect.size.y * 0.45) - get_global_position()
+	note.position = start
+	var tween := create_tween()
+	tween.tween_interval(delay)
+	tween.tween_property(note, "modulate:a", 1.0, 0.05)
+	tween.set_parallel(true)
+	tween.tween_property(note, "position:y", start.y - 36.0, 1.0)
+	tween.tween_property(note, "modulate:a", 0.0, 0.4).set_delay(0.7)
+	tween.chain().tween_callback(note.queue_free)
+
+
 func get_o2_global_rect() -> Rect2:
 	return _o2_gauge.get_global_rect() if _o2_gauge != null else Rect2()
 
 
-func get_gadget_tray_global_rect() -> Rect2:
+func get_tool_tray_global_rect() -> Rect2:
 	return _tools_panel.get_global_rect() if _tools_panel != null else Rect2()
 
 
@@ -92,25 +130,25 @@ func _update_backpack(hud: HudModel) -> void:
 
 
 func _update_tools(hud: HudModel) -> void:
-	_tools_panel.visible = hud.show_batteries or hud.show_gadgets
+	_tools_panel.visible = hud.show_power_cells or hud.show_tools
 	if not _tools_panel.visible:
 		return
 	var planner := _session.planner
-	_bat_row.visible = hud.show_batteries
+	_bat_row.visible = hud.show_power_cells
 	for i in _bat_buttons.size():
 		var spend := i + 1
 		var btn := _bat_buttons[i]
-		btn.disabled = spend > hud.batteries
-		btn.set_look(ChromeButton.Kind.BOLT, UiKit.GOLD, "%d" % spend, planner.batteries == spend)
-	var hand := _session.run.state.hand.gadgets
-	_gadget_row.visible = hud.show_gadgets and not hand.is_empty()
-	for i in _gadget_buttons.size():
-		var btn := _gadget_buttons[i]
+		btn.disabled = spend > hud.power_cells
+		btn.set_look(ChromeButton.Kind.BOLT, UiKit.GOLD, "%d" % spend, planner.power_cells == spend)
+	var hand := _session.run.state.hand.tools
+	_tool_row.visible = hud.show_tools and not hand.is_empty()
+	for i in _tool_buttons.size():
+		var btn := _tool_buttons[i]
 		if i < hand.size():
 			var id := hand[i]
 			btn.disabled = false
-			btn.tooltip_text = DisplayNames.gadget(id)
-			btn.set_look(ChromeButton.Kind.GADGET, UiKit.GOOD, DisplayNames.gadget_initials(id), planner.gadget_id == id)
+			btn.tooltip_text = DisplayNames.tool(id)
+			btn.set_look(ChromeButton.Kind.GADGET, UiKit.GOOD, DisplayNames.tool_initials(id), planner.tool_id == id)
 		else:
 			btn.disabled = true
 			btn.tooltip_text = ""
@@ -121,12 +159,12 @@ func _build_slot_buttons() -> void:
 	for i in UiMetrics.BACKPACK_BUBBLES:
 		var idx := i
 		_pack_buttons.append(_add_chip(_pack_box, Vector2(44, 40), func() -> void: loot_tapped.emit(idx)))
-	for spend in range(1, UiMetrics.MAX_BATTERY_BUTTONS + 1):
+	for spend in range(1, UiMetrics.MAX_POWER_CELL_BUTTONS + 1):
 		var s := spend
-		_bat_buttons.append(_add_chip(_bat_row, Vector2(44, 30), func() -> void: battery_tapped.emit(s)))
+		_bat_buttons.append(_add_chip(_bat_row, Vector2(44, 30), func() -> void: power_cell_tapped.emit(s)))
 	for i in UiMetrics.MAX_GADGET_BUTTONS:
 		var idx := i
-		_gadget_buttons.append(_add_chip(_gadget_row, Vector2(44, 30), func() -> void: gadget_tapped.emit(idx)))
+		_tool_buttons.append(_add_chip(_tool_row, Vector2(44, 30), func() -> void: tool_tapped.emit(idx)))
 
 
 func _add_chip(parent: Control, min_size: Vector2, on_press: Callable) -> ChromeButton:

@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://b6hl0yxg0gfwc"]
+
+[ext_resource type="Script" uid="uid://c6nfuop0y30yi" path="res://src/ui/screens/BenchScreen.gd" id="1_bench"]
+
+[node name="BenchScreen" type="Control" unique_id=606135151]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bench")
+
+[node name="LedgerGauge" type="Label" parent="." unique_id=2019304909]
+layout_mode = 1
+offset_left = 40.0
+offset_top = 24.0
+offset_right = 240.0
+offset_bottom = 48.0
+text = "0/27"
+
+[node name="Rows" type="VBoxContainer" parent="." unique_id=473785048]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = 112.0
+offset_right = 400.0
+offset_bottom = -172.0
+grow_horizontal = 2
+
+[node name="Tray" type="HBoxContainer" parent="." unique_id=1489282450]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = -160.0
+offset_right = 400.0
+offset_bottom = -112.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="ArchiveAllButton" type="Button" parent="." unique_id=466760379]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = -88.0
+offset_right = -240.0
+offset_bottom = -48.0
+grow_vertical = 0
+text = "Archive All"
+
+[node name="ConfirmButton" type="Button" parent="." unique_id=2038324886]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 240.0
+offset_top = -88.0
+offset_right = 400.0
+offset_bottom = -48.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Confirm"
+
+[node name="StatusLabel" type="Label" parent="." unique_id=679036057]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 64.0
+offset_right = 400.0
+offset_bottom = 104.0
+grow_horizontal = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="KeepOneOffer" type="HBoxContainer" parent="." unique_id=1825357770]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -24.0
+offset_right = 400.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1

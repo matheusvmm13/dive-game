@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RelicDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/RelicDef.gd" id="1_relic"]
+[ext_resource type="Texture2D" path="res://assets/sprites/relics/relic_gps_unit_64.png" id="2_sprite"]
+
+[resource]
+script = ExtResource("1_relic")
+id = &"gps_unit"
+number = 12
+display_name = "GPS unit"
+tier = 4
+flavor_line = "\"Turn around when possible.\" Good advice, late."
+affinity_tool = &"ping"
+climate_record = false
+sprite = ExtResource("2_sprite")

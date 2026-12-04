@@ -4,59 +4,35 @@ extends RefCounted
 ## Small drawing helpers shared by every painter. Placeholder art: flat shapes
 ## and text, no asset files.
 
-## The weathered brass and parchment palette. Text on dark brass and glass is cream
-## (INK); text on parchment and light brass is PARCHMENT_INK. TEXT_PAIRS lists every
-## pairing the UI draws so a test can hold them all to WCAG AA (4.5:1).
-const INK := Color("#FFF4D0")
-const DIM := Color("#CDB98A")
-const PANEL := Color("#2B1D0C")
-const PANEL_EDGE := Color("#6E4E1C")
-const GOOD := Color("#4FE0C0")
-const WARN := Color("#FFC53D")
-const BAD := Color("#FF6B5E")
-const GOLD := Color("#FFD34D")
+## Colour tokens. Each hex is one colour of ART_BIBLE section 2.1. They stay
+## constants because painters use them in constant expressions. The test checks
+## each one against Palette, which reads the table.
+const INK := Color("#ede6cb")
+const DIM := Color("#9a9f87")
+const PANEL := Color("#173542")
+const PANEL_EDGE := Color("#2b454f")
+const GOOD := Color("#699fad")
+const WARN := Color("#e8b26f")
+const BAD := Color("#b6834c")
+const GOLD := Color("#f5d893")
+const BRASS_LIGHT := Color("#f5d893")
+const BRASS := Color("#b6834c")
+const BRASS_DARK := Color("#704d2b")
+const BRASS_SHADOW := Color("#151015")
+const VERDIGRIS := Color("#184b4b")
+const PARCHMENT := Color("#ede6cb")
+const PARCHMENT_DARK := Color("#9a9f87")
+const PARCHMENT_STAIN := Color("#b6834c")
+const PARCHMENT_INK := Color("#40231e")
+const GLASS := Color("#111215")
+const ACTIVE_FILL := Color("#314e3f")
+static var TEXT_PAIRS: Array = []
+static var DOT_COLOURS: Dictionary = {}
 
-const BRASS_LIGHT := Color("#E2C36B")
-const BRASS := Color("#B58B3A")
-const BRASS_DARK := Color("#6E4E1C")
-const BRASS_SHADOW := Color("#3A2810")
-const VERDIGRIS := Color("#3F8F7B")
-const PARCHMENT := Color("#E8D8AC")
-const PARCHMENT_DARK := Color("#C8B07A")
-const PARCHMENT_STAIN := Color("#B89A5E")
-const PARCHMENT_INK := Color("#2A1A0B")
-const GLASS := Color("#08121C")
 
-## [text colour, background colour, what it is] for every pairing the UI draws.
-const TEXT_PAIRS := [
-	[INK, BRASS_SHADOW, "cream on the brass plate"],
-	[INK, GLASS, "cream on the gauge glass"],
-	[INK, BRASS_DARK, "cream on dark brass"],
-	[DIM, BRASS_SHADOW, "muted label on the brass plate"],
-	[GOLD, GLASS, "gold numbers on the gauge glass"],
-	[GOOD, GLASS, "good (teal) on glass"],
-	[WARN, GLASS, "warning (amber) on glass"],
-	[BAD, GLASS, "danger (red) on glass"],
-	[WARN, BRASS_SHADOW, "warning on the brass plate"],
-	[PARCHMENT_INK, PARCHMENT, "ink on parchment"],
-	[PARCHMENT_INK, PARCHMENT_DARK, "ink on shaded parchment"],
-	[PARCHMENT_INK, BRASS_LIGHT, "ink on polished brass"],
-	[PARCHMENT_INK, BRASS, "ink on brass"],
-	[INK, ACTIVE_FILL, "cream on an active (green) button"],
-	[DIM, GLASS, "muted label on glass"],
-	[INK, PANEL, "cream on the dialog panel"],
-	[DIM, PANEL, "muted label on the dialog panel"],
-]
-
-const ACTIVE_FILL := Color("#1F5A4A")
-
-const DOT_COLOURS := {
-	1: Color("#A7F3D0"),
-	2: Color("#FDE68A"),
-	3: Color("#FDBA74"),
-	4: Color("#F0ABFC"),
-	5: Color("#F87171"),
-}
+static func _static_init() -> void:
+	TEXT_PAIRS = Palette.text_pairs()
+	DOT_COLOURS = Palette.dot_colours()
 
 const CARD_COLOURS := {
 	ConveyorState.ID_TOW: Color("#B45309"),
@@ -241,7 +217,7 @@ static func tube_frame(ci: CanvasItem, rect: Rect2, fill: Color = GLASS) -> Rect
 	return inner
 
 
-## A thin brass-rimmed glass recess for small slots (backpack, batteries, gadgets).
+## A thin brass-rimmed glass recess for small slots (backpack, power_cells, tools).
 static func well(ci: CanvasItem, rect: Rect2, fill: Color = GLASS) -> void:
 	ci.draw_rect(rect, BRASS_DARK)
 	ci.draw_rect(rect.grow(-1), fill)
@@ -340,7 +316,7 @@ static func text_width(label: String, size: int) -> float:
 	return font(size).get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, _px(size)).x
 
 
-## A button whose label is followed by a lightning bolt (batteries); the figure is set
+## A button whose label is followed by a lightning bolt (power_cells); the figure is set
 ## in the sans-serif number face.
 static func bolt_button(ci: CanvasItem, rect: Rect2, label: String, enabled: bool = true, active: bool = false, size: int = 9) -> void:
 	_button_face(ci, rect, enabled, active)

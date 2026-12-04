@@ -51,10 +51,10 @@ func test_every_treasure_is_inside_its_locked_range_and_the_quota_is_reachable()
 		var data := LevelReader.read_scene_path(path)
 		for tile in data.to_graph().all_tiles():
 			if tile.is_mystery():
-				var range_: Vector2i = Treasure.POINT_RANGES[tile.highest_dots()]
+				var range_: Vector2i = Treasure.points_for(tile.highest_dots())
 				assert_between(tile.treasures[0].points, range_.x, range_.y, path)
 		assert_lte(data.quota, data.loot_points(), "quota fits the loot in " + path)
-		assert_between(data.dives, LevelConfig.MIN_DIVES, LevelConfig.MAX_DIVES, path)
+		assert_between(data.dives, StratumConfig.MIN_DIVES, StratumConfig.MAX_DIVES, path)
 
 
 func test_the_paint_scene_ships_a_playable_sample_with_every_obstacle_kind():
@@ -63,12 +63,12 @@ func test_the_paint_scene_ships_a_playable_sample_with_every_obstacle_kind():
 		assert_true(data.path_kinds.has(kind), "sample paints kind %d" % kind)
 	var loop := RunLoop.new(data.to_graph(), data.to_config(), 1)
 	loop.begin_dive()
-	assert_eq(loop.resolver.conveyor.slot_names(), ConveyorState.DEFAULT_ORDER, "FULL belt keeps the normal five cards")
+	assert_eq(loop.resolver.conveyor.slot_names(), ConveyorState.strings(ConveyorState.DEFAULT_ORDER), "FULL belt keeps the normal five cards")
 
 
 func test_lesson_one_keeps_its_teaching_beats():
 	var data := LevelCatalog.lesson(1)
-	assert_eq(data.belt_ids(), TutorialLevel.BELT)
+	assert_eq(data.belt_ids(), TutorialLevel.belt_cards())
 	assert_eq(data.path_kinds[0], K.SAND)
 	assert_eq(data.path_kinds[1], K.SAND)
 	assert_eq(data.path_kinds[2], K.RELIC_1, "Propellers in Slot 3 reach the 1-dot relic")
@@ -172,9 +172,9 @@ func test_belt_presets_map_to_the_scripted_belts():
 	var data := LevelData.new()
 	assert_eq(data.belt_ids().size(), 0, "full belt is the default")
 	data.belt = LevelData.Belt.LESSON_1
-	assert_eq(data.belt_ids(), ConveyorState.TUTORIAL_ORDER)
+	assert_eq(data.belt_ids(), ConveyorState.strings(ConveyorState.TUTORIAL_ORDER))
 	data.belt = LevelData.Belt.LESSON_2
-	assert_eq(data.belt_ids(), ConveyorState.TUTORIAL_ORDER_SONAR)
+	assert_eq(data.belt_ids(), ConveyorState.strings(ConveyorState.TUTORIAL_ORDER_SONAR))
 
 
 func test_lesson_one_is_played_from_the_authored_level():
@@ -219,8 +219,6 @@ func _spawn_shell(options: LaunchOptions) -> TutorialLesson1:
 
 
 func test_the_shell_plays_a_level_scene_named_on_the_command_line():
-	pending("M0 known failure: PlayColumn.gd preloads the deleted player sprites; see BUILD_NOTES M0 \"moved to M1\" ruling. Remove this line in M1.")
-	return
 	var root := await _spawn_shell(LaunchOptions.from_args(PackedStringArray(["--level=" + PAINT_SCENE])))
 	var data := LevelReader.read_scene_path(PAINT_SCENE)
 	assert_false(root.session.is_tutorial)
@@ -230,8 +228,6 @@ func test_the_shell_plays_a_level_scene_named_on_the_command_line():
 
 
 func test_running_a_level_scene_hands_it_to_the_shell():
-	pending("M0 known failure: PlayColumn.gd preloads the deleted player sprites; see BUILD_NOTES M0 \"moved to M1\" ruling. Remove this line in M1.")
-	return
 	LevelCatalog.preview_path = PAINT_SCENE
 	var root := await _spawn_shell(LaunchOptions.from_args(PackedStringArray()))
 	assert_false(root.session.is_tutorial)
@@ -239,8 +235,6 @@ func test_running_a_level_scene_hands_it_to_the_shell():
 
 
 func test_painted_walls_replace_the_noise_on_their_rows_only():
-	pending("M0 known failure: PlayColumn.gd preloads the deleted player sprites; see BUILD_NOTES M0 \"moved to M1\" ruling. Remove this line in M1.")
-	return
 	var data := LevelReader.read_scene_path(PAINT_SCENE)
 	data.walls[Vector2i(-1, 2)] = K.WALL_MOSS
 	data.walls[Vector2i(1, 2)] = K.WALL_SAND
@@ -263,8 +257,6 @@ func test_painted_walls_replace_the_noise_on_their_rows_only():
 
 
 func test_backdrop_layers_override_only_the_slots_a_level_fills():
-	pending("M0 known failure: PlayColumn.gd preloads the deleted player sprites; see BUILD_NOTES M0 \"moved to M1\" ruling. Remove this line in M1.")
-	return
 	var scene: TutorialLesson1 = load(SHELL_SCENE).instantiate()
 	scene.progress_path = ""
 	scene.launch_options = LaunchOptions.from_args(PackedStringArray())
@@ -285,8 +277,6 @@ func test_backdrop_layers_override_only_the_slots_a_level_fills():
 
 
 func test_extra_backdrop_layers_stack_between_midground_and_seabed_and_drift_with_depth():
-	pending("M0 known failure: PlayColumn.gd preloads the deleted player sprites; see BUILD_NOTES M0 \"moved to M1\" ruling. Remove this line in M1.")
-	return
 	var scene: TutorialLesson1 = load(SHELL_SCENE).instantiate()
 	scene.progress_path = ""
 	scene.launch_options = LaunchOptions.from_args(PackedStringArray())

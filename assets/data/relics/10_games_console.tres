@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RelicDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/RelicDef.gd" id="1_relic"]
+[ext_resource type="Texture2D" path="res://assets/sprites/relics/relic_games_console_64.png" id="2_sprite"]
+
+[resource]
+script = ExtResource("1_relic")
+id = &"games_console"
+number = 10
+display_name = "Games console"
+tier = 4
+flavor_line = "Two controllers. Somebody was always player two."
+affinity_tool = &"magnetic_grapple"
+climate_record = false
+sprite = ExtResource("2_sprite")

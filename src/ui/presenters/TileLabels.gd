@@ -12,13 +12,18 @@ static func for_cell(cell: TrenchLayout.Cell, narrow: bool = false) -> String:
 		return "CORAL +1" if narrow else "CORAL +1 MOVE"
 	if cell.has_vent:
 		return "VENT +2" if narrow else "VENT +2 O2"
+	if cell.has_cable_snag:
+		return "SNAG +1" if narrow else "SNAG +1 MOVE"
+	if cell.has_toxic_pocket:
+		return "TOXIC -2" if narrow else "TOXIC -2 O2"
+	if cell.has_sealed_case:
+		return "CASE +1" if narrow else "CASE +1 CELL"
 	if cell.current_dir != 0:
-		var strong := cell.current_strength > 1
-		if narrow:
-			return "CURRENT"
-		return "CURRENT x%d" % cell.current_strength if strong else "CURRENT"
+		return "CURRENT"
 	if cell.dots > 0:
+		if not cell.revealed:
+			return "" if narrow else ("SILT: NO SONAR" if cell.has_silt_cloud else "HIDDEN RELIC")
 		if cell.points >= 0:
 			return "%d PTS" % cell.points if narrow else "RELIC %d PTS" % cell.points
-		return "" if narrow else "HIDDEN RELIC"
+		return "" if narrow else "RELIC %s" % TileBadges.roman(cell.dots)
 	return "" if narrow else "SAND"

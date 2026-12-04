@@ -3,16 +3,16 @@ extends GutTest
 # Locked rules §4: treasure tiers and the cost of carrying one.
 
 func test_point_ranges_per_dot_level():
-	assert_eq(Treasure.POINT_RANGES[1], Vector2i(2, 3))
-	assert_eq(Treasure.POINT_RANGES[2], Vector2i(4, 6))
-	assert_eq(Treasure.POINT_RANGES[3], Vector2i(7, 10))
-	assert_eq(Treasure.POINT_RANGES[4], Vector2i(12, 15))
-	assert_eq(Treasure.POINT_RANGES[5], Vector2i(18, 24))
+	assert_eq(Treasure.points_for(1), Vector2i(2, 3))
+	assert_eq(Treasure.points_for(2), Vector2i(4, 6))
+	assert_eq(Treasure.points_for(3), Vector2i(7, 10))
+	assert_eq(Treasure.points_for(4), Vector2i(12, 15))
+	assert_eq(Treasure.points_for(5), Vector2i(18, 24))
 
 
 func test_every_carried_treasure_costs_one_move_and_one_oxygen_whatever_its_dots():
 	for dots in range(1, 6):
-		var t := Treasure.of_dots(dots, Treasure.POINT_RANGES[dots].x)
+		var t := Treasure.of_dots(dots, Treasure.points_for(dots).x)
 		assert_eq(t.effective_weight(), 1, "%d-dot weight" % dots)
 		assert_eq(t.effective_drain(), 1, "%d-dot drain" % dots)
 

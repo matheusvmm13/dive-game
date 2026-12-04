@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="TierTable" format=3]
+
+[ext_resource type="Script" path="res://src/data/TierTable.gd" id="1_table"]
+[ext_resource type="Script" path="res://src/data/TierDef.gd" id="2_tier"]
+
+[sub_resource type="Resource" id="tier_1"]
+script = ExtResource("2_tier")
+tier = 1
+points_min = 2
+points_max = 3
+badge_shape = &"circle"
+badge_colour = Color(0.310, 0.878, 0.753, 1)
+numeral = "I"
+
+[sub_resource type="Resource" id="tier_2"]
+script = ExtResource("2_tier")
+tier = 2
+points_min = 4
+points_max = 6
+badge_shape = &"diamond"
+badge_colour = Color(1, 0.827, 0.302, 1)
+numeral = "II"
+
+[sub_resource type="Resource" id="tier_3"]
+script = ExtResource("2_tier")
+tier = 3
+points_min = 7
+points_max = 10
+badge_shape = &"triangle"
+badge_colour = Color(1, 0.604, 0.235, 1)
+numeral = "III"
+
+[sub_resource type="Resource" id="tier_4"]
+script = ExtResource("2_tier")
+tier = 4
+points_min = 12
+points_max = 15
+badge_shape = &"square"
+badge_colour = Color(0.910, 0.353, 0.851, 1)
+numeral = "IV"
+
+[sub_resource type="Resource" id="tier_5"]
+script = ExtResource("2_tier")
+tier = 5
+points_min = 18
+points_max = 24
+badge_shape = &"star"
+badge_colour = Color(1, 0.420, 0.369, 1)
+numeral = "V"
+
+[resource]
+script = ExtResource("1_table")
+tiers = Array[TierDef]([SubResource("tier_1"), SubResource("tier_2"), SubResource("tier_3"), SubResource("tier_4"), SubResource("tier_5")])

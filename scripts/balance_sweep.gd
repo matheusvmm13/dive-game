@@ -26,7 +26,7 @@ func _initialize() -> void:
 func _play(seed_value: int) -> Dictionary:
 	var session := GameSession.new(seed_value)
 	session.start_free_level(seed_value, int(_arg("--level", "0")))
-	session.run.state.level = LevelConfig.new(4, 999999, session.run.trench.length())
+	session.run.state.level = StratumConfig.new(4, 999999, session.run.trench.length())
 	var bot := DemoBot.new(session)
 	bot.depth_cap_base = int(_arg("--cap-base", str(bot.depth_cap_base)))
 	bot.depth_cap_step = int(_arg("--cap-step", str(bot.depth_cap_step)))
@@ -34,22 +34,22 @@ func _play(seed_value: int) -> Dictionary:
 	bot.rows_per_turn_home = float(_arg("--rows", str(bot.rows_per_turn_home)))
 	var cumulative: Array[int] = []
 	var outcomes: Array[String] = []
-	var last: GameSession.DiveSummary = null
+	var last: RunSession.DiveSummary = null
 	var steps := 0
 	while session.screen != GameSession.SCREEN_RESULT and steps < MAX_STEPS:
 		if bot.step() == DemoBot.STUCK:
 			break
-		if session.last_dive != null and session.last_dive != last and not session.has_workbench():
+		if session.last_dive != null and session.last_dive != last and not session.has_bench():
 			last = session.last_dive
 			outcomes.append(last.outcome)
-			cumulative.append(session.run.state.research_points)
+			cumulative.append(session.run.state.archive_points)
 		steps += 1
 	return {"seed": seed_value, "cumulative": cumulative, "outcomes": outcomes, "steps": steps}
 
 
 func _report(rows: Array[Dictionary]) -> void:
 	print("seeds: ", rows.size())
-	var level := LevelConfig.for_level(int(_arg("--level", "0")))
+	var level := StratumConfig.for_level(int(_arg("--level", "0")))
 	var level_wins := 0
 	var best_first := 0
 	var hauls: Array[int] = []

@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://cmr8uust7g475"]
+
+[ext_resource type="Script" uid="uid://08r6ls0bl8s" path="res://src/ui/screens/CodexScreen.gd" id="1_irskg"]
+
+[node name="CodexScreen" type="Control" unique_id=1399300828]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_irskg")
+
+[node name="ProgressLabel" type="Label" parent="." unique_id=691713513]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -600.0
+offset_top = 16.0
+offset_bottom = 40.0
+text = "0 / 15"
+
+[node name="NextPickLabel" type="Label" parent="." unique_id=1922731178]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -600.0
+offset_top = 48.0
+offset_right = 160.0
+offset_bottom = 72.0
+
+[node name="Grid" type="GridContainer" parent="." unique_id=1046251219]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -600.0
+offset_top = 88.0
+offset_right = 160.0
+offset_bottom = 400.0
+columns = 5
+
+[node name="Detail" type="PanelContainer" parent="." unique_id=1074832873]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 180.0
+offset_top = 88.0
+offset_right = 600.0
+offset_bottom = 308.0
+
+[node name="Sprite" type="TextureRect" parent="Detail" unique_id=772066246]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="Detail" unique_id=1501003235]
+layout_mode = 2
+
+[node name="TierBadge" type="Label" parent="Detail" unique_id=795345306]
+layout_mode = 2
+
+[node name="TextLabel" type="Label" parent="Detail" unique_id=161963420]
+layout_mode = 2
+
+[node name="EmptyLabel" type="Label" parent="." unique_id=526390384]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -600.0
+offset_top = -56.0
+offset_bottom = -32.0
+grow_vertical = 0
+text = "Nothing found yet"
+
+[node name="ErrorLabel" type="Label" parent="." unique_id=948534731]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -600.0
+offset_top = -56.0
+offset_bottom = -32.0
+grow_vertical = 0
+
+[node name="BackButton" type="Button" parent="." unique_id=925975667]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 440.0
+offset_top = -68.0
+offset_right = 600.0
+offset_bottom = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Back"

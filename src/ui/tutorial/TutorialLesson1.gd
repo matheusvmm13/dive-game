@@ -10,7 +10,7 @@ extends Control
 signal handoff_requested(scene_path: String)
 signal lesson_completed
 
-const MAIN_SCENE_PATH := "res://src/ui/Main.tscn"
+const MAIN_SCENE_PATH := "res://src/ui/screens/Shell.tscn"
 
 @onready var backdrop: AbyssBackdrop = $AbyssBackdrop
 @onready var play_column: PlayColumn = $LayoutMargin/MainVBox/PlaySlot/PlayColumn
@@ -93,8 +93,8 @@ func _wire_children() -> void:
 	conveyor_strip.cancel_tapped.connect(_on_cancel_tapped)
 	conveyor_strip.mode_tapped.connect(_on_mode_tapped)
 	side_meters.loot_tapped.connect(_on_loot_tapped)
-	side_meters.battery_tapped.connect(_on_battery_tapped)
-	side_meters.gadget_tapped.connect(_on_gadget_tapped)
+	side_meters.power_cell_tapped.connect(_on_power_cell_tapped)
+	side_meters.tool_tapped.connect(_on_tool_tapped)
 	coach_overlay.dismiss_pressed.connect(_on_coach_dismiss)
 	coach_overlay.skip_pressed.connect(_on_coach_skip)
 
@@ -143,12 +143,12 @@ func _on_loot_tapped(index: int) -> void:
 		TapRouter.loot_tap(session, index)
 
 
-func _on_battery_tapped(spend: int) -> void:
+func _on_power_cell_tapped(spend: int) -> void:
 	if session.tutorial.permits_tray():
-		TapRouter.tray_tap(session, UiMetrics.BTN_BATTERY, spend)
+		TapRouter.tray_tap(session, UiMetrics.BTN_POWER_CELL, spend)
 
 
-func _on_gadget_tapped(index: int) -> void:
+func _on_tool_tapped(index: int) -> void:
 	if session.tutorial.permits_tray():
 		TapRouter.tray_tap(session, UiMetrics.BTN_GADGET, index)
 
@@ -223,7 +223,7 @@ func _sync_coach() -> void:
 	if prompt.o2:
 		holes.append(side_meters.get_o2_global_rect())
 	if prompt.tray:
-		holes.append(side_meters.get_gadget_tray_global_rect())
+		holes.append(side_meters.get_tool_tray_global_rect())
 	for slot in prompt.pulse_slots:
 		pulses.append(conveyor_strip.get_slot_global_rect(slot))
 	if prompt.submarine:
@@ -233,7 +233,7 @@ func _sync_coach() -> void:
 	coach_overlay.show_prompt(prompt, holes, pulses)
 
 
-# --- between-dive modal (Salvage Press, Intermission, Gadget Offer, Result) --------
+# --- between-dive modal (Salvage Press, Intermission, Tool Offer, Result) --------
 
 func _sync_modal() -> void:
 	var has_offer := session.screen == GameSession.SCREEN_DIVING and session.run.state.hand.has_pending_offer()
@@ -245,7 +245,7 @@ func _sync_modal() -> void:
 	_offer_model = null
 	match session.screen:
 		GameSession.SCREEN_WORKBENCH:
-			_show_workbench_modal()
+			_show_bench_modal()
 		GameSession.SCREEN_INTERMISSION:
 			_show_intermission_modal()
 		GameSession.SCREEN_RESULT:
@@ -261,15 +261,15 @@ func _clear_modal_content() -> void:
 		modal_action_btn.pressed.disconnect(conn.callable)
 
 
-func _show_workbench_modal() -> void:
-	if not session.has_workbench():
+func _show_bench_modal() -> void:
+	if not session.has_bench():
 		modal_backdrop.visible = false
 		return
 	modal_backdrop.visible = true
 	_clear_modal_content()
-	var model := WorkbenchModel.from(session)
+	var model := BenchModel.from(session)
 	modal_title.text = "SALVAGE PRESS"
-	modal_subtitle.text = "BANK = SCORE  |  MELT = TOOL   (%d / %d RP)" % [model.projected, model.quota]
+	modal_subtitle.text = "BANK = SCORE  |  MELT = TOOL   (%d / %d AP)" % [model.projected, model.quota]
 	for row in model.rows:
 		var hbox := HBoxContainer.new()
 		hbox.add_theme_constant_override("separation", 8)
@@ -279,8 +279,8 @@ func _show_workbench_modal() -> void:
 		lbl.add_theme_font_override("font", UiKit.number_font())
 		lbl.add_theme_color_override("font_color", UiKit.INK)
 		hbox.add_child(lbl)
-		var bank_btn := _modal_btn("BANK", row.choice == Workbench.Choice.BANK)
-		var melt_btn := _modal_btn("MELT", row.choice == Workbench.Choice.MELT and not row.needs_pick)
+		var bank_btn := _modal_btn("BANK", row.choice == SortingBench.Choice.BANK)
+		var melt_btn := _modal_btn("MELT", row.choice == SortingBench.Choice.MELT and not row.needs_pick)
 		var idx := row.index
 		bank_btn.pressed.connect(func() -> void:
 			session.bank_relic(idx)
@@ -332,11 +332,11 @@ func _show_offer_modal() -> void:
 	modal_backdrop.visible = true
 	_clear_modal_content()
 	modal_title.text = "GADGETS FOUND"
-	modal_subtitle.text = "Keep up to %d gadget(s)." % _offer_model.keep_limit
+	modal_subtitle.text = "Keep up to %d tool(s)." % _offer_model.keep_limit
 	for i in _offer_model.options.size():
 		var id := _offer_model.options[i]
 		var kept := _offer_model.kept.has(i)
-		var btn := _modal_btn("%s - %s" % [DisplayNames.gadget(id).to_upper(), DisplayNames.gadget_hint(id)], kept)
+		var btn := _modal_btn("%s - %s" % [DisplayNames.tool(id).to_upper(), DisplayNames.tool_hint(id)], kept)
 		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var idx := i
 		btn.pressed.connect(func() -> void:

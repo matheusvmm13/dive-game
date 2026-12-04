@@ -2,7 +2,7 @@ class_name ResultScreen
 extends Control
 
 ## End of the level: QUOTA MET, QUOTA FAILED, or BLACKOUT on the last dive, the
-## Research Point gauge, a short haul summary, and the buttons (RETRY LEVEL and NEW
+## Archive Point gauge, a short haul summary, and the buttons (RETRY LEVEL and NEW
 ## LEVEL after a loss, one button after a win or a lesson).
 
 var session: GameSession
@@ -71,6 +71,10 @@ func _lines(model: ResultModel) -> void:
 		UiKit.text(self, Vector2(0, y), line, 8, UiKit.INK, 270.0, HORIZONTAL_ALIGNMENT_CENTER)
 		y += 12.0
 	var caption := "TRENCH SEED %d" % session.seed_value
+	if session.run.state.stratum_index >= 1:
+		caption = session.run.state.level.stratum_name.to_upper()
+		if session.run.run_over:
+			caption = "RUN OVER"
 	if session.is_tutorial:
 		caption = "LESSON %d OF %d: %s" % [session.tutorial_level, TutorialCampaign.LEVEL_COUNT, TutorialCampaign.title(session.tutorial_level).to_upper()]
 	UiKit.text(self, Vector2(0, y + 6), caption, 8, UiKit.DIM, 270.0, HORIZONTAL_ALIGNMENT_CENTER)

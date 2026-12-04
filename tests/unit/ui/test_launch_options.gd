@@ -22,7 +22,7 @@ func test_tutorial_flag_after_double_dash_starts_lesson_one_even_when_completed(
 
 func test_tutorial_flag_without_double_dash_also_starts_lesson_one():
 	_progress.mark_completed()
-	var options := LaunchOptions.from_args(PackedStringArray(), PackedStringArray(["res://src/ui/Main.tscn", "--tutorial"]))
+	var options := LaunchOptions.from_args(PackedStringArray(), PackedStringArray(["res://src/ui/screens/Shell.tscn", "--tutorial"]))
 	assert_eq(options.tutorial_lesson(_progress), 1)
 
 
@@ -44,10 +44,16 @@ func test_first_launch_with_no_flags_starts_at_lesson_one():
 	assert_eq(options.tutorial_lesson(_progress), 1)
 
 
-func test_completed_progress_with_no_flags_starts_a_normal_level():
-	_progress.mark_completed()
+func test_req_run_007_first_launch_opens_lesson_one_then_title():
 	var options := LaunchOptions.from_args(PackedStringArray())
-	assert_eq(options.tutorial_lesson(_progress), 0)
+	assert_eq(options.tutorial_lesson(_progress), 1)
+	_progress.mark_level_done(1)
+	assert_eq(options.tutorial_lesson(_progress), 0, "after lesson 1 the legacy shell starts a normal run")
+	assert_eq(options.training_lesson(2), 2)
+	assert_eq(options.training_lesson(3), 3)
+	assert_eq(options.training_lesson(4), 4)
+	_progress.mark_completed()
+	assert_eq(options.tutorial_lesson(_progress), 0, "any lesson can be skipped")
 
 
 func test_no_tutorial_and_seed_flags_skip_lessons():

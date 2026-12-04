@@ -1,0 +1,102 @@
+[gd_resource type="Theme" load_steps=8 format=3]
+
+[ext_resource type="FontFile" path="res://assets/fonts/Silkscreen-Regular.ttf" id="1_silk"]
+[ext_resource type="FontFile" path="res://assets/fonts/PressStart2P-Regular.ttf" id="2_press"]
+[ext_resource type="FontVariation" path="res://src/ui/theme/number_font.tres" id="3_numbers"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_brass"]
+bg_color = Color(0.09019608, 0.20784314, 0.25882354, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7137255, 0.5137255, 0.29803923, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_parchment"]
+bg_color = Color(0.92941177, 0.9019608, 0.79607844, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2509804, 0.13725491, 0.11764706, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_glass"]
+bg_color = Color(0.06666667, 0.07058824, 0.08235294, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.22745098, 0.4392157, 0.5568628, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button"]
+bg_color = Color(0.7137255, 0.5137255, 0.29803923, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.06666667, 0.07058824, 0.08235294, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pressed"]
+bg_color = Color(0.9607843, 0.84705883, 0.5764706, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.06666667, 0.07058824, 0.08235294, 1)
+
+[resource]
+default_font = ExtResource("1_silk")
+Label/colors/font_color = Color(0.92941177, 0.9019608, 0.79607844, 1)
+Label/fonts/font = ExtResource("1_silk")
+Label/font_sizes/font_size = 16
+Button/colors/font_color = Color(0.06666667, 0.07058824, 0.08235294, 1)
+Button/fonts/font = ExtResource("1_silk")
+Button/font_sizes/font_size = 16
+Button/styles/normal = SubResource("StyleBoxFlat_button")
+Button/styles/hover = SubResource("StyleBoxFlat_button")
+Button/styles/pressed = SubResource("StyleBoxFlat_pressed")
+TitleLabel/base_type = &"Label"
+TitleLabel/colors/font_color = Color(0.92941177, 0.9019608, 0.79607844, 1)
+TitleLabel/fonts/font = ExtResource("2_press")
+TitleLabel/font_sizes/font_size = 16
+CaptionLabel/base_type = &"Label"
+CaptionLabel/colors/font_color = Color(0.6039216, 0.62352943, 0.5294118, 1)
+CaptionLabel/fonts/font = ExtResource("1_silk")
+CaptionLabel/font_sizes/font_size = 8
+NumberLabel/base_type = &"Label"
+NumberLabel/colors/font_color = Color(0.92941177, 0.9019608, 0.79607844, 1)
+NumberLabel/fonts/font = ExtResource("3_numbers")
+NumberLabel/font_sizes/font_size = 16
+ParchmentLabel/base_type = &"Label"
+ParchmentLabel/colors/font_color = Color(0.2509804, 0.13725491, 0.11764706, 1)
+ParchmentLabel/fonts/font = ExtResource("1_silk")
+ParchmentLabel/font_sizes/font_size = 16
+StatusLabel/base_type = &"Label"
+StatusLabel/colors/font_color = Color(0.9098039, 0.69803923, 0.43529412, 1)
+StatusLabel/fonts/font = ExtResource("1_silk")
+StatusLabel/font_sizes/font_size = 16
+Stamp/base_type = &"Label"
+Stamp/colors/font_color = Color(0.9607843, 0.84705883, 0.5764706, 1)
+Stamp/fonts/font = ExtResource("2_press")
+Stamp/font_sizes/font_size = 16
+Chip/base_type = &"Label"
+Chip/colors/font_color = Color(0.06666667, 0.07058824, 0.08235294, 1)
+Chip/fonts/font = ExtResource("3_numbers")
+Chip/font_sizes/font_size = 16
+BrassPanel/base_type = &"PanelContainer"
+BrassPanel/styles/panel = SubResource("StyleBoxFlat_brass")
+ParchmentPanel/base_type = &"PanelContainer"
+ParchmentPanel/styles/panel = SubResource("StyleBoxFlat_parchment")
+GlassWell/base_type = &"Panel"
+GlassWell/styles/panel = SubResource("StyleBoxFlat_glass")
+BrassButton/base_type = &"Button"
+BrassButton/colors/font_color = Color(0.06666667, 0.07058824, 0.08235294, 1)
+BrassButton/fonts/font = ExtResource("1_silk")
+BrassButton/styles/normal = SubResource("StyleBoxFlat_button")
+BrassButton/styles/hover = SubResource("StyleBoxFlat_button")
+BrassButton/styles/pressed = SubResource("StyleBoxFlat_pressed")
+ChromeButton/base_type = &"Button"
+ChromeButton/colors/font_color = Color(0.92941177, 0.9019608, 0.79607844, 1)
+ChromeButton/styles/normal = SubResource("StyleBoxFlat_glass")
+HatchButton/base_type = &"Button"
+HatchButton/styles/normal = SubResource("StyleBoxFlat_brass")

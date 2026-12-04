@@ -1,0 +1,17 @@
+[
+  {"name": "silt", "out": "assets/sprites/ledges/ledge_piece_silt_32.png", "size": 32,
+   "subject": "A drifting puff of murky silt: a soft cloud of dithered parchment and sage pixels with a few floating specks of sediment, no ground, no outline on the soft edge.",
+   "note": "Piece for the Silt Cloud ledge. Style source: the approved ledge anchor look."},
+  {"name": "toxic", "out": "assets/sprites/ledges/ledge_piece_toxic_32.png", "size": 32,
+   "subject": "A pocket in a rock face: a dark oval hollow filled with sickly green-teal liquid and three bubbles rising out of it, set flat on a rock front.",
+   "note": "Piece for the Toxic Pocket ledge."},
+  {"name": "case", "out": "assets/sprites/ledges/ledge_piece_case_32.png", "size": 32,
+   "subject": "A small locked waterproof equipment case seen from the front: a rugged sage-grey body with brass corner plates, a brass latch and a padlock, weathered by seawater.",
+   "note": "Piece for the Sealed Case ledge."},
+  {"name": "loot", "out": "assets/sprites/ledges/ledge_piece_loot_32.png", "size": 32,
+   "subject": "A small scatter of dropped 2000s electronics lying side by side: a burned CD, a flip phone and a tiny memory card, seen from the front.",
+   "note": "Piece for the Lost Loot ledge."},
+  {"name": "hidden", "out": "assets/sprites/relics/relic_hidden_64.png", "size": 64,
+   "subject": "A mysterious buried relic orb: a smooth glowing sphere of warm gold light with a bright parchment highlight and a faint halo ring, nothing identifiable inside.",
+   "note": "The hidden relic, one sprite for all tiers."}
+]
