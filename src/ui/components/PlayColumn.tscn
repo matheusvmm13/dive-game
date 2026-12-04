@@ -29,6 +29,7 @@ anchors_preset = 0
 script = ExtResource("1_column")
 
 [node name="ShaftPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -45,6 +46,7 @@ theme_override_constants/margin_right = 6
 theme_override_constants/margin_bottom = 6
 
 [node name="TileHost" type="Control" parent="ShaftPanel/InnerMargin"]
+unique_name_in_owner = true
 clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -53,12 +55,15 @@ mouse_filter = 2
 texture_filter = 1
 
 [node name="TerrainMap" parent="ShaftPanel/InnerMargin/TileHost" instance=ExtResource("2_walls")]
+unique_name_in_owner = true
 layout_mode = 1
 
 [node name="DitherOverlay" parent="ShaftPanel/InnerMargin/TileHost" instance=ExtResource("9_dim")]
+unique_name_in_owner = true
 layout_mode = 1
 
 [node name="SubmarineArt" type="Control" parent="ShaftPanel/InnerMargin/TileHost"]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -81,6 +86,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hatch")
 
 [node name="TileMap" type="Control" parent="ShaftPanel/InnerMargin/TileHost"]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -90,12 +96,14 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="BerthRing" type="Panel" parent="ShaftPanel/InnerMargin/TileHost"]
+unique_name_in_owner = true
 visible = false
 layout_mode = 0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_berth")
 
 [node name="CollapseLayer" type="Control" parent="ShaftPanel/InnerMargin/TileHost"]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -105,12 +113,15 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="CharacterView" parent="ShaftPanel/InnerMargin/TileHost" instance=ExtResource("5_char")]
+unique_name_in_owner = true
 layout_mode = 0
 
 [node name="ScanRing" parent="ShaftPanel/InnerMargin/TileHost" instance=ExtResource("4_ring")]
+unique_name_in_owner = true
 layout_mode = 1
 
 [node name="HitLayer" type="Control" parent="ShaftPanel/InnerMargin/TileHost"]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

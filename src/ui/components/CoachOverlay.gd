@@ -37,6 +37,7 @@ func _ready() -> void:
 	_continue_btn.pressed.connect(func() -> void: dismiss_pressed.emit())
 	_skip_btn.pressed.connect(func() -> void: skip_pressed.emit())
 	_prompt_panel.visible = false
+	# The spotlight material is local to the scene, so two overlays never share their holes.
 	resized.connect(func() -> void: (_spotlight.material as ShaderMaterial).set_shader_parameter("area_size", size))
 	_apply_spotlight([] as Array[Rect2], [] as Array[Rect2], false)
 
@@ -64,12 +65,7 @@ func show_prompt(prompt: TutorialCoach.Prompt, holes: Array[Rect2], pulses: Arra
 		_continue_btn.text = "FINISH >>"
 	else:
 		_continue_btn.text = "CONTINUE"
-	if _prompt.step == TutorialCoach.Step.BELT:
-		_hint_label.text = "Tap Propellers (3), then Row 3 twice."
-	elif _prompt.step == TutorialCoach.Step.PICKUP:
-		_hint_label.text = "Tap Salvage (3) twice to grab the relic."
-	else:
-		_hint_label.text = ""
+	_hint_label.text = _prompt.hint
 
 
 func _apply_spotlight(holes: Array[Rect2], pulses: Array[Rect2], dim: bool) -> void:

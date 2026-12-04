@@ -27,17 +27,17 @@ const REACH_MARGIN := 20.0
 const MIN_HIT_PX := 28.0
 const DIVER_SIZE := Vector2(32, 38)
 
-@onready var _shaft_panel: PanelContainer = $ShaftPanel
-@onready var _tile_host: Control = $ShaftPanel/InnerMargin/TileHost
-@onready var _walls: WallProps = $ShaftPanel/InnerMargin/TileHost/TerrainMap
-@onready var _dim: DitherOverlay = $ShaftPanel/InnerMargin/TileHost/DitherOverlay
-@onready var _sub_art: SubmarineArt = $ShaftPanel/InnerMargin/TileHost/SubmarineArt
-@onready var _ledges: Control = $ShaftPanel/InnerMargin/TileHost/TileMap
-@onready var _berth_ring: Panel = $ShaftPanel/InnerMargin/TileHost/BerthRing
-@onready var _collapse_layer: Control = $ShaftPanel/InnerMargin/TileHost/CollapseLayer
-@onready var _diver: CharacterView = $ShaftPanel/InnerMargin/TileHost/CharacterView
-@onready var _scan_ring: ScanRing = $ShaftPanel/InnerMargin/TileHost/ScanRing
-@onready var _hit_layer: Control = $ShaftPanel/InnerMargin/TileHost/HitLayer
+@onready var _shaft_panel: PanelContainer = %ShaftPanel
+@onready var _tile_host: Control = %TileHost
+@onready var _walls: WallProps = %TerrainMap
+@onready var _dim: DitherOverlay = %DitherOverlay
+@onready var _sub_art: SubmarineArt = %SubmarineArt
+@onready var _ledges: Control = %TileMap
+@onready var _berth_ring: Panel = %BerthRing
+@onready var _collapse_layer: Control = %CollapseLayer
+@onready var _diver: CharacterView = %CharacterView
+@onready var _scan_ring: ScanRing = %ScanRing
+@onready var _hit_layer: Control = %HitLayer
 
 var _session: GameSession
 var _destinations: Array[TurnPlanner.Destination] = []

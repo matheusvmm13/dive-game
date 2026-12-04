@@ -36,8 +36,9 @@ func _boot_disk() -> void:
 	ContentLoader.ensure()
 	var store := SaveStore.new("user://")
 	Profile.load_from(store)
-	MotionSetting.enabled = Profile.view_models().settings.motion
-	MotionSetting.shake_enabled = Profile.view_models().settings.screen_shake
+	var settings := Profile.view_models().settings
+	MotionSetting.enabled = settings.motion
+	MotionSetting.shake_enabled = settings.screen_shake
 	Run.use_save_dir("user://")
 
 

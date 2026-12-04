@@ -141,6 +141,7 @@ docs/ASSET_REGISTRY.md
 docs/scope.txt
 src/save/ProfileSave.gd
 docs/ARCHITECTURE.md
+docs/.gdignore
 project.godot
 tests/**
 # shared

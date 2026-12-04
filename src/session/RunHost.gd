@@ -384,35 +384,11 @@ func _pause_line() -> String:
 
 
 func _result_model() -> StratumResultModel:
-	var model := StratumResultModel.new()
-	if _session == null:
-		return model
-	var hud := HudModel.from(_session)
-	if _session.run.phase == RunLoop.Phase.LOST:
-		model.headline = "Stratum lost"
-		model.action_text = "Run End"
-	elif _session.won():
-		model.headline = "Quota met"
-		model.action_text = "Run End" if _session.run.run_over else "Next stratum"
-	else:
-		model.headline = "Dive over"
-		model.action_text = "Continue"
-	model.points_line = hud.score_label()
-	model.next_name = hud.stratum_name
-	return model
+	return StratumResultModel.from(_session)
 
 
 func _run_end_model() -> RunEndModel:
-	var model := RunEndModel.new()
-	if _session == null:
-		model.headline = "Run over"
-		model.picks_unspent = _picks
-		return model
-	model.seed_text = "Seed %d" % _session.seed_value
-	model.won = _session.won()
-	model.headline = "Vault cleared" if model.won else "Run over"
-	model.picks_unspent = _picks
-	return model
+	return RunEndModel.from_session(_session, _picks)
 
 
 func _bank(cleared: bool) -> void:

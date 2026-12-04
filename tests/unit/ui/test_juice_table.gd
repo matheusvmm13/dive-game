@@ -39,6 +39,11 @@ func test_req_art_012_tunnel_vision_steps_in_as_the_air_falls() -> void:
 	assert_eq(LightSteps.tunnel_step(0, 25, 1), 0)
 
 
+func after_each() -> void:
+	MotionSetting.enabled = true
+	MotionSetting.shake_enabled = true
+
+
 func test_the_shake_toggle_removes_only_the_shakes() -> void:
 	MotionSetting.enabled = true
 	MotionSetting.shake_enabled = false

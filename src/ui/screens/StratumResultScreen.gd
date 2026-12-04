@@ -2,8 +2,6 @@ extends Control
 
 signal action_pressed
 
-var _session: GameSession = null
-
 
 func _ready() -> void:
 	$ActionButton.pressed.connect(func() -> void: action_pressed.emit())
@@ -11,14 +9,9 @@ func _ready() -> void:
 	$ActionButton.grab_focus()
 
 
-func bind(session: GameSession) -> void:
-	_session = session
-
-
 func show_state(model: StratumResultModel) -> void:
 	if model == null:
 		return
-	StratumResultModel.fill(model, _session)
 	$HeadlineLabel.text = model.headline.to_upper()
 	$HeadlineLabel.add_theme_color_override("font_color", _headline_colour(model.kind))
 	if model.ledger != null:
@@ -37,10 +30,11 @@ func show_state(model: StratumResultModel) -> void:
 
 
 func _fill_stats(model: StratumResultModel) -> void:
-	for i in 4:
+	var cells := $Stats.get_children()
+	for i in cells.size() / 2:
 		var shown := i < model.stats.size()
-		var name_label: Label = get_node("Stats/Stat%dName" % (i + 1))
-		var value_label: Label = get_node("Stats/Stat%dValue" % (i + 1))
+		var name_label := cells[i * 2] as Label
+		var value_label := cells[i * 2 + 1] as Label
 		name_label.visible = shown
 		value_label.visible = shown
 		if shown:

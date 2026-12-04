@@ -363,3 +363,15 @@ func test_no_press_prompt_after_skipping_or_outside_the_first_lesson():
 	normal.finish_dive_if_over()
 	assert_eq(normal.screen, GameSession.SCREEN_WORKBENCH)
 	assert_null(normal.tutorial.prompt())
+
+
+func test_every_locked_step_has_a_hint() -> void:
+	for step in TutorialCoach.Step.values():
+		if step == TutorialCoach.Step.NONE or not TutorialCoach.TEXT.has(step):
+			continue
+		var session := _tutorial()
+		session.tutorial._current = session.tutorial._build(step)
+		var prompt := session.tutorial.prompt()
+		assert_not_null(prompt, "step %d builds" % step)
+		if prompt != null and prompt.expected_slot > 0:
+			assert_ne(prompt.hint, "", "step %d has a hint" % step)

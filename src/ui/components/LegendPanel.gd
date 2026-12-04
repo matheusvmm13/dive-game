@@ -14,7 +14,7 @@ const ROWS: Array[StringName] = [&"Air", &"Drain", &"Depth", &"Quota", &"Cartrid
 
 func _ready() -> void:
 	for row in ROWS:
-		get_node("Plate/Box/Rows/%s/Text" % row).text = DisplayNames.legend_line(row)
+		get_node("Plate/Box/Rows/%s" % row).find_child("Text", false, false).text = DisplayNames.legend_line(row)
 	_close.pressed.connect(close)
 
 

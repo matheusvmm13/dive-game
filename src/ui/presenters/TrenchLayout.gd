@@ -119,15 +119,21 @@ static func mix(seed_value: int, row: int, salt: int) -> int:
 	return (x >> 16) ^ x
 
 
-## Sideways offset of the ledge on `row` from the column centre, -OFFSET_MAX to +OFFSET_MAX.
-## Row 0 (the berth) is centred. No sign repeats more than SAME_SIGN_MAX times in a row.
-static func offset_for(seed_value: int, row: int) -> int:
-	if row <= 0:
-		return 0
-	var run_sign := 0
-	var run_len := 0
-	var offset := 0
-	for r in range(1, row + 1):
+## The offsets and the world y of rows 0..n of one seed, grown on demand. `offset_for` and
+## `row_y` chain row after row, so a camera pass would redo the whole chain for every call.
+static var _chains: Dictionary = {}
+
+
+static func _chain(seed_value: int, row: int) -> Dictionary:
+	var chain: Dictionary = _chains.get(seed_value, {})
+	if chain.is_empty():
+		chain = {"offsets": PackedInt32Array([0]), "ys": PackedInt32Array([0]), "run_sign": 0, "run_len": 0}
+		_chains[seed_value] = chain
+	var offsets: PackedInt32Array = chain.offsets
+	var ys: PackedInt32Array = chain.ys
+	var run_sign: int = chain.run_sign
+	var run_len: int = chain.run_len
+	for r in range(offsets.size(), row + 1):
 		var raw := int(mix(seed_value, r, 1) % (OFFSET_MAX * 2 + 1)) - OFFSET_MAX
 		var sign_now := 1 if raw >= 0 else -1
 		if sign_now == run_sign and run_len >= SAME_SIGN_MAX:
@@ -138,8 +144,21 @@ static func offset_for(seed_value: int, row: int) -> int:
 		else:
 			run_sign = sign_now
 			run_len = 1
-		offset = raw
-	return offset
+		offsets.append(raw)
+		ys.append(ys[r - 1] + pitch_for(seed_value, r))
+	chain.offsets = offsets
+	chain.ys = ys
+	chain.run_sign = run_sign
+	chain.run_len = run_len
+	return chain
+
+
+## Sideways offset of the ledge on `row` from the column centre, -OFFSET_MAX to +OFFSET_MAX.
+## Row 0 (the berth) is centred. No sign repeats more than SAME_SIGN_MAX times in a row.
+static func offset_for(seed_value: int, row: int) -> int:
+	if row <= 0:
+		return 0
+	return _chain(seed_value, row).offsets[row]
 
 
 ## Distance in world pixels from the ledge on `row - 1` down to the ledge on `row`.
@@ -151,10 +170,9 @@ static func pitch_for(seed_value: int, row: int) -> int:
 
 ## World y (top of the ledge sprite) of `row`, counted from the berth ledge at 0.
 static func row_y(seed_value: int, row: int) -> int:
-	var y := 0
-	for r in range(1, row + 1):
-		y += pitch_for(seed_value, r)
-	return y
+	if row <= 0:
+		return 0
+	return _chain(seed_value, row).ys[row]
 
 
 ## World x (centre of the ledge sprite) of a cell, relative to the column centre.
