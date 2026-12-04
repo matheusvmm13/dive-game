@@ -229,6 +229,7 @@ One row for each PNG in the game. The builder adds a row when a sprite passes th
 | `assets/sprites/fish/fish_school_tunnels_128x32.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish.png` | yes |
 | `assets/sprites/fish/fish_school_vault_128x32.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish.png` | yes |
 | `assets/sprites/fx/fx_blackout_flare_312x53.png` | fx | `pack` | `assets/sprites/underwater-diving-files/PNG/FX/enemy-death.png` | yes |
+| `assets/sprites/fx/fx_bubble_6.png` | fx | `script` | `scripts/art/draw_m5.py` | yes |
 | `assets/sprites/fx/fx_bubbles_92x40.png` | fx | `pack` | `assets/sprites/underwater-diving-files/PNG/FX/bubbles.png` | yes |
 | `assets/sprites/fx/fx_coral_chips_484x53.png` | fx | `pack` | `assets/sprites/underwater-diving-files/PNG/FX/explosion-small.png` | yes |
 | `assets/sprites/fx/fx_dim_25_64.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |

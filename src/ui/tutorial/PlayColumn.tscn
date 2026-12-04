@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://src/ui/components/WallProps.tscn" id="2_walls"]
 [ext_resource type="Script" path="res://src/ui/tutorial/SubmarineArt.gd" id="3_sub"]
 [ext_resource type="PackedScene" path="res://src/ui/components/ScanRing.tscn" id="4_ring"]
+[ext_resource type="PackedScene" path="res://src/ui/components/CharacterView.tscn" id="5_char"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_berth"]
 draw_center = false
@@ -80,11 +81,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Diver" type="TextureRect" parent="ShaftPanel/InnerMargin/TileHost"]
+[node name="Diver" parent="ShaftPanel/InnerMargin/TileHost" instance=ExtResource("5_char")]
 layout_mode = 0
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
 
 [node name="ScanRing" parent="ShaftPanel/InnerMargin/TileHost" instance=ExtResource("4_ring")]
 layout_mode = 1

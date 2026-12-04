@@ -1,0 +1,224 @@
+[gd_resource type="SpriteFrames" load_steps=34 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/char_diver_idle_f01_32x38.png" id="1_idle1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/char_diver_idle_f02_32x38.png" id="2_idle2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/char_diver_idle_f03_32x38.png" id="3_idle3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/char_diver_idle_f04_32x38.png" id="4_idle4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/char_diver_idle_f05_32x38.png" id="5_idle5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/char_diver_idle_f06_32x38.png" id="6_idle6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/char_diver_hop_f01_32x38.png" id="7_hop1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/char_diver_fall_f01_32x38.png" id="8_fall1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/char_diver_land_f01_32x38.png" id="9_land1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/char_diver_land_f02_32x38.png" id="10_land2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/char_diver_land_f03_32x38.png" id="11_land3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/char_diver_land_f04_32x38.png" id="12_land4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/char_diver_tool_f01_32x38.png" id="13_tool1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/char_diver_tool_f02_32x38.png" id="14_tool2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/char_diver_tool_f03_32x38.png" id="15_tool3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/char_diver_tool_f04_32x38.png" id="16_tool4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/char_diver_hurt_f01_32x38.png" id="17_hurt1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/char_diver_hurt_f02_32x38.png" id="18_hurt2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/char_diver_hurt_f03_32x38.png" id="19_hurt3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/char_diver_spin_f01_32x38.png" id="20_spin1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/char_diver_spin_f02_32x38.png" id="21_spin2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/char_diver_spin_f03_32x38.png" id="22_spin3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/char_diver_spin_f04_32x38.png" id="23_spin4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/char_diver_spin_f05_32x38.png" id="24_spin5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/char_diver_spin_f06_32x38.png" id="25_spin6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/char_diver_spin_f07_32x38.png" id="26_spin7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/char_diver_spin_f08_32x38.png" id="27_spin8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/char_diver_smash_f01_32x38.png" id="28_smash1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/char_diver_smash_f02_32x38.png" id="29_smash2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/char_diver_smash_f03_32x38.png" id="30_smash3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/char_diver_smash_f04_32x38.png" id="31_smash4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/char_diver_smash_f05_32x38.png" id="32_smash5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/char_diver_smash_f06_32x38.png" id="33_smash6"]
+
+[resource]
+animations = [
+{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_idle1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_idle2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_idle3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_idle4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_idle5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_idle6")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_hop1")
+}],
+"loop": false,
+"name": &"hop",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_fall1")
+}],
+"loop": false,
+"name": &"fall",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_land1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_land2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_land3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_land4")
+}],
+"loop": false,
+"name": &"land",
+"speed": 16.667
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_tool1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_tool2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_tool3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_tool4")
+}],
+"loop": false,
+"name": &"tool",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_hurt1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_hurt2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_hurt3")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("20_spin1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_spin2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_spin3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_spin4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_spin5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_spin6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_spin7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_spin8")
+}],
+"loop": false,
+"name": &"spin",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("28_smash1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_smash2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_smash3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_smash4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_smash5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_smash6")
+}],
+"loop": false,
+"name": &"smash",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_hurt1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_hurt2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_hurt3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_hurt3")
+}],
+"loop": false,
+"name": &"drown",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("20_spin1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_spin2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_spin3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_spin4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_spin5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_spin6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_spin7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_spin8")
+}],
+"loop": false,
+"name": &"collect",
+"speed": 8.0
+}]

@@ -154,7 +154,7 @@ func _show_tools() -> void:
 
 func _on_turn(report: TurnReport, cues: Array[int]) -> void:
 	if report != null and report.legal:
-		$PlayColumn.animate_diver_to_current()
+		$PlayColumn.animate_diver_to_current(report, cues)
 	_refresh_columns()
 	if cues.has(FeedbackCues.SCAN):
 		$PlayColumn.play_scan()

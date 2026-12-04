@@ -490,6 +490,7 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-04 | S5-01 | The fatal-lip X glyph and the tooltip keep their on-screen size at every zoom step (the glyph counter-scales by 1/zoom, an integer at the three steps). The tooltip is placed one frame after its text is set, because wrapped labels know their height only after one layout pass. | A 16 px glyph at zoom 0.25 was 4 px wide; the first tooltip frame was 470 px tall. | Low |
 | 2026-12-04 | S5-01 | `MotionSetting.enabled` follows the profile setting `motion` (Shell sets it at boot and on the toggle). Fish, frame animation and the scan sweep read it. | ART_BIBLE 6.1: motion off means instant, no animation. | Low |
 | 2026-12-04 | S5-01 | The painters inside components are replaced by scene nodes: WallProps = Water, World/{Walls, Props, Floor, FloorEdge} with instances of WallBand and PropSprite and a Fish node with five Sprite2D; ScanRing = a ColorRect with the shader `src/ui/theme/ScanRing.gdshader` (dither ring); the numeral and pips are `Tile/Numeral` and `Tile/Pips`; RelicTile keeps `TierBadge` and the unused `Sprite`, `PointsLabel` and `NewTag` that the table of ARCHITECTURE names (the Codex card of S5-06 uses them). | arch_lint (b) forbids `_draw` and node trees in code under components. | Low |
+| 2026-12-04 | S5-02 | The diver is a CharacterView (AnimatedSprite2D on CharacterFrames.tres, bubbles at the helmet). `CharacterMotion` maps the turn report and the cues to states (tool, land, collect, smash coral, hurt on a hazard tile, drown on blackout, spin on extract); PlayColumn plays the move as one Tween (hop 0.35 s rise + 0.35 s fall with an arc of max(24, 0.4 x distance); dive 0.3 s per row with a 1.25 stretch; land bubbles by drop size). Drown uses the Hurt frames and Collect treasure uses the Spin frames (documented fallbacks of ART_BIBLE 5.2) until the Sprite Fusion frames exist. | ART_BIBLE 5.2 and 5.3. | Low |
 | 2026-12-04 | S5-01 | parked: scan ring evidence uses tutorial lesson 2 (the one seed with a Sonar on the belt); a dive with several hidden relics inside the ring is a feel-pass check for M7. | Out of scope for S5-01. | Low |
 
 ### MCP calls
@@ -510,6 +511,10 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-04 | S5-01 | `src/ui/screens/DiveScreen.tscn` | Godot MCP bridge dead (ws://127.0.0.1:-1); hand-written, loaded by a one-shot windowed script and screenshotted |
 | 2026-12-04 | S5-01 | `src/ui/components/WallBand.tscn` | Godot MCP bridge dead (ws://127.0.0.1:-1); hand-written, loaded by a one-shot windowed script and screenshotted |
 | 2026-12-04 | S5-01 | `src/ui/components/PropSprite.tscn` | Godot MCP bridge dead (ws://127.0.0.1:-1); hand-written, loaded by a one-shot windowed script and screenshotted |
+| 2026-12-04 | S5-02 | `src/ui/components/CharacterView.tscn` | Godot MCP bridge dead (ws://127.0.0.1:-1); hand-written, loaded by a one-shot windowed script and screenshotted |
+| 2026-12-04 | S5-02 | `src/ui/components/BubbleBurst.tscn` | Godot MCP bridge dead (ws://127.0.0.1:-1); hand-written, loaded by a one-shot windowed script and screenshotted |
+| 2026-12-04 | S5-02 | `src/ui/theme/CharacterFrames.tres (SpriteFrames, 10 animations)` | Godot MCP bridge dead (ws://127.0.0.1:-1); hand-written, loaded by a one-shot windowed script and screenshotted |
+| 2026-12-04 | S5-02 | `src/ui/tutorial/PlayColumn.tscn (Diver node is now a CharacterView instance)` | Godot MCP bridge dead (ws://127.0.0.1:-1); hand-written, loaded by a one-shot windowed script and screenshotted |
 
 ## M6 Balance and content
 

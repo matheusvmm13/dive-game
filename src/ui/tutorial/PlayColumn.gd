@@ -21,9 +21,6 @@ const BERTH_FOOT := 34.0
 const REACH_MARGIN := 20.0
 const MIN_HIT_PX := 28.0
 const DIVER_SIZE := Vector2(32, 38)
-const IDLE_FRAMES := 6
-const IDLE_FPS := 6.0
-const IDLE_PATH := "res://assets/sprites/characters/char_diver_idle_f%02d_32x38.png"
 
 @onready var _shaft_panel: PanelContainer = $ShaftPanel
 @onready var _tile_host: Control = $ShaftPanel/InnerMargin/TileHost
@@ -32,7 +29,7 @@ const IDLE_PATH := "res://assets/sprites/characters/char_diver_idle_f%02d_32x38.
 @onready var _ledges: Control = $ShaftPanel/InnerMargin/TileHost/Ledges
 @onready var _berth_ring: Panel = $ShaftPanel/InnerMargin/TileHost/BerthRing
 @onready var _collapse_layer: Control = $ShaftPanel/InnerMargin/TileHost/CollapseLayer
-@onready var _diver: TextureRect = $ShaftPanel/InnerMargin/TileHost/Diver
+@onready var _diver: CharacterView = $ShaftPanel/InnerMargin/TileHost/Diver
 @onready var _scan_ring: ScanRing = $ShaftPanel/InnerMargin/TileHost/ScanRing
 @onready var _hit_layer: Control = $ShaftPanel/InnerMargin/TileHost/HitLayer
 
@@ -52,8 +49,8 @@ var _cam_y: float = -HEAD_WORLD
 var _diver_pos: Vector2 = Vector2.ZERO
 var _diver_tween: Tween = null
 var _moving: bool = false
-var _anim_time: float = 0.0
-var _idle: Array[Texture2D] = []
+var _diver_lift: float = 0.0
+var _last_row: int = 0
 var _ghosts: Array[TextureRect] = []
 var _collapse_plan: CollapsePlan = null
 var _collapse_time: float = 0.0
@@ -61,9 +58,6 @@ var _animated_plan: CollapsePlan = null
 
 
 func _ready() -> void:
-	for index in range(1, IDLE_FRAMES + 1):
-		_idle.append(load(IDLE_PATH % index) as Texture2D)
-	_diver.texture = _idle[0]
 	_tile_host.resized.connect(_layout)
 
 
@@ -75,6 +69,7 @@ func bind(session: GameSession) -> void:
 	_clear_rows()
 	refresh()
 	_diver_pos = _foot_world(_current_row(), _diver_column())
+	_last_row = _current_row()
 	_layout()
 
 
@@ -93,29 +88,82 @@ func refresh() -> void:
 	_layout()
 
 
-func animate_diver_to_current() -> void:
+## Plays the turn on the diver: the move (hop or dive), then the states that
+## `CharacterMotion` lists for what the turn did.
+func animate_diver_to_current(report: TurnReport = null, cues: Array[int] = []) -> void:
 	if _session == null or not is_node_ready():
 		return
-	var target := _foot_world(_current_row(), _diver_column())
-	if _diver_pos.is_equal_approx(target):
-		return
+	var row := _current_row()
+	var target := _foot_world(row, _diver_column())
+	var start := _diver_pos
+	var rows := absi(row - _last_row)
+	var moved := not start.is_equal_approx(target)
+	_last_row = row
+	var landed_on := tile_id_at(row, _diver_column())
+	var after := CharacterMotion.after_states(report, cues, moved, landed_on)
 	if _diver_tween != null and _diver_tween.is_running():
 		_diver_tween.kill()
-	var start := _diver_pos
+	_diver_lift = 0.0
 	if not MotionSetting.enabled:
 		_diver_pos = target
+		_diver.stretch(1.0)
+		_diver.face(0)
+		_diver.play_state(after[0] if not after.is_empty() else CharacterMotion.IDLE)
 		_layout()
+		if not after.is_empty():
+			_diver_tween = create_tween()
+			_diver_tween.tween_interval(0.1)
+			_diver_tween.tween_callback(_diver.idle)
 		return
-	_moving = true
-	var rows := absf(target.y - start.y) / 112.0
+	var kind := CharacterMotion.travel_kind(rows, moved)
 	_diver_tween = create_tween()
+	if kind != CharacterMotion.Travel.NONE:
+		_moving = true
+		var dx := target.x - start.x
+		_diver_tween.tween_callback(_diver.face.bind(0 if absf(dx) < 1.0 else (1 if dx > 0.0 else -1)))
+		if kind == CharacterMotion.Travel.HOP:
+			_append_hop(start, target)
+		else:
+			_append_dive(start, target, rows)
+		_diver_tween.tween_callback(func() -> void:
+			_moving = false
+			_diver_pos = target
+			_diver_lift = 0.0
+			_diver.stretch(1.0)
+			_diver.face(0)
+			_diver.burst(CharacterMotion.burst_strength(maxi(rows, 1)))
+			_layout())
+	for state in after:
+		_diver_tween.tween_callback(_diver.play_state.bind(state))
+		_diver_tween.tween_interval(CharacterMotion.state_seconds(state))
+	_diver_tween.tween_callback(_diver.idle)
+
+
+func _append_hop(start: Vector2, target: Vector2) -> void:
+	var arc := CharacterMotion.arc_height(start.distance_to(target))
+	var total := CharacterMotion.HOP_RISE + CharacterMotion.HOP_FALL
+	var rise_share := CharacterMotion.HOP_RISE / total
+	_diver_tween.tween_callback(_diver.play_state.bind(CharacterMotion.HOP))
 	_diver_tween.tween_method(func(t: float) -> void:
 		_diver_pos = start.lerp(target, t)
-		_layout(), 0.0, 1.0, 0.2 + rows * 0.08).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
-	_diver_tween.finished.connect(func() -> void:
-		_moving = false
-		_diver_pos = target
-		_layout())
+		if t < rise_share:
+			var u := t / rise_share
+			_diver_lift = arc * (1.0 - (1.0 - u) * (1.0 - u))
+		else:
+			if _diver.state != CharacterMotion.FALL:
+				_diver.play_state(CharacterMotion.FALL)
+			var v := (t - rise_share) / (1.0 - rise_share)
+			_diver_lift = arc * (1.0 - v * v)
+		_layout(), 0.0, 1.0, total)
+
+
+func _append_dive(start: Vector2, target: Vector2, rows: int) -> void:
+	_diver_tween.tween_callback(func() -> void:
+		_diver.play_state(CharacterMotion.FALL)
+		_diver.stretch(CharacterMotion.DIVE_STRETCH))
+	_diver_tween.tween_method(func(t: float) -> void:
+		_diver_pos = start.lerp(target, t)
+		_layout(), 0.0, 1.0, CharacterMotion.travel_seconds(CharacterMotion.Travel.DIVE, rows))
 
 
 func snap_diver_to_current() -> void:
@@ -124,7 +172,10 @@ func snap_diver_to_current() -> void:
 	if _diver_tween != null and _diver_tween.is_running():
 		_diver_tween.kill()
 	_moving = false
+	_diver_lift = 0.0
+	_diver.idle()
 	_diver_pos = _foot_world(_current_row(), _diver_column())
+	_last_row = _current_row()
 	_layout()
 
 
@@ -196,7 +247,7 @@ func get_column_global_rect() -> Rect2:
 
 
 func get_diver_global_center() -> Vector2:
-	return _diver.get_global_rect().get_center()
+	return _diver.global_centre()
 
 
 func get_cell_edge() -> float:
@@ -228,9 +279,6 @@ func visible_row_range() -> Vector2i:
 func _process(delta: float) -> void:
 	if not visible:
 		return
-	_anim_time += delta
-	var frame := int(_anim_time * IDLE_FPS) % IDLE_FRAMES if MotionSetting.enabled else 0
-	_diver.texture = _idle[frame]
 	if _collapse_plan != null and _session != null and not _session.run.state.hand.has_pending_offer():
 		_collapse_time += delta
 		_update_collapse_overlay()
@@ -334,8 +382,8 @@ func _layout() -> void:
 	_berth_ring.position = berth.position + Vector2(8, 0) * _zoom
 	_berth_ring.size = Vector2(48, 24) * _zoom
 	var feet := _to_host(_diver_pos)
-	_diver.size = DIVER_SIZE * _zoom
-	_diver.position = feet - Vector2(_diver.size.x * 0.5, _diver.size.y)
+	_diver.scale = Vector2(_zoom, _zoom)
+	_diver.position = feet - Vector2(DIVER_SIZE.x * 0.5, DIVER_SIZE.y + _diver_lift) * _zoom
 	_update_collapse_overlay()
 
 

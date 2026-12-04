@@ -45,6 +45,16 @@ def _star_mask(size):
     return mask
 
 
+def bubble():
+    """A 6 px bubble ring with one highlight pixel (ART_BIBLE 12: every action bursts bubbles)."""
+    img = draw_kit.Img(6, 6)
+    ring = ((2, 0), (3, 0), (1, 1), (4, 1), (0, 2), (5, 2), (0, 3), (5, 3), (1, 4), (4, 4), (2, 5), (3, 5))
+    for x, y in ring:
+        img.put(x, y, draw_kit.NAMED["parchment"])
+    img.put(2, 2, draw_kit.NAMED["current"])
+    img.save("assets/sprites/fx/fx_bubble_6.png")
+
+
 def tier_badges():
     """The five tier shapes of ART_BIBLE 6.1 in the tier colours, outlined in `ink`. The numeral is drawn over it."""
     size = 16
@@ -176,6 +186,8 @@ if __name__ == "__main__" and len(sys.argv) > 1:
     if sys.argv[1] == "walls":
         for s in STRATA:
             wall_face(s)
+    elif sys.argv[1] == "bubble":
+        bubble()
     elif sys.argv[1] == "badges":
         tier_badges()
     elif sys.argv[1] == "props":
