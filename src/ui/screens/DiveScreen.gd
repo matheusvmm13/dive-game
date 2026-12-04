@@ -280,6 +280,7 @@ func _refresh_columns() -> void:
 		$Fade.modulate.a = 0.0
 	var dive := _session.resolver()
 	$TunnelVision.set_air(dive.o2, dive.max_o2(), dive.next_turn_drain())
+	$LightShafts.set_depth(dive.depth, _session.run.trench.length())
 	$PlayColumn.refresh()
 	$SideMeters.refresh()
 	$ConveyorStrip.refresh()

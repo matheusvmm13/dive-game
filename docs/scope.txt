@@ -109,6 +109,7 @@ src/ui/tutorial/PlayColumn.tscn
 src/ui/tutorial/SubmarineArt.gd
 src/ui/tutorial/AbyssBackdrop.gd
 src/ui/tutorial/AbyssBackdrop.tscn
+src/ui/tutorial/AbyssBackdrop.gd
 docs/ASSET_REGISTRY.md
 src/ui/presenters/StratumView.gd
 src/ui/screens/Shell.gd
@@ -187,10 +188,11 @@ src/ui/presenters/LaunchOptions.gd
 src/ui/screens/**
 src/ui/components/LedgerGauge.tscn
 src/ui/components/LightShafts.tscn
+src/ui/components/LightShafts.gd
 src/ui/presenters/JuiceTable.gd
 src/ui/tutorial/AbyssBackdrop.tscn
+src/ui/tutorial/AbyssBackdrop.gd
 src/ui/tutorial/TutorialLesson1.gd
-src/ui/presenters/StratumResultModel.gd
 docs/scope.txt
 src/dev/DemoDriver.gd
 scripts/art/**

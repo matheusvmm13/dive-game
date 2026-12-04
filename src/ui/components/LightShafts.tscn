@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/components/LightShafts.gd" id="1_shafts"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fx/fx_shafts_1_312x249.png" id="2_shafts"]
+
+[node name="LightShafts" type="Control"]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture_filter = 1
+script = ExtResource("1_shafts")
+
+[node name="Shafts" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_shafts")
+expand_mode = 1
+stretch_mode = 0
