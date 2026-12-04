@@ -1,6 +1,6 @@
 # Proposal: dive screen clarity (plan only, nothing here is built)
 
-Status: proposal for the owner. Written on branch `m4-art` after the owner's play report of 2026-12-04.
+Status: proposal for the owner. Written on branch `m4-art` after the owner's play report of 2026-12-04. The four open decisions of section 5 were answered by the owner on 2026-12-04 and are folded into the mapping below. Nothing here is built.
 `docs/ROADMAP.md` is not edited. Each fix below maps to a slice that already exists in ROADMAP M5, M6 or M7; where no slice has the room, the row says so and the owner decides.
 
 ## 1. What the audit found
@@ -53,10 +53,10 @@ Legend of the columns: **Means** (the rule behind it), **Confusing** (what a fir
 | Element | Means | Confusing | Fix | Slice |
 | :--- | :--- | :--- | :--- | :--- |
 | Card pods: icon, big number, caption | Card and its power X (slot plus Power Cells). Propellers prints the real power after weight. | The number is the slot, so it changes every turn; nothing says "the number is the slot"; the caption is 8 px; icons for Tow and Salvage are close. | Tooltip "Breathe, slot 2: restores 2 air." (name, effect with the number, source of the number). First-run legend line "the number is the slot". Larger icons (M4 card art). | S5-03 (REQ-UI-005 tooltip), S4-08 (card art) |
-| Growth chip `1>2` (top left of a pod) | After you play, this card grows from 1 to 2. | Reads like a range or a version; the slide rule is never taught. | Replace with a small right-arrow glyph and a tooltip "Slides right after you play: power 1 to 2". ROADMAP S5-03 says "no slide preview"; if the owner keeps that, drop the chip and teach the slide in the legend only. | S5-03 (owner choice) |
+| Growth chip `1>2` (top left of a pod) | After you play, this card grows from 1 to 2. | Reads like a range or a version; the slide rule is never taught. | DECIDED (owner, 2026-12-04): follow S5-03, no slide preview. The `1>2` chip is dropped in S5-03, not before. The slide is taught by the legend (3.1) and the first-run overlay (3.4). | S5-03 (chip removal) |
 | Level II gold badge | The upgraded card. | `II` is unexplained. | Tooltip lists both levels' effects. | S5-03 |
 | Flush chips (cycle arrow, bolt `+1`) above slots 3-5 | Flush: discard that card to cycle the belt; slot 5 also earns a Power Cell. | Two arrow icons look identical; "+1" bolt is not tied to "Power Cell"; slot 3 and 4 do not say they give nothing. | Tooltips already exist in `FlushLabels.hint`; surface them on hover and focus. Hatch lamp on slot 5 (S5-03). | S5-03 (hatches) |
-| Preview chips line (`[BREATHE +2] [DRAIN -1] [O2 12>13]`) | The turn simulation: effect, drain, air before and after. | Plain brackets in 8 px text; `12>13` looks like a range; shows only while a tile is focused for targeted cards. | A chip scene with icons (REQ-UI-005 "ChipStrip"): air icon, `+2`, drain icon `-1`, result. | S5-03 (ChipStrip) |
+| Preview chips line (`[BREATHE +2] [DRAIN -1] [O2 12>13]`) | The turn simulation: effect, drain, air before and after. | Plain brackets in 8 px text; `12>13` looks like a range; shows only while a tile is focused for targeted cards. | A chip scene with icons (REQ-UI-005 "ChipStrip"): air icon, `+2`, drain icon `-1`, result. The tube shows the same drain before the play (3.6). | S5-03 (ChipStrip) |
 | Confirm and cancel buttons | Commit or cancel the selected play. | Check and cross are fine; a second tap on the card also commits, which nothing says. | Tooltip "Confirm (Enter / tap the card again)". | S5-03, S7-05 |
 | Refusal text | Why a play was denied. | Appears briefly in a corner label. | Keep near the belt (REQ-UI-016); add a shake of the pod. | S5-03 |
 
@@ -73,7 +73,7 @@ Legend of the columns: **Means** (the rule behind it), **Confusing** (what a fir
 
 - A button with a key icon (or the `L` key) opens one modal scene listing the icons of the screen with one line each: tube, drain chevrons, depth, quota gem, pack, bolt chips, lit tile, fork, card number, flush arrows, weight chip.
 - Icon first: each row is the real icon at 2x and at most 8 words. It is the REQ-UI-013 text, reused, so the strings live in `DisplayNames` once.
-- Maps to: **S5-06** (every in-world name has a plain tooltip; the legend is its on-demand view). Not a new slice if the owner accepts it as a part of S5-06; otherwise it needs a slice id such as `S5-06b` (the owner adds it).
+- DECIDED (owner, 2026-12-04): the legend goes inside **S5-06** (every in-world name has a plain tooltip; the legend is its on-demand view). No new slice id.
 
 ### 3.2 Hover and focus tooltips
 
@@ -88,24 +88,38 @@ Legend of the columns: **Means** (the rule behind it), **Confusing** (what a fir
 ### 3.4 First-run coach overlay
 
 - On the first dive of a fresh profile (after, or instead of, Training), a 4-step overlay dims the screen and rings one element at a time: the tube ("air runs out"), a card ("the number is the slot; played cards go to slot 1"), a lit tile, the quota gem. Skippable, shown once, stored in `tutorial.cfg`.
-- Reuses `CoachOverlay` (S5-07 turns it into a scene) and the `TutorialCoach` prompt data. Maps to **S6-05** (lessons rewritten) for the text and **S5-07** for the scene. A free-play overlay is not in either slice today; it is the one piece that may need a new slice id (`S6-06` or a part of S6-05), so it is the owner's call.
+- Reuses `CoachOverlay` (S5-07 turns it into a scene) and the `TutorialCoach` prompt data.
+- DECIDED (owner, 2026-12-04): the first-run overlay goes into **S6-05** (lessons rewritten), with no new slice id. S5-07 only supplies the scene it reuses.
 
-### 3.5 Turn feedback (already started)
+### 3.5 Slide teaching without a preview
+
+- Because S5-03 has no slide preview (decided), the rule "a played card goes to slot 1 and the others slide right and grow" is taught only by the legend (S5-06) and the first-run overlay (S6-05). The tooltip of each pod still says what the number is ("slot 2: restores 2 air").
+
+### 3.6 Drain shown in the oxygen tube before the play
+
+- DECIDED (owner, 2026-12-04): the tube preview shows the next drain before the card is played. While a card is selected the tube flashes the gain, the drain and the resulting figure as separate ranges (rise by X, fall by the drain), the same two steps the tube plays after the turn (`S4-fix-breathe`). The locked rules are unchanged: the drain still happens at the start of the next turn and the preview already used the real simulation; this only draws it as two parts.
+- Maps to **S5-04** (Dive HUD as world objects: the O2 pipe is rebuilt there and its preview is drawn there). The text version, `DRAIN -1` in the chip line, is the `ChipStrip` of **S5-03**.
+
+### 3.7 Turn feedback (already started)
 
 - `S4-fix-breathe` brought back the floating "O2 +X / O2 -drain" notes and the tube animation. The same hook (`SideMeters.show_turn`) is where S5-05 (juice pass) adds relic pickup and Power Cell notes; `TurnFloaters` already has the DIVER anchor for relic notes and nothing draws it yet.
 
 ## 4. Suggested order
 
 1. S5-01: `TooltipPanel` and the lip signals (everything else hangs tooltips on it).
-2. S5-03: cartridge tooltips, slide chip decision, `ChipStrip`.
-3. S5-04: HUD objects and removal of the gutter text, with tooltips.
+2. S5-03: cartridge tooltips, removal of the `1>2` chip, `ChipStrip`.
+3. S5-04: HUD objects, removal of the gutter text, tooltips, drain shown in the tube preview.
 4. S5-06: legend, in-world names, empty states.
-5. S6-05: first-run coach and lesson text.
+5. S6-05: first-run overlay and lesson text.
 6. S7-05: tooltips on focus; S7-04: the motion toggle covers the new tube animation and notes.
 
-## 5. Decisions for the owner
+## 5. Decisions (owner, 2026-12-04)
 
-1. Keep the growth chip `1>2` (teaches the slide) or follow S5-03 ("no slide preview") and teach it in the legend only?
-2. Is the legend a part of S5-06, or its own slice?
-3. Does the first-run overlay replace Lesson 1 or sit on top of free play? (S6-05 rewrites the lessons; the answer decides which slice owns it.)
-4. Should the drain show before the card is played ("this turn will cost -2") in the tube preview? The locked rules put the drain at the start of the next turn, so the preview already includes it; showing it as a separate cell range is a presentation choice only.
+All four were answered on 2026-12-04 and are decided.
+
+| # | Question | Decision | Slice |
+| :--- | :--- | :--- | :--- |
+| 1 | Is the legend a part of S5-06 or its own slice? | Inside S5-06. | S5-06 |
+| 2 | Where does the first-run overlay live? | In S6-05, no new slice id. | S6-05 |
+| 3 | Keep the `1>2` growth chip? | No. Follow S5-03 (no slide preview); the chip is dropped in S5-03, not now. | S5-03 |
+| 4 | Show the drain in the tube preview before the card is played? | Yes. | S5-04 (tube), S5-03 (chip line) |
