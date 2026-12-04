@@ -25,6 +25,12 @@ const _SIGNAL_SOUNDS := [
 
 const _FOCUS_ACTIONS: Array[StringName] = [&"ui_up", &"ui_down", &"ui_left", &"ui_right", &"ui_focus_next", &"ui_focus_prev"]
 
+const _FADE_SECONDS := 0.2
+const _NUDGES := {&"scrap": Vector2(0, 3), &"bench_confirm": Vector2(0, 2)}
+const _FLASHES := {&"quota_met_stamp": [&"gold", 0.3], &"codex_new": [&"gold", 0.18], &"archive_stamp": [&"parchment", 0.12]}
+
+var _fade_tween: Tween = null
+var _feel_tween: Tween = null
 var _screen: StringName = &"title"
 var _back_to_pause: bool = false
 var _booted: bool = false
@@ -67,13 +73,22 @@ func apply_options(options: LaunchOptions) -> void:
 	if options.arg("--seed") != null or options.arg("--demo") != null:
 		Run.start_seed(options.seed_value(1))
 		if options.arg("--demo") != null:
-			var driver := DemoDriver.new()
-			add_child(driver)
-			driver.setup(Run.demo_session(), str(options.arg("--shots", "")), true)
+			_start_demo_driver(options)
 	elif lesson > 0:
 		Run.start_lesson(lesson)
 	else:
 		Run.show_title()
+
+
+## The demo driver is a dev tool: the Web export excludes `src/dev/`, so it is loaded by path
+## and the flag does nothing when the file is missing (R-31).
+func _start_demo_driver(options: LaunchOptions) -> void:
+	var path := "res://src/dev/DemoDriver.gd"
+	if OS.has_feature("web") or not ResourceLoader.exists(path):
+		return
+	var driver: Node = (load(path) as GDScript).new()
+	add_child(driver)
+	driver.call("setup", Run.demo_session(), str(options.arg("--shots", "")), true)
 
 
 func go_to(screen: StringName, _args: Dictionary = {}) -> void:
@@ -83,7 +98,7 @@ func go_to(screen: StringName, _args: Dictionary = {}) -> void:
 		Profile.load_from(SaveStore.new("user://"))
 	_screen = screen
 	_apply_backdrop(screen)
-	_play_screen_audio(screen)
+	_transition()
 	var host := $ScreenHost
 	for child in host.get_children():
 		host.remove_child(child)
@@ -96,6 +111,7 @@ func go_to(screen: StringName, _args: Dictionary = {}) -> void:
 	Run.attach_screen(view)
 	if view.has_method("show_state"):
 		view.show_state(_model_for(screen))
+	_play_screen_audio(screen)
 
 
 func _apply_backdrop(screen: StringName) -> void:
@@ -374,16 +390,62 @@ func _play_screen_audio(screen: StringName) -> void:
 	elif screen == &"stratum_result":
 		var result: Variant = Run.view_models().stratum_result
 		if result != null and result.kind == StratumResultModel.Kind.WON:
-			Audio.play_sfx(&"quota_met_stamp")
+			_cue(&"quota_met_stamp")
 	elif screen == &"codex":
 		var codex: Variant = Profile.view_models().codex
 		if codex != null and codex.entries.values().any(func(entry: Dictionary) -> bool: return entry.get("new", false)):
-			Audio.play_sfx(&"codex_new")
+			_cue(&"codex_new")
 
 
 func _on_events_played(events: Array[StringName]) -> void:
 	for event in events:
 		Audio.play_sfx(event)
+
+
+## A bench or codex event: its sound, and its row of the juice table on the whole screen
+## (a shake or a nudge of the screen, a colour flash). Motion off plays nothing; shake off keeps the nudge.
+func _cue(event: StringName) -> void:
+	Audio.play_sfx(event)
+	if not MotionSetting.enabled:
+		return
+	var host := $ScreenHost as Control
+	if _feel_tween != null and _feel_tween.is_valid():
+		_feel_tween.kill()
+	host.position = Vector2.ZERO
+	_feel_tween = create_tween()
+	var shake := JuiceTable.shake_px(event) if MotionSetting.shakes() else 0.0
+	if shake > 0.0:
+		for step in 5:
+			var decay := 1.0 - float(step) / 5.0
+			_feel_tween.tween_property(host, "position", Vector2(shake * decay * (1.0 if step % 2 == 0 else -1.0), shake * decay * 0.5 * (1.0 if step % 2 == 1 else -1.0)), 0.04)
+		_feel_tween.tween_property(host, "position", Vector2.ZERO, 0.04)
+	elif _NUDGES.has(event):
+		_feel_tween.tween_property(host, "position", _NUDGES[event], 0.05)
+		_feel_tween.tween_property(host, "position", Vector2.ZERO, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	if _FLASHES.has(event):
+		var flash := $Flash as ColorRect
+		var tint: Array = _FLASHES[event]
+		flash.color = Palette.colour(tint[0])
+		flash.modulate.a = tint[1]
+		flash.visible = true
+		var fading := create_tween()
+		fading.tween_property(flash, "modulate:a", 0.0, 0.3)
+		fading.tween_callback(func() -> void: flash.visible = false)
+
+
+## Every screen change fades up from `ink` (0.2 s). Motion off cuts straight to the screen.
+func _transition() -> void:
+	if _fade_tween != null and _fade_tween.is_valid():
+		_fade_tween.kill()
+	var fade := $Fade as ColorRect
+	fade.visible = false
+	if not MotionSetting.enabled:
+		return
+	fade.visible = true
+	fade.modulate.a = 1.0
+	_fade_tween = create_tween()
+	_fade_tween.tween_property(fade, "modulate:a", 0.0, _FADE_SECONDS)
+	_fade_tween.tween_callback(func() -> void: fade.visible = false)
 
 
 func _connect_sound(view: Node, signal_name: StringName, event: StringName) -> void:
@@ -393,7 +455,7 @@ func _connect_sound(view: Node, signal_name: StringName, event: StringName) -> v
 	for entry in view.get_signal_list():
 		if entry["name"] == signal_name:
 			arguments = entry["args"].size()
-	var sound := Callable(Audio, &"play_sfx").bind(event)
+	var sound := Callable(self, &"_cue").bind(event)
 	view.connect(signal_name, sound.unbind(arguments) if arguments > 0 else sound)
 
 
