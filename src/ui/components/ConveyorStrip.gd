@@ -38,6 +38,7 @@ var _clock: float = 0.0
 var _animating: bool = false
 var _count: int = 5
 var _tween: Tween = null
+var _side_tweens: Array[Tween] = []
 
 
 func _ready() -> void:
@@ -119,8 +120,7 @@ func play_turn(played_slot: int, target: Vector2, flushed: bool) -> void:
 	if not MotionSetting.enabled or played_slot < 1 or played_slot > _count:
 		card_arrived.emit()
 		return
-	if _tween != null and _tween.is_running():
-		_tween.kill()
+	_stop_tweens()
 	_animating = true
 	var played := cards.get_child(0) as Cartridge
 	var from := _base(played_slot)
@@ -152,6 +152,7 @@ func play_turn(played_slot: int, target: Vector2, flushed: bool) -> void:
 	for slot in range(2, played_slot + 1):
 		var card := cards.get_child(slot - 1) as Cartridge
 		var slide := create_tween()
+		_side_tweens.append(slide)
 		slide.tween_interval(0.1 + ARC_SECONDS if not flushed else 0.1)
 		slide.tween_property(card, "position", _base(slot), SLIDE_SECONDS).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_tween.finished.connect(func() -> void:
@@ -159,11 +160,24 @@ func play_turn(played_slot: int, target: Vector2, flushed: bool) -> void:
 		_place_cards())
 
 
+## A second turn that starts before the first belt animation ends must not meet its slides or hops.
+func _stop_tweens() -> void:
+	if _tween != null and _tween.is_valid():
+		_tween.kill()
+	for tween in _side_tweens:
+		if tween.is_valid():
+			tween.kill()
+	_side_tweens.clear()
+	_animating = false
+	_place_cards()
+
+
 func _bounce_all() -> void:
 	for index in _count:
 		var card := cards.get_child(index) as Cartridge
 		var rest := _base(index + 1) + Vector2(0, -LIFT_SELECTED if card.is_selected() else 0.0)
 		var hop := create_tween()
+		_side_tweens.append(hop)
 		hop.tween_property(card, "position:y", rest.y - 4.0, 0.06).set_ease(Tween.EASE_OUT)
 		hop.tween_property(card, "position:y", rest.y, 0.1).set_ease(Tween.EASE_IN)
 
@@ -184,7 +198,7 @@ func _place_cards() -> void:
 		card.position = _base(index + 1) + Vector2(0, -LIFT_SELECTED if card.is_selected() else 0.0)
 	for hatch: TextureButton in hatches.get_children():
 		var slot := int(String(hatch.name).substr(5))
-		hatch.position = Vector2(_base(slot).x + (CARD_SIZE - 32.0) * 0.5, 110.0)
+		hatch.position.x = _base(slot).x + (CARD_SIZE - 32.0) * 0.5
 
 
 func _on_card_hover(cartridge: Cartridge) -> void:

@@ -20,6 +20,7 @@ var _session: GameSession
 var _tool_mode: bool = false
 var _tool_index: int = 0
 var _blackout_open: bool = false
+var _fade_tween: Tween = null
 
 
 func _ready() -> void:
@@ -97,8 +98,16 @@ func _open_blackout_if_fresh() -> void:
 	$BlackoutPanel.show_summary(summary.relics_lost, summary.points_lost, LedgerModel.for_level(_session))
 
 
+func _stop_fade() -> void:
+	if _fade_tween != null and _fade_tween.is_valid():
+		_fade_tween.kill()
+	_fade_tween = null
+
+
 func _close_blackout() -> void:
 	_blackout_open = false
+	_stop_fade()
+	$Fade.modulate.a = 0.0
 	$BlackoutPanel.visible = false
 	grab_focus()
 	blackout_continue_pressed.emit()
@@ -237,9 +246,10 @@ func _play_juice(report: TurnReport, cues: Array[int], played: TurnAction, move:
 			_:
 				_burst_diver(kind, count)
 	if events.has(JuiceTable.BLACKOUT) and MotionSetting.enabled:
-		var fade := create_tween()
-		fade.tween_interval(land_in + 0.3)
-		fade.tween_property($Fade, "modulate:a", 0.75, 1.0)
+		_stop_fade()
+		_fade_tween = create_tween()
+		_fade_tween.tween_interval(land_in + 0.3)
+		_fade_tween.tween_property($Fade, "modulate:a", 0.75, 1.0)
 
 
 func _burst_diver(kind: String, count: int) -> void:
@@ -265,7 +275,9 @@ func _after(seconds: float, action: Callable) -> void:
 func _refresh_columns() -> void:
 	if _session == null:
 		return
-	$Fade.modulate.a = $Fade.modulate.a if _session.resolver().is_over() else 0.0
+	if not _session.resolver().is_over() and not _blackout_open:
+		_stop_fade()
+		$Fade.modulate.a = 0.0
 	var dive := _session.resolver()
 	$TunnelVision.set_air(dive.o2, dive.max_o2(), dive.next_turn_drain())
 	$PlayColumn.refresh()
@@ -301,6 +313,7 @@ func _show_coach_prompt() -> void:
 
 
 func _unbind() -> void:
+	_stop_fade()
 	if _session == null:
 		return
 	if _session.turn_resolved.is_connected(_on_turn):

@@ -24,3 +24,12 @@ func test_req_ui_012_remapped_key_survives_restart():
 	InputMap.action_erase_events("flush")
 	for saved in before:
 		InputMap.action_add_event("flush", saved)
+
+
+func test_the_legend_key_is_remappable_and_clash_checked() -> void:
+	assert_true(ProfileSave.DIVE_ACTIONS.has(&"legend"))
+	assert_eq(DisplayNames.ACTION_LABELS["legend"], "Legend")
+	var profile := ProfileData.new()
+	var clash := InputEventKey.new()
+	clash.physical_keycode = KEY_L
+	assert_eq(ProfileSave.remap(profile, &"flush", clash), "Key already used by legend")

@@ -44,24 +44,27 @@ mouse_filter = 2
 
 [node name="Hatch3" type="TextureButton" parent="Hatches"]
 layout_mode = 0
+offset_top = 110.0
 offset_right = 32.0
-offset_bottom = 32.0
+offset_bottom = 142.0
 mouse_default_cursor_shape = 2
 texture_normal = ExtResource("3_hatch")
 stretch_mode = 0
 
 [node name="Hatch4" type="TextureButton" parent="Hatches"]
 layout_mode = 0
+offset_top = 110.0
 offset_right = 32.0
-offset_bottom = 32.0
+offset_bottom = 142.0
 mouse_default_cursor_shape = 2
 texture_normal = ExtResource("3_hatch")
 stretch_mode = 0
 
 [node name="Hatch5" type="TextureButton" parent="Hatches"]
 layout_mode = 0
+offset_top = 110.0
 offset_right = 32.0
-offset_bottom = 32.0
+offset_bottom = 142.0
 mouse_default_cursor_shape = 2
 texture_normal = ExtResource("3_hatch")
 stretch_mode = 0

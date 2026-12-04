@@ -139,6 +139,7 @@ assets/sprites/**
 scripts/art/**
 docs/ASSET_REGISTRY.md
 docs/scope.txt
+src/save/ProfileSave.gd
 docs/ARCHITECTURE.md
 project.godot
 tests/**

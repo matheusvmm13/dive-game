@@ -63,7 +63,7 @@ static func _ok(profile: ProfileData) -> Dictionary:
 const DIVE_ACTIONS: Array[StringName] = [
 	&"slot_1", &"slot_2", &"slot_3", &"slot_4", &"slot_5",
 	&"preview_up", &"preview_down", &"confirm", &"cancel",
-	&"flush", &"add_power_cell", &"tools", &"cycle_backpack", &"pause",
+	&"flush", &"add_power_cell", &"tools", &"cycle_backpack", &"pause", &"legend",
 ]
 const BENCH_ACTIONS: Array[StringName] = [&"archive_all"]
 

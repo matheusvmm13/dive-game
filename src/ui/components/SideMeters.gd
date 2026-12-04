@@ -96,6 +96,7 @@ func _float_air(floater: TurnFloaters.Floater, delay: float) -> void:
 	add_child(note)
 	var rect := _o2_gauge.get_global_rect()
 	var clear_of_tracks := maxf(rect.end.x, _depth_track.get_global_rect().end.x) + 8.0
+	# The note floats beside the gauge in screen space, so its place is computed from the gauge rect.
 	note.position = Vector2(clear_of_tracks, rect.position.y + rect.size.y * 0.45) - get_global_position()
 	note.play(floater.text, Palette.token("GOOD") if floater.tone == PreviewSummary.GOOD else Palette.token("WARN"), delay)
 

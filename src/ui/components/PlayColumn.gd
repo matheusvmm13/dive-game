@@ -13,6 +13,9 @@ signal tile_unhovered
 const TILE_SCENE := preload("res://src/ui/components/Tile.tscn")
 const ZOOM_STEPS: Array[float] = [1.0, 0.5, 0.25]
 const LEDGE_PX := 64
+## The brass ring on the submarine berth, in world pixels from the berth rect (scaled by the zoom).
+const BERTH_RING_OFFSET := Vector2(8, 0)
+const BERTH_RING_SIZE := Vector2(48, 24)
 const HEAD_WORLD := 118.0
 const ABOVE_WORLD := 112.0
 const BELOW_WORLD := 24.0
@@ -426,8 +429,8 @@ func _layout() -> void:
 	_sub_art.centre_x = berth.get_center().x
 	_sub_art.berth_top = berth.position.y - 8.0 * _zoom
 	_sub_art.apply_layout()
-	_berth_ring.position = berth.position + Vector2(8, 0) * _zoom
-	_berth_ring.size = Vector2(48, 24) * _zoom
+	_berth_ring.position = berth.position + BERTH_RING_OFFSET * _zoom
+	_berth_ring.size = BERTH_RING_SIZE * _zoom
 	var feet := _to_host(_diver_pos)
 	_diver.scale = Vector2(_zoom, _zoom)
 	_diver.position = feet - Vector2(DIVER_SIZE.x * 0.5, DIVER_SIZE.y + _diver_lift) * _zoom
@@ -548,7 +551,6 @@ func _update_collapse_overlay() -> void:
 	var frames := CollapseAnimation.frames(_collapse_plan, CollapseAnimation.progress_at(_collapse_time))
 	while _ghosts.size() < frames.size():
 		var rect: TextureRect = GHOST_SCENE.instantiate()
-		rect.stretch_mode = TextureRect.STRETCH_SCALE
 		_collapse_layer.add_child(rect)
 		_ghosts.append(rect)
 	for i in _ghosts.size():

@@ -83,3 +83,18 @@ func test_req_ui_001_legend_button_in_the_hud_opens_the_legend() -> void:
 	button.pressed.emit()
 	await wait_process_frames(2)
 	assert_true(dive.get_node("LegendPanel").visible)
+
+
+func test_req_ui_001_two_quick_belt_turns_leave_the_cards_at_rest() -> void:
+	var dive: Control = _shell.get_node("ScreenHost/DiveScreen")
+	var strip: ConveyorStrip = dive.get_node("ConveyorStrip")
+	strip.play_turn(4, Vector2(640, 200), false)
+	await wait_process_frames(3)
+	strip.play_turn(3, Vector2(640, 200), false)
+	await wait_seconds(1.6)
+	var cards := strip.get_node("Cards")
+	for index in cards.get_child_count():
+		var card := cards.get_child(index) as Control
+		assert_almost_eq(card.position.x, strip._base(index + 1).x, 1.0, "card %d rests at its slot" % (index + 1))
+		assert_eq(card.scale, Vector2.ONE)
+		assert_true(card.visible)

@@ -79,7 +79,7 @@ const ACTION_LABELS := {
 	"slot_1": "Cartridge 1", "slot_2": "Cartridge 2", "slot_3": "Cartridge 3", "slot_4": "Cartridge 4", "slot_5": "Cartridge 5",
 	"preview_up": "Preview up", "preview_down": "Preview down", "confirm": "Confirm", "cancel": "Cancel or pause",
 	"flush": "Flush", "add_power_cell": "Add Power Cell", "tools": "Tool hand", "cycle_backpack": "Next relic",
-	"pause": "Pause", "archive_all": "Archive all",
+	"pause": "Pause", "legend": "Legend", "archive_all": "Archive all",
 }
 
 const TERMS := {
