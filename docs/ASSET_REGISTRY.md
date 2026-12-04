@@ -419,17 +419,25 @@ One row for each PNG in the game. The builder adds a row when a sprite passes th
 | `assets/sprites/ui/ui_badge_square_16.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
 | `assets/sprites/ui/ui_badge_star_16.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
 | `assets/sprites/ui/ui_badge_triangle_16.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
+| `assets/sprites/ui/ui_btn_dim_24.png` | ui | `compose` | `scripts/art/draw_m5.py` kit (S5-06 menu kit: 9-slice button states, parchment card, check box, slider grabber) | yes |
+| `assets/sprites/ui/ui_btn_down_24.png` | ui | `compose` | `scripts/art/draw_m5.py` kit (S5-06 menu kit: 9-slice button states, parchment card, check box, slider grabber) | yes |
+| `assets/sprites/ui/ui_btn_hot_24.png` | ui | `compose` | `scripts/art/draw_m5.py` kit (S5-06 menu kit: 9-slice button states, parchment card, check box, slider grabber) | yes |
+| `assets/sprites/ui/ui_btn_idle_24.png` | ui | `compose` | `scripts/art/draw_m5.py` kit (S5-06 menu kit: 9-slice button states, parchment card, check box, slider grabber) | yes |
 | `assets/sprites/ui/ui_button_48.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/ui/ui_card_24.png` | ui | `compose` | `scripts/art/draw_m5.py` kit (S5-06 menu kit: 9-slice button states, parchment card, check box, slider grabber) | yes |
 | `assets/sprites/ui/ui_cartridge_dim_80.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
 | `assets/sprites/ui/ui_cartridge_hover_80.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
 | `assets/sprites/ui/ui_cartridge_idle_80.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
 | `assets/sprites/ui/ui_cartridge_selected_80.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
 | `assets/sprites/ui/ui_cell_charged_16x24.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
 | `assets/sprites/ui/ui_cell_empty_16x24.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
+| `assets/sprites/ui/ui_check_off_16.png` | ui | `compose` | `scripts/art/draw_m5.py` kit (S5-06 menu kit: 9-slice button states, parchment card, check box, slider grabber) | yes |
+| `assets/sprites/ui/ui_check_on_16.png` | ui | `compose` | `scripts/art/draw_m5.py` kit (S5-06 menu kit: 9-slice button states, parchment card, check box, slider grabber) | yes |
 | `assets/sprites/ui/ui_chevron_16.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
 | `assets/sprites/ui/ui_deck_128x32.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
 | `assets/sprites/ui/ui_depth_marks_16x32.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
 | `assets/sprites/ui/ui_gem_16.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
+| `assets/sprites/ui/ui_grabber_12x20.png` | ui | `compose` | `scripts/art/draw_m5.py` kit (S5-06 menu kit: 9-slice button states, parchment card, check box, slider grabber) | yes |
 | `assets/sprites/ui/ui_hatch_closed_32.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
 | `assets/sprites/ui/ui_hatch_lamp_32.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
 | `assets/sprites/ui/ui_hatch_open_32.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |

@@ -4,6 +4,8 @@ signal entry_opened(id: StringName)
 signal detail_closed
 signal back_pressed
 
+const COLUMNS := 7
+const RELIC_DIR := "res://assets/sprites/relics/"
 const _CARD := preload("res://src/ui/screens/CodexCard.tscn")
 
 var _detail_open: bool = false
@@ -11,9 +13,9 @@ var _rows: Dictionary = {}
 
 
 func _ready() -> void:
-	$Grid.columns = 5
+	$Grid.columns = COLUMNS
 	$EmptyLabel.text = "Dive to find relics"
-	$Detail.visible = false
+	_set_detail(false)
 	$BackButton.pressed.connect(func() -> void: back_pressed.emit())
 	$BackButton.focus_mode = Control.FOCUS_ALL
 	$BackButton.grab_focus()
@@ -37,7 +39,7 @@ func show_state(model: CodexModel) -> void:
 			any = true
 		var card = _CARD.instantiate()
 		$Grid.add_child(card)
-		card.setup(String(id), String(row.get("name", id)), found, bool(row.get("new", false)))
+		card.setup(String(id), String(row.get("name", id)), found, bool(row.get("new", false)), _art(String(id)))
 		card.chosen.connect(_open_id)
 		cards.append(card as Button)
 	_link_focus(cards)
@@ -47,24 +49,39 @@ func show_state(model: CodexModel) -> void:
 func _open_id(id: String) -> void:
 	var row: Dictionary = _rows.get(id, {})
 	var found := bool(row.get("found", false))
-	_open(id, String(row.get("name", id)), String(row.get("flavor", "")), found)
+	_open(id, row, found)
 
 
-func _open(id: String, title: String, flavor: String, found: bool) -> void:
-	_detail_open = true
-	$Detail.visible = true
-	$Detail/NameLabel.text = title if found else "???"
-	$Detail/TextLabel.text = flavor if found else ""
-	$Detail/TierBadge.text = ""
+func _open(id: String, row: Dictionary, found: bool) -> void:
+	_set_detail(true)
+	$Detail/Body/Sprite.texture = $Grid.get_child(_index_of(id)).get_node("Art").texture
+	$Detail/Body/Sprite.self_modulate = Color.WHITE if found else Color("#111215")
+	$Detail/Body/Text/NameLabel.text = String(row.get("name", id)) if found else "???"
+	$Detail/Body/Text/TierBadge.text = ("TIER %d" % CodexModel.tier_of(id)) if found and CodexModel.tier_of(id) > 0 else ""
+	$Detail/Body/Text/TextLabel.text = String(row.get("flavor", "")) if found else "Not found yet. Dive to find it."
 	entry_opened.emit(StringName(id))
+
+
+func _art(id: String) -> Texture2D:
+	var path := RELIC_DIR + "relic_%s_64.png" % id
+	return load(path) if ResourceLoader.exists(path) else null
+
+
+func _index_of(id: String) -> int:
+	return _rows.keys().find(id)
+
+
+func _set_detail(on: bool) -> void:
+	_detail_open = on
+	$Detail.visible = on
+	$DetailDim.visible = on
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not event.is_action_pressed(&"cancel"):
 		return
 	if _detail_open:
-		_detail_open = false
-		$Detail.visible = false
+		_set_detail(false)
 		detail_closed.emit()
 	else:
 		back_pressed.emit()
@@ -72,7 +89,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _link_focus(cards: Array[Button]) -> void:
-	var columns := 5
+	var columns := COLUMNS
 	for i in cards.size():
 		if i % columns > 0:
 			cards[i].focus_neighbor_left = cards[i - 1].get_path()

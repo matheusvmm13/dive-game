@@ -3,15 +3,18 @@
 [ext_resource type="Script" path="res://src/ui/screens/KeyRow.gd" id="1_row"]
 
 [node name="KeyRow" type="HBoxContainer"]
-custom_minimum_size = Vector2(360, 28)
+custom_minimum_size = Vector2(340, 30)
+theme_override_constants/separation = 10
 script = ExtResource("1_row")
 
 [node name="ActionLabel" type="Label" parent="."]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"BodyLabel"
 text = "flush"
 
 [node name="KeyButton" type="Button" parent="."]
-custom_minimum_size = Vector2(120, 0)
+custom_minimum_size = Vector2(110, 30)
 layout_mode = 2
 text = "F"

@@ -7,7 +7,7 @@ var _action: StringName = &""
 
 func set_row(action: StringName, key_text: String) -> void:
 	_action = action
-	$ActionLabel.text = String(action)
+	$ActionLabel.text = DisplayNames.key_action(String(action))
 	$KeyButton.text = key_text
 
 

@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" path="res://src/ui/components/ChipStrip.tscn" id="7_chips"]
 [ext_resource type="PackedScene" path="res://src/ui/components/TunnelVision.tscn" id="8_tunnel"]
 [ext_resource type="PackedScene" path="res://src/ui/components/SparkBurst.tscn" id="9_spark"]
+[ext_resource type="PackedScene" path="res://src/ui/components/BlackoutPanel.tscn" id="40_black"]
 
 [node name="DiveScreen" type="Control" unique_id=436122901]
 layout_mode = 3
@@ -271,20 +272,8 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.06666667, 0.07058824, 0.08235294, 1)
 
-[node name="BlackoutPanel" type="PanelContainer" parent="." unique_id=534030203]
-visible = false
+[node name="BlackoutPanel" parent="." instance=ExtResource("40_black")]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -280.0
-offset_top = -40.0
-offset_right = 280.0
-offset_bottom = 40.0
-grow_horizontal = 2
-grow_vertical = 2
 
 [node name="TooltipPanel" parent="." instance=ExtResource("6_tip")]
 layout_mode = 1

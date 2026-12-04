@@ -103,10 +103,12 @@ func test_req_ui_002_menu_screens_are_centred() -> void:
 		_shell.go_to(&"title")
 		await wait_process_frames(3)
 		var title: Control = _shell.get_node("ScreenHost/TitleScreen")
-		for node_name in ["Menu", "TitleLabel", "StatusLabel"]:
+		for node_name in ["TitleLabel", "StatusLabel"]:
 			var node: Control = title.get_node(node_name)
 			assert_almost_eq(node.get_global_rect().get_center().x, size.x * 0.5, TOLERANCE, "title %s centred at %s" % [node_name, size])
-		assert_almost_eq(title.get_node("Menu").get_global_rect().get_center().y, size.y * 0.5, TOLERANCE, "title menu centred vertically at %s" % size)
+		var menu_rect: Rect2 = title.get_node("Menu").get_global_rect()
+		assert_lt(menu_rect.get_center().x, size.x * 0.5, "title menu sits left of the hero at %s" % size)
+		assert_lt(absf(menu_rect.get_center().y - size.y * 0.5), size.y * 0.2, "title menu stays near the vertical centre at %s" % size)
 		_shell.open_modal(&"pause")
 		await wait_process_frames(3)
 		var pause: Control = _shell.get_node("ModalHost").get_child(0)

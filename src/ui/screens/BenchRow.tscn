@@ -3,29 +3,50 @@
 [ext_resource type="Script" path="res://src/ui/screens/BenchRow.gd" id="1_xxjaj"]
 
 [node name="BenchRow" type="HBoxContainer" unique_id=1077267338]
+theme_override_constants/separation = 14
 script = ExtResource("1_xxjaj")
 
-[node name="Badge" type="Label" parent="." unique_id=1777822694]
-custom_minimum_size = Vector2(48, 0)
+[node name="Art" type="TextureRect" parent="."]
+texture_filter = 1
+custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Badge" type="Label" parent="." unique_id=1777822694]
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"ChipInfo"
 text = "I"
+horizontal_alignment = 1
 
 [node name="NameLabel" type="Label" parent="." unique_id=1105354754]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"BodyLabel"
+theme_override_font_sizes/font_size = 24
 text = "Relic"
 
 [node name="PointsLabel" type="Label" parent="." unique_id=1218185276]
-custom_minimum_size = Vector2(160, 0)
+custom_minimum_size = Vector2(190, 0)
 layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"GoldNumber"
+theme_override_font_sizes/font_size = 24
 text = "0 pts"
 
 [node name="ArchiveButton" type="Button" parent="." unique_id=871715162]
-custom_minimum_size = Vector2(120, 0)
+custom_minimum_size = Vector2(130, 44)
 layout_mode = 2
+size_flags_vertical = 4
 text = "Archive"
 
 [node name="ScrapButton" type="Button" parent="." unique_id=770021269]
-custom_minimum_size = Vector2(120, 0)
+custom_minimum_size = Vector2(130, 44)
 layout_mode = 2
+size_flags_vertical = 4
 text = "Scrap"

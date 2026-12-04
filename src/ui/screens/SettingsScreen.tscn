@@ -11,98 +11,217 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_upsxh")
 
-[node name="Rows" type="VBoxContainer" parent="." unique_id=150646344]
+[node name="Dim" type="ColorRect" parent="."]
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -600.0
-offset_top = 24.0
-offset_right = -220.0
-offset_bottom = 200.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.06666667, 0.07058824, 0.08235294, 0.6)
 
-[node name="MasterSlider" type="HSlider" parent="Rows" unique_id=191641314]
+[node name="Plate" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -560.0
+offset_top = -330.0
+offset_right = 560.0
+offset_bottom = 330.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"HudPlate"
+
+[node name="Heading" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -520.0
+offset_top = -304.0
+offset_right = 520.0
+offset_bottom = -268.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"Headline"
+theme_override_font_sizes/font_size = 24
+text = "SETTINGS"
+
+[node name="Rows" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -520.0
+offset_top = -240.0
+offset_right = -210.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="SoundHeading" type="Label" parent="Rows"]
+layout_mode = 2
+theme_type_variation = &"SectionLabel"
+text = "SOUND"
+
+[node name="MasterLabel" type="Label" parent="Rows"]
+layout_mode = 2
+theme_type_variation = &"BodyLabel"
+text = "Master"
+
+[node name="MasterSlider" type="HSlider" parent="Rows"]
+custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 max_value = 1.0
 step = 0.05
 
-[node name="MusicSlider" type="HSlider" parent="Rows" unique_id=220055873]
+[node name="MusicLabel" type="Label" parent="Rows"]
+layout_mode = 2
+theme_type_variation = &"BodyLabel"
+text = "Music"
+
+[node name="MusicSlider" type="HSlider" parent="Rows"]
+custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 max_value = 1.0
+step = 0.05
 
-[node name="SfxSlider" type="HSlider" parent="Rows" unique_id=1121042999]
+[node name="SfxLabel" type="Label" parent="Rows"]
+layout_mode = 2
+theme_type_variation = &"BodyLabel"
+text = "Effects"
+
+[node name="SfxSlider" type="HSlider" parent="Rows"]
+custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 max_value = 1.0
+step = 0.05
 
-[node name="ShakeToggle" type="CheckBox" parent="Rows" unique_id=1438907085]
+[node name="ScreenHeading" type="Label" parent="Rows"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_type_variation = &"SectionLabel"
+text = "SCREEN"
+vertical_alignment = 2
+
+[node name="ShakeToggle" type="CheckBox" parent="Rows"]
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 text = "Screen shake"
 
-[node name="MotionToggle" type="CheckBox" parent="Rows" unique_id=873032405]
+[node name="MotionToggle" type="CheckBox" parent="Rows"]
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 text = "Motion"
 
-[node name="KeyMap" type="VBoxContainer" parent="." unique_id=1382385992]
+[node name="KeysHeading" type="Label" parent="."]
 layout_mode = 1
-anchors_preset = 5
+anchors_preset = 8
 anchor_left = 0.5
+anchor_top = 0.5
 anchor_right = 0.5
-offset_left = -180.0
-offset_top = 24.0
-offset_right = 600.0
-offset_bottom = 60.0
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -240.0
+offset_right = 520.0
+offset_bottom = -216.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"SectionLabel"
+text = "KEYS (CLICK A KEY, THEN PRESS A NEW ONE)"
 
-[node name="ResetKeysButton" type="Button" parent="." unique_id=2103776012]
+[node name="KeyMap" type="GridContainer" parent="."]
 layout_mode = 1
-anchors_preset = 7
+anchors_preset = 8
 anchor_left = 0.5
-anchor_top = 1.0
+anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -180.0
-offset_top = -100.0
-offset_right = -20.0
-offset_bottom = -60.0
-grow_vertical = 0
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -206.0
+offset_right = 520.0
+offset_bottom = 130.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 36
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="ResetKeysButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 320.0
+offset_top = 150.0
+offset_right = 520.0
+offset_bottom = 186.0
+grow_horizontal = 2
+grow_vertical = 2
 text = "Reset keys"
 
-[node name="CreditsPanel" type="PanelContainer" parent="." unique_id=1493574447]
+[node name="ErrorLabel" type="Label" parent="."]
 layout_mode = 1
-anchors_preset = 7
+anchors_preset = 8
 anchor_left = 0.5
-anchor_top = 1.0
+anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = 20.0
-offset_top = -100.0
-offset_right = 600.0
-offset_bottom = -60.0
-grow_vertical = 0
-
-[node name="ErrorLabel" type="Label" parent="." unique_id=95185479]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -600.0
-offset_top = -100.0
-offset_right = -220.0
-offset_bottom = -60.0
-grow_vertical = 0
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = 150.0
+offset_right = 300.0
+offset_bottom = 186.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"StatusLabel"
+vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="BackButton" type="Button" parent="." unique_id=2072580873]
+[node name="CreditsPanel" type="PanelContainer" parent="."]
 layout_mode = 1
-anchors_preset = 7
+anchors_preset = 8
 anchor_left = 0.5
-anchor_top = 1.0
+anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -600.0
-offset_top = -52.0
-offset_right = -440.0
-offset_bottom = -12.0
-grow_vertical = 0
+anchor_bottom = 0.5
+offset_left = -520.0
+offset_top = 200.0
+offset_right = 520.0
+offset_bottom = 248.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"BrassPanel"
+
+[node name="CreditsLabel" type="Label" parent="CreditsPanel"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 8
+text = "CREDITS  Art: Sprite Fusion and the itch.io packs listed in docs/ASSET_REGISTRY.md. Fonts: Silkscreen, Press Start 2P, Atkinson Hyperlegible (SIL Open Font License). Built with Godot 4."
+autowrap_mode = 3
+
+[node name="BackButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -520.0
+offset_top = 266.0
+offset_right = -330.0
+offset_bottom = 308.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"BigButton"
 text = "Back"

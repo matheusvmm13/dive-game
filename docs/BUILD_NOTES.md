@@ -498,6 +498,7 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-04 | S5-05 | The tunnel frame reuses the M4 `fx_tunnel` art at 2x scale (`NinePatchRect` scale 2, margins keep the middle 640x480 free). The old frame at 1x was a 20 px band, invisible. | ART_BIBLE 4.6: never cover the middle 640x480. | Low |
 | 2026-12-04 | S5-03 | The belt is `Cartridge` (80x80 frame, states idle/hover/selected/dim, the card art from `CardView`), `ConveyorStrip` (deck, three hatches under Slots 3-5, Slot 5 lamp, the play animation: lift, 0.35 s arc to the diver, bubbles, drop on Slot 1, the others slide right, all bounce) and `ChipStrip` (up to five chips: DEPTH, DRAIN, O2 and the card effects). The `1>2` chip is gone; every non-extracting turn shows `DRAIN -n` before `O2 a>b` (owner UI decision). The cartridge, deck and hatch PNGs are redrawn by `draw_m5.py`. A tooltip appears above the hovered cartridge. | ART_BIBLE 7.1-7.3 and the owner UI-clarity decisions. | Low |
 | 2026-12-04 | S5-03 | `ConveyorPainter`, `CardArt` and `PreviewPainter` stay until S5-08: the legacy `GameScreen` and `test_ui_kit` still call them. `ConvoyCard` and `BeltDeck` are deleted. | Legacy screen is removed in S5-08; deleting earlier would break its tests. | Low |
+| 2026-12-04 | S5-06 | Result and run-end data (ledger, stats, next stratum, stratum reached) is filled UI-side by `StratumResultModel.fill` and `RunEndModel.fill` from the bound session, because `src/session` and `src/save` are not in the M5 scope. The blackout panel is a component shown by `DiveScreen` when it opens on turn 0 of a dive that follows a blackout (RunHost continues at once, so the drown frames are not seen: known issue for M7). The title menu sits left of the hero, so the viewport test checks it left of centre. | Scope guard; RunHost auto-continue. | Low |
 
 ### MCP calls
 
@@ -508,6 +509,21 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 
 | Date | Slice | File | Why the MCP could not |
 | :--- | :--- | :--- | :--- |
+| 2026-12-04 | S5-06 | `src/ui/components/BlackoutPanel.tscn` | MCP bridge dead (ws://127.0.0.1:-1); hand-written, imported headless, screenshot-checked at 1280x720 |
+| 2026-12-04 | S5-06 | `src/ui/components/TitleHero.tscn` | MCP bridge dead (ws://127.0.0.1:-1); hand-written, imported headless, screenshot-checked at 1280x720 |
+| 2026-12-04 | S5-06 | `src/ui/screens/BenchRow.tscn` | MCP bridge dead (ws://127.0.0.1:-1); hand-written, imported headless, screenshot-checked at 1280x720 |
+| 2026-12-04 | S5-06 | `src/ui/screens/BenchScreen.tscn` | MCP bridge dead (ws://127.0.0.1:-1); hand-written, imported headless, screenshot-checked at 1280x720 |
+| 2026-12-04 | S5-06 | `src/ui/screens/CodexCard.tscn` | MCP bridge dead (ws://127.0.0.1:-1); hand-written, imported headless, screenshot-checked at 1280x720 |
+| 2026-12-04 | S5-06 | `src/ui/screens/CodexScreen.tscn` | MCP bridge dead (ws://127.0.0.1:-1); hand-written, imported headless, screenshot-checked at 1280x720 |
+| 2026-12-04 | S5-06 | `src/ui/screens/DiveScreen.tscn` | MCP bridge dead (ws://127.0.0.1:-1); hand-written, imported headless, screenshot-checked at 1280x720 |
+| 2026-12-04 | S5-06 | `src/ui/screens/KeyRow.tscn` | MCP bridge dead (ws://127.0.0.1:-1); hand-written, imported headless, screenshot-checked at 1280x720 |
+| 2026-12-04 | S5-06 | `src/ui/screens/PauseScreen.tscn` | MCP bridge dead (ws://127.0.0.1:-1); hand-written, imported headless, screenshot-checked at 1280x720 |
+| 2026-12-04 | S5-06 | `src/ui/screens/PickCard.tscn` | MCP bridge dead (ws://127.0.0.1:-1); hand-written, imported headless, screenshot-checked at 1280x720 |
+| 2026-12-04 | S5-06 | `src/ui/screens/RunEndScreen.tscn` | MCP bridge dead (ws://127.0.0.1:-1); hand-written, imported headless, screenshot-checked at 1280x720 |
+| 2026-12-04 | S5-06 | `src/ui/screens/SettingsScreen.tscn` | MCP bridge dead (ws://127.0.0.1:-1); hand-written, imported headless, screenshot-checked at 1280x720 |
+| 2026-12-04 | S5-06 | `src/ui/screens/StratumResultScreen.tscn` | MCP bridge dead (ws://127.0.0.1:-1); hand-written, imported headless, screenshot-checked at 1280x720 |
+| 2026-12-04 | S5-06 | `src/ui/screens/TitleScreen.tscn` | MCP bridge dead (ws://127.0.0.1:-1); hand-written, imported headless, screenshot-checked at 1280x720 |
+| 2026-12-04 | S5-06 | `src/ui/theme/main_theme.tres` | MCP bridge dead (ws://127.0.0.1:-1); hand-written, imported headless, screenshot-checked at 1280x720 |
 | 2026-12-04 | S5-01 | `src/ui/components/Tile.tscn` | Godot MCP bridge dead (ws://127.0.0.1:-1); hand-written, loaded by a one-shot windowed script and screenshotted |
 | 2026-12-04 | S5-01 | `src/ui/components/RelicTile.tscn` | Godot MCP bridge dead (ws://127.0.0.1:-1); hand-written, loaded by a one-shot windowed script and screenshotted |
 | 2026-12-04 | S5-01 | `src/ui/components/TooltipPanel.tscn` | Godot MCP bridge dead (ws://127.0.0.1:-1); hand-written, loaded by a one-shot windowed script and screenshotted |

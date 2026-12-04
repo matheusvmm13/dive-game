@@ -363,6 +363,59 @@ def wall_props():
             written.append(dest)
     return written
 
+def kit():
+    """The menu kit: a 9-slice button in four states (6 px corners), a parchment card, a check box in two states, a slider grabber."""
+    n = draw_kit.NAMED
+    ink, deep, brass, gold, bronze, trench, sea = n["ink"], n["deep"], n["brass"], n["gold"], n["bronze"], n["trench"], n["sea"]
+    amber, parchment, oxblood, sage = n["amber"], n["parchment"], n["oxblood"], n["sage"]
+
+    def button(name, face, light, dark, edge):
+        img = draw_kit.Img(24, 24)
+        img.rect(0, 0, 24, 24, edge)
+        img.rect(1, 1, 22, 22, face)
+        img.rect(1, 1, 22, 1, light)
+        img.rect(1, 1, 1, 22, light)
+        img.rect(1, 21, 22, 2, dark)
+        img.rect(22, 1, 1, 22, dark)
+        img.save("assets/sprites/ui/ui_btn_%s_24.png" % name)
+
+    button("idle", brass, amber, bronze, ink)
+    button("hot", gold, parchment, amber, ink)
+    button("down", bronze, brass, oxblood, ink)
+    button("dim", trench, sea, deep, ink)
+
+    card = draw_kit.Img(24, 24)
+    card.rect(0, 0, 24, 24, ink)
+    card.rect(1, 1, 22, 22, parchment)
+    card.rect(1, 20, 22, 3, amber)
+    card.rect(1, 21, 22, 2, brass)
+    card.rect(2, 2, 20, 1, gold)
+    card.save("assets/sprites/ui/ui_card_24.png")
+
+    def box(name, on):
+        img = draw_kit.Img(16, 16)
+        img.rect(0, 0, 16, 16, ink)
+        img.rect(1, 1, 14, 14, brass)
+        img.rect(2, 2, 12, 12, ink)
+        img.rect(3, 3, 10, 10, deep)
+        img.rect(3, 12, 10, 1, trench)
+        if on:
+            img.rect(4, 4, 8, 8, gold)
+            img.rect(4, 4, 8, 1, parchment)
+            img.rect(4, 11, 8, 1, amber)
+        img.save("assets/sprites/ui/ui_check_%s_16.png" % name)
+
+    box("off", False)
+    box("on", True)
+    grab = draw_kit.Img(12, 20)
+    grab.rect(0, 0, 12, 20, ink)
+    grab.rect(1, 1, 10, 18, brass)
+    grab.rect(1, 1, 10, 1, gold)
+    grab.rect(1, 17, 10, 2, bronze)
+    grab.rect(5, 5, 2, 10, ink)
+    grab.save("assets/sprites/ui/ui_grabber_12x20.png")
+
+
 
 if __name__ == "__main__" and len(sys.argv) > 1:
     if sys.argv[1] == "walls":
@@ -378,6 +431,8 @@ if __name__ == "__main__" and len(sys.argv) > 1:
         power_cells()
         gem()
         chevron()
+    elif sys.argv[1] == "kit":
+        kit()
     elif sys.argv[1] == "bubble":
         bubble()
     elif sys.argv[1] == "badges":

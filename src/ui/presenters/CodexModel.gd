@@ -6,3 +6,10 @@ extends RefCounted
 var entries: Dictionary = {}
 var progress_line: String = ""
 var next_pick_line: String = ""
+
+
+## The tier (1-5) of a relic entry, or 0 for a stratum entry.
+static func tier_of(id: String) -> int:
+	if RelicSource.content == null or not RelicSource.content.relics.has(id):
+		return 0
+	return RelicSource.content.relic(id).tier

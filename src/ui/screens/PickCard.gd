@@ -11,5 +11,5 @@ func setup(option: int, title: String) -> void:
 
 
 func _ready() -> void:
-	custom_minimum_size = Vector2(220, 36)
+	custom_minimum_size = Vector2(250, 44)
 	pressed.connect(func() -> void: picked.emit(_option))

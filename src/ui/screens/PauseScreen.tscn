@@ -11,6 +11,49 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_75dk3")
 
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.06666667, 0.07058824, 0.08235294, 0.6)
+
+[node name="Plate" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -190.0
+offset_right = 200.0
+offset_bottom = 190.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"HudPlate"
+
+[node name="Heading" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -170.0
+offset_top = -160.0
+offset_right = 170.0
+offset_bottom = -124.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"Headline"
+theme_override_font_sizes/font_size = 24
+text = "PAUSED"
+horizontal_alignment = 1
+
 [node name="InfoLabel" type="Label" parent="." unique_id=239964330]
 layout_mode = 1
 anchors_preset = 8
@@ -18,14 +61,15 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -140.0
-offset_top = -120.0
-offset_right = 140.0
-offset_bottom = -84.0
+offset_left = -170.0
+offset_top = -112.0
+offset_right = 170.0
+offset_bottom = -64.0
 grow_horizontal = 2
-grow_vertical = 0
+grow_vertical = 2
+theme_type_variation = &"MutedLabel"
 horizontal_alignment = 1
-vertical_alignment = 2
+vertical_alignment = 1
 autowrap_mode = 3
 
 [node name="ResumeButton" type="Button" parent="." unique_id=897386286]
@@ -35,11 +79,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -140.0
-offset_top = -72.0
-offset_right = 140.0
-offset_bottom = -32.0
+offset_left = -150.0
+offset_top = -44.0
+offset_right = 150.0
+offset_bottom = 4.0
 grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"BigButton"
 text = "Resume"
 
 [node name="SettingsButton" type="Button" parent="." unique_id=1023338009]
@@ -49,11 +95,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -140.0
-offset_top = -20.0
-offset_right = 140.0
-offset_bottom = 20.0
+offset_left = -150.0
+offset_top = 16.0
+offset_right = 150.0
+offset_bottom = 64.0
 grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"BigButton"
 text = "Settings"
 
 [node name="QuitButton" type="Button" parent="." unique_id=1045350376]
@@ -63,12 +111,95 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -140.0
-offset_top = 32.0
-offset_right = 140.0
-offset_bottom = 72.0
+offset_left = -150.0
+offset_top = 76.0
+offset_right = 150.0
+offset_bottom = 124.0
 grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"BigButton"
 text = "Quit to Title"
 
-[node name="ConfirmQuit" type="ConfirmationDialog" parent="." unique_id=686198096]
-dialog_text = "Quit to the title?"
+[node name="ConfirmQuit" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="ConfirmQuit"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06666667, 0.07058824, 0.08235294, 0.7)
+
+[node name="Plate" type="Panel" parent="ConfirmQuit"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.0
+offset_top = -110.0
+offset_right = 230.0
+offset_bottom = 110.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"HudPlate"
+
+[node name="QuestionLabel" type="Label" parent="ConfirmQuit"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -84.0
+offset_right = 200.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"BodyLabel"
+text = "Quit to the title? The game saves. This dive restarts from its start."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="YesButton" type="Button" parent="ConfirmQuit"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = 24.0
+offset_right = -16.0
+offset_bottom = 72.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"BigButton"
+text = "Quit"
+
+[node name="NoButton" type="Button" parent="ConfirmQuit"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 16.0
+offset_top = 24.0
+offset_right = 200.0
+offset_bottom = 72.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"BigButton"
+text = "Stay"

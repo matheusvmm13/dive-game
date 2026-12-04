@@ -2,18 +2,26 @@ extends Button
 
 signal chosen(id: String)
 
+const INK := Color("#111215")
+const STRATA := {
+	"shallows": preload("res://assets/sprites/backdrops/backdrop_shallows_silhouette_256x112.png"),
+	"streets": preload("res://assets/sprites/backdrops/backdrop_streets_silhouette_256x112.png"),
+	"tunnels": preload("res://assets/sprites/backdrops/backdrop_tunnels_silhouette_256x128.png"),
+	"foundations": preload("res://assets/sprites/backdrops/backdrop_foundations_silhouette_256x128.png"),
+	"vault": preload("res://assets/sprites/backdrops/backdrop_vault_silhouette_192x192.png"),
+}
+
 var _id: String = ""
 
 
-func setup(id: String, title: String, found: bool, is_new: bool) -> void:
+func setup(id: String, title: String, found: bool, is_new: bool, art: Texture2D = null) -> void:
 	_id = id
-	$NameLabel.text = title if found else ""
+	$NameLabel.text = title if found else "???"
 	$NewTag.visible = found and is_new
-	$Sprite.color = Color(0.85, 0.78, 0.45) if found else Color(0.12, 0.13, 0.16)
-	modulate = Color(1, 1, 1) if found else Color(0.45, 0.48, 0.55)
-	tooltip_text = title if found else "???"
+	$Art.texture = art if art != null else STRATA.get(id)
+	$Art.self_modulate = Color.WHITE if found else INK
+	tooltip_text = title if found else "Not found yet"
 
 
 func _ready() -> void:
-	custom_minimum_size = Vector2(148, 72)
 	pressed.connect(func() -> void: chosen.emit(_id))

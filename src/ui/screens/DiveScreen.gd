@@ -18,6 +18,7 @@ signal coach_skipped
 var _session: GameSession
 var _tool_mode: bool = false
 var _tool_index: int = 0
+var _blackout_open: bool = false
 
 
 func _ready() -> void:
@@ -40,6 +41,7 @@ func _ready() -> void:
 	$SideMeters.loot_tapped.connect(func(_index: int) -> void: backpack_cycled.emit())
 	$SideMeters.power_cell_tapped.connect(func(_spend: int) -> void: power_cell_added.emit())
 	$SideMeters.tool_tapped.connect(func(index: int) -> void: tool_chosen.emit(index))
+	$BlackoutPanel.continue_pressed.connect(_close_blackout)
 	$CoachOverlay.dismiss_pressed.connect(func() -> void: coach_dismissed.emit())
 	$CoachOverlay.skip_pressed.connect(func() -> void: coach_skipped.emit())
 	grab_focus()
@@ -58,6 +60,7 @@ func bind(session: GameSession) -> void:
 	_session.turn_resolved.connect(_on_turn)
 	_session.planner.changed.connect(_refresh_columns)
 	_session.tutorial.changed.connect(_refresh_columns)
+	_open_blackout_if_fresh()
 	_refresh_columns()
 
 
@@ -77,7 +80,30 @@ func show_coach(prompt: String) -> void:
 	$CoachOverlay.visible = prompt != ""
 
 
+## The session starts the next dive at once after a blackout, so the panel opens over the fresh
+## dive and holds the input until CONTINUE.
+func _open_blackout_if_fresh() -> void:
+	var summary := _session.last_dive
+	var dive := _session.resolver()
+	if summary == null or summary.outcome != TurnResolver.OUTCOME_BLACKOUT or dive.is_over():
+		return
+	if dive.turn_number != 0:
+		return
+	_blackout_open = true
+	$BlackoutPanel.show_summary(summary.relics_lost, summary.points_lost, LedgerModel.for_level(_session))
+
+
+func _close_blackout() -> void:
+	_blackout_open = false
+	$BlackoutPanel.visible = false
+	grab_focus()
+	blackout_continue_pressed.emit()
+
+
 func _unhandled_input(event: InputEvent) -> void:
+	if _blackout_open:
+		get_viewport().set_input_as_handled()
+		return
 	if _tool_mode and event.is_action_pressed(&"ui_left"):
 		_tool_index = maxi(_tool_index - 1, 0)
 		_show_tools()
@@ -233,8 +259,6 @@ func _refresh_columns() -> void:
 	$SideMeters.refresh()
 	$ConveyorStrip.refresh()
 	$ChipStrip.refresh(_session)
-	var over := _session.screen == RunSession.SCREEN_DIVING and _session.resolver().is_over()
-	$BlackoutPanel.visible = over
 	var prompt := _session.tutorial.prompt()
 	if prompt == null:
 		$CoachOverlay.show_prompt(null, [] as Array[Rect2], [] as Array[Rect2])

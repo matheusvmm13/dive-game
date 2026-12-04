@@ -11,87 +11,133 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_end")
 
+[node name="Plate" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -380.0
+offset_top = 24.0
+offset_right = 380.0
+offset_bottom = 436.0
+grow_horizontal = 2
+theme_type_variation = &"HudPlate"
+
 [node name="HeadlineLabel" type="Label" parent="." unique_id=191558862]
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = 5
 anchor_left = 0.5
-anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -240.0
-offset_top = -190.0
-offset_right = 240.0
-offset_bottom = -150.0
+offset_left = -340.0
+offset_top = 48.0
+offset_right = 340.0
+offset_bottom = 96.0
 grow_horizontal = 2
-theme_override_font_sizes/font_size = 28
+theme_type_variation = &"Headline"
+text = "RUN OVER"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Summary" type="VBoxContainer" parent="." unique_id=579032118]
 layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -340.0
+offset_top = 120.0
+offset_right = 340.0
+offset_bottom = 210.0
+grow_horizontal = 2
+theme_override_constants/separation = 8
+
+[node name="StratumLine" type="Label" parent="Summary"]
+layout_mode = 2
+theme_type_variation = &"BodyLabel"
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+
+[node name="PointsLine" type="Label" parent="Summary"]
+layout_mode = 2
+theme_type_variation = &"GoldNumber"
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
 
 [node name="SeedLabel" type="Label" parent="." unique_id=466465733]
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = 5
 anchor_left = 0.5
-anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -240.0
-offset_top = -140.0
-offset_right = 240.0
-offset_bottom = -112.0
+offset_left = -340.0
+offset_top = 214.0
+offset_right = 340.0
+offset_bottom = 238.0
 grow_horizontal = 2
+theme_type_variation = &"MutedLabel"
 horizontal_alignment = 1
+
+[node name="PicksBacking" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -340.0
+offset_top = 256.0
+offset_right = 340.0
+offset_bottom = 370.0
+grow_horizontal = 2
+theme_type_variation = &"ParchmentCard"
 
 [node name="Picks" type="VBoxContainer" parent="." unique_id=1130940619]
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = 5
 anchor_left = 0.5
-anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -240.0
-offset_top = -96.0
-offset_right = 240.0
+offset_left = -316.0
+offset_top = 272.0
+offset_right = 316.0
+offset_bottom = 356.0
 grow_horizontal = 2
+theme_override_constants/separation = 8
 
 [node name="PicksLabel" type="Label" parent="Picks" unique_id=23956600]
 layout_mode = 2
-horizontal_alignment = 1
+theme_type_variation = &"ParchmentLabel"
+theme_override_font_sizes/font_size = 24
+text = "Archive Picks: 0"
 
 [node name="SourceLabel" type="Label" parent="Picks" unique_id=2107207308]
 layout_mode = 2
-horizontal_alignment = 1
+theme_type_variation = &"ParchmentLabel"
+text = "No Archive Picks this run"
 
 [node name="ToolList" type="HBoxContainer" parent="Picks" unique_id=2039491903]
 layout_mode = 2
-alignment = 1
 
 [node name="WarningLabel" type="Label" parent="." unique_id=1425480160]
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = 5
 anchor_left = 0.5
-anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -240.0
-offset_top = 12.0
-offset_right = 240.0
-offset_bottom = 40.0
+offset_left = -340.0
+offset_top = 392.0
+offset_right = 340.0
+offset_bottom = 424.0
 grow_horizontal = 2
+theme_type_variation = &"StatusLabel"
 horizontal_alignment = 1
 
 [node name="DoneButton" type="Button" parent="." unique_id=1640887553]
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = 7
 anchor_left = 0.5
-anchor_top = 0.5
+anchor_top = 1.0
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -120.0
-offset_top = 56.0
-offset_right = 120.0
-offset_bottom = 96.0
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -112.0
+offset_right = 150.0
+offset_bottom = -64.0
 grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"BigButton"
 text = "Done"

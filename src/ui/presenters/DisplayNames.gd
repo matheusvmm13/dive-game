@@ -75,6 +75,13 @@ const REASONS := {
 
 
 ## In-world names that are not tiles, cards or tools (GDD section 2, "every in-world name has a tooltip").
+const ACTION_LABELS := {
+	"slot_1": "Cartridge 1", "slot_2": "Cartridge 2", "slot_3": "Cartridge 3", "slot_4": "Cartridge 4", "slot_5": "Cartridge 5",
+	"preview_up": "Preview up", "preview_down": "Preview down", "confirm": "Confirm", "cancel": "Cancel or pause",
+	"flush": "Flush", "add_power_cell": "Add Power Cell", "tools": "Tool hand", "cycle_backpack": "Next relic",
+	"pause": "Pause", "archive_all": "Archive all",
+}
+
 const TERMS := {
 	"power_cell": ["Power Cell", "+1 strength for one card. Flushing slot 5 earns one."],
 	"ap": ["Archive Points (AP)", "Your only score. Archive relics at the Sorting Bench to reach the quota."],
@@ -107,6 +114,10 @@ static func tip(kind: StringName, id: String) -> Dictionary:
 			if TERMS.has(id):
 				return {"title": TERMS[id][0], "body": TERMS[id][1]}
 	return {}
+
+
+static func key_action(action: String) -> String:
+	return ACTION_LABELS.get(action, action.capitalize())
 
 
 static func reason(code: String) -> String:

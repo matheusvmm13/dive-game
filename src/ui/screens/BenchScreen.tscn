@@ -12,38 +12,67 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_bench")
 
+[node name="Plate" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -500.0
+offset_top = 20.0
+offset_right = 500.0
+offset_bottom = 440.0
+grow_horizontal = 2
+theme_type_variation = &"HudPlate"
+
 [node name="LedgerGauge" parent="." unique_id=2019304909 instance=ExtResource("2_ledger")]
 layout_mode = 1
-offset_left = 40.0
-offset_top = 24.0
-offset_right = 304.0
-offset_bottom = 88.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -468.0
+offset_top = 38.0
+offset_right = -204.0
+offset_bottom = 102.0
+grow_horizontal = 2
+
+[node name="StatusLabel" type="Label" parent="." unique_id=679036057]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -180.0
+offset_top = 46.0
+offset_right = 468.0
+offset_bottom = 94.0
+grow_horizontal = 2
+theme_type_variation = &"StatusLabel"
+horizontal_alignment = 2
+vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="Rows" type="VBoxContainer" parent="." unique_id=473785048]
 layout_mode = 1
-anchors_preset = 13
+anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -400.0
+offset_left = -468.0
 offset_top = 112.0
-offset_right = 400.0
-offset_bottom = -172.0
+offset_right = 468.0
+offset_bottom = 388.0
 grow_horizontal = 2
+theme_override_constants/separation = 6
 
 [node name="Tray" type="HBoxContainer" parent="." unique_id=1489282450]
 layout_mode = 1
-anchors_preset = 7
+anchors_preset = 5
 anchor_left = 0.5
-anchor_top = 1.0
 anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -400.0
-offset_top = -160.0
-offset_right = 400.0
-offset_bottom = -112.0
+offset_left = -468.0
+offset_top = 388.0
+offset_right = 468.0
+offset_bottom = 432.0
 grow_horizontal = 2
-grow_vertical = 0
+theme_override_constants/separation = 12
 alignment = 1
 
 [node name="ArchiveAllButton" type="Button" parent="." unique_id=466760379]
@@ -53,11 +82,12 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -400.0
-offset_top = -88.0
-offset_right = -240.0
-offset_bottom = -48.0
+offset_left = -500.0
+offset_top = -112.0
+offset_right = -260.0
+offset_bottom = -64.0
 grow_vertical = 0
+theme_type_variation = &"BigButton"
 text = "Archive All"
 
 [node name="ConfirmButton" type="Button" parent="." unique_id=2038324886]
@@ -67,26 +97,14 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = 240.0
-offset_top = -88.0
-offset_right = 400.0
-offset_bottom = -48.0
+offset_left = 260.0
+offset_top = -112.0
+offset_right = 500.0
+offset_bottom = -64.0
 grow_horizontal = 0
 grow_vertical = 0
+theme_type_variation = &"BigButton"
 text = "Confirm"
-
-[node name="StatusLabel" type="Label" parent="." unique_id=679036057]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -400.0
-offset_top = 64.0
-offset_right = 400.0
-offset_bottom = 104.0
-grow_horizontal = 2
-horizontal_alignment = 1
-autowrap_mode = 3
 
 [node name="KeepOneOffer" type="HBoxContainer" parent="." unique_id=1825357770]
 visible = false

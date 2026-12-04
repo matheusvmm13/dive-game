@@ -15,6 +15,7 @@ class Row:
 	var points: int
 	var numeral: String
 	var relic_name: String = ""
+	var relic_id: String = ""
 	var choice_label: String = ""
 	var badge: TileBadges.Badge
 	var choice: int
@@ -84,6 +85,7 @@ static func _row(bench: SortingBench, index: int, focus: int, choice: int, unfin
 	row.points = relic.points
 	row.numeral = TileBadges.roman(relic.dots)
 	row.relic_name = relic.relic_name
+	row.relic_id = relic.relic_id
 	row.choice_label = _choice_label(choice)
 	row.badge = TileBadges.for_dots(relic.dots)
 	row.choice = choice
