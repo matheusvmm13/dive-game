@@ -1,0 +1,254 @@
+{
+ "ledge_brittle_coral_64.png": [
+  31,
+  38
+ ],
+ "ledge_brittle_coral_foundations_64.png": [
+  31,
+  38
+ ],
+ "ledge_brittle_coral_streets_64.png": [
+  31,
+  38
+ ],
+ "ledge_brittle_coral_tunnels_64.png": [
+  31,
+  38
+ ],
+ "ledge_brittle_coral_vault_64.png": [
+  31,
+  38
+ ],
+ "ledge_cable_snag_64.png": [
+  20,
+  8
+ ],
+ "ledge_cable_snag_foundations_64.png": [
+  20,
+  8
+ ],
+ "ledge_cable_snag_streets_64.png": [
+  20,
+  8
+ ],
+ "ledge_cable_snag_tunnels_64.png": [
+  20,
+  8
+ ],
+ "ledge_cable_snag_vault_64.png": [
+  20,
+  8
+ ],
+ "ledge_empty_sand_64.png": [
+  31,
+  34
+ ],
+ "ledge_empty_sand_foundations_64.png": [
+  31,
+  34
+ ],
+ "ledge_empty_sand_streets_64.png": [
+  31,
+  34
+ ],
+ "ledge_empty_sand_tunnels_64.png": [
+  31,
+  34
+ ],
+ "ledge_empty_sand_vault_64.png": [
+  31,
+  34
+ ],
+ "ledge_fork_64.png": [
+  14,
+  20
+ ],
+ "ledge_fork_foundations_64.png": [
+  14,
+  20
+ ],
+ "ledge_fork_streets_64.png": [
+  14,
+  20
+ ],
+ "ledge_fork_tunnels_64.png": [
+  14,
+  20
+ ],
+ "ledge_fork_vault_64.png": [
+  14,
+  20
+ ],
+ "ledge_hidden_relic_64.png": [
+  34,
+  26
+ ],
+ "ledge_hidden_relic_f02_64.png": [
+  34,
+  26
+ ],
+ "ledge_hidden_relic_f03_64.png": [
+  34,
+  26
+ ],
+ "ledge_hidden_relic_f04_64.png": [
+  34,
+  26
+ ],
+ "ledge_hidden_relic_foundations_64.png": [
+  34,
+  26
+ ],
+ "ledge_hidden_relic_streets_64.png": [
+  34,
+  26
+ ],
+ "ledge_hidden_relic_tunnels_64.png": [
+  34,
+  26
+ ],
+ "ledge_hidden_relic_vault_64.png": [
+  34,
+  26
+ ],
+ "ledge_lost_loot_64.png": [
+  32,
+  34
+ ],
+ "ledge_lost_loot_foundations_64.png": [
+  32,
+  34
+ ],
+ "ledge_lost_loot_streets_64.png": [
+  32,
+  34
+ ],
+ "ledge_lost_loot_tunnels_64.png": [
+  32,
+  34
+ ],
+ "ledge_lost_loot_vault_64.png": [
+  32,
+  34
+ ],
+ "ledge_ocean_current_64.png": [
+  20,
+  24
+ ],
+ "ledge_ocean_current_foundations_64.png": [
+  20,
+  24
+ ],
+ "ledge_ocean_current_streets_64.png": [
+  20,
+  24
+ ],
+ "ledge_ocean_current_tunnels_64.png": [
+  20,
+  24
+ ],
+ "ledge_ocean_current_vault_64.png": [
+  20,
+  24
+ ],
+ "ledge_revealed_relic_64.png": [
+  34,
+  26
+ ],
+ "ledge_revealed_relic_foundations_64.png": [
+  34,
+  26
+ ],
+ "ledge_revealed_relic_streets_64.png": [
+  34,
+  26
+ ],
+ "ledge_revealed_relic_tunnels_64.png": [
+  34,
+  26
+ ],
+ "ledge_revealed_relic_vault_64.png": [
+  34,
+  26
+ ],
+ "ledge_sealed_case_64.png": [
+  14,
+  34
+ ],
+ "ledge_sealed_case_foundations_64.png": [
+  14,
+  34
+ ],
+ "ledge_sealed_case_streets_64.png": [
+  14,
+  34
+ ],
+ "ledge_sealed_case_tunnels_64.png": [
+  14,
+  34
+ ],
+ "ledge_sealed_case_vault_64.png": [
+  14,
+  34
+ ],
+ "ledge_silt_cloud_64.png": [
+  34,
+  30
+ ],
+ "ledge_silt_cloud_foundations_64.png": [
+  34,
+  30
+ ],
+ "ledge_silt_cloud_streets_64.png": [
+  34,
+  30
+ ],
+ "ledge_silt_cloud_tunnels_64.png": [
+  34,
+  30
+ ],
+ "ledge_silt_cloud_vault_64.png": [
+  34,
+  30
+ ],
+ "ledge_thermal_vent_64.png": [
+  14,
+  26
+ ],
+ "ledge_thermal_vent_foundations_64.png": [
+  14,
+  26
+ ],
+ "ledge_thermal_vent_streets_64.png": [
+  14,
+  26
+ ],
+ "ledge_thermal_vent_tunnels_64.png": [
+  14,
+  26
+ ],
+ "ledge_thermal_vent_vault_64.png": [
+  14,
+  26
+ ],
+ "ledge_toxic_pocket_64.png": [
+  38,
+  28
+ ],
+ "ledge_toxic_pocket_foundations_64.png": [
+  38,
+  28
+ ],
+ "ledge_toxic_pocket_streets_64.png": [
+  38,
+  28
+ ],
+ "ledge_toxic_pocket_tunnels_64.png": [
+  38,
+  28
+ ],
+ "ledge_toxic_pocket_vault_64.png": [
+  38,
+  28
+ ]
+}

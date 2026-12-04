@@ -155,6 +155,18 @@ One row for each PNG in the game. The builder adds a row when a sprite passes th
 
 | File | Group | Source type | Origin (pack file or ledger request ID) | Palette-lock |
 | :--- | :--- | :--- | :--- | :-: |
+| `assets/sprites/backdrops/backdrop_foundations_far_352x240.png` | backdrop | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/far.png` | yes |
+| `assets/sprites/backdrops/backdrop_foundations_mid_368x240.png` | backdrop | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/middle.png` | yes |
+| `assets/sprites/backdrops/backdrop_shallows_edge_256x192.png` | backdrop | `ramp` | `assets/sprites/underwater-fantasy-files/Assets/PNG/layers/foreground-1.png` | yes |
+| `assets/sprites/backdrops/backdrop_shallows_far_256x192.png` | backdrop | `ramp` | `assets/sprites/underwater-fantasy-files/Assets/PNG/layers/far.png` | yes |
+| `assets/sprites/backdrops/backdrop_shallows_mid_256x192.png` | backdrop | `ramp` | `assets/sprites/underwater-fantasy-files/Assets/PNG/layers/sand.png` | yes |
+| `assets/sprites/backdrops/backdrop_streets_far_288x256.png` | backdrop | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/background.png` | yes |
+| `assets/sprites/backdrops/backdrop_streets_mid_960x512.png` | backdrop | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/midground.png` | yes |
+| `assets/sprites/backdrops/backdrop_tunnels_edge_368x240.png` | backdrop | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/middle.png` | yes |
+| `assets/sprites/backdrops/backdrop_tunnels_far_304x240.png` | backdrop | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/back.png` | yes |
+| `assets/sprites/backdrops/backdrop_tunnels_mid_352x240.png` | backdrop | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/far.png` | yes |
+| `assets/sprites/backdrops/backdrop_vault_far_960x512.png` | backdrop | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/midground.png` | yes |
+| `assets/sprites/backdrops/backdrop_vault_mid_288x256.png` | backdrop | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/background.png` | yes |
 | `assets/sprites/characters/char_diver_fall_f01_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
 | `assets/sprites/characters/char_diver_hop_f01_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
 | `assets/sprites/characters/char_diver_hurt_f01_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
@@ -188,9 +200,27 @@ One row for each PNG in the game. The builder adds a row when a sprite passes th
 | `assets/sprites/characters/char_diver_tool_f02_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
 | `assets/sprites/characters/char_diver_tool_f03_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
 | `assets/sprites/characters/char_diver_tool_f04_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
+| `assets/sprites/fish/fish_big_foundations_216x49.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish-big.png` | yes |
+| `assets/sprites/fish/fish_big_shallows_216x49.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish-big.png` | yes |
+| `assets/sprites/fish/fish_big_streets_216x49.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish-big.png` | yes |
+| `assets/sprites/fish/fish_big_tunnels_216x49.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish-big.png` | yes |
+| `assets/sprites/fish/fish_big_vault_216x49.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish-big.png` | yes |
+| `assets/sprites/fish/fish_dart_foundations_156x20.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish-dart.png` | yes |
+| `assets/sprites/fish/fish_dart_shallows_156x20.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish-dart.png` | yes |
+| `assets/sprites/fish/fish_dart_streets_156x20.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish-dart.png` | yes |
+| `assets/sprites/fish/fish_dart_tunnels_156x20.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish-dart.png` | yes |
+| `assets/sprites/fish/fish_dart_vault_156x20.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish-dart.png` | yes |
+| `assets/sprites/fish/fish_school_foundations_128x32.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish.png` | yes |
+| `assets/sprites/fish/fish_school_shallows_128x32.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish.png` | yes |
+| `assets/sprites/fish/fish_school_streets_128x32.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish.png` | yes |
+| `assets/sprites/fish/fish_school_tunnels_128x32.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish.png` | yes |
+| `assets/sprites/fish/fish_school_vault_128x32.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish.png` | yes |
 | `assets/sprites/fx/fx_blackout_flare_312x53.png` | fx | `pack` | `assets/sprites/underwater-diving-files/PNG/FX/enemy-death.png` | yes |
 | `assets/sprites/fx/fx_bubbles_92x40.png` | fx | `pack` | `assets/sprites/underwater-diving-files/PNG/FX/bubbles.png` | yes |
 | `assets/sprites/fx/fx_coral_chips_484x53.png` | fx | `pack` | `assets/sprites/underwater-diving-files/PNG/FX/explosion-small.png` | yes |
+| `assets/sprites/fx/fx_dim_25_64.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/fx/fx_dim_50_64.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/fx/fx_dim_75_64.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
 | `assets/sprites/fx/fx_explosion_f01_32.png` | fx | `pack` | `assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Explosion` | yes |
 | `assets/sprites/fx/fx_explosion_f02_32.png` | fx | `pack` | `assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Explosion` | yes |
 | `assets/sprites/fx/fx_explosion_f03_32.png` | fx | `pack` | `assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Explosion` | yes |
@@ -207,43 +237,108 @@ One row for each PNG in the game. The builder adds a row when a sprite passes th
 | `assets/sprites/fx/fx_relic_pop_f03_16x16.png` | fx | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Pick Feedback 2` | yes |
 | `assets/sprites/fx/fx_relic_pop_f04_16x16.png` | fx | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Pick Feedback 2` | yes |
 | `assets/sprites/fx/fx_relic_pop_f05_16x16.png` | fx | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Fx/Sprites/Pick Feedback 2` | yes |
-| `assets/sprites/fish/fish_big_foundations_216x49.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish-big.png` | yes |
-| `assets/sprites/fish/fish_big_shallows_216x49.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish-big.png` | yes |
-| `assets/sprites/fish/fish_big_streets_216x49.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish-big.png` | yes |
-| `assets/sprites/fish/fish_big_tunnels_216x49.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish-big.png` | yes |
-| `assets/sprites/fish/fish_big_vault_216x49.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish-big.png` | yes |
-| `assets/sprites/fish/fish_dart_foundations_156x20.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish-dart.png` | yes |
-| `assets/sprites/fish/fish_dart_shallows_156x20.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish-dart.png` | yes |
-| `assets/sprites/fish/fish_dart_streets_156x20.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish-dart.png` | yes |
-| `assets/sprites/fish/fish_dart_tunnels_156x20.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish-dart.png` | yes |
-| `assets/sprites/fish/fish_dart_vault_156x20.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish-dart.png` | yes |
-| `assets/sprites/fish/fish_school_foundations_128x32.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish.png` | yes |
-| `assets/sprites/fish/fish_school_shallows_128x32.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish.png` | yes |
-| `assets/sprites/fish/fish_school_streets_128x32.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish.png` | yes |
-| `assets/sprites/fish/fish_school_tunnels_128x32.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish.png` | yes |
-| `assets/sprites/fish/fish_school_vault_128x32.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish.png` | yes |
-| `assets/sprites/walls/wall_grotto_foundations_208x224.png` | wall | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/tileset-2.png` | yes |
-| `assets/sprites/walls/wall_grotto_shallows_208x224.png` | wall | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/tileset-2.png` | yes |
-| `assets/sprites/walls/wall_grotto_streets_208x224.png` | wall | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/tileset-2.png` | yes |
-| `assets/sprites/walls/wall_grotto_tunnels_208x224.png` | wall | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/tileset-2.png` | yes |
-| `assets/sprites/walls/wall_grotto_vault_208x224.png` | wall | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/tileset-2.png` | yes |
-| `assets/sprites/walls/wall_rock_foundations_480x656.png` | wall | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/tiles.png` | yes |
-| `assets/sprites/walls/wall_rock_shallows_480x656.png` | wall | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/tiles.png` | yes |
-| `assets/sprites/walls/wall_rock_streets_480x656.png` | wall | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/tiles.png` | yes |
-| `assets/sprites/walls/wall_rock_tunnels_480x656.png` | wall | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/tiles.png` | yes |
-| `assets/sprites/walls/wall_rock_vault_480x656.png` | wall | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/tiles.png` | yes |
-| `assets/sprites/backdrops/backdrop_foundations_far_352x240.png` | backdrop | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/far.png` | yes |
-| `assets/sprites/backdrops/backdrop_foundations_mid_368x240.png` | backdrop | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/middle.png` | yes |
-| `assets/sprites/backdrops/backdrop_shallows_edge_256x192.png` | backdrop | `ramp` | `assets/sprites/underwater-fantasy-files/Assets/PNG/layers/foreground-1.png` | yes |
-| `assets/sprites/backdrops/backdrop_shallows_far_256x192.png` | backdrop | `ramp` | `assets/sprites/underwater-fantasy-files/Assets/PNG/layers/far.png` | yes |
-| `assets/sprites/backdrops/backdrop_shallows_mid_256x192.png` | backdrop | `ramp` | `assets/sprites/underwater-fantasy-files/Assets/PNG/layers/sand.png` | yes |
-| `assets/sprites/backdrops/backdrop_streets_far_288x256.png` | backdrop | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/background.png` | yes |
-| `assets/sprites/backdrops/backdrop_streets_mid_960x512.png` | backdrop | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/midground.png` | yes |
-| `assets/sprites/backdrops/backdrop_tunnels_edge_368x240.png` | backdrop | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/middle.png` | yes |
-| `assets/sprites/backdrops/backdrop_tunnels_far_304x240.png` | backdrop | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/back.png` | yes |
-| `assets/sprites/backdrops/backdrop_tunnels_mid_352x240.png` | backdrop | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/far.png` | yes |
-| `assets/sprites/backdrops/backdrop_vault_far_960x512.png` | backdrop | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/midground.png` | yes |
-| `assets/sprites/backdrops/backdrop_vault_mid_288x256.png` | backdrop | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/background.png` | yes |
+| `assets/sprites/fx/fx_roller_f01_16.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/fx/fx_roller_f02_16.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/fx/fx_roller_f03_16.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/fx/fx_roller_f04_16.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/fx/fx_scan_f01_32.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/fx/fx_scan_f02_32.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/fx/fx_scan_f03_32.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/fx/fx_scan_f04_32.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/fx/fx_tunnel_f01_128.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/fx/fx_tunnel_f02_128.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/fx/fx_tunnel_f03_128.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/glyphs/glyph_arrow_down_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/glyphs/glyph_arrow_left_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/glyphs/glyph_arrow_right_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/glyphs/glyph_arrow_up_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/glyphs/glyph_hatch_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/glyphs/glyph_lamp_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/glyphs/glyph_tile_cable_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/glyphs/glyph_tile_case_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/glyphs/glyph_tile_coral_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/glyphs/glyph_tile_current_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/glyphs/glyph_tile_fork_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/glyphs/glyph_tile_hidden_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/glyphs/glyph_tile_loot_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/glyphs/glyph_tile_revealed_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/glyphs/glyph_tile_sand_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/glyphs/glyph_tile_silt_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/glyphs/glyph_tile_toxic_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/glyphs/glyph_tile_vent_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/glyphs/glyph_x_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/ledges/ledge_brittle_coral_64.png` | ledge | `compose` | scripts/art/ledge_kit.py: base ledge by script, script art for the effect | yes |
+| `assets/sprites/ledges/ledge_brittle_coral_foundations_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_brittle_coral_streets_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_brittle_coral_tunnels_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_brittle_coral_vault_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_cable_snag_64.png` | ledge | `compose` | scripts/art/src/ledge_anchor_cable_snag_64.png (req_1628fcbc-65c4-4095-b3ae-314a54665046, asset 99dd958b-6a9a-4461-b690-854eb67f5165) plus the tile glyph | yes |
+| `assets/sprites/ledges/ledge_cable_snag_foundations_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_cable_snag_streets_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_cable_snag_tunnels_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_cable_snag_vault_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_empty_sand_64.png` | ledge | `compose` | scripts/art/ledge_kit.py: base ledge by script, script art for the effect | yes |
+| `assets/sprites/ledges/ledge_empty_sand_foundations_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_empty_sand_streets_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_empty_sand_tunnels_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_empty_sand_vault_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_fork_64.png` | ledge | `compose` | scripts/art/ledge_kit.py: base ledge by script, script art for the effect | yes |
+| `assets/sprites/ledges/ledge_fork_foundations_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_fork_streets_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_fork_tunnels_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_fork_vault_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_hidden_relic_64.png` | ledge | `compose` | scripts/art/ledge_kit.py: base ledge by script, script art for the effect | yes |
+| `assets/sprites/ledges/ledge_hidden_relic_f02_64.png` | ledge | `compose` | scripts/art/ledge_kit.py: base ledge by script, script art for the effect | yes |
+| `assets/sprites/ledges/ledge_hidden_relic_f03_64.png` | ledge | `compose` | scripts/art/ledge_kit.py: base ledge by script, script art for the effect | yes |
+| `assets/sprites/ledges/ledge_hidden_relic_f04_64.png` | ledge | `compose` | scripts/art/ledge_kit.py: base ledge by script, script art for the effect | yes |
+| `assets/sprites/ledges/ledge_hidden_relic_foundations_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_hidden_relic_streets_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_hidden_relic_tunnels_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_hidden_relic_vault_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_lost_loot_64.png` | ledge | `compose` | scripts/art/ledge_kit.py: base ledge by script plus the Sprite Fusion piece (ledger request in the ledge_piece_*_32.png row) | yes |
+| `assets/sprites/ledges/ledge_lost_loot_foundations_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_lost_loot_streets_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_lost_loot_tunnels_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_lost_loot_vault_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_ocean_current_64.png` | ledge | `compose` | scripts/art/ledge_kit.py: base ledge by script, script art for the effect | yes |
+| `assets/sprites/ledges/ledge_ocean_current_foundations_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_ocean_current_streets_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_ocean_current_tunnels_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_ocean_current_vault_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_piece_case_32.png` | ledge | `SF` | req_d82b7f2f-3945-49ee-90c4-cbd5207e301f (asset b1322fd9-a32d-49ee-9634-e08e490493f3) | yes |
+| `assets/sprites/ledges/ledge_piece_loot_32.png` | ledge | `SF` | req_08a5319d-a0d0-4a0c-b3c7-c7edbcc38e9b (asset 39cac250-20d8-47fd-b288-d7794d4201cd) | yes |
+| `assets/sprites/ledges/ledge_piece_silt_32.png` | ledge | `SF` | req_d3372d80-8d22-4736-8586-724a2e35d84c (asset fac9e0ac-fc93-40dd-9042-3874788a5d89) | yes |
+| `assets/sprites/ledges/ledge_piece_toxic_32.png` | ledge | `SF` | req_29e6c85d-cfed-4c10-aba0-517bf70cfe2f (asset 002a9487-460e-483f-820e-773e49c494ff) | yes |
+| `assets/sprites/ledges/ledge_revealed_relic_64.png` | ledge | `compose` | scripts/art/ledge_kit.py: base ledge by script, script art for the effect | yes |
+| `assets/sprites/ledges/ledge_revealed_relic_foundations_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_revealed_relic_streets_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_revealed_relic_tunnels_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_revealed_relic_vault_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_sealed_case_64.png` | ledge | `compose` | scripts/art/ledge_kit.py: base ledge by script plus the Sprite Fusion piece (ledger request in the ledge_piece_*_32.png row) | yes |
+| `assets/sprites/ledges/ledge_sealed_case_foundations_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_sealed_case_streets_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_sealed_case_tunnels_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_sealed_case_vault_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_silt_cloud_64.png` | ledge | `compose` | scripts/art/ledge_kit.py: base ledge by script plus the Sprite Fusion piece (ledger request in the ledge_piece_*_32.png row) | yes |
+| `assets/sprites/ledges/ledge_silt_cloud_foundations_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_silt_cloud_streets_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_silt_cloud_tunnels_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_silt_cloud_vault_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_thermal_vent_64.png` | ledge | `compose` | scripts/art/ledge_kit.py: base ledge by script, script art for the effect | yes |
+| `assets/sprites/ledges/ledge_thermal_vent_foundations_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_thermal_vent_streets_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_thermal_vent_tunnels_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_thermal_vent_vault_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_toxic_pocket_64.png` | ledge | `compose` | scripts/art/ledge_kit.py: base ledge by script plus the Sprite Fusion piece (ledger request in the ledge_piece_*_32.png row) | yes |
+| `assets/sprites/ledges/ledge_toxic_pocket_foundations_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_toxic_pocket_streets_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_toxic_pocket_tunnels_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/ledges/ledge_toxic_pocket_vault_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/props/prop_streets_phone_booth_64.png` | prop | `SF` | req_4ed141f0-1fd9-4cf4-b1e5-099f7b98a0cb (asset fc8b5745-9f79-4233-9a60-d4f757852d2d) | yes |
+| `assets/sprites/relics/relic_hidden_64.png` | ledge | `SF` | req_5521964a-e2a2-4f5f-94df-81e5cb2cebe4 (asset 7fe1b297-ef77-43ed-8998-593f4b75668f) | yes |
+| `assets/sprites/relics/relic_hidden_orb_32.png` | relic | `compose` | scripts/art/ledge_kit.py: circle cut of relic_hidden_64.png, scaled to 32 px | yes |
+| `assets/sprites/relics/relic_usb_stick_64.png` | relic | `SF` | req_58a1f7bb-c81f-4dc0-bff1-2ecac269572e (asset be6dc986-68be-4185-9890-9e5dc998e2fd) | yes |
+| `assets/sprites/tools/tool_ping_48.png` | tool | `SF` | req_55a24b53-8969-4d51-86a4-ba6db0d1a55c (asset 7d80c1a5-592d-4b09-83b7-b65b5527689e) | yes |
 | `assets/sprites/ui/ui_badge_circle_16.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
 | `assets/sprites/ui/ui_badge_diamond_16.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
 | `assets/sprites/ui/ui_badge_square_16.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
@@ -266,40 +361,13 @@ One row for each PNG in the game. The builder adds a row when a sprite passes th
 | `assets/sprites/ui/ui_satchel_32.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
 | `assets/sprites/ui/ui_tooltip_48.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
 | `assets/sprites/ui/ui_wordmark_128x32.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/glyphs/glyph_arrow_down_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/glyphs/glyph_arrow_left_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/glyphs/glyph_arrow_right_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/glyphs/glyph_arrow_up_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/glyphs/glyph_hatch_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/glyphs/glyph_lamp_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/glyphs/glyph_tile_cable_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/glyphs/glyph_tile_case_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/glyphs/glyph_tile_coral_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/glyphs/glyph_tile_current_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/glyphs/glyph_tile_fork_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/glyphs/glyph_tile_hidden_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/glyphs/glyph_tile_loot_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/glyphs/glyph_tile_revealed_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/glyphs/glyph_tile_sand_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/glyphs/glyph_tile_silt_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/glyphs/glyph_tile_toxic_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/glyphs/glyph_tile_vent_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/glyphs/glyph_x_16.png` | glyph | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/fx/fx_dim_25_64.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/fx/fx_dim_50_64.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/fx/fx_dim_75_64.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/fx/fx_roller_f01_16.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/fx/fx_roller_f02_16.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/fx/fx_roller_f03_16.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/fx/fx_roller_f04_16.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/fx/fx_scan_f01_32.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/fx/fx_scan_f02_32.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/fx/fx_scan_f03_32.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/fx/fx_scan_f04_32.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/fx/fx_tunnel_f01_128.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/fx/fx_tunnel_f02_128.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/fx/fx_tunnel_f03_128.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/ledges/ledge_cable_snag_64.png` | ledge | `SF` | req_1628fcbc-65c4-4095-b3ae-314a54665046 (asset 99dd958b-6a9a-4461-b690-854eb67f5165) | yes |
-| `assets/sprites/props/prop_streets_phone_booth_64.png` | prop | `SF` | req_4ed141f0-1fd9-4cf4-b1e5-099f7b98a0cb (asset fc8b5745-9f79-4233-9a60-d4f757852d2d) | yes |
-| `assets/sprites/relics/relic_usb_stick_64.png` | relic | `SF` | req_58a1f7bb-c81f-4dc0-bff1-2ecac269572e (asset be6dc986-68be-4185-9890-9e5dc998e2fd) | yes |
-| `assets/sprites/tools/tool_ping_48.png` | tool | `SF` | req_55a24b53-8969-4d51-86a4-ba6db0d1a55c (asset 7d80c1a5-592d-4b09-83b7-b65b5527689e) | yes |
+| `assets/sprites/walls/wall_grotto_foundations_208x224.png` | wall | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/tileset-2.png` | yes |
+| `assets/sprites/walls/wall_grotto_shallows_208x224.png` | wall | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/tileset-2.png` | yes |
+| `assets/sprites/walls/wall_grotto_streets_208x224.png` | wall | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/tileset-2.png` | yes |
+| `assets/sprites/walls/wall_grotto_tunnels_208x224.png` | wall | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/tileset-2.png` | yes |
+| `assets/sprites/walls/wall_grotto_vault_208x224.png` | wall | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/tileset-2.png` | yes |
+| `assets/sprites/walls/wall_rock_foundations_480x656.png` | wall | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/tiles.png` | yes |
+| `assets/sprites/walls/wall_rock_shallows_480x656.png` | wall | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/tiles.png` | yes |
+| `assets/sprites/walls/wall_rock_streets_480x656.png` | wall | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/tiles.png` | yes |
+| `assets/sprites/walls/wall_rock_tunnels_480x656.png` | wall | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/tiles.png` | yes |
+| `assets/sprites/walls/wall_rock_vault_480x656.png` | wall | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/tiles.png` | yes |

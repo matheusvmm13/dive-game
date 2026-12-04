@@ -97,6 +97,7 @@ assets/sprites/**
 assets/data/relics/**
 assets/data/tools/**
 assets/data/tiles/**
+src/data/TileDef.gd
 assets/data/strata/**
 assets/tiles/trench_tileset.tres
 src/ui/theme/**
