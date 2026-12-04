@@ -1,0 +1,44 @@
+source: BUILD_NOTES MCP calls table (the toolkit audit log is not readable)
+2026-12-03 scene_create 9cef3d2ce5cd
+2026-12-03 scene_open 1dc894ecba13
+2026-12-03 scene_create_node ae389db38657
+2026-12-03 node_set_property c93f348f34c4
+2026-12-03 editor_save_scene 7b8c684b7865
+2026-12-03 scene_get_tree ef30c09faff5
+2026-12-03 game_start e93686ead851
+2026-12-03 game_stop 57710a69891d
+2026-12-03 scene_open c3cf424f6bca
+2026-12-03 node_set_property d5c57192a93f
+2026-12-03 editor_save_scene 3c3d6355d86d
+2026-12-03 scene_open a4d9db5b8cdb
+2026-12-03 node_set_property 6533abe6812b
+2026-12-03 editor_save_scene cf01b7b13167
+2026-12-03 scene_open cc434835cca3
+2026-12-03 scene_create_node 82fb6a47f995
+2026-12-03 node_set_property 5aa5b5dbd9af
+2026-12-03 editor_save_scene 7b8c684b7865
+2026-12-04 Sprite Fusion API `GET /credits` d1197c786023
+2026-12-04 Sprite Fusion API `GET /tags` 61125e88f462
+2026-12-04 Sprite Fusion API `generate` (for `generate_sprites`) 898a8e409be7
+2026-12-04 Sprite Fusion API `palette-snaps` (for `snap_to_palette`) 9737a5cff87e
+2026-12-04 Sprite Fusion API `generate` (for `generate_sprites`) 07ab9c287c98
+2026-12-04 Sprite Fusion API `palette-snaps` (for `snap_to_palette`) a8585fa17b74
+2026-12-04 Sprite Fusion API `generate` (for `generate_sprites`) 47052ff9935e
+2026-12-04 Sprite Fusion API `palette-snaps` (for `snap_to_palette`) c7f053036f33
+2026-12-04 Sprite Fusion API `generate` (for `generate_sprites`) 62159bdd95e8
+2026-12-04 Sprite Fusion API `palette-snaps` (for `snap_to_palette`) 07970671d712
+2026-12-04 scene_open, project_get_settings a35165eb5c1e
+2026-12-04 game_start, runtime_screenshot b1080957e899
+2026-12-04 scene_open, node_set_property (batch), editor_save_scene 660b9edc3804
+2026-12-04 scene_open, node_set_property (batch), editor_save_scene f13b161a1d5e
+2026-12-04 scene_open, node_set_property (batch), editor_save_scene 7f385977da00
+2026-12-04 scene_open, node_set_property (batch), editor_save_scene 8a81edfe1630
+2026-12-04 scene_open, node_set_property (batch), editor_save_scene 19859023e59b
+2026-12-04 scene_open, node_set_property (batch), editor_save_scene bdae2c951682
+2026-12-04 scene_open, node_set_property (batch), editor_save_scene e4383fec721e
+2026-12-04 game_start, runtime_screenshot, execute_code, game_stop 8adf8520a600
+2026-12-04 (none) 275cd7bba42b
+2026-12-04 (none) 0887f3eb5d28
+2026-12-04 (none) 0887f3eb5d28
+2026-12-04 none (MCP not connected) f20ce861d13b
+2026-12-04 none (MCP not connected) 729377f5f6dd
