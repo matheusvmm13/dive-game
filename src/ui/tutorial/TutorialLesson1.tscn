@@ -60,6 +60,7 @@ layout_mode = 2
 
 [node name="SideMeters" parent="." instance=ExtResource("4_meters")]
 layout_mode = 1
+center_gap = 460.0
 
 [node name="ModalBackdrop" type="ColorRect" parent="."]
 visible = false

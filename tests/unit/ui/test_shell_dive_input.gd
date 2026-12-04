@@ -74,3 +74,12 @@ func test_req_ui_001_satchel_shows_the_lift_bag_slot() -> void:
 	resolver.backpack_bonus = 0
 	meters.refresh()
 	assert_eq(_visible_slots(dive), 3)
+
+
+func test_req_ui_001_legend_button_in_the_hud_opens_the_legend() -> void:
+	var dive: Control = _shell.get_node("ScreenHost/DiveScreen")
+	var button: Button = dive.get_node("SideMeters").find_child("LegendButton", true, false)
+	assert_eq(button.tooltip_text, "Legend (L)")
+	button.pressed.emit()
+	await wait_process_frames(2)
+	assert_true(dive.get_node("LegendPanel").visible)

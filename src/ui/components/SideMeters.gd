@@ -11,6 +11,10 @@ signal power_cell_tapped(spend: int)
 signal tool_tapped(index: int)
 signal tip_shown(title: String, body: String, anchor: Rect2)
 signal tip_hidden
+signal legend_tapped
+
+## Width kept free for the play column between the two HUD columns (the lesson shell has a narrower one).
+@export var center_gap: float = 660.0
 
 const FLOATER := preload("res://src/ui/components/HudFloater.tscn")
 
@@ -25,6 +29,8 @@ const BACKPACK_SLOT_WIDTH := 52.0
 @onready var _ledger: LedgerGauge = %LedgerGauge
 @onready var _pack_slots: HBoxContainer = %Slots
 @onready var _backpack: Panel = %Backpack
+@onready var _center_gap: Control = %CenterGap
+@onready var _legend_button: Button = %LegendButton
 @onready var _rack: PowerCellRack = %PowerCellRack
 @onready var _tool_hand: Panel = %ToolHand
 @onready var _tool_slots: HBoxContainer = %Tools
@@ -34,6 +40,8 @@ var _session: GameSession
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_center_gap.custom_minimum_size.x = center_gap
+	_legend_button.pressed.connect(func() -> void: legend_tapped.emit())
 	for hud_object in [_o2_gauge, _depth_track, _ledger, _rack]:
 		hud_object.tip_shown.connect(func(title: String, body: String, anchor: Rect2) -> void: tip_shown.emit(title, body, anchor))
 		hud_object.tip_hidden.connect(func() -> void: tip_hidden.emit())

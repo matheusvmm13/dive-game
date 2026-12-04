@@ -45,7 +45,7 @@ func _ready() -> void:
 	$SideMeters.tool_tapped.connect(func(index: int) -> void: tool_chosen.emit(index))
 	$BlackoutPanel.continue_pressed.connect(_close_blackout)
 	$LegendPanel.closed.connect(grab_focus)
-	$LegendButton.pressed.connect($LegendPanel.open)
+	$SideMeters.legend_tapped.connect($LegendPanel.open)
 	$CoachOverlay.dismiss_pressed.connect(func() -> void: coach_dismissed.emit())
 	$CoachOverlay.skip_pressed.connect(func() -> void: coach_skipped.emit())
 	grab_focus()

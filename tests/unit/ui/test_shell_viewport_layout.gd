@@ -64,7 +64,7 @@ func test_req_ui_002_dive_column_and_convoy_inside_and_centred_at_every_size() -
 			assert_almost_eq(rect.get_center().x, size.x * 0.5, TOLERANCE, "%s centred at %s" % [node_name, size])
 		var column: Control = dive.get_node("PlayColumn")
 		var convoy: Control = dive.get_node("ConveyorStrip")
-		assert_almost_eq(column.get_global_rect().size.x, 440.0, TOLERANCE, "column keeps its width at %s" % size)
+		assert_almost_eq(column.get_global_rect().size.x, 640.0, TOLERANCE, "column keeps its width at %s" % size)
 		assert_lt(column.get_global_rect().end.y, convoy.get_global_rect().position.y + TOLERANCE, "column sits above the convoy at %s" % size)
 		assert_almost_eq(convoy.get_global_rect().end.y, size.y - 12.0, TOLERANCE, "convoy rests on the bottom margin at %s" % size)
 		for gutter in ["LeftColumn", "RightColumn"]:

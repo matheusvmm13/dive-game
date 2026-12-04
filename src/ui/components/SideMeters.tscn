@@ -44,7 +44,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 0
 mouse_filter = 2
-theme_override_constants/separation = 34
+theme_override_constants/separation = 14
 
 [node name="MeterRow" type="HBoxContainer" parent="Margin/Row/Left"]
 layout_mode = 2
@@ -60,16 +60,49 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="StratumLabel" type="Label" parent="Margin/Row/Left"]
+[node name="StratumPlate" type="Panel" parent="Margin/Row/Left"]
+custom_minimum_size = Vector2(150, 54)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_type_variation = &"HudPlate"
+
+[node name="Margin" type="MarginContainer" parent="Margin/Row/Left/StratumPlate"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="StratumLabel" type="Label" parent="Margin/Row/Left/StratumPlate/Margin"]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"HudNumber"
 theme_override_font_sizes/font_size = 14
 text = "SHALLOWS"
+vertical_alignment = 1
+
+[node name="LegendButton" type="Button" parent="Margin/Row/Left"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+size_flags_horizontal = 0
+focus_mode = 0
+tooltip_text = "Legend (L)"
+theme_type_variation = &"BrassButton"
+theme_override_font_sizes/font_size = 24
+text = "?"
 
 [node name="CenterGap" type="Control" parent="Margin/Row"]
-custom_minimum_size = Vector2(460, 0)
+unique_name_in_owner = true
+custom_minimum_size = Vector2(660, 0)
 layout_mode = 2
 mouse_filter = 2
 
