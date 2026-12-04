@@ -1,0 +1,58 @@
+gate g2, milestone M7
+PASS: check_docs.sh
+PASS: core purity: no Node, Control or Resource base in src/core
+PASS: scripts/run_tests.sh sets GODOT_MCP_RUNTIME=0
+PASS: scripts/export_web.sh sets GODOT_MCP_RUNTIME=0
+PASS: .github/workflows/tests.yml sets GODOT_MCP_RUNTIME=0
+PASS: arch_lint.sh M7
+PASS: scope_guard.sh M7
+PASS: palette lock: every pixel of assets/sprites on the 16 colours or alpha 0
+PASS: art audit: names, folders, sizes, no partial alpha
+PASS: traceability: every core row up to milestone 7 has a test
+PASS: evidence docs/evidence/M7/tests.txt
+PASS: evidence docs/evidence/M7/mcp-audit.txt
+PASS: evidence docs/evidence/M7/sweep.txt
+PASS: evidence docs/evidence/M7/full-run.txt
+PASS: evidence docs/evidence/M7/keyboard-paths.md
+PASS: evidence docs/evidence/M7/web-export.txt
+PASS: evidence docs/evidence/M7/screen-title.png
+PASS: evidence docs/evidence/M7/screen-dive.png
+PASS: evidence docs/evidence/M7/screen-bench.png
+PASS: evidence docs/evidence/M7/screen-stratum_result.png
+PASS: evidence docs/evidence/M7/screen-run_end.png
+PASS: evidence docs/evidence/M7/screen-codex.png
+PASS: evidence docs/evidence/M7/screen-settings.png
+PASS: evidence docs/evidence/M7/screen-pause.png
+PASS: BUILD_NOTES.md: the ## M7 section has at least one filled table row
+PASS: SPRITE_FUSION_LEDGER.md exists (row currency: reviewer checks)
+PASS: polish: manual evidence docs/evidence/ui-021-web-export.md
+PASS: polish: manual evidence docs/evidence/ui-022-screenshots.md
+PASS: polish: full 5-stratum run log has no error or warning line
+PASS: polish: keyboard path evidence for every screen
+PASS: polish: 8 evidence screenshots
+PASS: polish: contrast and text tests present (they run in the suite)
+PASS: godot 4.7.2.stable.official.ed1daf0bf at /usr/local/bin/godot
+PASS: run_tests.sh: the full suite is green
+PASS: sweep stratum 1: win rate 93% in band 90-100%
+PASS: sweep stratum 1: best first dive 20 below quota 22
+PASS: sweep stratum 2: win rate 78% in band 70-80%
+PASS: sweep stratum 2: best first dive 21 below quota 26
+PASS: sweep stratum 3: win rate 61% in band 60-70%
+PASS: sweep stratum 3: best first dive 21 below quota 22
+PASS: sweep stratum 4: win rate 54% in band 50-60%
+PASS: sweep stratum 4: best first dive 18 below quota 19
+PASS: sweep stratum 5: win rate 46% in band 40-50%
+PASS: sweep stratum 5: best first dive 17 below quota 26
+PASS: polish: bot win bands
+FAIL: polish: Web export build failed (last 10 lines follow)
+  web: No export template found at the expected path:
+  web: /Users/matheus/Library/Application Support/Godot/export_templates/4.7.2.stable/web_nothreads_debug.zip
+  web: No export template found at the expected path:
+  web: /Users/matheus/Library/Application Support/Godot/export_templates/4.7.2.stable/web_nothreads_release.zip
+  web: 
+  web:    at: _fs_changed (editor/editor_node.cpp:1401)
+  web: ERROR: Project export for preset "Web" failed.
+  web:    at: _fs_changed (editor/editor_node.cpp:1417)
+  web: [MCPServer] stopped
+  web: [MCPRegistry] deregistered /users/matheus/documents/projects/dive-game
+summary: 1 failure(s)
