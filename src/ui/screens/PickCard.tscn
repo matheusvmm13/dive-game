@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://bo4m7geonypus"]
-
-[ext_resource type="Script" path="res://src/ui/screens/PickCard.gd" id="1_wv2iy"]
-
-[node name="PickCard" type="Button" unique_id=673517451]
-script = ExtResource("1_wv2iy")

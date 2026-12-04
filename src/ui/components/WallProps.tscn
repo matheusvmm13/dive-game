@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/components/WallProps.gd" id="1_walls"]
+[ext_resource type="Script" path="res://src/ui/components/Fish.gd" id="2_fish"]
+
+[node name="WallProps" type="Control"]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture_filter = 1
+script = ExtResource("1_walls")
+
+[node name="Water" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="World" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Walls" type="Control" parent="World"]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Props" type="Control" parent="World"]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Floor" type="TextureRect" parent="World"]
+layout_mode = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 1
+
+[node name="FloorEdge" type="ColorRect" parent="World"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Fish" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_fish")
+
+[node name="Fish1" type="Sprite2D" parent="Fish"]
+centered = false
+hframes = 4
+
+[node name="Fish2" type="Sprite2D" parent="Fish"]
+centered = false
+hframes = 4
+
+[node name="Fish3" type="Sprite2D" parent="Fish"]
+centered = false
+hframes = 4
+
+[node name="Fish4" type="Sprite2D" parent="Fish"]
+centered = false
+hframes = 4
+
+[node name="Fish5" type="Sprite2D" parent="Fish"]
+centered = false
+hframes = 4

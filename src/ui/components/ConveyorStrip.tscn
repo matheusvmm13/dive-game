@@ -1,0 +1,134 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/components/ConveyorStrip.gd" id="1_strip"]
+[ext_resource type="PackedScene" path="res://src/ui/components/Cartridge.tscn" id="2_cart"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/ui_hatch_closed_32.png" id="3_hatch"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/ui_deck_128x32.png" id="4_deck"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/ui_hatch_lamp_32.png" id="5_lamp"]
+
+[node name="ConveyorStrip" type="Control"]
+custom_minimum_size = Vector2(560, 150)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 560.0
+offset_bottom = 150.0
+texture_filter = 1
+script = ExtResource("1_strip")
+
+[node name="BeltDeck" type="Control" parent="."]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 96.0
+offset_bottom = 128.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="Track" type="TextureRect" parent="BeltDeck"]
+layout_mode = 0
+offset_right = 720.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("4_deck")
+stretch_mode = 1
+
+[node name="Hatches" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Hatch3" type="TextureButton" parent="Hatches"]
+layout_mode = 0
+offset_top = 110.0
+offset_right = 32.0
+offset_bottom = 142.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_hatch")
+stretch_mode = 0
+
+[node name="Hatch4" type="TextureButton" parent="Hatches"]
+layout_mode = 0
+offset_top = 110.0
+offset_right = 32.0
+offset_bottom = 142.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_hatch")
+stretch_mode = 0
+
+[node name="Hatch5" type="TextureButton" parent="Hatches"]
+layout_mode = 0
+offset_top = 110.0
+offset_right = 32.0
+offset_bottom = 142.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_hatch")
+stretch_mode = 0
+
+[node name="Lamp" type="TextureRect" parent="Hatches/Hatch5"]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("5_lamp")
+
+[node name="Cards" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Cartridge1" parent="Cards" instance=ExtResource("2_cart")]
+layout_mode = 0
+
+[node name="Cartridge2" parent="Cards" instance=ExtResource("2_cart")]
+layout_mode = 0
+
+[node name="Cartridge3" parent="Cards" instance=ExtResource("2_cart")]
+layout_mode = 0
+
+[node name="Cartridge4" parent="Cards" instance=ExtResource("2_cart")]
+layout_mode = 0
+
+[node name="Cartridge5" parent="Cards" instance=ExtResource("2_cart")]
+layout_mode = 0
+
+[node name="ConfirmButton" type="Button" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 500.0
+offset_top = 54.0
+offset_right = 556.0
+offset_bottom = 82.0
+focus_mode = 0
+theme_type_variation = &"BrassButton"
+text = "GO"
+
+[node name="CancelButton" type="Button" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 4.0
+offset_top = 54.0
+offset_right = 52.0
+offset_bottom = 82.0
+focus_mode = 0
+theme_type_variation = &"BrassButton"
+text = "X"
+
+[node name="ModeButton" type="Button" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 408.0
+offset_top = 0.0
+offset_right = 556.0
+offset_bottom = 26.0
+focus_mode = 0
+theme_type_variation = &"BrassButton"
+theme_override_font_sizes/font_size = 10

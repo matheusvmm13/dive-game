@@ -1,0 +1,221 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/components/LedgerGauge.gd" id="1_ledger"]
+[ext_resource type="Shader" path="res://src/ui/theme/Hatch.gdshader" id="2_hatch"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/ui_gem_16.png" id="3_gem"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hatch"]
+resource_local_to_scene = true
+shader = ExtResource("2_hatch")
+shader_parameter/area_size = Vector2(40, 14)
+
+[node name="LedgerGauge" type="Control"]
+custom_minimum_size = Vector2(264, 64)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 264.0
+offset_bottom = 64.0
+texture_filter = 1
+script = ExtResource("1_ledger")
+
+[node name="Plate" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"HudPlate"
+
+[node name="Gem" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 11.0
+offset_right = 26.0
+offset_bottom = 27.0
+mouse_filter = 2
+texture = ExtResource("3_gem")
+
+[node name="Tube" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 10.0
+offset_right = 252.0
+offset_bottom = 34.0
+mouse_filter = 2
+theme_type_variation = &"HudWell"
+
+[node name="Gold" type="ColorRect" parent="Tube"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 5.0
+offset_bottom = 19.0
+mouse_filter = 2
+color = Color(0.9607843, 0.84705883, 0.5764706, 1)
+
+[node name="GhostSure" type="ColorRect" parent="Tube"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 5.0
+offset_bottom = 19.0
+mouse_filter = 2
+color = Color(0.7137255, 0.5137255, 0.29803923, 1)
+
+[node name="Ghost" type="ColorRect" parent="Tube"]
+material = SubResource("ShaderMaterial_hatch")
+layout_mode = 0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 5.0
+offset_bottom = 19.0
+mouse_filter = 2
+
+[node name="PaceTicks" type="Control" parent="Tube"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Tick1" type="ColorRect" parent="Tube/PaceTicks"]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 1.0
+offset_bottom = 19.0
+mouse_filter = 2
+color = Color(0.22745098, 0.4392157, 0.5568628, 1)
+
+[node name="Tick2" type="ColorRect" parent="Tube/PaceTicks"]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 1.0
+offset_bottom = 19.0
+mouse_filter = 2
+color = Color(0.22745098, 0.4392157, 0.5568628, 1)
+
+[node name="Tick3" type="ColorRect" parent="Tube/PaceTicks"]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 1.0
+offset_bottom = 19.0
+mouse_filter = 2
+color = Color(0.22745098, 0.4392157, 0.5568628, 1)
+
+[node name="Tick4" type="ColorRect" parent="Tube/PaceTicks"]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 1.0
+offset_bottom = 19.0
+mouse_filter = 2
+color = Color(0.22745098, 0.4392157, 0.5568628, 1)
+
+[node name="Tick5" type="ColorRect" parent="Tube/PaceTicks"]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 1.0
+offset_bottom = 19.0
+mouse_filter = 2
+color = Color(0.22745098, 0.4392157, 0.5568628, 1)
+
+[node name="Tick6" type="ColorRect" parent="Tube/PaceTicks"]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 1.0
+offset_bottom = 19.0
+mouse_filter = 2
+color = Color(0.22745098, 0.4392157, 0.5568628, 1)
+
+[node name="Unknown" type="Label" parent="Tube"]
+visible = false
+layout_mode = 0
+offset_top = 4.0
+offset_right = 12.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_type_variation = &"HudNumber"
+theme_override_font_sizes/font_size = 12
+text = "?"
+horizontal_alignment = 1
+
+[node name="Figures" type="Label" parent="."]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 36.0
+offset_right = 252.0
+offset_bottom = 58.0
+mouse_filter = 2
+theme_type_variation = &"GoldNumber"
+text = "0/27"
+horizontal_alignment = 2
+
+[node name="DiveBells" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 42.0
+offset_right = 108.0
+offset_bottom = 54.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Bell1" type="Panel" parent="DiveBells"]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"BellLeft"
+
+[node name="Bell2" type="Panel" parent="DiveBells"]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"BellLeft"
+
+[node name="Bell3" type="Panel" parent="DiveBells"]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"BellLeft"
+
+[node name="Bell4" type="Panel" parent="DiveBells"]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"BellLeft"
+
+[node name="Bell5" type="Panel" parent="DiveBells"]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"BellLeft"
+
+[node name="Bell6" type="Panel" parent="DiveBells"]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"BellLeft"
+
+[node name="Stamp" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 32.0
+offset_top = 12.0
+offset_right = 252.0
+offset_bottom = 32.0
+mouse_filter = 2
+theme_type_variation = &"Stamp"
+theme_override_colors/font_outline_color = Color(0.2509804, 0.13725491, 0.11764706, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 12
+text = "QUOTA MET"
+horizontal_alignment = 1
+vertical_alignment = 1

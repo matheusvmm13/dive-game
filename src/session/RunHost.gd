@@ -52,6 +52,11 @@ func seed_value() -> int:
 	return _session.seed_value
 
 
+## The live session, for the dev demo driver.
+func demo_session() -> GameSession:
+	return _session
+
+
 func attach_screen(view: Node) -> void:
 	if _session != null and view.has_method("bind"):
 		view.bind(_session)
@@ -202,7 +207,14 @@ func power_cell_added() -> void:
 	if _session.is_tutorial and not _session.tutorial.permits_tray():
 		return
 	var spend := _session.planner.power_cells + 1
-	TapRouter.tray_tap(_session, UiMetrics.BTN_POWER_CELL, spend)
+	TapRouter.tray_tap(_session, TapRouter.BTN_POWER_CELL, spend)
+	state_changed.emit()
+
+
+func mode_pressed() -> void:
+	if _session == null:
+		return
+	TapRouter.tray_tap(_session, TapRouter.BTN_MODE, 0)
 	state_changed.emit()
 
 
@@ -215,7 +227,7 @@ func tool_chosen(index: int) -> void:
 	if index < 0 or index >= tools.size():
 		_refuse("No tools")
 		return
-	TapRouter.tray_tap(_session, UiMetrics.BTN_GADGET, index)
+	TapRouter.tray_tap(_session, TapRouter.BTN_GADGET, index)
 	state_changed.emit()
 
 
@@ -372,35 +384,11 @@ func _pause_line() -> String:
 
 
 func _result_model() -> StratumResultModel:
-	var model := StratumResultModel.new()
-	if _session == null:
-		return model
-	var hud := HudModel.from(_session)
-	if _session.run.phase == RunLoop.Phase.LOST:
-		model.headline = "Stratum lost"
-		model.action_text = "Run End"
-	elif _session.won():
-		model.headline = "Quota met"
-		model.action_text = "Run End" if _session.run.run_over else "Next stratum"
-	else:
-		model.headline = "Dive over"
-		model.action_text = "Continue"
-	model.points_line = hud.score_label()
-	model.next_name = hud.stratum_name
-	return model
+	return StratumResultModel.from(_session)
 
 
 func _run_end_model() -> RunEndModel:
-	var model := RunEndModel.new()
-	if _session == null:
-		model.headline = "Run over"
-		model.picks_unspent = _picks
-		return model
-	model.seed_text = "Seed %d" % _session.seed_value
-	model.won = _session.won()
-	model.headline = "Vault cleared" if model.won else "Run over"
-	model.picks_unspent = _picks
-	return model
+	return RunEndModel.from_session(_session, _picks)
 
 
 func _bank(cleared: bool) -> void:

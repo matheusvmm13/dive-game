@@ -74,6 +74,52 @@ const REASONS := {
 }
 
 
+## In-world names that are not tiles, cards or tools (GDD section 2, "every in-world name has a tooltip").
+const ACTION_LABELS := {
+	"slot_1": "Cartridge 1", "slot_2": "Cartridge 2", "slot_3": "Cartridge 3", "slot_4": "Cartridge 4", "slot_5": "Cartridge 5",
+	"preview_up": "Preview up", "preview_down": "Preview down", "confirm": "Confirm", "cancel": "Cancel or pause",
+	"flush": "Flush", "add_power_cell": "Add Power Cell", "tools": "Tool hand", "cycle_backpack": "Next relic",
+	"pause": "Pause", "legend": "Legend", "archive_all": "Archive all",
+}
+
+const TERMS := {
+	"power_cell": ["Power Cell", "+1 strength for one card. Flushing slot 5 earns one."],
+	"ap": ["Archive Points (AP)", "Your only score. Archive relics at the Sorting Bench to reach the quota."],
+	"lost_loot": ["Lost Loot", "A blackout drops every carried relic here. It takes one backpack slot."],
+	"bench": ["Sorting Bench", "Archive a relic for AP, or Scrap it for one pick from 3."],
+	"archive_pick": ["Archive Pick", "The tool or upgrade you take for scrapping a relic."],
+	"drain": ["Drain", "Oxygen lost each turn: 1 plus the relics you carry."],
+	"o2": ["Oxygen", "At 0 the dive ends in a blackout."],
+	"backpack": ["Backpack", "Relics you carry. Each one adds 1 to the drain."],
+	"depth": ["Depth", "How many tiles down you are. The dive ends when you surface or black out."],
+}
+
+
+## `{title, body}` of the tooltip for an in-world name. `kind` is &"tile", &"card", &"tool"
+## or &"term"; an unknown name gives {}.
+static func tip(kind: StringName, id: String) -> Dictionary:
+	match kind:
+		&"tile":
+			var tile_def: Resource = load("res://assets/data/tiles/%s.tres" % id) if ResourceLoader.exists("res://assets/data/tiles/%s.tres" % id) else null
+			if tile_def != null:
+				return {"title": tile_def.display_name, "body": tile_def.tooltip}
+		&"card":
+			var card_def: Resource = load("res://assets/data/cards/%s.tres" % id) if ResourceLoader.exists("res://assets/data/cards/%s.tres" % id) else null
+			if card_def != null:
+				return {"title": card_def.display_name, "body": card_def.tooltip}
+		&"tool":
+			if GADGET_TITLES.has(id):
+				return {"title": GADGET_TITLES[id], "body": GADGET_HINTS.get(id, "")}
+		&"term":
+			if TERMS.has(id):
+				return {"title": TERMS[id][0], "body": TERMS[id][1]}
+	return {}
+
+
+static func key_action(action: String) -> String:
+	return ACTION_LABELS.get(action, action.capitalize())
+
+
 static func reason(code: String) -> String:
 	return REASONS.get(code, "Can't do that now")
 
@@ -157,3 +203,22 @@ static func reward_detail(reward: RewardCard) -> String:
 
 static func level_result(won: bool) -> String:
 	return "QUOTA MET" if won else "QUOTA MISSED"
+
+
+const LEGEND := {
+	"Air": "Air. At zero you black out.",
+	"Drain": "Drain: air lost each turn, 1 plus the relics you carry.",
+	"Depth": "Depth. Deeper ledges hold better relics.",
+	"Quota": "Quota: points to bank to clear the stratum.",
+	"Cartridge": "Cartridge. Its slot number is its power. A played one goes to slot 1, the rest slide right.",
+	"PowerCell": "Power Cell: add one to a cartridge for more power.",
+	"Tier": "Relic tier: the shape and the number show its worth.",
+	"Fork": "Fork: pick the left or the right ledge.",
+	"Hatch": "Hatch: surface to bank what you carry.",
+	"Fatal": "X: a move here would black you out.",
+}
+
+
+## The one-line explanation of a legend row (REQ-UI-013 wording, shown once).
+static func legend_line(row: StringName) -> String:
+	return LEGEND.get(String(row), "")

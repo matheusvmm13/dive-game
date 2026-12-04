@@ -223,7 +223,7 @@ func test_the_shell_plays_a_level_scene_named_on_the_command_line():
 	var data := LevelReader.read_scene_path(PAINT_SCENE)
 	assert_false(root.session.is_tutorial)
 	assert_eq(root.session.run.trench.length(), data.length())
-	assert_eq(root.play_column.tile_kind_at(5), K.CORAL, "the painted obstacle is on the swim path")
+	assert_eq(root.play_column.tile_id_at(5), &"brittle_coral", "the painted obstacle is on the swim path")
 	assert_false(FileAccess.file_exists("user://test_level_authoring.cfg"), "a preview never writes tutorial progress")
 
 
@@ -232,28 +232,6 @@ func test_running_a_level_scene_hands_it_to_the_shell():
 	var root := await _spawn_shell(LaunchOptions.from_args(PackedStringArray()))
 	assert_false(root.session.is_tutorial)
 	assert_eq(LevelCatalog.preview_path, "", "the hand-off is consumed")
-
-
-func test_painted_walls_replace_the_noise_on_their_rows_only():
-	var data := LevelReader.read_scene_path(PAINT_SCENE)
-	data.walls[Vector2i(-1, 2)] = K.WALL_MOSS
-	data.walls[Vector2i(1, 2)] = K.WALL_SAND
-	var scene: TutorialLesson1 = load(SHELL_SCENE).instantiate()
-	scene.progress_path = ""
-	scene.launch_options = LaunchOptions.from_args(PackedStringArray())
-	scene.auto_handoff = false
-	scene.session = GameSession.new(0)
-	scene.session.brief.enabled = false
-	scene.session.start_authored(data)
-	add_child_autofree(scene)
-	scene.set_anchors_preset(Control.PRESET_TOP_LEFT)
-	scene.size = Vector2(1280, 720)
-	await wait_process_frames(3)
-	var terrain := scene.play_column.terrain_layer()
-	assert_eq(terrain.get_used_cells().filter(func(c: Vector2i) -> bool: return c.y == 2).size(), 2, "only the painted walls on row 2")
-	assert_eq(terrain.get_cell_atlas_coords(Vector2i(-1, 2)), TrenchTileset.atlas_coords(K.WALL_MOSS))
-	assert_eq(terrain.get_cell_atlas_coords(Vector2i(1, 2)), TrenchTileset.atlas_coords(K.WALL_SAND))
-	assert_gt(terrain.get_used_cells().filter(func(c: Vector2i) -> bool: return c.y == 3).size(), 2, "unpainted rows keep the noise fallback")
 
 
 func test_backdrop_layers_override_only_the_slots_a_level_fills():

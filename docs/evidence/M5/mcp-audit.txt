@@ -1,0 +1,4 @@
+source: BUILD_NOTES MCP calls table (the toolkit audit log is not readable)
+no successful MCP calls in M5. The bridge was dead for the whole milestone and after the owner reported it connected: every call (scene_get_tree, project_get_settings, extensions_refresh) returned `Invalid URL: ws://127.0.0.1:-1`.
+cause found: the project's editor listens (port 6551) but ~/Library/Application Support/godot-mcp-toolkit/projects.json holds `by_path: {}` and entries/ is empty, so the server resolves no port.
+every scene is a logged hand-written fallback; B1 is an owner decision (BUILD_NOTES Rulings)

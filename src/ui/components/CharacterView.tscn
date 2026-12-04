@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/components/CharacterView.gd" id="1_char"]
+[ext_resource type="SpriteFrames" path="res://src/ui/theme/CharacterFrames.tres" id="2_frames"]
+[ext_resource type="PackedScene" path="res://src/ui/components/BubbleBurst.tscn" id="3_burst"]
+
+[node name="CharacterView" type="Control"]
+custom_minimum_size = Vector2(32, 38)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 32.0
+offset_bottom = 38.0
+mouse_filter = 2
+texture_filter = 1
+script = ExtResource("1_char")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+centered = false
+
+[node name="Helmet" type="Marker2D" parent="."]
+position = Vector2(16, 10)
+
+[node name="Bubbles" parent="Helmet" instance=ExtResource("3_burst")]

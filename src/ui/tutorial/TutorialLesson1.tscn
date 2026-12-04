@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" path="res://src/ui/tutorial/TutorialLesson1.gd" id="1_root"]
 [ext_resource type="PackedScene" path="res://src/ui/tutorial/AbyssBackdrop.tscn" id="2_backdrop"]
-[ext_resource type="PackedScene" path="res://src/ui/tutorial/PlayColumn.tscn" id="3_column"]
-[ext_resource type="PackedScene" path="res://src/ui/tutorial/SideMeters.tscn" id="4_meters"]
-[ext_resource type="PackedScene" path="res://src/ui/tutorial/ConveyorStrip.tscn" id="5_conveyor"]
-[ext_resource type="PackedScene" path="res://src/ui/tutorial/CoachOverlay.tscn" id="6_coach"]
+[ext_resource type="PackedScene" path="res://src/ui/components/PlayColumn.tscn" id="3_column"]
+[ext_resource type="PackedScene" path="res://src/ui/components/SideMeters.tscn" id="4_meters"]
+[ext_resource type="PackedScene" path="res://src/ui/components/ConveyorStrip.tscn" id="5_conveyor"]
+[ext_resource type="PackedScene" path="res://src/ui/components/CoachOverlay.tscn" id="6_coach"]
 
 [node name="TutorialLesson1" type="Control"]
 layout_mode = 3
@@ -60,6 +60,7 @@ layout_mode = 2
 
 [node name="SideMeters" parent="." instance=ExtResource("4_meters")]
 layout_mode = 1
+center_gap = 460.0
 
 [node name="ModalBackdrop" type="ColorRect" parent="."]
 visible = false
@@ -69,7 +70,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.0, 0.0, 0.04, 0.72)
+color = Color(0.0667, 0.0706, 0.0824, 0.72)
 
 [node name="ModalCenter" type="CenterContainer" parent="ModalBackdrop"]
 layout_mode = 1
@@ -89,14 +90,14 @@ theme_override_constants/separation = 12
 
 [node name="TitleLabel" type="Label" parent="ModalBackdrop/ModalCenter/ModalPanel/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.83, 0.3, 1)
+theme_override_colors/font_color = Color(0.9098, 0.698, 0.4353, 1)
 theme_override_font_sizes/font_size = 18
 text = "SALVAGE PRESS"
 horizontal_alignment = 1
 
 [node name="SubtitleLabel" type="Label" parent="ModalBackdrop/ModalCenter/ModalPanel/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.96, 0.82, 1)
+theme_override_colors/font_color = Color(0.9294, 0.902, 0.7961, 1)
 theme_override_font_sizes/font_size = 13
 text = ""
 horizontal_alignment = 1

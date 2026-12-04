@@ -36,6 +36,9 @@ func _boot_disk() -> void:
 	ContentLoader.ensure()
 	var store := SaveStore.new("user://")
 	Profile.load_from(store)
+	var settings := Profile.view_models().settings
+	MotionSetting.enabled = settings.motion
+	MotionSetting.shake_enabled = settings.screen_shake
 	Run.use_save_dir("user://")
 
 
@@ -49,6 +52,10 @@ func apply_options(options: LaunchOptions) -> void:
 	var lesson := options.tutorial_lesson(progress)
 	if options.arg("--seed") != null or options.arg("--demo") != null:
 		Run.start_seed(options.seed_value(1))
+		if options.arg("--demo") != null:
+			var driver := DemoDriver.new()
+			add_child(driver)
+			driver.setup(Run.demo_session(), str(options.arg("--shots", "")), true)
 	elif lesson > 0:
 		Run.start_lesson(lesson)
 	else:
@@ -68,6 +75,8 @@ func go_to(screen: StringName, _args: Dictionary = {}) -> void:
 		child.free()
 	var view := (_SCREENS[screen] as PackedScene).instantiate()
 	host.add_child(view)
+	if $ModalHost.visible:
+		view.process_mode = Node.PROCESS_MODE_DISABLED
 	_wire(view)
 	Run.attach_screen(view)
 	if view.has_method("show_state"):
@@ -87,6 +96,7 @@ func _apply_backdrop(screen: StringName) -> void:
 
 func open_modal(screen: StringName) -> void:
 	$ModalHost.visible = true
+	_set_screen_processing(false)
 	for child in $ModalHost.get_children():
 		$ModalHost.remove_child(child)
 		child.free()
@@ -102,9 +112,16 @@ func open_modal(screen: StringName) -> void:
 func close_modal() -> void:
 	_back_to_pause = false
 	$ModalHost.visible = false
+	_set_screen_processing(true)
 	for child in $ModalHost.get_children():
 		$ModalHost.remove_child(child)
 		child.free()
+
+
+## The screen under a modal takes no input and runs nothing until the modal closes.
+func _set_screen_processing(on: bool) -> void:
+	for child in $ScreenHost.get_children():
+		child.process_mode = Node.PROCESS_MODE_INHERIT if on else Node.PROCESS_MODE_DISABLED
 
 
 func _on_screen_requested(screen: StringName, args: Dictionary) -> void:
@@ -181,6 +198,7 @@ func _wire(view: Node) -> void:
 	_connect(view, &"flush_pressed", Callable(Run, &"flush_pressed"))
 	_connect(view, &"flush_at", Callable(Run, &"flush_at"))
 	_connect(view, &"power_cell_added", Callable(Run, &"power_cell_added"))
+	_connect(view, &"mode_pressed", Callable(Run, &"mode_pressed"))
 	_connect(view, &"tool_chosen", Callable(Run, &"tool_chosen"))
 	_connect(view, &"backpack_cycled", Callable(Run, &"backpack_cycled"))
 	_connect(view, &"pause_requested", Callable(Run, &"pause_requested"))
@@ -256,6 +274,10 @@ func _on_volume(bus: StringName, linear: float) -> void:
 
 func _on_toggle(toggle_name: StringName, on: bool) -> void:
 	Profile.set_toggle(toggle_name, on)
+	if toggle_name == &"motion":
+		MotionSetting.enabled = on
+	elif toggle_name == &"screen_shake":
+		MotionSetting.shake_enabled = on
 
 
 func _screen_of(view: Node) -> StringName:

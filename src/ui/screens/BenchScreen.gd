@@ -7,8 +7,9 @@ signal archive_all_pressed
 signal confirm_pressed
 signal keep_one(choice: int)
 
+const COMPACT_ABOVE := 4
 const _ROW := preload("res://src/ui/screens/BenchRow.tscn")
-const _PICK := preload("res://src/ui/screens/PickCard.tscn")
+const _PICK := preload("res://src/ui/components/PickCard.tscn")
 
 var _focus: int = -1
 
@@ -24,12 +25,13 @@ func show_state(model: BenchModel) -> void:
 	if model == null:
 		return
 	_focus = model.focus
-	$LedgerGauge.text = "%d/%d" % [model.projected, model.quota]
+	if model.ledger != null:
+		$LedgerGauge.set_model(model.ledger)
 	$StatusLabel.text = model.status
 	_fit($Rows, _ROW, model.rows.size())
 	for i in model.rows.size():
 		var row: Variant = $Rows.get_child(i)
-		row.setup(model.rows[i])
+		row.setup(model.rows[i], model.rows.size() > COMPACT_ABOVE)
 	_fit($Tray, _PICK, model.tray.size())
 	for i in model.tray.size():
 		var card: Variant = $Tray.get_child(i)

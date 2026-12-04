@@ -21,6 +21,13 @@ signal changed
 
 enum Step { NONE, BELT, SLIDE, PICKUP, LOW_AIR, COLLAPSE, SONAR, FORK, GADGET, WORKBENCH }
 
+## The line under a locked step: what to tap. Every step that locks taps (`expected_slot`) has one.
+const HINTS := {
+	Step.BELT: "Tap Propellers (3), then Row 3 twice.",
+	Step.PICKUP: "Tap Salvage (3) twice to grab the relic.",
+	Step.SONAR: "Tap Sonar, then the lit tile.",
+}
+
 const TEXT := {
 	Step.BELT: "Slot position = Action Power. Tap Propellers (3) to dive 3 tiles down.",
 	Step.SLIDE: "Used cards reset to Slot 1. Unused cards slide right and grow stronger.",
@@ -73,6 +80,8 @@ class Prompt:
 	## While set, only this slot (and `expected_row`) accept taps.
 	var expected_slot: int = 0
 	var expected_row: int = -1
+	## What to tap while the step is locked (empty when it is not).
+	var hint: String = ""
 
 
 var session: GameSession
@@ -156,19 +165,6 @@ func begin_level() -> void:
 		_advance()
 	else:
 		changed.emit()
-
-
-## A prompt tap: SKIP ends the tutorial, anywhere else on the prompt dismisses it.
-func handle_panel_tap(pos: Vector2) -> bool:
-	if _current == null:
-		return false
-	if UiMetrics.prompt_skip_hit(pos):
-		skip()
-		return true
-	if UiMetrics.prompt_hit(pos):
-		dismiss()
-		return true
-	return false
 
 
 func dismiss() -> void:
@@ -318,6 +314,7 @@ func _build(step: int) -> Prompt:
 	var built := Prompt.new()
 	built.step = step
 	built.text = TEXT[step]
+	built.hint = HINTS.get(step, "")
 	match step:
 		Step.BELT:
 			built.slot = dive.conveyor.slots.find(ConveyorState.ID_PROPELLERS) + 1

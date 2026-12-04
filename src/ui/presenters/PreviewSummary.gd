@@ -11,7 +11,7 @@ const WARN := 1
 const BAD := 2
 const INFO := 3
 
-const MAX_CHIPS := 4
+const MAX_CHIPS := 5
 
 
 class Chip:
@@ -40,10 +40,11 @@ static func chips(before: TurnResolver, report: TurnReport, action: TurnAction =
 			found.append(Chip.new("POWER CELLS FULL", WARN))
 	if report.depth != before.depth and report.outcome != TurnResolver.OUTCOME_EXTRACTED:
 		found.append(Chip.new("DEPTH %d>%d" % [before.depth, report.depth], INFO))
-	if report.outcome != TurnResolver.OUTCOME_EXTRACTED and action != null and action.kind == TurnAction.Kind.REBREATHER:
+	if report.outcome != TurnResolver.OUTCOME_EXTRACTED:
 		if report.o2_restored > 0:
 			found.append(Chip.new("BREATHE +%d" % report.o2_restored, GOOD))
-		found.append(Chip.new("DRAIN -%d" % report.o2_drain, BAD))
+		if report.o2_drain > 0:
+			found.append(Chip.new("DRAIN -%d" % report.o2_drain, BAD))
 	if report.outcome != TurnResolver.OUTCOME_EXTRACTED:
 		found.append(Chip.new("O2 %d>%d" % [before.o2, report.o2], _air_tone(report)))
 	var relics := report.after.carried.size() - before.carried.size()

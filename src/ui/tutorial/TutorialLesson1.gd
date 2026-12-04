@@ -130,7 +130,7 @@ func _on_cancel_tapped() -> void:
 
 func _on_mode_tapped() -> void:
 	if session.tutorial.permits_tray():
-		TapRouter.tray_tap(session, UiMetrics.BTN_MODE, 0)
+		TapRouter.tray_tap(session, TapRouter.BTN_MODE, 0)
 
 
 func _on_row_tapped(row: int, column: int) -> void:
@@ -145,12 +145,12 @@ func _on_loot_tapped(index: int) -> void:
 
 func _on_power_cell_tapped(spend: int) -> void:
 	if session.tutorial.permits_tray():
-		TapRouter.tray_tap(session, UiMetrics.BTN_POWER_CELL, spend)
+		TapRouter.tray_tap(session, TapRouter.BTN_POWER_CELL, spend)
 
 
 func _on_tool_tapped(index: int) -> void:
 	if session.tutorial.permits_tray():
-		TapRouter.tray_tap(session, UiMetrics.BTN_GADGET, index)
+		TapRouter.tray_tap(session, TapRouter.BTN_GADGET, index)
 
 
 func _on_coach_dismiss() -> void:
@@ -276,8 +276,7 @@ func _show_bench_modal() -> void:
 		var lbl := Label.new()
 		lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		lbl.text = "%s RELIC  (%d PTS)" % [row.numeral, row.points]
-		lbl.add_theme_font_override("font", UiKit.number_font())
-		lbl.add_theme_color_override("font_color", UiKit.INK)
+		lbl.add_theme_color_override("font_color", Palette.colour("parchment"))
 		hbox.add_child(lbl)
 		var bank_btn := _modal_btn("BANK", row.choice == SortingBench.Choice.BANK)
 		var melt_btn := _modal_btn("MELT", row.choice == SortingBench.Choice.MELT and not row.needs_pick)
@@ -294,8 +293,7 @@ func _show_bench_modal() -> void:
 	if model.focus >= 0 and not model.tray.is_empty():
 		var tray_title := Label.new()
 		tray_title.text = "PICK ONE TOOL:"
-		tray_title.add_theme_font_override("font", UiKit.font_for(UiKit.SMALL))
-		tray_title.add_theme_color_override("font_color", UiKit.GOLD)
+		tray_title.add_theme_color_override("font_color", Palette.colour("gold"))
 		modal_content.add_child(tray_title)
 		for i in model.tray.size():
 			var opt := model.tray[i]
@@ -373,31 +371,27 @@ func _modal_btn(label: String, active: bool) -> Button:
 	btn.text = label
 	btn.focus_mode = Control.FOCUS_NONE
 	btn.custom_minimum_size = Vector2(72, 28)
-	btn.add_theme_font_override("font", UiKit.font_for(UiKit.SMALL))
 	btn.add_theme_font_size_override("font_size", 11)
 	var box := StyleBoxFlat.new()
-	box.bg_color = UiKit.ACTIVE_FILL if active else Color("#1D2E3F")
-	box.border_color = UiKit.GOLD if active else UiKit.BRASS_DARK
+	box.bg_color = Palette.colour("trench") if active else Palette.colour("deep")
+	box.border_color = Palette.colour("gold") if active else Palette.colour("bronze")
 	box.set_border_width_all(1)
 	box.set_corner_radius_all(3)
 	btn.add_theme_stylebox_override("normal", box)
 	btn.add_theme_stylebox_override("hover", box)
 	btn.add_theme_stylebox_override("pressed", box)
-	btn.add_theme_color_override("font_color", UiKit.INK)
+	btn.add_theme_color_override("font_color", Palette.colour("parchment"))
 	return btn
 
 
 func _style_modal() -> void:
 	var box := StyleBoxFlat.new()
-	box.bg_color = Color(0.06, 0.10, 0.16, 0.96)
-	box.border_color = UiKit.GOLD
+	box.bg_color = Color(Palette.colour("ink"), 0.96)
+	box.border_color = Palette.colour("gold")
 	box.set_border_width_all(2)
 	box.set_corner_radius_all(5)
 	box.set_content_margin_all(16)
 	modal_panel.add_theme_stylebox_override("panel", box)
-	modal_title.add_theme_font_override("font", UiKit.font_for(UiKit.LARGE))
-	modal_subtitle.add_theme_font_override("font", UiKit.number_font())
-	modal_action_btn.add_theme_font_override("font", UiKit.font_for(UiKit.SMALL))
 
 
 # --- completion & handoff ----------------------------------------------------------

@@ -16,9 +16,7 @@ const DARKEN_PER_DEPTH := 0.015
 
 const TEX_FAR := preload("res://assets/sprites/backdrops/backdrop_shallows_far_256x192.png")
 const TEX_SAND := preload("res://assets/sprites/backdrops/backdrop_shallows_mid_256x192.png")
-const TEX_BUBBLES := preload("res://assets/sprites/fx/fx_bubbles_92x40.png")
 
-const BUBBLE_COUNT := 5
 const SEABED_RISE := 120.0
 const PROP_SINK := 24.0
 const PROP_X := [40.0, 170.0, 1070.0]
@@ -52,7 +50,7 @@ func _ready() -> void:
 	_set_band(_sand_layer, TEX_SAND, false)
 	_set_full(_water_layer, null)
 	_set_full(_mid_layer, null)
-	_spawn_bubbles()
+	_collect_bubbles()
 	_apply_palette()
 
 
@@ -217,29 +215,24 @@ func _tile(rect: TextureRect) -> void:
 	rect.stretch_mode = TextureRect.STRETCH_TILE
 
 
-func _spawn_bubbles() -> void:
-	for i in BUBBLE_COUNT:
-		var sprite := TextureRect.new()
-		var atlas := AtlasTexture.new()
-		atlas.atlas = TEX_BUBBLES
-		atlas.region = Rect2((i % 4) * 23, 0, 23, 40)
-		sprite.texture = atlas
-		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		sprite.modulate = Color(0.6, 0.9, 1.0, 0.16)
-		sprite.custom_minimum_size = Vector2(23, 40)
-		sprite.size = Vector2(23, 40)
-		sprite.stretch_mode = TextureRect.STRETCH_KEEP
+## The bubbles are scene nodes; this gives each one its drift (deterministic noise).
+func _collect_bubbles() -> void:
+	for i in _bubbles_root.get_child_count():
+		var sprite := _bubbles_root.get_child(i) as TextureRect
 		var on_left := i % 2 == 0
-		var x := (40.0 + UiKit.noise(i * 13 + 3) * 320.0) if on_left else (910.0 + UiKit.noise(i * 17 + 7) * 320.0)
-		var y := UiKit.noise(i * 29 + 11) * 720.0
+		var x := (40.0 + _noise(i * 13 + 3) * 320.0) if on_left else (910.0 + _noise(i * 17 + 7) * 320.0)
+		var y := _noise(i * 29 + 11) * 720.0
 		sprite.position = Vector2(x, y)
-		_bubbles_root.add_child(sprite)
 		_bubbles.append({
 			"node": sprite,
 			"x": x,
 			"y": y,
-			"speed": 14.0 + UiKit.noise(i * 7 + 1) * 18.0,
-			"sway": 0.9 + UiKit.noise(i * 5 + 2) * 1.1,
+			"speed": 14.0 + _noise(i * 7 + 1) * 18.0,
+			"sway": 0.9 + _noise(i * 5 + 2) * 1.1,
 			"phase": i * 1.3,
 		})
+
+
+## Deterministic 0..1 noise for placing scenery.
+static func _noise(n: int) -> float:
+	return fposmod(sin(n * 12.9898) * 43758.5453, 1.0)

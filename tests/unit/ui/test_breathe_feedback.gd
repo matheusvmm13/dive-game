@@ -26,7 +26,7 @@ func before_each() -> void:
 	Run.start_seed(SEED)
 	await wait_process_frames(3)
 	_meters = _shell.get_node("ScreenHost/DiveScreen/SideMeters")
-	_gauge = _meters.get_node("Margin/Row/LeftColumn/MeterRow/O2Gauge")
+	_gauge = _meters.find_child("O2Gauge", true, false)
 
 
 func after_each() -> void:

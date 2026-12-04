@@ -59,6 +59,7 @@ var last_action: TurnAction = null
 var last_depth_before: int = 0
 var last_o2_before: int = 0
 var last_relics_before: int = 0
+var last_power_cells_before: int = 0
 
 
 func _init(resolver: TurnResolver) -> void:
@@ -334,6 +335,7 @@ func _remember_before(action: TurnAction) -> void:
 	last_depth_before = dive.depth
 	last_o2_before = dive.o2
 	last_relics_before = dive.carried.size()
+	last_power_cells_before = dive.conveyor.power_cells
 
 
 func _select(slot_index: int, flush: bool) -> void:

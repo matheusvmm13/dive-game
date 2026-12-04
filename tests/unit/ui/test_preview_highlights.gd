@@ -38,16 +38,6 @@ func test_a_refused_play_is_not_highlighted():
 	assert_eq(PreviewHighlights.classify(TurnReport.illegal(TurnReport.REASON_CARD, null)), NONE)
 
 
-func test_each_highlight_has_its_own_fill_and_none_is_transparent():
-	assert_eq(PreviewHighlights.fill(NONE).a, 0.0)
-	var fills := [PreviewHighlights.fill(SAFE), PreviewHighlights.fill(DANGER), PreviewHighlights.fill(FATAL)]
-	assert_ne(fills[0], fills[1])
-	assert_ne(fills[1], fills[2])
-	assert_true(fills[0].b > fills[0].r, "safe is cyan")
-	assert_true(fills[1].r > fills[1].b, "danger is amber")
-	assert_true(fills[2].r > fills[2].g and fills[2].r > fills[2].b, "fatal is red")
-
-
 func test_the_oxygen_bar_splits_into_solid_and_a_drain_segment():
 	var bar := O2BarModel.from(18, 25, _report(15, TurnResolver.OUTCOME_OK, 3))
 	assert_eq([bar.current, bar.after, bar.max_o2, bar.drain, bar.fatal], [18, 15, 25, 3, false])

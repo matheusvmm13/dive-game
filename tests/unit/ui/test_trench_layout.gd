@@ -21,12 +21,11 @@ func test_a_face_down_mystery_shows_only_its_dots():
 
 
 func test_req_tile_001_hidden_relics_share_one_badge():
-	var badges := {}
+	var ids := {}
 	for dots in range(1, 6):
 		var dive := Factory.dive(str(dots), 0)
-		var badge := TileBadges.for_cell(TrenchLayout.cells(dive)[0])
-		badges["%d|%s" % [badge.shape, badge.colour.to_html(false)]] = true
-	assert_eq(badges.size(), 1)
+		ids[TileView.tile_id_for(TrenchLayout.cells(dive)[0])] = true
+	assert_eq(ids.size(), 1, "every unopened relic uses the one hidden-relic ledge")
 
 
 func test_sonar_reveals_the_points():
@@ -129,3 +128,55 @@ func test_a_tap_row_and_column_find_the_depth_of_the_route_tile_there():
 	assert_eq(TrenchLayout.depth_at(dive, 2, TrenchLayout.RIGHT), -1, "the lane not taken is not on the route")
 	assert_eq(TrenchLayout.depth_at(dive, 5, TrenchLayout.CENTRE), 4)
 	assert_eq(TrenchLayout.depth_at(dive, 9, TrenchLayout.CENTRE), -1)
+
+
+func test_req_art_007_layout_same_for_seed_and_within_ranges() -> void:
+	for seed_value in [1, 7, 12345, 999983]:
+		var run_sign := 0
+		var run_len := 0
+		for row in range(1, 40):
+			var offset := TrenchLayout.offset_for(seed_value, row)
+			assert_eq(offset, TrenchLayout.offset_for(seed_value, row), "same seed, same offset")
+			assert_between(offset, -TrenchLayout.OFFSET_MAX, TrenchLayout.OFFSET_MAX, "offset in range")
+			var pitch := TrenchLayout.pitch_for(seed_value, row)
+			assert_between(pitch, TrenchLayout.PITCH_MIN, TrenchLayout.PITCH_MAX, "pitch in range")
+			var sign_now := 1 if offset >= 0 else -1
+			run_len = run_len + 1 if sign_now == run_sign else 1
+			run_sign = sign_now
+			assert_lte(run_len, TrenchLayout.SAME_SIGN_MAX, "no sign repeats more than twice (seed %d row %d)" % [seed_value, row])
+		assert_eq(TrenchLayout.offset_for(seed_value, 0), 0, "the berth is centred")
+		assert_eq(TrenchLayout.row_y(seed_value, 0), 0)
+		assert_gt(TrenchLayout.row_y(seed_value, 5), TrenchLayout.row_y(seed_value, 4), "rows go down")
+	var distinct := {}
+	for seed_value in range(1, 30):
+		distinct[TrenchLayout.offset_for(seed_value, 3)] = true
+	assert_gt(distinct.size(), 5, "different seeds give different layouts")
+
+
+func test_fork_lanes_sit_one_gap_apart() -> void:
+	var left := TrenchLayout.cell_x(5, 4, TrenchLayout.LEFT)
+	var right := TrenchLayout.cell_x(5, 4, TrenchLayout.RIGHT)
+	assert_eq(right - left, TrenchLayout.FORK_GAP)
+
+
+func test_the_cached_chain_equals_the_naive_chain() -> void:
+	for seed_value in [0, 7, 12345, 987654321]:
+		var run_sign := 0
+		var run_len := 0
+		var y := 0
+		for row in range(1, 40):
+			var raw := int(TrenchLayout.mix(seed_value, row, 1) % (TrenchLayout.OFFSET_MAX * 2 + 1)) - TrenchLayout.OFFSET_MAX
+			var sign_now := 1 if raw >= 0 else -1
+			if sign_now == run_sign and run_len >= TrenchLayout.SAME_SIGN_MAX:
+				raw = -raw if raw != 0 else -1
+				sign_now = -sign_now
+			if sign_now == run_sign:
+				run_len += 1
+			else:
+				run_sign = sign_now
+				run_len = 1
+			y += TrenchLayout.pitch_for(seed_value, row)
+			assert_eq(TrenchLayout.offset_for(seed_value, row), raw, "offset %d/%d" % [seed_value, row])
+			assert_eq(TrenchLayout.row_y(seed_value, row), y, "y %d/%d" % [seed_value, row])
+	assert_eq(TrenchLayout.offset_for(7, 30), TrenchLayout.offset_for(7, 30), "a second call gives the same value")
+	assert_eq(TrenchLayout.row_y(7, 0), 0)

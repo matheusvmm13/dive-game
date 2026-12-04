@@ -229,6 +229,7 @@ One row for each PNG in the game. The builder adds a row when a sprite passes th
 | `assets/sprites/fish/fish_school_tunnels_128x32.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish.png` | yes |
 | `assets/sprites/fish/fish_school_vault_128x32.png` | fish | `ramp` | `assets/sprites/underwater-diving-files/PNG/enemies/fish.png` | yes |
 | `assets/sprites/fx/fx_blackout_flare_312x53.png` | fx | `pack` | `assets/sprites/underwater-diving-files/PNG/FX/enemy-death.png` | yes |
+| `assets/sprites/fx/fx_bubble_6.png` | fx | `script` | `scripts/art/draw_m5.py` | yes |
 | `assets/sprites/fx/fx_bubbles_92x40.png` | fx | `pack` | `assets/sprites/underwater-diving-files/PNG/FX/bubbles.png` | yes |
 | `assets/sprites/fx/fx_coral_chips_484x53.png` | fx | `pack` | `assets/sprites/underwater-diving-files/PNG/FX/explosion-small.png` | yes |
 | `assets/sprites/fx/fx_dim_25_64.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
@@ -365,6 +366,24 @@ One row for each PNG in the game. The builder adds a row when a sprite passes th
 | `assets/sprites/props/prop_vault_climate_display_18x18.png` | prop | `ramp` | assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/terminal.png, ramp swapped by scripts/art/ramp_swap.py | yes |
 | `assets/sprites/props/prop_vault_door_wheel_33x37.png` | prop | `ramp` | assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/Fan/fan1.png, ramp swapped by scripts/art/ramp_swap.py | yes |
 | `assets/sprites/props/prop_vault_tape_shelf_112x48.png` | prop | `ramp` | assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/back-panels.png, ramp swapped by scripts/art/ramp_swap.py | yes |
+| `assets/sprites/props/prop_wall_bigcrate_foundations_35x32.png` | prop | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/big-crate.png` | yes |
+| `assets/sprites/props/prop_wall_bigcrate_streets_35x32.png` | prop | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/big-crate.png` | yes |
+| `assets/sprites/props/prop_wall_bush_shallows_46x51.png` | prop | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/props.png` | yes |
+| `assets/sprites/props/prop_wall_column_foundations_16x32.png` | prop | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/metal-column.png` | yes |
+| `assets/sprites/props/prop_wall_column_tunnels_16x32.png` | prop | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/metal-column.png` | yes |
+| `assets/sprites/props/prop_wall_column_vault_16x32.png` | prop | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/metal-column.png` | yes |
+| `assets/sprites/props/prop_wall_coral_shallows_48x56.png` | prop | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/props.png` | yes |
+| `assets/sprites/props/prop_wall_crate_streets_18x16.png` | prop | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/crate.png` | yes |
+| `assets/sprites/props/prop_wall_crate_tunnels_18x16.png` | prop | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/crate.png` | yes |
+| `assets/sprites/props/prop_wall_kelp_shallows_52x67.png` | prop | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/props.png` | yes |
+| `assets/sprites/props/prop_wall_kelp_streets_52x67.png` | prop | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/props.png` | yes |
+| `assets/sprites/props/prop_wall_pipes_foundations_53x33.png` | prop | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/pipes.png` | yes |
+| `assets/sprites/props/prop_wall_pipes_tunnels_53x33.png` | prop | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/pipes.png` | yes |
+| `assets/sprites/props/prop_wall_platform_vault_16x23.png` | prop | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/floating-platform.png` | yes |
+| `assets/sprites/props/prop_wall_support_tunnels_24x48.png` | prop | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/support.png` | yes |
+| `assets/sprites/props/prop_wall_support_vault_24x48.png` | prop | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/support.png` | yes |
+| `assets/sprites/props/prop_wall_terminal_vault_18x18.png` | prop | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/terminal.png` | yes |
+| `assets/sprites/props/prop_wall_ventpipes_foundations_78x25.png` | prop | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/vent-pipes.png` | yes |
 | `assets/sprites/props/sub_hull_128.png` | prop | `SF` | req_d97ca077-c275-4093-91a3-1f3bdea21c73 (asset 1ecb6223-ef0b-4993-8373-019d41387753) | yes |
 | `assets/sprites/relics/relic_burned_cd_64.png` | relic | `SF` | req_5f692344-dbc9-429e-8f97-5ea054186f8d (asset 8c34ed9b-c26b-461e-83f1-c3d73a2c66cf) | yes |
 | `assets/sprites/relics/relic_camcorder_64.png` | relic | `SF` | req_87050668-f420-4726-bec8-3e50cf96c342 (asset 6c79c5c7-a604-416c-acf2-0b25634acabd) | yes |
@@ -395,28 +414,48 @@ One row for each PNG in the game. The builder adds a row when a sprite passes th
 | `assets/sprites/tools/tool_reverse_gear_48.png` | tool | `SF` | req_28dc0970-c9d7-4f35-ac88-217bc953affc (asset 83d64771-cdef-41eb-8587-fd5f5a5d1c64) | yes |
 | `assets/sprites/tools/tool_spare_tank_48.png` | tool | `SF` | req_8836c928-1e8b-428b-ab93-6feb72c52320 (asset 5b38b4b8-aa78-4de1-87aa-848e176d941a) | yes |
 | `assets/sprites/tools/tool_thermal_siphon_48.png` | tool | `SF` | req_6f71b3a9-3045-4c08-844f-b26f0685e009 (asset cb1fc39e-a048-4dcf-b553-7cecc6991b53) | yes |
-| `assets/sprites/ui/ui_badge_circle_16.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/ui/ui_badge_diamond_16.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/ui/ui_badge_square_16.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/ui/ui_badge_star_16.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/ui/ui_badge_triangle_16.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/ui/ui_badge_circle_16.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
+| `assets/sprites/ui/ui_badge_diamond_16.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
+| `assets/sprites/ui/ui_badge_square_16.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
+| `assets/sprites/ui/ui_badge_star_16.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
+| `assets/sprites/ui/ui_badge_triangle_16.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
+| `assets/sprites/ui/ui_btn_dim_24.png` | ui | `compose` | `scripts/art/draw_m5.py` kit (S5-06 menu kit: 9-slice button states, parchment card, check box, slider grabber) | yes |
+| `assets/sprites/ui/ui_btn_down_24.png` | ui | `compose` | `scripts/art/draw_m5.py` kit (S5-06 menu kit: 9-slice button states, parchment card, check box, slider grabber) | yes |
+| `assets/sprites/ui/ui_btn_hot_24.png` | ui | `compose` | `scripts/art/draw_m5.py` kit (S5-06 menu kit: 9-slice button states, parchment card, check box, slider grabber) | yes |
+| `assets/sprites/ui/ui_btn_idle_24.png` | ui | `compose` | `scripts/art/draw_m5.py` kit (S5-06 menu kit: 9-slice button states, parchment card, check box, slider grabber) | yes |
 | `assets/sprites/ui/ui_button_48.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/ui/ui_cartridge_dim_80.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/ui/ui_cartridge_hover_80.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/ui/ui_cartridge_idle_80.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/ui/ui_cartridge_selected_80.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/ui/ui_deck_128x32.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/ui/ui_card_24.png` | ui | `compose` | `scripts/art/draw_m5.py` kit (S5-06 menu kit: 9-slice button states, parchment card, check box, slider grabber) | yes |
+| `assets/sprites/ui/ui_cartridge_dim_80.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
+| `assets/sprites/ui/ui_cartridge_hover_80.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
+| `assets/sprites/ui/ui_cartridge_idle_80.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
+| `assets/sprites/ui/ui_cartridge_selected_80.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
+| `assets/sprites/ui/ui_cell_charged_16x24.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
+| `assets/sprites/ui/ui_cell_empty_16x24.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
+| `assets/sprites/ui/ui_check_off_16.png` | ui | `compose` | `scripts/art/draw_m5.py` kit (S5-06 menu kit: 9-slice button states, parchment card, check box, slider grabber) | yes |
+| `assets/sprites/ui/ui_check_on_16.png` | ui | `compose` | `scripts/art/draw_m5.py` kit (S5-06 menu kit: 9-slice button states, parchment card, check box, slider grabber) | yes |
+| `assets/sprites/ui/ui_chevron_16.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
+| `assets/sprites/ui/ui_deck_128x32.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
 | `assets/sprites/ui/ui_depth_marks_16x32.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/ui/ui_hatch_closed_32.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/ui/ui_hatch_lamp_32.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
-| `assets/sprites/ui/ui_hatch_open_32.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/ui/ui_gem_16.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
+| `assets/sprites/ui/ui_grabber_12x20.png` | ui | `compose` | `scripts/art/draw_m5.py` kit (S5-06 menu kit: 9-slice button states, parchment card, check box, slider grabber) | yes |
+| `assets/sprites/ui/ui_hatch_closed_32.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
+| `assets/sprites/ui/ui_hatch_lamp_32.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
+| `assets/sprites/ui/ui_hatch_open_32.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
+| `assets/sprites/ui/ui_hudplate_24.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
+| `assets/sprites/ui/ui_lip_fatal_8.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
 | `assets/sprites/ui/ui_o2_pipe_16x64.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
 | `assets/sprites/ui/ui_panel_48.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
 | `assets/sprites/ui/ui_plaque_64x24.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
 | `assets/sprites/ui/ui_rack_48x32.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
 | `assets/sprites/ui/ui_satchel_32.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
 | `assets/sprites/ui/ui_tooltip_48.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/ui/ui_well_16.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
 | `assets/sprites/ui/ui_wordmark_128x32.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/walls/wall_face_foundations_64.png` | wall | `script` | `scripts/art/draw_m5.py` | yes |
+| `assets/sprites/walls/wall_face_shallows_64.png` | wall | `script` | `scripts/art/draw_m5.py` | yes |
+| `assets/sprites/walls/wall_face_streets_64.png` | wall | `script` | `scripts/art/draw_m5.py` | yes |
+| `assets/sprites/walls/wall_face_tunnels_64.png` | wall | `script` | `scripts/art/draw_m5.py` | yes |
+| `assets/sprites/walls/wall_face_vault_64.png` | wall | `script` | `scripts/art/draw_m5.py` | yes |
 | `assets/sprites/walls/wall_grotto_foundations_208x224.png` | wall | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/tileset-2.png` | yes |
 | `assets/sprites/walls/wall_grotto_shallows_208x224.png` | wall | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/tileset-2.png` | yes |
 | `assets/sprites/walls/wall_grotto_streets_208x224.png` | wall | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/tileset-2.png` | yes |

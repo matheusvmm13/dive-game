@@ -37,6 +37,21 @@ const _ROOMS := {
 }
 
 
+const _PROP_DIR := "res://assets/sprites/props/"
+const _WALL_PROPS := {
+	&"shallows": ["prop_wall_kelp_shallows_52x67.png", "prop_wall_coral_shallows_48x56.png", "prop_wall_bush_shallows_46x51.png"],
+	&"streets": ["prop_wall_kelp_streets_52x67.png", "prop_wall_crate_streets_18x16.png", "prop_wall_bigcrate_streets_35x32.png"],
+	&"tunnels": ["prop_wall_pipes_tunnels_53x33.png", "prop_wall_column_tunnels_16x32.png", "prop_wall_support_tunnels_24x48.png", "prop_wall_crate_tunnels_18x16.png"],
+	&"foundations": ["prop_wall_pipes_foundations_53x33.png", "prop_wall_ventpipes_foundations_78x25.png", "prop_wall_column_foundations_16x32.png", "prop_wall_bigcrate_foundations_35x32.png"],
+	&"vault": ["prop_wall_support_vault_24x48.png", "prop_wall_platform_vault_16x23.png", "prop_wall_terminal_vault_18x18.png", "prop_wall_column_vault_16x32.png"],
+}
+const _FISH := {
+	"school": [32, "fish_school_%s_128x32.png"],
+	"dart": [39, "fish_dart_%s_156x20.png"],
+	"big": [54, "fish_big_%s_216x49.png"],
+}
+
+
 static func ids() -> Array[StringName]:
 	return _IDS.duplicate()
 
@@ -77,3 +92,29 @@ static func room_for(screen: StringName) -> Texture2D:
 	if not _ROOMS.has(screen):
 		return null
 	return load(_ROOMS[screen]) as Texture2D
+
+
+## The pack props that fill the shaft walls of a stratum (ART_BIBLE 4.3).
+static func wall_props(id: StringName) -> Array[Texture2D]:
+	var found: Array[Texture2D] = []
+	for file: String in _WALL_PROPS.get(id, _WALL_PROPS[&"shallows"]):
+		found.append(load(_PROP_DIR + file) as Texture2D)
+	return found
+
+
+## The seamless rock tile of a stratum's shaft walls.
+static func wall_face(id: StringName) -> Texture2D:
+	return load("res://assets/sprites/walls/wall_face_%s_64.png" % (id if _LAYERS.has(id) else &"shallows")) as Texture2D
+
+
+## Fish sheets of a stratum: `{kind, texture, frame_width}` for school, dart and big.
+static func fish(id: StringName) -> Array[Dictionary]:
+	var found: Array[Dictionary] = []
+	var key := id if _LAYERS.has(id) else &"shallows"
+	for kind: String in _FISH:
+		found.append({
+			"kind": kind,
+			"texture": load("res://assets/sprites/fish/" + (_FISH[kind][1] % key)) as Texture2D,
+			"frame_width": _FISH[kind][0],
+		})
+	return found

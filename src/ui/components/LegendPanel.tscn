@@ -1,0 +1,258 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/components/LegendPanel.gd" id="1_leg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/ui_o2_pipe_16x64.png" id="t_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/ui_chevron_16.png" id="t_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/ui_depth_marks_16x32.png" id="t_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/ui_gem_16.png" id="t_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/cards/card_propellers_48.png" id="t_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/ui_cell_charged_16x24.png" id="t_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/ui_badge_diamond_16.png" id="t_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/glyphs/glyph_tile_fork_16.png" id="t_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/glyphs/glyph_hatch_16.png" id="t_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/glyphs/glyph_x_16.png" id="t_9"]
+
+[node name="LegendPanel" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_leg")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06666667, 0.07058824, 0.08235294, 0.78)
+
+[node name="Plate" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -330.0
+offset_top = -250.0
+offset_right = 330.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ModalPlate"
+
+[node name="Box" type="VBoxContainer" parent="Plate"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Plate/Box"]
+layout_mode = 2
+theme_type_variation = &"Headline"
+text = "LEGEND"
+horizontal_alignment = 1
+
+[node name="Rows" type="VBoxContainer" parent="Plate/Box"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="Air" type="HBoxContainer" parent="Plate/Box/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Plate/Box/Rows/Air"]
+custom_minimum_size = Vector2(40, 34)
+layout_mode = 2
+texture = ExtResource("t_0")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="Plate/Box/Rows/Air"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"BodyLabel"
+text = "Air. At zero you black out."
+autowrap_mode = 3
+vertical_alignment = 1
+
+[node name="Drain" type="HBoxContainer" parent="Plate/Box/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Plate/Box/Rows/Drain"]
+custom_minimum_size = Vector2(40, 34)
+layout_mode = 2
+texture = ExtResource("t_1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="Plate/Box/Rows/Drain"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"BodyLabel"
+text = "Drain: air lost each turn, 1 plus the relics you carry."
+autowrap_mode = 3
+vertical_alignment = 1
+
+[node name="Depth" type="HBoxContainer" parent="Plate/Box/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Plate/Box/Rows/Depth"]
+custom_minimum_size = Vector2(40, 34)
+layout_mode = 2
+texture = ExtResource("t_2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="Plate/Box/Rows/Depth"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"BodyLabel"
+text = "Depth. Deeper ledges hold better relics."
+autowrap_mode = 3
+vertical_alignment = 1
+
+[node name="Quota" type="HBoxContainer" parent="Plate/Box/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Plate/Box/Rows/Quota"]
+custom_minimum_size = Vector2(40, 34)
+layout_mode = 2
+texture = ExtResource("t_3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="Plate/Box/Rows/Quota"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"BodyLabel"
+text = "Quota: points to bank to clear the stratum."
+autowrap_mode = 3
+vertical_alignment = 1
+
+[node name="Cartridge" type="HBoxContainer" parent="Plate/Box/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Plate/Box/Rows/Cartridge"]
+custom_minimum_size = Vector2(40, 34)
+layout_mode = 2
+texture = ExtResource("t_4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="Plate/Box/Rows/Cartridge"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"BodyLabel"
+text = "Cartridge. Its slot number is its power. A played one goes to slot 1, the rest slide right."
+autowrap_mode = 3
+vertical_alignment = 1
+
+[node name="PowerCell" type="HBoxContainer" parent="Plate/Box/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Plate/Box/Rows/PowerCell"]
+custom_minimum_size = Vector2(40, 34)
+layout_mode = 2
+texture = ExtResource("t_5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="Plate/Box/Rows/PowerCell"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"BodyLabel"
+text = "Power Cell: add one to a cartridge for more power."
+autowrap_mode = 3
+vertical_alignment = 1
+
+[node name="Tier" type="HBoxContainer" parent="Plate/Box/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Plate/Box/Rows/Tier"]
+custom_minimum_size = Vector2(40, 34)
+layout_mode = 2
+texture = ExtResource("t_6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="Plate/Box/Rows/Tier"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"BodyLabel"
+text = "Relic tier: the shape and the number show its worth."
+autowrap_mode = 3
+vertical_alignment = 1
+
+[node name="Fork" type="HBoxContainer" parent="Plate/Box/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Plate/Box/Rows/Fork"]
+custom_minimum_size = Vector2(40, 34)
+layout_mode = 2
+texture = ExtResource("t_7")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="Plate/Box/Rows/Fork"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"BodyLabel"
+text = "Fork: pick the left or the right ledge."
+autowrap_mode = 3
+vertical_alignment = 1
+
+[node name="Hatch" type="HBoxContainer" parent="Plate/Box/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Plate/Box/Rows/Hatch"]
+custom_minimum_size = Vector2(40, 34)
+layout_mode = 2
+texture = ExtResource("t_8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="Plate/Box/Rows/Hatch"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"BodyLabel"
+text = "Hatch: surface to bank what you carry."
+autowrap_mode = 3
+vertical_alignment = 1
+
+[node name="Fatal" type="HBoxContainer" parent="Plate/Box/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Plate/Box/Rows/Fatal"]
+custom_minimum_size = Vector2(40, 34)
+layout_mode = 2
+texture = ExtResource("t_9")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="Plate/Box/Rows/Fatal"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"BodyLabel"
+text = "X: a move here would black you out."
+autowrap_mode = 3
+vertical_alignment = 1
+
+[node name="CloseButton" type="Button" parent="Plate/Box"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Close (L)"

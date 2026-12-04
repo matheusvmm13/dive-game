@@ -1,103 +1,14 @@
 class_name TapRouter
 extends RefCounted
 
-## Turns a tap on a screen region into planner/session calls. Scenes find out what
-## was tapped (a slot, a tile, a tray button) and hand it here; whatever decision
-## follows lives in this file where it can be tested.
+## Turns a tap on the shaft, the tool hand or the satchel into planner/session calls.
+## Scenes find out what was tapped and hand it here; whatever decision follows lives
+## in this file where it can be tested.
 
 const MAX_DROP_CHOICES := 3
-
-
-## One tap anywhere on the diving screen. The banner wins over the trench it
-## floats on; otherwise the region under the finger decides.
-static func screen_tap(session: GameSession, pos: Vector2, first_row: int) -> TurnReport:
-	var coach := session.tutorial
-	if coach.handle_panel_tap(pos):
-		return null
-	if UiMetrics.confirm_hit(pos) and session.planner.is_confirmable():
-		return confirm_tap(session)
-	if UiMetrics.cancel_hit(pos) and session.planner.has_selection():
-		if coach.permits_tray():
-			session.planner.clear()
-		return null
-	if UiMetrics.CONVEYOR.has_point(pos):
-		var tab := UiMetrics.flush_tab_at(pos)
-		if tab > 0:
-			return session.tap_flush(tab) if coach.permits_flush() else null
-		var slot := UiMetrics.slot_at(pos)
-		return session.tap_card(slot) if slot > 0 and coach.permits_slot(slot) else null
-	if UiMetrics.TRAY.has_point(pos):
-		var button := UiMetrics.tray_hit(pos)
-		if button.x >= 0 and coach.permits_tray():
-			tray_tap(session, button.x, button.y)
-		return null
-	if UiMetrics.HUD.has_point(pos):
-		var loot := UiMetrics.loot_at(pos)
-		if loot >= 0 and coach.permits_tray():
-			loot_tap(session, loot)
-		return null
-	var row := UiMetrics.row_at(pos, first_row)
-	if row < 0 or not coach.permits_row(row):
-		return null
-	return trench_tap(session, row, UiMetrics.column_at(pos))
-
-
-## Returns true when the tap started the next dive.
-static func intermission_tap(session: GameSession, pos: Vector2) -> bool:
-	return UiMetrics.continue_hit(pos) and session.continue_from_intermission()
-
-
-## A tap on the Salvage Press. Returns true when it changed anything (a prompt tap,
-## a bank or melt, a pick, Bank All, or CONFIRM).
-static func bench_tap(session: GameSession, pos: Vector2) -> bool:
-	if session.tutorial.handle_panel_tap(pos):
-		return true
-	if not session.has_bench():
-		return false
-	var count := mini(session.bench().relic_count(), BenchModel.MAX_ROWS)
-	if UiMetrics.bench_confirm_rect().has_point(pos):
-		return session.confirm_workbench()
-	if UiMetrics.bench_bank_all_rect().has_point(pos):
-		session.bank_undecided()
-		return true
-	var option := UiMetrics.bench_tray_at(pos)
-	if option >= 0:
-		return session.bench_focus >= 0 and session.pick_melt(session.bench_focus, option)
-	var banked := UiMetrics.bench_bank_at(pos, count)
-	if banked >= 0:
-		return session.bank_relic(banked)
-	var melted := UiMetrics.bench_melt_at(pos, count)
-	if melted >= 0:
-		return session.melt_relic(melted)
-	var row := UiMetrics.bench_row_at(pos, count)
-	if row >= 0 and session.bench().choice_of(row) == SortingBench.Choice.MELT:
-		session.bench_focus = row
-		return true
-	return false
-
-
-static func result_tap(session: GameSession, pos: Vector2) -> void:
-	var buttons := ResultModel.from(session).buttons
-	var index := UiMetrics.result_button_at(pos, buttons.size())
-	if index < 0:
-		return
-	if buttons[index].action == ResultModel.Action.RETRY:
-		session.retry_level()
-	else:
-		session.new_run()
-
-
-## Returns true once the offer has been resolved.
-static func offer_tap(model: OfferModel, pos: Vector2) -> bool:
-	var option := UiMetrics.offer_option_at(pos)
-	if option >= 0:
-		model.toggle_keep(option)
-		return false
-	var slot := UiMetrics.offer_hand_at(pos)
-	if slot >= 0:
-		model.toggle_discard(slot)
-		return false
-	return UiMetrics.offer_done_hit(pos) and model.finish()
+const BTN_GADGET := 0
+const BTN_POWER_CELL := 1
+const BTN_MODE := 2
 
 
 ## A tap on trench row `row` (0 is the submarine). On a fork row the column says which
@@ -121,13 +32,13 @@ static func trench_tap(session: GameSession, row: int, column: int = TrenchLayou
 static func tray_tap(session: GameSession, kind: int, index: int) -> void:
 	var planner := session.planner
 	match kind:
-		UiMetrics.BTN_GADGET:
+		BTN_GADGET:
 			var hand := session.run.state.hand.tools
 			if index >= 0 and index < hand.size():
 				planner.toggle_tool(hand[index])
-		UiMetrics.BTN_POWER_CELL:
+		BTN_POWER_CELL:
 			planner.set_power_cells(0 if planner.power_cells == index else index)
-		UiMetrics.BTN_MODE:
+		BTN_MODE:
 			_cycle_mode(planner)
 
 

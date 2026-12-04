@@ -18,7 +18,7 @@ func _chips_for(dive: TurnResolver, action: TurnAction) -> Array[PreviewSummary.
 func test_a_move_shows_depth_and_the_air_after_the_next_drain():
 	var dive := Factory.dive("..........", 0)
 	var chips := _chips_for(dive, TurnAction.propellers(5, 0, Direction.DOWN, 3))
-	assert_eq(_texts(chips), ["DEPTH 0>3", "O2 24>23"])
+	assert_eq(_texts(chips), ["DEPTH 0>3", "DRAIN -1", "O2 24>23"])
 
 
 func test_a_refused_play_says_why():
@@ -69,10 +69,11 @@ func test_breathing_is_capped_at_max_air_in_the_gain_chip():
 	assert_eq(_texts(chips)[0], "BREATHE +1")
 
 
-func test_other_cards_keep_the_single_air_chip():
+func test_every_turn_shows_the_drain_before_the_air():
 	var dive := Factory.dive("..2....", 3)
-	var chips := _chips_for(dive, TurnAction.salvage(3, 0, true))
-	assert_false(_texts(chips).any(func(t: String) -> bool: return t.begins_with("BREATHE") or t.begins_with("DRAIN")))
+	var texts := _texts(_chips_for(dive, TurnAction.salvage(3, 0, true)))
+	assert_true(texts.any(func(t: String) -> bool: return t.begins_with("DRAIN")))
+	assert_false(texts.any(func(t: String) -> bool: return t.begins_with("BREATHE")))
 
 
 func test_a_flush_shows_the_battery():
@@ -113,14 +114,14 @@ func test_surfacing_and_blackout_lead_the_summary_with_a_clear_outcome():
 
 func test_air_is_toned_by_how_much_is_left():
 	var safe := _chips_for(Factory.dive("..........", 0), TurnAction.propellers(5, 0, Direction.DOWN, 1))
-	assert_eq(safe[1].tone, PreviewSummary.GOOD)
+	assert_eq(safe[2].tone, PreviewSummary.GOOD)
 	var thin := Factory.dive("..........", 0)
 	thin.o2 = 5
 	var low := _chips_for(thin, TurnAction.propellers(5, 0, Direction.DOWN, 1))
-	assert_eq(low[1].tone, PreviewSummary.WARN)
+	assert_eq(low[2].tone, PreviewSummary.WARN)
 
 
-func test_a_summary_never_has_more_than_four_chips():
+func test_a_summary_never_has_more_than_the_max_chips():
 	var dive := Factory.dive("..>.2....", 0)
 	dive.conveyor.power_cells = 2
 	var chips := _chips_for(dive, TurnAction.propellers(5, 2, Direction.DOWN, 3))
@@ -147,7 +148,7 @@ func test_when_everything_happens_at_once_the_most_important_chips_win():
 	report.pushed_by_current = 2
 	report.tool_draws.append(Vector2i(1, 1))
 	var chips := PreviewSummary.chips(before, report)
-	assert_eq(_texts(chips), ["DEPTH 0>3", "O2 24>20", "RELIC +1", "POWER CELL +1"])
+	assert_eq(_texts(chips), ["DEPTH 0>3", "O2 24>20", "RELIC +1", "POWER CELL +1", "REVEAL 3"])
 
 
 func test_a_cycle_flush_says_it_only_cycles_and_earns_no_battery():

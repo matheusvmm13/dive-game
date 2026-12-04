@@ -69,7 +69,7 @@ func test_no_card_copy_promises_what_the_locked_rules_do_not_give():
 func test_every_card_face_label_fits_a_card_in_the_pixel_font():
 	for id in ConveyorState.DEFAULT_ORDER:
 		assert_ne(DisplayNames.card_label(id), "", id)
-		assert_lte(UiKit.text_width(DisplayNames.card_label(id), 8), 44.0, id)
+		assert_lte(_text_width(DisplayNames.card_label(id), 8), 44.0, id)
 
 
 func test_req_card_015_level_two_name_has_suffix():
@@ -81,3 +81,25 @@ func test_req_card_015_level_two_name_has_suffix():
 	var run := RunState.new()
 	assert_true(ScrapTray.apply(RewardCard.upgrade(ConveyorState.ID_SONAR), run))
 	assert_false(ScrapTray.apply(RewardCard.upgrade(ConveyorState.ID_SONAR), run), "no second upgrade of Sonar")
+
+
+func test_req_ui_013_every_glossary_name_has_a_tooltip() -> void:
+	assert_eq(TileView.TILE_IDS.size(), 12, "the 12 tile types")
+	for id in TileView.TILE_IDS:
+		var tip := DisplayNames.tip(&"tile", String(id))
+		assert_ne(tip.get("title", ""), "", "tile %s has a title" % id)
+		assert_ne(tip.get("body", ""), "", "tile %s has a tooltip" % id)
+	for id in ConveyorState.DEFAULT_ORDER:
+		var tip := DisplayNames.tip(&"card", id)
+		assert_ne(tip.get("body", ""), "", "card %s has a tooltip" % id)
+	for id in Tools.ALL:
+		assert_ne(DisplayNames.tip(&"tool", id).get("body", ""), "", "tool %s has a tooltip" % id)
+	for id in DisplayNames.TERMS:
+		assert_ne(DisplayNames.tip(&"term", id).get("body", ""), "", "term %s has a tooltip" % id)
+	assert_true(DisplayNames.tip(&"tile", "no_such_tile").is_empty())
+	assert_true(DisplayNames.TERMS.has("power_cell") and DisplayNames.TERMS.has("lost_loot") and DisplayNames.TERMS.has("bench"))
+
+
+func _text_width(text: String, size: int) -> float:
+	var font := load("res://assets/fonts/Silkscreen-Regular.ttf") as Font
+	return font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x

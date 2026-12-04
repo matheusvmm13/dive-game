@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/components/HudFloater.gd" id="1_floater"]
+
+[node name="HudFloater" type="Label"]
+offset_right = 96.0
+offset_bottom = 24.0
+mouse_filter = 2
+theme_type_variation = &"HudNumber"
+script = ExtResource("1_floater")

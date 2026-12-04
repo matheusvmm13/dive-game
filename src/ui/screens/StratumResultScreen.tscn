@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cx1u6x54jb80k"]
 
-[ext_resource type="Script" uid="uid://c6p32ndw1ycj6" path="res://src/ui/screens/StratumResultScreen.gd" id="1_result"]
+[ext_resource type="Script" uid="uid://c6p32ndw1ycj6" path="res://src/ui/screens/StratumResultScreen.gd" id="1_res"]
+[ext_resource type="PackedScene" path="res://src/ui/components/LedgerGauge.tscn" id="2_ledger"]
 
 [node name="StratumResultScreen" type="Control" unique_id=1693958870]
 layout_mode = 3
@@ -9,94 +10,178 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_result")
+script = ExtResource("1_res")
+
+[node name="Plate" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -440.0
+offset_top = 24.0
+offset_right = 440.0
+offset_bottom = 436.0
+grow_horizontal = 2
+theme_type_variation = &"HudPlate"
 
 [node name="HeadlineLabel" type="Label" parent="." unique_id=1500375248]
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = 5
 anchor_left = 0.5
-anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -240.0
-offset_top = -190.0
-offset_right = 240.0
-offset_bottom = -150.0
+offset_left = -400.0
+offset_top = 44.0
+offset_right = 400.0
+offset_bottom = 92.0
 grow_horizontal = 2
-theme_override_font_sizes/font_size = 28
+theme_type_variation = &"Headline"
 text = "QUOTA MET"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="LedgerGauge" type="Label" parent="." unique_id=188233532]
+[node name="LedgerGauge" parent="." unique_id=188233532 instance=ExtResource("2_ledger")]
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = 5
 anchor_left = 0.5
-anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -240.0
-offset_top = -140.0
-offset_right = 240.0
-offset_bottom = -112.0
+offset_left = -132.0
+offset_top = 108.0
+offset_right = 132.0
+offset_bottom = 172.0
 grow_horizontal = 2
-horizontal_alignment = 1
+
+[node name="StatsHeading" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 196.0
+offset_right = -30.0
+offset_bottom = 220.0
+grow_horizontal = 2
+theme_type_variation = &"SectionLabel"
+text = "THIS STRATUM"
 
 [node name="Stats" type="GridContainer" parent="." unique_id=2070155679]
 layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 228.0
+offset_right = -30.0
+offset_bottom = 400.0
+grow_horizontal = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="Stat1Name" type="Label" parent="Stats"]
+layout_mode = 2
+theme_type_variation = &"BodyLabel"
+
+[node name="Stat1Value" type="Label" parent="Stats"]
+layout_mode = 2
+theme_type_variation = &"GoldNumber"
+
+[node name="Stat2Name" type="Label" parent="Stats"]
+layout_mode = 2
+theme_type_variation = &"BodyLabel"
+
+[node name="Stat2Value" type="Label" parent="Stats"]
+layout_mode = 2
+theme_type_variation = &"GoldNumber"
+
+[node name="Stat3Name" type="Label" parent="Stats"]
+layout_mode = 2
+theme_type_variation = &"BodyLabel"
+
+[node name="Stat3Value" type="Label" parent="Stats"]
+layout_mode = 2
+theme_type_variation = &"GoldNumber"
+
+[node name="Stat4Name" type="Label" parent="Stats"]
+layout_mode = 2
+theme_type_variation = &"BodyLabel"
+
+[node name="Stat4Value" type="Label" parent="Stats"]
+layout_mode = 2
+theme_type_variation = &"GoldNumber"
+
+[node name="NextBacking" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 30.0
+offset_top = 196.0
+offset_right = 400.0
+offset_bottom = 404.0
+grow_horizontal = 2
+theme_type_variation = &"ParchmentCard"
 
 [node name="NextStratum" type="VBoxContainer" parent="." unique_id=1278434706]
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = 5
 anchor_left = 0.5
-anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -240.0
-offset_top = -96.0
-offset_right = 240.0
+offset_left = 52.0
+offset_top = 212.0
+offset_right = 380.0
+offset_bottom = 392.0
 grow_horizontal = 2
+theme_override_constants/separation = 10
+
+[node name="NextHeading" type="Label" parent="NextStratum"]
+layout_mode = 2
+theme_type_variation = &"ParchmentLabel"
+theme_override_font_sizes/font_size = 10
+text = "NEXT STRATUM"
 
 [node name="NameLabel" type="Label" parent="NextStratum" unique_id=1253926988]
 layout_mode = 2
-horizontal_alignment = 1
+theme_type_variation = &"ParchmentLabel"
+theme_override_font_sizes/font_size = 24
+text = "Shallows"
 
 [node name="DepthLabel" type="Label" parent="NextStratum" unique_id=342629144]
 layout_mode = 2
-horizontal_alignment = 1
+theme_type_variation = &"ParchmentLabel"
 
 [node name="DivesLabel" type="Label" parent="NextStratum" unique_id=1975330102]
 layout_mode = 2
-horizontal_alignment = 1
+theme_type_variation = &"ParchmentLabel"
 
 [node name="QuotaLabel" type="Label" parent="NextStratum" unique_id=1629978629]
 layout_mode = 2
-horizontal_alignment = 1
+theme_type_variation = &"ParchmentLabel"
 
 [node name="WarningLabel" type="Label" parent="." unique_id=1811398078]
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = 5
 anchor_left = 0.5
-anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -240.0
-offset_top = 12.0
-offset_right = 240.0
-offset_bottom = 40.0
+offset_left = -400.0
+offset_top = 404.0
+offset_right = 400.0
+offset_bottom = 430.0
 grow_horizontal = 2
+theme_type_variation = &"StatusLabel"
 horizontal_alignment = 1
 
 [node name="ActionButton" type="Button" parent="." unique_id=285136022]
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = 7
 anchor_left = 0.5
-anchor_top = 0.5
+anchor_top = 1.0
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -120.0
-offset_top = 56.0
-offset_right = 120.0
-offset_bottom = 96.0
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -112.0
+offset_right = 150.0
+offset_bottom = -64.0
 grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"BigButton"
 text = "Continue"

@@ -11,60 +11,133 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_irskg")
 
-[node name="ProgressLabel" type="Label" parent="." unique_id=691713513]
+[node name="Plate" type="Panel" parent="."]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -600.0
-offset_top = 16.0
-offset_bottom = 40.0
+offset_left = -480.0
+offset_top = 20.0
+offset_right = 480.0
+offset_bottom = 452.0
+grow_horizontal = 2
+theme_type_variation = &"HudPlate"
+
+[node name="Heading" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -450.0
+offset_top = 38.0
+offset_right = -150.0
+offset_bottom = 70.0
+grow_horizontal = 2
+theme_type_variation = &"Headline"
+theme_override_font_sizes/font_size = 24
+text = "CODEX"
+
+[node name="ProgressLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -140.0
+offset_top = 38.0
+offset_right = 450.0
+offset_bottom = 62.0
+grow_horizontal = 2
+theme_type_variation = &"BodyLabel"
 text = "0 / 15"
+horizontal_alignment = 2
 
-[node name="NextPickLabel" type="Label" parent="." unique_id=1922731178]
+[node name="NextPickLabel" type="Label" parent="."]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -600.0
-offset_top = 48.0
-offset_right = 160.0
-offset_bottom = 72.0
+offset_left = -140.0
+offset_top = 64.0
+offset_right = 450.0
+offset_bottom = 88.0
+grow_horizontal = 2
+theme_type_variation = &"SectionLabel"
+horizontal_alignment = 2
 
-[node name="Grid" type="GridContainer" parent="." unique_id=1046251219]
+[node name="Grid" type="GridContainer" parent="."]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -600.0
-offset_top = 88.0
-offset_right = 160.0
-offset_bottom = 400.0
-columns = 5
+offset_left = -444.0
+offset_top = 96.0
+offset_right = 444.0
+offset_bottom = 448.0
+grow_horizontal = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 7
 
-[node name="Detail" type="PanelContainer" parent="." unique_id=1074832873]
+[node name="DetailDim" type="ColorRect" parent="."]
+visible = false
 layout_mode = 1
-anchors_preset = 5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06666667, 0.07058824, 0.08235294, 0.7)
+
+[node name="Detail" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
 anchor_left = 0.5
+anchor_top = 0.5
 anchor_right = 0.5
-offset_left = 180.0
-offset_top = 88.0
-offset_right = 600.0
-offset_bottom = 308.0
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -150.0
+offset_right = 300.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ParchmentCard"
 
-[node name="Sprite" type="TextureRect" parent="Detail" unique_id=772066246]
+[node name="Body" type="HBoxContainer" parent="Detail"]
 layout_mode = 2
+theme_override_constants/separation = 20
 
-[node name="NameLabel" type="Label" parent="Detail" unique_id=1501003235]
+[node name="Sprite" type="TextureRect" parent="Detail/Body"]
+texture_filter = 1
+custom_minimum_size = Vector2(192, 192)
 layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
 
-[node name="TierBadge" type="Label" parent="Detail" unique_id=795345306]
+[node name="Text" type="VBoxContainer" parent="Detail/Body"]
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 12
 
-[node name="TextLabel" type="Label" parent="Detail" unique_id=161963420]
+[node name="NameLabel" type="Label" parent="Detail/Body/Text"]
 layout_mode = 2
+theme_type_variation = &"ParchmentLabel"
+theme_override_font_sizes/font_size = 24
+autowrap_mode = 3
 
-[node name="EmptyLabel" type="Label" parent="." unique_id=526390384]
+[node name="TierBadge" type="Label" parent="Detail/Body/Text"]
+layout_mode = 2
+theme_type_variation = &"ParchmentLabel"
+
+[node name="TextLabel" type="Label" parent="Detail/Body/Text"]
+layout_mode = 2
+theme_type_variation = &"ParchmentLabel"
+autowrap_mode = 3
+
+[node name="EmptyLabel" type="Label" parent="."]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -72,12 +145,14 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -600.0
-offset_top = -56.0
+offset_top = -64.0
+offset_right = -120.0
 offset_bottom = -32.0
 grow_vertical = 0
+theme_type_variation = &"SectionLabel"
 text = "Nothing found yet"
 
-[node name="ErrorLabel" type="Label" parent="." unique_id=948534731]
+[node name="ErrorLabel" type="Label" parent="."]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -85,21 +160,24 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -600.0
-offset_top = -56.0
-offset_bottom = -32.0
+offset_top = -96.0
+offset_right = -120.0
+offset_bottom = -68.0
 grow_vertical = 0
+theme_type_variation = &"StatusLabel"
 
-[node name="BackButton" type="Button" parent="." unique_id=925975667]
+[node name="BackButton" type="Button" parent="."]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = 440.0
-offset_top = -68.0
+offset_left = 380.0
+offset_top = -76.0
 offset_right = 600.0
 offset_bottom = -28.0
 grow_horizontal = 0
 grow_vertical = 0
+theme_type_variation = &"BigButton"
 text = "Back"

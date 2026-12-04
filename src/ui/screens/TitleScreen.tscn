@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://gxnrwoxoqis6"]
 
 [ext_resource type="Script" uid="uid://s8nfgtrj1x4m" path="res://src/ui/screens/TitleScreen.gd" id="1_6fdqv"]
+[ext_resource type="PackedScene" path="res://src/ui/components/TitleHero.tscn" id="2_hero"]
 
 [node name="TitleScreen" type="Control" unique_id=1883629534]
 layout_mode = 3
@@ -11,58 +12,83 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_6fdqv")
 
-[node name="Menu" type="VBoxContainer" parent="." unique_id=1406261738]
+[node name="Hero" parent="." instance=ExtResource("2_hero")]
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = -1
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -160.0
-offset_top = -100.0
-offset_right = 160.0
-offset_bottom = 100.0
+offset_left = 80.0
+offset_top = -190.0
+offset_right = 560.0
+offset_bottom = 250.0
+
+[node name="Menu" type="VBoxContainer" parent="." unique_id=1406261738]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -460.0
+offset_top = -120.0
+offset_right = -120.0
+offset_bottom = 230.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 8
 
 [node name="NewRunButton" type="Button" parent="Menu" unique_id=1813380317]
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
+theme_type_variation = &"BigButton"
 text = "New Run"
 
 [node name="SeedEdit" type="LineEdit" parent="Menu" unique_id=797464558]
+custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
-placeholder_text = "Seed"
+placeholder_text = "Seed (optional)"
 
 [node name="ContinueButton" type="Button" parent="Menu" unique_id=44254276]
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
+theme_type_variation = &"BigButton"
 text = "Continue"
 
 [node name="CodexButton" type="Button" parent="Menu" unique_id=485667782]
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
+theme_type_variation = &"BigButton"
 text = "Codex"
 
 [node name="TrainingButton" type="Button" parent="Menu" unique_id=2105041090]
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
+theme_type_variation = &"BigButton"
 text = "Training"
 
 [node name="SettingsButton" type="Button" parent="Menu" unique_id=48828931]
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
+theme_type_variation = &"BigButton"
 text = "Settings"
 
 [node name="QuitButton" type="Button" parent="Menu" unique_id=1576241689]
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
+theme_type_variation = &"BigButton"
 text = "Quit"
 
 [node name="TitleLabel" type="Label" parent="." unique_id=767472664]
 layout_mode = 1
-anchors_preset = 14
-anchor_top = 0.5
+anchors_preset = 10
 anchor_right = 1.0
-anchor_bottom = 0.5
-offset_top = -220.0
-offset_bottom = -170.0
-theme_override_font_sizes/font_size = 32
+offset_top = 104.0
+offset_bottom = 164.0
+grow_horizontal = 2
+theme_type_variation = &"Headline"
+theme_override_font_sizes/font_size = 40
 text = "NO OXYGEN INCLUDED"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -73,8 +99,9 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -48.0
-offset_bottom = -24.0
+offset_top = -44.0
+offset_bottom = -20.0
 grow_vertical = 0
+theme_type_variation = &"MutedLabel"
 text = "No run saved"
 horizontal_alignment = 1

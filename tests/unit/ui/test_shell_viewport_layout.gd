@@ -64,11 +64,13 @@ func test_req_ui_002_dive_column_and_convoy_inside_and_centred_at_every_size() -
 			assert_almost_eq(rect.get_center().x, size.x * 0.5, TOLERANCE, "%s centred at %s" % [node_name, size])
 		var column: Control = dive.get_node("PlayColumn")
 		var convoy: Control = dive.get_node("ConveyorStrip")
-		assert_almost_eq(column.get_global_rect().size.x, 440.0, TOLERANCE, "column keeps its width at %s" % size)
+		assert_almost_eq(column.get_global_rect().size.x, 640.0, TOLERANCE, "column keeps its width at %s" % size)
 		assert_lt(column.get_global_rect().end.y, convoy.get_global_rect().position.y + TOLERANCE, "column sits above the convoy at %s" % size)
 		assert_almost_eq(convoy.get_global_rect().end.y, size.y - 12.0, TOLERANCE, "convoy rests on the bottom margin at %s" % size)
-		for gutter in ["Left", "Right"]:
-			assert_true(_inside(dive.get_node(gutter).get_global_rect(), bounds), "%s gutter inside at %s" % [gutter, size])
+		for gutter in ["LeftColumn", "RightColumn"]:
+			var meters: Control = dive.get_node("SideMeters")
+			var rect: Rect2 = meters.get_left_column_global_rect() if gutter == "LeftColumn" else meters.get_right_column_global_rect()
+			assert_true(_inside(rect, bounds), "%s inside at %s" % [gutter, size])
 
 
 func test_req_ui_001_every_screen_content_inside_the_viewport_at_every_size() -> void:
@@ -101,10 +103,12 @@ func test_req_ui_002_menu_screens_are_centred() -> void:
 		_shell.go_to(&"title")
 		await wait_process_frames(3)
 		var title: Control = _shell.get_node("ScreenHost/TitleScreen")
-		for node_name in ["Menu", "TitleLabel", "StatusLabel"]:
+		for node_name in ["TitleLabel", "StatusLabel"]:
 			var node: Control = title.get_node(node_name)
 			assert_almost_eq(node.get_global_rect().get_center().x, size.x * 0.5, TOLERANCE, "title %s centred at %s" % [node_name, size])
-		assert_almost_eq(title.get_node("Menu").get_global_rect().get_center().y, size.y * 0.5, TOLERANCE, "title menu centred vertically at %s" % size)
+		var menu_rect: Rect2 = title.get_node("Menu").get_global_rect()
+		assert_lt(menu_rect.get_center().x, size.x * 0.5, "title menu sits left of the hero at %s" % size)
+		assert_lt(absf(menu_rect.get_center().y - size.y * 0.5), size.y * 0.2, "title menu stays near the vertical centre at %s" % size)
 		_shell.open_modal(&"pause")
 		await wait_process_frames(3)
 		var pause: Control = _shell.get_node("ModalHost").get_child(0)
