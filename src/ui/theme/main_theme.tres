@@ -1,8 +1,10 @@
-[gd_resource type="Theme" load_steps=12 format=3]
+[gd_resource type="Theme" load_steps=18 format=3]
 
 [ext_resource type="FontFile" path="res://assets/fonts/Silkscreen-Regular.ttf" id="1_silk"]
 [ext_resource type="FontFile" path="res://assets/fonts/PressStart2P-Regular.ttf" id="2_press"]
 [ext_resource type="FontVariation" path="res://src/ui/theme/number_font.tres" id="3_numbers"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/ui_hudplate_24.png" id="4_plate"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/ui_well_16.png" id="5_well"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_brass"]
 bg_color = Color(0.09019608, 0.20784314, 0.25882354, 1)
@@ -92,6 +94,52 @@ content_margin_top = 2.0
 content_margin_right = 6.0
 content_margin_bottom = 2.0
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_plate"]
+texture = ExtResource("4_plate")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_well"]
+texture = ExtResource("5_well")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ring"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9607843, 0.84705883, 0.5764706, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bell_used"]
+bg_color = Color(0.4117647, 0.62352943, 0.6784314, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.06666667, 0.07058824, 0.08235294, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bell_current"]
+bg_color = Color(0.9607843, 0.84705883, 0.5764706, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.06666667, 0.07058824, 0.08235294, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bell_left"]
+bg_color = Color(0.06666667, 0.07058824, 0.08235294, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4117647, 0.62352943, 0.6784314, 1)
+
 [resource]
 default_font = ExtResource("1_silk")
 Label/colors/font_color = Color(0.92941177, 0.9019608, 0.79607844, 1)
@@ -168,3 +216,27 @@ ChipInfo/colors/font_color = Color(0.06666667, 0.07058824, 0.08235294, 1)
 ChipInfo/fonts/font = ExtResource("3_numbers")
 ChipInfo/font_sizes/font_size = 16
 ChipInfo/styles/normal = SubResource("StyleBoxFlat_chip_info")
+HudPlate/base_type = &"Panel"
+HudPlate/styles/panel = SubResource("StyleBoxTexture_plate")
+HudWell/base_type = &"Panel"
+HudWell/styles/panel = SubResource("StyleBoxTexture_well")
+SelectRing/base_type = &"Panel"
+SelectRing/styles/panel = SubResource("StyleBoxFlat_ring")
+BellUsed/base_type = &"Panel"
+BellUsed/styles/panel = SubResource("StyleBoxFlat_bell_used")
+BellCurrent/base_type = &"Panel"
+BellCurrent/styles/panel = SubResource("StyleBoxFlat_bell_current")
+BellLeft/base_type = &"Panel"
+BellLeft/styles/panel = SubResource("StyleBoxFlat_bell_left")
+HudNumber/base_type = &"Label"
+HudNumber/colors/font_color = Color(0.92941177, 0.9019608, 0.79607844, 1)
+HudNumber/colors/font_outline_color = Color(0.06666667, 0.07058824, 0.08235294, 1)
+HudNumber/constants/outline_size = 4
+HudNumber/fonts/font = ExtResource("3_numbers")
+HudNumber/font_sizes/font_size = 16
+GoldNumber/base_type = &"Label"
+GoldNumber/colors/font_color = Color(0.9607843, 0.84705883, 0.5764706, 1)
+GoldNumber/colors/font_outline_color = Color(0.06666667, 0.07058824, 0.08235294, 1)
+GoldNumber/constants/outline_size = 4
+GoldNumber/fonts/font = ExtResource("3_numbers")
+GoldNumber/font_sizes/font_size = 16

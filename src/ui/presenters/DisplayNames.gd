@@ -84,6 +84,7 @@ const TERMS := {
 	"drain": ["Drain", "Oxygen lost each turn: 1 plus the relics you carry."],
 	"o2": ["Oxygen", "At 0 the dive ends in a blackout."],
 	"backpack": ["Backpack", "Relics you carry. Each one adds 1 to the drain."],
+	"depth": ["Depth", "How many tiles down you are. The dive ends when you surface or black out."],
 }
 
 

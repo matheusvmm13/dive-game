@@ -67,8 +67,10 @@ func test_req_ui_002_dive_column_and_convoy_inside_and_centred_at_every_size() -
 		assert_almost_eq(column.get_global_rect().size.x, 440.0, TOLERANCE, "column keeps its width at %s" % size)
 		assert_lt(column.get_global_rect().end.y, convoy.get_global_rect().position.y + TOLERANCE, "column sits above the convoy at %s" % size)
 		assert_almost_eq(convoy.get_global_rect().end.y, size.y - 12.0, TOLERANCE, "convoy rests on the bottom margin at %s" % size)
-		for gutter in ["Left", "Right"]:
-			assert_true(_inside(dive.get_node(gutter).get_global_rect(), bounds), "%s gutter inside at %s" % [gutter, size])
+		for gutter in ["LeftColumn", "RightColumn"]:
+			var meters: Control = dive.get_node("SideMeters")
+			var rect: Rect2 = meters.get_left_column_global_rect() if gutter == "LeftColumn" else meters.get_right_column_global_rect()
+			assert_true(_inside(rect, bounds), "%s inside at %s" % [gutter, size])
 
 
 func test_req_ui_001_every_screen_content_inside_the_viewport_at_every_size() -> void:

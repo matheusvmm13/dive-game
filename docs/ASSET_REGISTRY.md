@@ -424,11 +424,16 @@ One row for each PNG in the game. The builder adds a row when a sprite passes th
 | `assets/sprites/ui/ui_cartridge_hover_80.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
 | `assets/sprites/ui/ui_cartridge_idle_80.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
 | `assets/sprites/ui/ui_cartridge_selected_80.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
+| `assets/sprites/ui/ui_cell_charged_16x24.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
+| `assets/sprites/ui/ui_cell_empty_16x24.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
+| `assets/sprites/ui/ui_chevron_16.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
 | `assets/sprites/ui/ui_deck_128x32.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
 | `assets/sprites/ui/ui_depth_marks_16x32.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/ui/ui_gem_16.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
 | `assets/sprites/ui/ui_hatch_closed_32.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
 | `assets/sprites/ui/ui_hatch_lamp_32.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
 | `assets/sprites/ui/ui_hatch_open_32.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
+| `assets/sprites/ui/ui_hudplate_24.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
 | `assets/sprites/ui/ui_lip_fatal_8.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
 | `assets/sprites/ui/ui_o2_pipe_16x64.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
 | `assets/sprites/ui/ui_panel_48.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
@@ -436,6 +441,7 @@ One row for each PNG in the game. The builder adds a row when a sprite passes th
 | `assets/sprites/ui/ui_rack_48x32.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
 | `assets/sprites/ui/ui_satchel_32.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
 | `assets/sprites/ui/ui_tooltip_48.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/ui/ui_well_16.png` | ui | `script` | `scripts/art/draw_m5.py` | yes |
 | `assets/sprites/ui/ui_wordmark_128x32.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
 | `assets/sprites/walls/wall_face_foundations_64.png` | wall | `script` | `scripts/art/draw_m5.py` | yes |
 | `assets/sprites/walls/wall_face_shallows_64.png` | wall | `script` | `scripts/art/draw_m5.py` | yes |

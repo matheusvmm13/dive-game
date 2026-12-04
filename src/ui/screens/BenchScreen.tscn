@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b6hl0yxg0gfwc"]
 
 [ext_resource type="Script" uid="uid://c6nfuop0y30yi" path="res://src/ui/screens/BenchScreen.gd" id="1_bench"]
+[ext_resource type="PackedScene" path="res://src/ui/components/LedgerGauge.tscn" id="2_ledger"]
 
 [node name="BenchScreen" type="Control" unique_id=606135151]
 layout_mode = 3
@@ -11,13 +12,12 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_bench")
 
-[node name="LedgerGauge" type="Label" parent="." unique_id=2019304909]
+[node name="LedgerGauge" parent="." unique_id=2019304909 instance=ExtResource("2_ledger")]
 layout_mode = 1
 offset_left = 40.0
 offset_top = 24.0
-offset_right = 240.0
-offset_bottom = 48.0
-text = "0/27"
+offset_right = 304.0
+offset_bottom = 88.0
 
 [node name="Rows" type="VBoxContainer" parent="." unique_id=473785048]
 layout_mode = 1

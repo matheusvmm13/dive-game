@@ -34,6 +34,9 @@ func _ready() -> void:
 		$TooltipPanel.show_tip(heading, text, rect, null, true))
 	$ConveyorStrip.tip_hidden.connect(func() -> void: $TooltipPanel.hide_tip())
 	$ConveyorStrip.card_arrived.connect(func() -> void: $PlayColumn.burst_at_diver())
+	$SideMeters.tip_shown.connect(func(heading: String, text: String, rect: Rect2) -> void:
+		$TooltipPanel.show_tip(heading, text, rect))
+	$SideMeters.tip_hidden.connect(func() -> void: $TooltipPanel.hide_tip())
 	$SideMeters.loot_tapped.connect(func(_index: int) -> void: backpack_cycled.emit())
 	$SideMeters.power_cell_tapped.connect(func(_spend: int) -> void: power_cell_added.emit())
 	$SideMeters.tool_tapped.connect(func(index: int) -> void: tool_chosen.emit(index))
@@ -61,10 +64,6 @@ func bind(session: GameSession) -> void:
 func show_state(model: DiveModel) -> void:
 	if model == null or model.hud == null:
 		return
-	$Left/LedgerGauge.text = model.hud.score_label()
-	$Left/StratumLabel.text = model.hud.stratum_line() if model.hud.stratum_line() != "" else model.hud.dive_label()
-	$Left/DepthTrack.text = model.hud.depth_label()
-	$Right/O2Gauge.text = model.hud.o2_label()
 	if not _tool_mode:
 		$RefusalLabel.text = model.refusal
 	_refresh_columns()

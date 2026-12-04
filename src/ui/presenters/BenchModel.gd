@@ -43,6 +43,7 @@ var reaches_quota: bool = false
 var remaining: int = 0
 var can_confirm: bool = false
 var status: String = ""
+var ledger: LedgerModel = null
 
 
 static func from(session: GameSession) -> BenchModel:
@@ -50,6 +51,7 @@ static func from(session: GameSession) -> BenchModel:
 	var bench := session.bench()
 	model.quota = session.run.state.level.quota
 	model.current = session.run.state.archive_points
+	model.ledger = LedgerModel.for_press(session)
 	if bench == null:
 		model.projected = model.current
 		return model

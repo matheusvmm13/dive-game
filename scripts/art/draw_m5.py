@@ -207,6 +207,84 @@ WALL_PROP_SETS = {
 }
 
 
+def hud_plates():
+    """The brass plate (9-slice, 8 px corners) and the glass well (9-slice, 5 px corners) that the HUD objects sit on."""
+    n = draw_kit.NAMED
+    ink, deep, brass, gold, bronze, trench, sea = n["ink"], n["deep"], n["brass"], n["gold"], n["bronze"], n["trench"], n["sea"]
+    plate = draw_kit.Img(24, 24)
+    plate.rect(0, 0, 24, 24, ink)
+    plate.rect(1, 1, 22, 22, brass)
+    plate.rect(2, 2, 20, 1, gold)
+    plate.rect(2, 21, 20, 1, bronze)
+    plate.rect(3, 3, 18, 18, ink)
+    plate.rect(4, 4, 16, 16, deep)
+    plate.rect(4, 19, 16, 1, trench)
+    for cx, cy in ((2, 3), (21, 3), (2, 20), (21, 20)):
+        plate.put(cx, cy, gold)
+    plate.save("assets/sprites/ui/ui_hudplate_24.png")
+    well = draw_kit.Img(16, 16)
+    well.rect(0, 0, 16, 16, ink)
+    well.rect(1, 1, 14, 14, trench)
+    well.rect(2, 2, 12, 12, ink)
+    well.rect(2, 13, 12, 1, deep)
+    well.rect(1, 14, 14, 1, sea)
+    well.save("assets/sprites/ui/ui_well_16.png")
+
+
+def power_cells():
+    """A 16x24 power cell: terminal cap, body and a bolt. Charged is gold on ink, empty is a dark outline."""
+    n = draw_kit.NAMED
+    ink, gold, amber, trench, brass, deep, sea = n["ink"], n["gold"], n["amber"], n["trench"], n["brass"], n["deep"], n["sea"]
+    rows = ((9, 10), (8, 9), (7, 8), (6, 7, 8, 9, 10), (8, 9), (7, 8), (6, 7), (5, 6))
+    bolt = [(x, 8 + dy) for dy, xs in enumerate(rows) for x in xs]
+    for name, body, rim, mark in (("charged", amber, gold, ink), ("empty", deep, trench, sea)):
+        img = draw_kit.Img(16, 24)
+        img.rect(5, 0, 6, 3, ink)
+        img.rect(6, 1, 4, 1, rim)
+        img.rect(2, 2, 12, 22, ink)
+        img.rect(3, 3, 10, 20, body)
+        img.rect(3, 3, 10, 1, rim)
+        img.rect(3, 22, 10, 1, brass if name == "charged" else ink)
+        for x, y in bolt:
+            img.put(x, y, mark)
+        img.save("assets/sprites/ui/ui_cell_%s_16x24.png" % name)
+
+
+def gem():
+    """A 16 px gold gem: the marker of the depth track and the icon of the ledger plaque."""
+    n = draw_kit.NAMED
+    ink, gold, amber, parchment, brass = n["ink"], n["gold"], n["amber"], n["parchment"], n["brass"]
+    img = draw_kit.Img(16, 16)
+    for y in range(16):
+        half = 7 - abs(y - 7) if y <= 7 else 7 - abs(y - 8)
+        for x in range(8 - half - 1, 8 + half + 1):
+            img.put(x, y, ink)
+    for y in range(16):
+        half = 6 - abs(y - 7) if y <= 7 else 6 - abs(y - 8)
+        if half < 0:
+            continue
+        for x in range(8 - half - 1, 8 + half + 1):
+            colour = gold if x < 8 else amber
+            if y > 8:
+                colour = amber if x < 8 else brass
+            img.put(x, y, colour)
+    img.put(5, 6, parchment)
+    img.put(6, 5, parchment)
+    img.put(6, 6, parchment)
+    img.save("assets/sprites/ui/ui_gem_16.png")
+
+
+def chevron():
+    """A 16 px down chevron in parchment; the HUD tints it (drain, depth)."""
+    parchment = draw_kit.NAMED["parchment"]
+    img = draw_kit.Img(16, 16)
+    for i in range(6):
+        for x in (2 + i, 3 + i, 13 - i, 12 - i):
+            img.put(x, 4 + i, parchment)
+            img.put(x, 5 + i, parchment)
+    img.save("assets/sprites/ui/ui_chevron_16.png")
+
+
 def _hash(x, y, salt):
     n = (x * 374761393 + y * 668265263 + salt * 2147483647) & 0xFFFFFFFF
     n = ((n ^ (n >> 13)) * 1274126177) & 0xFFFFFFFF
@@ -295,6 +373,11 @@ if __name__ == "__main__" and len(sys.argv) > 1:
     elif sys.argv[1] == "cartridges":
         cartridges()
         deck()
+    elif sys.argv[1] == "hud":
+        hud_plates()
+        power_cells()
+        gem()
+        chevron()
     elif sys.argv[1] == "bubble":
         bubble()
     elif sys.argv[1] == "badges":

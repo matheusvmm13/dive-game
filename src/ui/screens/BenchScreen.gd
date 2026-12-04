@@ -24,7 +24,8 @@ func show_state(model: BenchModel) -> void:
 	if model == null:
 		return
 	_focus = model.focus
-	$LedgerGauge.text = "%d/%d" % [model.projected, model.quota]
+	if model.ledger != null:
+		$LedgerGauge.set_model(model.ledger)
 	$StatusLabel.text = model.status
 	_fit($Rows, _ROW, model.rows.size())
 	for i in model.rows.size():

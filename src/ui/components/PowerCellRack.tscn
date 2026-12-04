@@ -1,0 +1,174 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/components/PowerCellRack.gd" id="1_rack"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/ui_cell_empty_16x24.png" id="2_empty"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_none"]
+
+[node name="PowerCellRack" type="Control"]
+custom_minimum_size = Vector2(142, 64)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 142.0
+offset_bottom = 64.0
+mouse_filter = 2
+texture_filter = 1
+script = ExtResource("1_rack")
+
+[node name="Plate" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"HudPlate"
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="Cells" type="HBoxContainer" parent="Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Cell1" type="Button" parent="Margin/Cells"]
+custom_minimum_size = Vector2(36, 48)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_none")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_none")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_none")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_none")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_none")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_none")
+flat = true
+
+[node name="Well" type="Panel" parent="Margin/Cells/Cell1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"HudWell"
+
+[node name="Icon" type="TextureRect" parent="Margin/Cells/Cell1"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 12.0
+offset_right = 26.0
+offset_bottom = 36.0
+mouse_filter = 2
+texture = ExtResource("2_empty")
+
+[node name="SelectRing" type="Panel" parent="Margin/Cells/Cell1"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"SelectRing"
+
+[node name="Cell2" type="Button" parent="Margin/Cells"]
+custom_minimum_size = Vector2(36, 48)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_none")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_none")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_none")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_none")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_none")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_none")
+flat = true
+
+[node name="Well" type="Panel" parent="Margin/Cells/Cell2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"HudWell"
+
+[node name="Icon" type="TextureRect" parent="Margin/Cells/Cell2"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 12.0
+offset_right = 26.0
+offset_bottom = 36.0
+mouse_filter = 2
+texture = ExtResource("2_empty")
+
+[node name="SelectRing" type="Panel" parent="Margin/Cells/Cell2"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"SelectRing"
+
+[node name="Cell3" type="Button" parent="Margin/Cells"]
+custom_minimum_size = Vector2(36, 48)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_none")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_none")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_none")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_none")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_none")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_none")
+flat = true
+
+[node name="Well" type="Panel" parent="Margin/Cells/Cell3"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"HudWell"
+
+[node name="Icon" type="TextureRect" parent="Margin/Cells/Cell3"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 12.0
+offset_right = 26.0
+offset_bottom = 36.0
+mouse_filter = 2
+texture = ExtResource("2_empty")
+
+[node name="SelectRing" type="Panel" parent="Margin/Cells/Cell3"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"SelectRing"
