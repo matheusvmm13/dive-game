@@ -581,6 +581,7 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-04 | S5-fix-M2 | `src/ui/components/SideMeters.tscn` (moved from src/ui/tutorial; the one HUD scene, instanced by DiveScreen and TutorialLesson1) | Godot MCP bridge dead (ws://127.0.0.1:-1); hand-written, loaded by a one-shot windowed script and screenshotted |
 | 2026-12-04 | S5-fix-M2 | `src/ui/screens/DiveScreen.tscn` (the 41 inline HUD nodes replaced by one SideMeters instance) | Godot MCP bridge dead (ws://127.0.0.1:-1); hand-written, loaded by a one-shot windowed script and screenshotted |
 | 2026-12-04 | S5-fix-M2 | `src/ui/tutorial/TutorialLesson1.tscn` (SideMeters path update) | Godot MCP bridge dead (ws://127.0.0.1:-1); hand-written, loaded by a one-shot windowed script and screenshotted |
+| 2026-12-04 | S5-fix-M5 | `src/ui/components/SideMeters.tscn` (fourth BackpackSlot, hidden unless the Lift Bag raises the capacity) | Godot MCP bridge dead (ws://127.0.0.1:-1); hand-written, loaded by a one-shot windowed script and screenshotted |
 
 ## M6 Balance and content
 

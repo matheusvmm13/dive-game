@@ -135,6 +135,10 @@ layout_mode = 2
 [node name="BackpackSlot3" parent="Margin/Row/Right/Backpack/Margin/Row/Slots" instance=ExtResource("5_slot")]
 layout_mode = 2
 
+[node name="BackpackSlot4" parent="Margin/Row/Right/Backpack/Margin/Row/Slots" instance=ExtResource("5_slot")]
+visible = false
+layout_mode = 2
+
 [node name="PowerCellRack" parent="Margin/Row/Right" instance=ExtResource("7_rack")]
 unique_name_in_owner = true
 visible = false

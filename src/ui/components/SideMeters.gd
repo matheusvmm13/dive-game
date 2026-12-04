@@ -14,6 +14,9 @@ signal tip_hidden
 
 const FLOATER := preload("res://src/ui/components/HudFloater.tscn")
 
+const BACKPACK_BASE_WIDTH := 212.0
+const BACKPACK_SLOT_WIDTH := 52.0
+
 @onready var _left_column: VBoxContainer = %Left
 @onready var _right_column: VBoxContainer = %Right
 @onready var _o2_gauge: O2Gauge = %O2Gauge
@@ -21,6 +24,7 @@ const FLOATER := preload("res://src/ui/components/HudFloater.tscn")
 @onready var _stratum_label: Label = %StratumLabel
 @onready var _ledger: LedgerGauge = %LedgerGauge
 @onready var _pack_slots: HBoxContainer = %Slots
+@onready var _backpack: Panel = %Backpack
 @onready var _rack: PowerCellRack = %PowerCellRack
 @onready var _tool_hand: Panel = %ToolHand
 @onready var _tool_slots: HBoxContainer = %Tools
@@ -118,8 +122,11 @@ func _representative_preview() -> TurnReport:
 
 
 func _update_backpack(hud: HudModel) -> void:
+	var capacity := _session.resolver().backpack_capacity()
+	_backpack.custom_minimum_size.x = BACKPACK_BASE_WIDTH + BACKPACK_SLOT_WIDTH * maxi(capacity - 3, 0)
 	for index in _pack_slots.get_child_count():
 		var slot := _pack_slots.get_child(index) as BackpackSlot
+		slot.visible = index < capacity
 		if index < hud.bubbles.size():
 			slot.set_bubble(hud.bubbles[index])
 		else:

@@ -54,3 +54,23 @@ func test_req_ui_001_dive_keys_do_nothing_while_pause_is_open() -> void:
 	_press(&"legend")
 	await wait_process_frames(2)
 	assert_true(dive.get_node("LegendPanel").visible, "L works again after Resume")
+
+
+func _visible_slots(dive: Control) -> int:
+	var count := 0
+	for slot in dive.get_node("SideMeters").find_child("Slots", true, false).get_children():
+		count += 1 if slot.visible else 0
+	return count
+
+
+func test_req_ui_001_satchel_shows_the_lift_bag_slot() -> void:
+	var dive: Control = _shell.get_node("ScreenHost/DiveScreen")
+	var meters: SideMeters = dive.get_node("SideMeters")
+	assert_eq(_visible_slots(dive), 3, "three slots by default")
+	var resolver = Run.demo_session().resolver()
+	resolver.backpack_bonus = 1
+	meters.refresh()
+	assert_eq(_visible_slots(dive), 4, "the Lift Bag adds a fourth slot")
+	resolver.backpack_bonus = 0
+	meters.refresh()
+	assert_eq(_visible_slots(dive), 3)
