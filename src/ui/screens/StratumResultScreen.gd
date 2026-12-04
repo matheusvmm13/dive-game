@@ -50,5 +50,5 @@ func _fill_stats(model: StratumResultModel) -> void:
 
 static func _headline_colour(kind: StratumResultModel.Kind) -> Color:
 	if kind == StratumResultModel.Kind.LOST:
-		return Color("#e8b26f")
-	return Color("#f5d893")
+		return Palette.colour("amber")
+	return Palette.colour("gold")

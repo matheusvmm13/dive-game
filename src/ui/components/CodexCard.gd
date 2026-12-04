@@ -2,7 +2,6 @@ extends Button
 
 signal chosen(id: String)
 
-const INK := Color("#111215")
 const STRATA := {
 	"shallows": preload("res://assets/sprites/backdrops/backdrop_shallows_silhouette_256x112.png"),
 	"streets": preload("res://assets/sprites/backdrops/backdrop_streets_silhouette_256x112.png"),
@@ -19,7 +18,7 @@ func setup(id: String, title: String, found: bool, is_new: bool, art: Texture2D 
 	$NameLabel.text = title if found else "???"
 	$NewTag.visible = found and is_new
 	$Sprite.texture = art if art != null else STRATA.get(id)
-	$Sprite.self_modulate = Color.WHITE if found else INK
+	$Sprite.self_modulate = Color.WHITE if found else Palette.colour("ink")
 	tooltip_text = title if found else "Not found yet"
 
 

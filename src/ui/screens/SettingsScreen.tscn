@@ -206,7 +206,7 @@ theme_type_variation = &"BrassPanel"
 [node name="CreditsLabel" type="Label" parent="CreditsPanel"]
 layout_mode = 2
 theme_type_variation = &"MutedLabel"
-theme_override_font_sizes/font_size = 8
+theme_override_font_sizes/font_size = 10
 text = "CREDITS  Art: Sprite Fusion and the itch.io packs listed in docs/ASSET_REGISTRY.md. Fonts: Silkscreen, Press Start 2P, Atkinson Hyperlegible (SIL Open Font License). Built with Godot 4."
 autowrap_mode = 3
 

@@ -30,20 +30,17 @@ func show_state(model: CodexModel) -> void:
 		$Grid.remove_child(child)
 		child.free()
 	_rows = model.entries.duplicate(true)
-	var any := false
 	var cards: Array[Button] = []
 	for id in model.entries:
 		var row: Dictionary = model.entries[id]
 		var found := bool(row.get("found", false))
-		if found:
-			any = true
 		var card = _CARD.instantiate()
 		$Grid.add_child(card)
 		card.setup(String(id), String(row.get("name", id)), found, bool(row.get("new", false)), _art(String(id)))
 		card.chosen.connect(_open_id)
 		cards.append(card as Button)
 	_link_focus(cards)
-	$EmptyLabel.visible = not any
+	$EmptyLabel.visible = _rows.is_empty()
 
 
 func _open_id(id: String) -> void:
@@ -55,7 +52,7 @@ func _open_id(id: String) -> void:
 func _open(id: String, row: Dictionary, found: bool) -> void:
 	_set_detail(true)
 	$Detail/Body/Sprite.texture = $Grid.get_child(_index_of(id)).get_node("Sprite").texture
-	$Detail/Body/Sprite.self_modulate = Color.WHITE if found else Color("#111215")
+	$Detail/Body/Sprite.self_modulate = Color.WHITE if found else Palette.colour("ink")
 	$Detail/Body/Text/NameLabel.text = String(row.get("name", id)) if found else "???"
 	$Detail/Body/Text/TierBadge.text = ("TIER %d" % CodexModel.tier_of(id)) if found and CodexModel.tier_of(id) > 0 else ""
 	$Detail/Body/Text/TextLabel.text = String(row.get("flavor", "")) if found else "Not found yet. Dive to find it."

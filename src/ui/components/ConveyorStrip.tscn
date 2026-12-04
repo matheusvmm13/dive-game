@@ -131,4 +131,4 @@ offset_right = 556.0
 offset_bottom = 26.0
 focus_mode = 0
 theme_type_variation = &"BrassButton"
-theme_override_font_sizes/font_size = 8
+theme_override_font_sizes/font_size = 10

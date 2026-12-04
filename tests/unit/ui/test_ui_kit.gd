@@ -42,3 +42,52 @@ func test_the_pixel_fonts_load() -> void:
 
 func _key(colour: Color) -> String:
 	return "%d,%d,%d" % [roundi(colour.r8), roundi(colour.g8), roundi(colour.b8)]
+
+
+## Every colour literal in a UI scene is a palette colour (or pure white/black for tints),
+## every font size is at least 10 and no UI script holds a hex literal. The allow-list is empty.
+func _ui_files(extension: String) -> PackedStringArray:
+	var found := PackedStringArray()
+	var stack: Array[String] = ["res://src/ui"]
+	while not stack.is_empty():
+		var dir_path: String = stack.pop_back()
+		for sub in DirAccess.get_directories_at(dir_path):
+			stack.append(dir_path.path_join(sub))
+		for file in DirAccess.get_files_at(dir_path):
+			if file.ends_with(extension):
+				found.append(dir_path.path_join(file))
+	return found
+
+
+func test_ui_scenes_use_palette_colours_only() -> void:
+	var allowed := {}
+	for colour in Palette.colours():
+		allowed[_key(colour)] = true
+	var pattern := RegEx.new()
+	pattern.compile("Color\\(([0-9.\\-]+), ([0-9.\\-]+), ([0-9.\\-]+)(?:, [0-9.\\-]+)?\\)")
+	for path in _ui_files(".tscn"):
+		for match in pattern.search_all(FileAccess.get_file_as_string(path)):
+			var colour := Color(float(match.get_string(1)), float(match.get_string(2)), float(match.get_string(3)))
+			var neutral := colour == Color.WHITE or colour == Color.BLACK
+			assert_true(neutral or _near_palette(colour), "%s: %s is not a palette colour" % [path, match.get_string()])
+
+
+func test_no_ui_font_is_smaller_than_ten() -> void:
+	var pattern := RegEx.new()
+	pattern.compile("font_size[a-z_/\"]*[=, ]+([0-9]+)")
+	for extension in [".tscn", ".tres", ".gd"]:
+		for path in _ui_files(extension) + PackedStringArray(["res://src/ui/theme/main_theme.tres"]):
+			for match in pattern.search_all(FileAccess.get_file_as_string(path)):
+				assert_gte(int(match.get_string(1)), 10, "%s: %s" % [path, match.get_string()])
+
+
+func test_no_ui_script_holds_a_hex_colour() -> void:
+	for path in _ui_files(".gd"):
+		assert_false(FileAccess.get_file_as_string(path).contains("Color(\"#"), path)
+
+
+func _near_palette(colour: Color) -> bool:
+	for known in Palette.colours():
+		if absi(known.r8 - roundi(colour.r * 255.0)) <= 1 and absi(known.g8 - roundi(colour.g * 255.0)) <= 1 and absi(known.b8 - roundi(colour.b * 255.0)) <= 1:
+			return true
+	return false

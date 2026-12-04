@@ -46,7 +46,7 @@ grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
 theme_type_variation = &"ParchmentLabel"
-theme_override_font_sizes/font_size = 8
+theme_override_font_sizes/font_size = 10
 
 [node name="TierTag" type="Label" parent="."]
 visible = false

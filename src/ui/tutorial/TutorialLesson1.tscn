@@ -70,7 +70,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.0, 0.0, 0.04, 0.72)
+color = Color(0.0667, 0.0706, 0.0824, 0.72)
 
 [node name="ModalCenter" type="CenterContainer" parent="ModalBackdrop"]
 layout_mode = 1
@@ -90,14 +90,14 @@ theme_override_constants/separation = 12
 
 [node name="TitleLabel" type="Label" parent="ModalBackdrop/ModalCenter/ModalPanel/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.83, 0.3, 1)
+theme_override_colors/font_color = Color(0.9098, 0.698, 0.4353, 1)
 theme_override_font_sizes/font_size = 18
 text = "SALVAGE PRESS"
 horizontal_alignment = 1
 
 [node name="SubtitleLabel" type="Label" parent="ModalBackdrop/ModalCenter/ModalPanel/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.96, 0.82, 1)
+theme_override_colors/font_color = Color(0.9294, 0.902, 0.7961, 1)
 theme_override_font_sizes/font_size = 13
 text = ""
 horizontal_alignment = 1

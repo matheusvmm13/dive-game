@@ -33,7 +33,6 @@ var dives_left: int
 var warning: int
 var oxygen_level: int
 var vignette: float
-var background: Color
 ## Empty on a free level. A run stratum fills this from Strata.
 var stratum_name: String = ""
 
@@ -74,7 +73,6 @@ static func from(session: GameSession) -> HudModel:
 	hud.warning = TurnaroundWarning.level(dive_state)
 	hud.oxygen_level = OxygenAlert.level(hud.o2)
 	hud.vignette = OxygenAlert.vignette(hud.o2)
-	hud.background = DepthPalette.background(hud.depth)
 	if session.run.state.stratum_index >= 1:
 		hud.stratum_name = session.run.state.level.stratum_name
 	return hud

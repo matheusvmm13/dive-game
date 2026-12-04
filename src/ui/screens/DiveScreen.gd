@@ -12,7 +12,6 @@ signal mode_pressed
 signal tool_chosen(index: int)
 signal backpack_cycled
 signal pause_requested
-signal blackout_continue_pressed
 signal coach_dismissed
 signal coach_skipped
 
@@ -110,7 +109,6 @@ func _close_blackout() -> void:
 	$Fade.modulate.a = 0.0
 	$BlackoutPanel.visible = false
 	grab_focus()
-	blackout_continue_pressed.emit()
 
 
 func _unhandled_input(event: InputEvent) -> void:

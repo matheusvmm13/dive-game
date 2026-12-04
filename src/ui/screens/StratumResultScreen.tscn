@@ -136,7 +136,7 @@ theme_override_constants/separation = 10
 [node name="NextHeading" type="Label" parent="NextStratum"]
 layout_mode = 2
 theme_type_variation = &"ParchmentLabel"
-theme_override_font_sizes/font_size = 8
+theme_override_font_sizes/font_size = 10
 text = "NEXT STRATUM"
 
 [node name="NameLabel" type="Label" parent="NextStratum" unique_id=1253926988]

@@ -373,7 +373,7 @@ func _modal_btn(label: String, active: bool) -> Button:
 	btn.custom_minimum_size = Vector2(72, 28)
 	btn.add_theme_font_size_override("font_size", 11)
 	var box := StyleBoxFlat.new()
-	box.bg_color = Palette.colour("trench") if active else Color("#1D2E3F")
+	box.bg_color = Palette.colour("trench") if active else Palette.colour("deep")
 	box.border_color = Palette.colour("gold") if active else Palette.colour("bronze")
 	box.set_border_width_all(1)
 	box.set_corner_radius_all(3)
@@ -386,7 +386,7 @@ func _modal_btn(label: String, active: bool) -> Button:
 
 func _style_modal() -> void:
 	var box := StyleBoxFlat.new()
-	box.bg_color = Color(0.06, 0.10, 0.16, 0.96)
+	box.bg_color = Color(Palette.colour("ink"), 0.96)
 	box.border_color = Palette.colour("gold")
 	box.set_border_width_all(2)
 	box.set_corner_radius_all(5)
