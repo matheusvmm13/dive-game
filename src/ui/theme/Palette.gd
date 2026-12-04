@@ -146,3 +146,15 @@ static func _section(text: String, heading: String) -> String:
 	if next < 0:
 		return text.substr(start)
 	return text.substr(start, next - start)
+
+
+## WCAG contrast ratio of two colours (1 to 21).
+static func contrast(a: Color, b: Color) -> float:
+	var la := _luminance(a)
+	var lb := _luminance(b)
+	return (maxf(la, lb) + 0.05) / (minf(la, lb) + 0.05)
+
+
+static func _luminance(c: Color) -> float:
+	var lin := c.srgb_to_linear()
+	return lin.r * 0.2126 + lin.g * 0.7152 + lin.b * 0.0722

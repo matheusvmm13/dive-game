@@ -132,6 +132,7 @@ src/ui/draw/**
 src/ui/tutorial/**
 src/ui/*.gd
 src/ui/Main.tscn
+src/session/RunHost.gd
 src/dev/DemoDriver.gd
 src/ui/theme/**
 assets/sprites/**

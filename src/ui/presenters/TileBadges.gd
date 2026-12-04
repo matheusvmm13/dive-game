@@ -103,7 +103,7 @@ static func hidden_relic() -> Badge:
 static func for_dots(dots: int) -> Badge:
 	var badge := Badge.new()
 	badge.shape = MYSTERY_SHAPES[dots]
-	badge.colour = UiKit.DOT_COLOURS[dots]
+	badge.colour = Palette.dot_colours()[dots]
 	badge.numeral = roman(dots)
 	badge.pips = dots
 	return badge

@@ -52,6 +52,11 @@ func seed_value() -> int:
 	return _session.seed_value
 
 
+## The live session, for the dev demo driver.
+func demo_session() -> GameSession:
+	return _session
+
+
 func attach_screen(view: Node) -> void:
 	if _session != null and view.has_method("bind"):
 		view.bind(_session)
@@ -202,7 +207,7 @@ func power_cell_added() -> void:
 	if _session.is_tutorial and not _session.tutorial.permits_tray():
 		return
 	var spend := _session.planner.power_cells + 1
-	TapRouter.tray_tap(_session, UiMetrics.BTN_POWER_CELL, spend)
+	TapRouter.tray_tap(_session, TapRouter.BTN_POWER_CELL, spend)
 	state_changed.emit()
 
 
@@ -215,7 +220,7 @@ func tool_chosen(index: int) -> void:
 	if index < 0 or index >= tools.size():
 		_refuse("No tools")
 		return
-	TapRouter.tray_tap(_session, UiMetrics.BTN_GADGET, index)
+	TapRouter.tray_tap(_session, TapRouter.BTN_GADGET, index)
 	state_changed.emit()
 
 

@@ -158,19 +158,6 @@ func begin_level() -> void:
 		changed.emit()
 
 
-## A prompt tap: SKIP ends the tutorial, anywhere else on the prompt dismisses it.
-func handle_panel_tap(pos: Vector2) -> bool:
-	if _current == null:
-		return false
-	if UiMetrics.prompt_skip_hit(pos):
-		skip()
-		return true
-	if UiMetrics.prompt_hit(pos):
-		dismiss()
-		return true
-	return false
-
-
 func dismiss() -> void:
 	if _current == null:
 		return

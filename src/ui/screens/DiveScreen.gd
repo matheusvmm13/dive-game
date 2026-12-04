@@ -259,6 +259,21 @@ func _refresh_columns() -> void:
 	$SideMeters.refresh()
 	$ConveyorStrip.refresh()
 	$ChipStrip.refresh(_session)
+	_show_coach_prompt()
+	_show_coach_prompt_after_layout()
+
+
+## The spotlight rects come from nodes that lay out after a refresh, so the prompt is
+## placed again one frame later.
+func _show_coach_prompt_after_layout() -> void:
+	if _session == null or _session.tutorial.prompt() == null or not is_inside_tree():
+		return
+	await get_tree().process_frame
+	if _session != null and is_inside_tree():
+		_show_coach_prompt()
+
+
+func _show_coach_prompt() -> void:
 	var prompt := _session.tutorial.prompt()
 	if prompt == null:
 		$CoachOverlay.show_prompt(null, [] as Array[Rect2], [] as Array[Rect2])

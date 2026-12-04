@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://src/ui/tutorial/PlayColumn.gd" id="1_column"]
 [ext_resource type="PackedScene" path="res://src/ui/components/WallProps.tscn" id="2_walls"]
 [ext_resource type="Script" path="res://src/ui/tutorial/SubmarineArt.gd" id="3_sub"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/sub_hull_128.png" id="3_hull"]
+
 [ext_resource type="PackedScene" path="res://src/ui/components/DitherOverlay.tscn" id="9_dim"]
 [ext_resource type="PackedScene" path="res://src/ui/components/ScanRing.tscn" id="4_ring"]
 [ext_resource type="PackedScene" path="res://src/ui/components/CharacterView.tscn" id="5_char"]
@@ -14,6 +16,11 @@ border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.95, 0.78, 0.25, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hatch"]
+resource_local_to_scene = true
+bg_color = Color(0.486, 0.341, 0.098, 1)
+border_color = Color(0.027, 0.051, 0.118, 1)
 
 [node name="PlayColumn" type="Control"]
 custom_minimum_size = Vector2(440, 0)
@@ -60,6 +67,18 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("3_sub")
+
+[node name="Hull" type="TextureRect" parent="ShaftPanel/InnerMargin/TileHost/SubmarineArt"]
+layout_mode = 0
+mouse_filter = 2
+texture = ExtResource("3_hull")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Hatch" type="Panel" parent="ShaftPanel/InnerMargin/TileHost/SubmarineArt"]
+layout_mode = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hatch")
 
 [node name="Ledges" type="Control" parent="ShaftPanel/InnerMargin/TileHost"]
 layout_mode = 1

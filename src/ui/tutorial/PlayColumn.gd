@@ -423,7 +423,7 @@ func _layout() -> void:
 	_sub_art.edge = 47.4 * _zoom
 	_sub_art.centre_x = berth.get_center().x
 	_sub_art.berth_top = berth.position.y - 8.0 * _zoom
-	_sub_art.queue_redraw()
+	_sub_art.apply_layout()
 	_berth_ring.position = berth.position + Vector2(8, 0) * _zoom
 	_berth_ring.size = Vector2(48, 24) * _zoom
 	var feet := _to_host(_diver_pos)

@@ -158,7 +158,7 @@ func test_a_badge_is_ascii_text_so_the_web_build_never_shows_boxes():
 
 func test_the_badge_colours_read_against_their_plate_ink():
 	for badge in _every_kind().values():
-		assert_gte(UiKit.contrast(badge.colour, UiKit.PARCHMENT_INK) if badge.numeral != "" else 4.5, 3.0)
+		assert_gte(Palette.contrast(badge.colour, Palette.token("PARCHMENT_INK")) if badge.numeral != "" else 4.5, 3.0)
 
 
 func test_revealing_a_tile_swaps_the_shared_hidden_badge_for_its_tier():

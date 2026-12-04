@@ -231,15 +231,20 @@ func _spawn_bubbles() -> void:
 		sprite.size = Vector2(23, 40)
 		sprite.stretch_mode = TextureRect.STRETCH_KEEP
 		var on_left := i % 2 == 0
-		var x := (40.0 + UiKit.noise(i * 13 + 3) * 320.0) if on_left else (910.0 + UiKit.noise(i * 17 + 7) * 320.0)
-		var y := UiKit.noise(i * 29 + 11) * 720.0
+		var x := (40.0 + _noise(i * 13 + 3) * 320.0) if on_left else (910.0 + _noise(i * 17 + 7) * 320.0)
+		var y := _noise(i * 29 + 11) * 720.0
 		sprite.position = Vector2(x, y)
 		_bubbles_root.add_child(sprite)
 		_bubbles.append({
 			"node": sprite,
 			"x": x,
 			"y": y,
-			"speed": 14.0 + UiKit.noise(i * 7 + 1) * 18.0,
-			"sway": 0.9 + UiKit.noise(i * 5 + 2) * 1.1,
+			"speed": 14.0 + _noise(i * 7 + 1) * 18.0,
+			"sway": 0.9 + _noise(i * 5 + 2) * 1.1,
 			"phase": i * 1.3,
 		})
+
+
+## Deterministic 0..1 noise for placing scenery.
+static func _noise(n: int) -> float:
+	return fposmod(sin(n * 12.9898) * 43758.5453, 1.0)

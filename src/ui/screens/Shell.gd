@@ -51,6 +51,10 @@ func apply_options(options: LaunchOptions) -> void:
 	var lesson := options.tutorial_lesson(progress)
 	if options.arg("--seed") != null or options.arg("--demo") != null:
 		Run.start_seed(options.seed_value(1))
+		if options.arg("--demo") != null:
+			var driver := DemoDriver.new()
+			add_child(driver)
+			driver.setup(Run.demo_session(), str(options.arg("--shots", "")), true)
 	elif lesson > 0:
 		Run.start_lesson(lesson)
 	else:

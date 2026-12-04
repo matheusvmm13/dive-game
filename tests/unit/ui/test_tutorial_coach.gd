@@ -335,10 +335,10 @@ func test_the_first_surfaced_backpack_teaches_bank_versus_melt_in_one_prompt():
 	assert_false(s.tutorial.is_locked(), "the press is never locked to one tap")
 
 
-func test_the_press_prompt_is_dismissed_by_a_tap_and_not_shown_again():
+func test_the_press_prompt_is_dismissed_and_not_shown_again():
 	var s := _tutorial()
 	_surface_with_relic(s)
-	assert_true(s.tutorial.handle_panel_tap(Vector2(60, 230)))
+	s.tutorial.dismiss()
 	assert_eq(_step(s), TutorialCoach.Step.NONE)
 	s.tutorial.on_screen(GameSession.SCREEN_WORKBENCH)
 	assert_eq(_step(s), TutorialCoach.Step.NONE, "each lesson is taught once")

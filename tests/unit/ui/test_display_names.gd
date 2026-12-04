@@ -69,7 +69,7 @@ func test_no_card_copy_promises_what_the_locked_rules_do_not_give():
 func test_every_card_face_label_fits_a_card_in_the_pixel_font():
 	for id in ConveyorState.DEFAULT_ORDER:
 		assert_ne(DisplayNames.card_label(id), "", id)
-		assert_lte(UiKit.text_width(DisplayNames.card_label(id), 8), 44.0, id)
+		assert_lte(_text_width(DisplayNames.card_label(id), 8), 44.0, id)
 
 
 func test_req_card_015_level_two_name_has_suffix():
@@ -98,3 +98,8 @@ func test_req_ui_013_every_glossary_name_has_a_tooltip() -> void:
 		assert_ne(DisplayNames.tip(&"term", id).get("body", ""), "", "term %s has a tooltip" % id)
 	assert_true(DisplayNames.tip(&"tile", "no_such_tile").is_empty())
 	assert_true(DisplayNames.TERMS.has("power_cell") and DisplayNames.TERMS.has("lost_loot") and DisplayNames.TERMS.has("bench"))
+
+
+func _text_width(text: String, size: int) -> float:
+	var font := load("res://assets/fonts/Silkscreen-Regular.ttf") as Font
+	return font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x

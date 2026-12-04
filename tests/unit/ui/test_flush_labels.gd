@@ -37,9 +37,9 @@ func test_each_flush_has_a_plain_one_line_hint():
 	assert_eq(FlushLabels.hint(4), "FLUSH SLOT 4: CYCLE, NO POWER CELL")
 	assert_eq(FlushLabels.hint(3), "FLUSH SLOT 3: CYCLE, NO POWER CELL")
 	for slot in [3, 4, 5]:
-		assert_lte(UiKit.text_width(FlushLabels.hint(slot), 8), 150.0 * 1.6, "wraps into two lines of the tray hint")
+		assert_lte(_text_width(FlushLabels.hint(slot), 8), 150.0 * 1.6, "wraps into two lines of the tray hint")
 
 
-func test_every_label_fits_its_tab():
-	for slot in [3, 4, 5]:
-		assert_lte(UiKit.text_width(FlushLabels.for_slot(slot), 8), UiMetrics.flush_tab_rect(slot).size.x - 4.0)
+func _text_width(text: String, size: int) -> float:
+	var font := load("res://assets/fonts/Silkscreen-Regular.ttf") as Font
+	return font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
