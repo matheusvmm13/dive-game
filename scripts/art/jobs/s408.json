@@ -1,0 +1,212 @@
+[
+ {
+  "name": "card_tow_cable",
+  "out": "assets/sprites/cards/card_tow_cable_48.png",
+  "size": 48,
+  "subject": "A card icon for a tow cable: a coiled steel rope with a brass hook at its end, and a small upward arrow beside it.",
+  "note": "Card art. Style source: tool_ping anchor look."
+ },
+ {
+  "name": "card_rebreather",
+  "out": "assets/sprites/cards/card_rebreather_48.png",
+  "size": 48,
+  "subject": "A card icon for a diving rebreather: a brass breathing mask with two corrugated hoses and a small round air gauge.",
+  "note": "Card art. Style source: tool_ping anchor look."
+ },
+ {
+  "name": "card_salvage",
+  "out": "assets/sprites/cards/card_salvage_48.png",
+  "size": 48,
+  "subject": "A card icon for salvage: a brass grabber claw holding up a small glowing treasure.",
+  "note": "Card art. Style source: tool_ping anchor look."
+ },
+ {
+  "name": "card_sonar",
+  "out": "assets/sprites/cards/card_sonar_48.png",
+  "size": 48,
+  "subject": "A card icon for sonar: a round brass-framed radar screen with a sweeping beam, three blips and curved wave arcs.",
+  "note": "Card art. Style source: tool_ping anchor look."
+ },
+ {
+  "name": "card_propellers",
+  "out": "assets/sprites/cards/card_propellers_48.png",
+  "size": 48,
+  "subject": "A card icon for propellers: a brass twin-blade ship propeller with curved swirl lines behind it.",
+  "note": "Card art. Style source: tool_ping anchor look."
+ },
+ {
+  "name": "tool_ballast_balloon",
+  "out": "assets/sprites/tools/tool_ballast_balloon_48.png",
+  "size": 48,
+  "subject": "A tool icon for a ballast balloon: a taut sage-grey lift balloon on a rope with a small brass weight hanging below.",
+  "note": "Tool art. Style source: tool_ping anchor look."
+ },
+ {
+  "name": "tool_charge_pick",
+  "out": "assets/sprites/tools/tool_charge_pick_48.png",
+  "size": 48,
+  "subject": "A tool icon for a charge pick: a short brass pickaxe with a glowing amber explosive charge strapped to its head.",
+  "note": "Tool art. Style source: tool_ping anchor look."
+ },
+ {
+  "name": "tool_conveyor_clutch",
+  "out": "assets/sprites/tools/tool_conveyor_clutch_48.png",
+  "size": 48,
+  "subject": "A tool icon for a conveyor clutch: a brass gear with a lever handle and a double right arrow.",
+  "note": "Tool art. Style source: tool_ping anchor look."
+ },
+ {
+  "name": "tool_emergency_overclock",
+  "out": "assets/sprites/tools/tool_emergency_overclock_48.png",
+  "size": 48,
+  "subject": "A tool icon for an emergency overclock: a small battery cell with a lightning bolt, sparks and a dark red warning ring.",
+  "note": "Tool art. Style source: tool_ping anchor look."
+ },
+ {
+  "name": "tool_hydro_anchor",
+  "out": "assets/sprites/tools/tool_hydro_anchor_48.png",
+  "size": 48,
+  "subject": "A tool icon for a hydro anchor: a brass ship anchor with curved light-blue flow arrows around it.",
+  "note": "Tool art. Style source: tool_ping anchor look."
+ },
+ {
+  "name": "tool_lift_bag",
+  "out": "assets/sprites/tools/tool_lift_bag_48.png",
+  "size": 48,
+  "subject": "A tool icon for a lift bag: a small sage-grey satchel with an extra pocket and a brass up arrow.",
+  "note": "Tool art. Style source: tool_ping anchor look."
+ },
+ {
+  "name": "tool_loaded_dice",
+  "out": "assets/sprites/tools/tool_loaded_dice_48.png",
+  "size": 48,
+  "subject": "A tool icon for loaded dice: two ivory dice with brass pips, one tilted, with a small glint.",
+  "note": "Tool art. Style source: tool_ping anchor look."
+ },
+ {
+  "name": "tool_magnetic_grapple",
+  "out": "assets/sprites/tools/tool_magnetic_grapple_48.png",
+  "size": 48,
+  "subject": "A tool icon for a magnetic grapple: a brass horseshoe magnet on a cable, with small sparks pulled toward it.",
+  "note": "Tool art. Style source: tool_ping anchor look."
+ },
+ {
+  "name": "tool_reverse_gear",
+  "out": "assets/sprites/tools/tool_reverse_gear_48.png",
+  "size": 48,
+  "subject": "A tool icon for a reverse gear: a brass gear with two curved arrows swapping places left and right.",
+  "note": "Tool art. Style source: tool_ping anchor look."
+ },
+ {
+  "name": "tool_spare_tank",
+  "out": "assets/sprites/tools/tool_spare_tank_48.png",
+  "size": 48,
+  "subject": "A tool icon for a spare air tank: a short sage-grey scuba cylinder with a brass valve and a small pressure gauge.",
+  "note": "Tool art. Style source: tool_ping anchor look."
+ },
+ {
+  "name": "tool_thermal_siphon",
+  "out": "assets/sprites/tools/tool_thermal_siphon_48.png",
+  "size": 48,
+  "subject": "A tool icon for a thermal siphon: a brass pipe and funnel above a vent, with warm wavy lines rising and an amber glow.",
+  "note": "Tool art. Style source: tool_ping anchor look."
+ },
+ {
+  "name": "relic_burned_cd",
+  "out": "assets/sprites/relics/relic_burned_cd_64.png",
+  "size": 64,
+  "subject": "A burned CD-R in a cracked clear jewel case with a hand-written label, seen from the front, weathered by seawater.",
+  "note": "Relic. Style source: relic_usb_stick anchor look."
+ },
+ {
+  "name": "relic_wired_earbuds",
+  "out": "assets/sprites/relics/relic_wired_earbuds_64.png",
+  "size": 64,
+  "subject": "A pair of tangled wired earbuds with white plastic buds, a coiled cable and a small plug, seen from the front, weathered by seawater.",
+  "note": "Relic. Style source: relic_usb_stick anchor look."
+ },
+ {
+  "name": "relic_flip_phone",
+  "out": "assets/sprites/relics/relic_flip_phone_64.png",
+  "size": 64,
+  "subject": "A 2000s flip phone, open, with a small display, a chunky keypad and a short antenna, seen from the front, weathered by seawater.",
+  "note": "Relic. Style source: relic_usb_stick anchor look."
+ },
+ {
+  "name": "relic_digital_camera",
+  "out": "assets/sprites/relics/relic_digital_camera_64.png",
+  "size": 64,
+  "subject": "A compact 2000s digital camera with a round lens, a flash and a small rear screen, with brass trim, seen from the front, weathered by seawater.",
+  "note": "Relic. Style source: relic_usb_stick anchor look."
+ },
+ {
+  "name": "relic_game_boy_advance",
+  "out": "assets/sprites/relics/relic_game_boy_advance_64.png",
+  "size": 64,
+  "subject": "A 2000s handheld game console held sideways, with a small screen, a D-pad and two round buttons, seen from the front, weathered by seawater.",
+  "note": "Relic. Style source: relic_usb_stick anchor look."
+ },
+ {
+  "name": "relic_ipod",
+  "out": "assets/sprites/relics/relic_ipod_64.png",
+  "size": 64,
+  "subject": "A 2000s portable click-wheel music player with a small screen and a round click wheel, with a short earbud cable, seen from the front, weathered by seawater.",
+  "note": "Relic. Style source: relic_usb_stick anchor look."
+ },
+ {
+  "name": "relic_camcorder",
+  "out": "assets/sprites/relics/relic_camcorder_64.png",
+  "size": 64,
+  "subject": "A 2000s handheld camcorder with a lens, a flip-out screen and a wrist strap, seen from the front, weathered by seawater.",
+  "note": "Relic. Style source: relic_usb_stick anchor look."
+ },
+ {
+  "name": "relic_netbook",
+  "out": "assets/sprites/relics/relic_netbook_64.png",
+  "size": 64,
+  "subject": "A small 2000s netbook laptop, open, with a tiny screen and a cramped keyboard, seen from the front, weathered by seawater.",
+  "note": "Relic. Style source: relic_usb_stick anchor look."
+ },
+ {
+  "name": "relic_games_console",
+  "out": "assets/sprites/relics/relic_games_console_64.png",
+  "size": 64,
+  "subject": "A 2000s home games console with a disc lid, two controller ports and a short cable, seen from the front, weathered by seawater.",
+  "note": "Relic. Style source: relic_usb_stick anchor look."
+ },
+ {
+  "name": "relic_external_hard_drive",
+  "out": "assets/sprites/relics/relic_external_hard_drive_64.png",
+  "size": 64,
+  "subject": "A 2000s external hard drive: a chunky rectangular case with a USB cable and a small status light, seen from the front, weathered by seawater.",
+  "note": "Relic. Style source: relic_usb_stick anchor look."
+ },
+ {
+  "name": "relic_gps_unit",
+  "out": "assets/sprites/relics/relic_gps_unit_64.png",
+  "size": 64,
+  "subject": "A handheld GPS unit with a small map screen, a rubber case and a short antenna, seen from the front, weathered by seawater.",
+  "note": "Relic. Style source: relic_usb_stick anchor look."
+ },
+ {
+  "name": "relic_weather_logger",
+  "out": "assets/sprites/relics/relic_weather_logger_64.png",
+  "size": 64,
+  "subject": "A weather-station data logger: a sealed grey box with a small display, an antenna and a small solar cell, seen from the front, weathered by seawater.",
+  "note": "Relic. Style source: relic_usb_stick anchor look."
+ },
+ {
+  "name": "relic_seed_vault",
+  "out": "assets/sprites/relics/relic_seed_vault_64.png",
+  "size": 64,
+  "subject": "A seed-vault drive: a small rugged metal cylinder with a screw lid, a brass label plate with a tiny sprout and a USB plug, seen from the front, weathered by seawater.",
+  "note": "Relic. Style source: relic_usb_stick anchor look."
+ },
+ {
+  "name": "relic_tape_archive",
+  "out": "assets/sprites/relics/relic_tape_archive_64.png",
+  "size": 64,
+  "subject": "A data tape archive cartridge with a paper label and two visible reels, in a worn sleeve, seen from the front, weathered by seawater.",
+  "note": "Relic. Style source: relic_usb_stick anchor look."
+ }
+]

@@ -53,6 +53,44 @@ func refresh() -> void:
 	_update_tools(hud)
 
 
+## The little "O2 +2", "O2 -1" notes beside the tube, and the tube's own refill
+## animation, for the turn that just resolved. `o2_before` is the air before the action.
+func show_turn(report: TurnReport, o2_before: int, relics_before: int) -> void:
+	if report == null or not report.legal or not is_node_ready():
+		return
+	if report.o2_restored > 0 and report.outcome != TurnResolver.OUTCOME_EXTRACTED:
+		_o2_gauge.play_turn(o2_before, report.o2 + report.o2_drain)
+	var delay := 0.0
+	for floater in TurnFloaters.for_turn(report, o2_before, relics_before):
+		if floater.anchor == TurnFloaters.AIR:
+			_float_air(floater, delay)
+			delay += 0.4
+
+
+func _float_air(floater: TurnFloaters.Floater, delay: float) -> void:
+	var note := Label.new()
+	note.text = floater.text
+	note.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	note.add_theme_font_override("font", UiKit.number_font())
+	note.add_theme_font_size_override("font_size", 16)
+	note.add_theme_color_override("font_color", UiKit.GOOD if floater.tone == PreviewSummary.GOOD else UiKit.BAD)
+	note.add_theme_color_override("font_outline_color", Color(0.02, 0.04, 0.09, 1.0))
+	note.add_theme_constant_override("outline_size", 6)
+	note.modulate.a = 0.0
+	add_child(note)
+	var rect := _o2_gauge.get_global_rect()
+	var clear_of_tracks := maxf(rect.end.x, _depth_track.get_global_rect().end.x) + 8.0
+	var start := Vector2(clear_of_tracks, rect.position.y + rect.size.y * 0.45) - get_global_position()
+	note.position = start
+	var tween := create_tween()
+	tween.tween_interval(delay)
+	tween.tween_property(note, "modulate:a", 1.0, 0.05)
+	tween.set_parallel(true)
+	tween.tween_property(note, "position:y", start.y - 36.0, 1.0)
+	tween.tween_property(note, "modulate:a", 0.0, 0.4).set_delay(0.7)
+	tween.chain().tween_callback(note.queue_free)
+
+
 func get_o2_global_rect() -> Rect2:
 	return _o2_gauge.get_global_rect() if _o2_gauge != null else Rect2()
 

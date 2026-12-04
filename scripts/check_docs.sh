@@ -23,6 +23,8 @@ required=(
 	docs/ROADMAP.md
 	docs/GATES.md
 	docs/ASSETS.md
+	docs/ART_BIBLE.md
+	docs/ASSET_REGISTRY.md
 	docs/SPRITE_FUSION_LEDGER.md
 	docs/BUILD_NOTES.md
 	docs/DECISIONS/README.md

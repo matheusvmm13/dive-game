@@ -17,11 +17,11 @@ The milestone argument is `M0` to `M7`. If it is absent, the script reads `$MILE
 
 | Exit code | Meaning | Builder action |
 | :-: | :--- | :--- |
-| 0 | All checks passed. `WARN:` lines are allowed. | Continue. |
+| 0 | All checks passed. `WARN:` and `SKIP:` lines are allowed. | Continue. |
 | 1 | One or more `FAIL:` lines. | Fix and run the gate again (section 8). |
-| 2 | A required tool is missing: `TOOL MISSING: godot (install Godot 4.7.2 and set GODOT)`. Exit 2 wins over exit 1. The script runs every check that needs no Godot first, so the `FAIL:` lines before it are also real. | Stop (section 7, external blocker). |
+| 2 | A required tool is missing: `TOOL MISSING: godot (install Godot 4.7.2 and set GODOT)`, or `TOOL MISSING: python3` when an art script exists (G1 checks 3 and 4). Exit 2 wins over exit 1. The script runs every check that needs no Godot first, so the `FAIL:` lines before it are also real. | Stop (section 7, external blocker). |
 
-Every line of the script output starts with `PASS:`, `FAIL:`, `WARN:` or `TOOL MISSING:`, or it is an indented detail line under a FAIL. The last line is a summary.
+Every line of the script output starts with `PASS:`, `FAIL:`, `WARN:`, `SKIP:` or `TOOL MISSING:`, or it is an indented detail line under a FAIL. `SKIP:` is used only for an art check whose script is not built yet (G1 checks 3 and 4). The last line is a summary.
 
 The script exports `GODOT_MCP_RUNTIME=0` before any Godot call. The Godot MCP Toolkit runtime autoload then never starts in a gate run.
 
@@ -52,6 +52,10 @@ G1 runs all G0 checks, then these:
 | :-: | :--- | :--- | :--- |
 | 1 | `bash scripts/scope_guard.sh M<N>`, when the file is present | Every changed path is inside the milestone scope | A path is outside the scope |
 | 2 | Traceability scan (WARN only) | Always passes. It counts the core-area REQ rows with a milestone up to the current one that have no existing test path in SPEC.md and no test function named `req_<area>_<nnn>` in `tests/`. It prints one line: `WARN: traceability: N core rows have no test yet (optional): <first ids>`, or a PASS line when N is 0. Core areas: LOOP, BELT, CARD, TILE, RELIC, BENCH, TOOL, RUN, SAVE. Without `python3` it prints a WARN and skips. | Never fails. |
+| 3 | Palette lock, from M4: `python3 -I scripts/art/palette_lock.py assets/sprites` ([ART_BIBLE.md](ART_BIBLE.md) section 13) | It exits 0: every pixel of every PNG is one of the 16 colours or alpha 0. Before slice S4-01 builds the script, the line is `SKIP: ... not built yet`. | It exits with any other code. Its lines show under `art:`. |
+| 4 | Art audit, from M4: `python3 -I scripts/art/art_audit.py` | It exits 0: names, folders and sizes match, no partial alpha. Before the script exists, the line is `SKIP: ... not built yet`. | It exits with any other code. Its lines show under `art:`. |
+
+Checks 3 and 4 use the function `art_check` in `scripts/gate_lib.sh`. A SKIP happens only while the script file does not exist. Once the file exists, the check always runs: a gate never gets weaker. `scripts/test_guardrails.sh` tests this.
 
 Owner policy: tests are optional. They are recommended for core logic (`src/core`, `proposed:src/data`, saves). UI, scenes, art and audio need no tests. Their proof is an MCP runtime screenshot and the owner demo. The existing suite must stay green (G0 check 6). A test of legacy UI may go only with the UI that it tests.
 
@@ -130,7 +134,7 @@ All evidence for a milestone is in `docs/evidence/M<N>/`. G2 checks the files in
 | M1 | `dive-hidden-relics.png` |
 | M2 | `sweep.txt`, `run-save.txt`, `dive-stratum.png` |
 | M3 to M7 | `screen-title.png`, `screen-dive.png`, `screen-bench.png`, `screen-stratum_result.png`, `screen-run_end.png`, `screen-codex.png`, `screen-settings.png`, `screen-pause.png` |
-| M4 | `palette-lock.txt`, `sprites-sheet.png` |
+| M4 | `palette-lock.txt`, `sprites-sheet.png`, `board.png` |
 | M6 | `sweep-5-slot.txt`, `sweep-4-slot.txt` |
 | M7 | `sweep.txt`, `full-run.txt`, `keyboard-paths.md`, `web-export.txt`, and outside the folder `docs/evidence/ui-021-web-export.md`, `docs/evidence/ui-022-screenshots.md` |
 
@@ -168,7 +172,7 @@ The builder stops and tells the owner when one of these is true. It does not try
 | :-: | :--- | :--- | :--- |
 | 1 | An external blocker. | No MCP connection, a missing login (also `gh auth status` fails when the builder opens the pull request), no Godot 4.7.2 binary (`gates.sh` exit 2), no Sprite Fusion credits, missing Web export templates | The exact error line and the [SETUP.md](SETUP.md) step |
 | 2 | A conflict with the locked rules or a DECISIONS record. | A GDD or SPEC line asks for a rule that the locked rules forbid and no DECISIONS record amends | Both texts, quoted, with their files |
-| 3 | The credit cap: stop at the credit cap. | The next Sprite Fusion request would pass the cap. Or the cap is not set and the first batch of slice S4-01 is done. The first batch of S4-01 (the hidden relic and 3 tiles, ROADMAP.md) is the only work that runs before the cap is set. After it, the builder writes the credits used into [ASSETS.md](ASSETS.md) section 5.5 and stops until the owner sets the cap there. | Credits used, sprites made, sprites not made |
+| 3 | The credit cap: stop at the credit cap. | The next Sprite Fusion request would pass the cap. Or the cap is not set and the first batch of slice S4-06 is done. The first batch of S4-06 (the 4 anchors: 1 relic, 1 tool art, 1 prop, 1 ledge; ASSETS.md section 5.3) is the only work that runs before the cap is set. After it, the builder writes the credits used into [ASSETS.md](ASSETS.md) section 5.5 and stops until the owner approves the anchors on `docs/evidence/M4/board.png` and sets the cap there. | Credits used, sprites made, sprites not made |
 | 4 | The same gate fails 3 times with different fixes. | G1 fails on the same check after 3 different changes | The 3 fixes and the last gate output |
 | 5 | An action outside the repo. | Installing software, changing system settings, writing outside the repository folder (the Godot `user://` folder in a playtest is allowed) | The action and why it is needed |
 | 6 | An irreversible or destructive command. | `git push --force`, a push to `main`, a merge, deleting a branch, `rm -rf` outside `build/`, deleting the user's save files, a tag | The command and why it is needed |
@@ -248,6 +252,7 @@ A guardrail is a rule that keeps the builder inside its task. Only a script can 
 | MCP scene outcome | Enforced by script | G0 from M3 (`scripts/arch_lint.sh M<N>`), G2 with `--final` | Section 12.2 |
 | No painters after M5 | Enforced by script | G2 from M5 (`arch_lint.sh --final`) | `src/ui/draw/` and `src/ui/tutorial/chrome/` have no `.gd` file (a small `BeltDeck.gd` may stay) |
 | `GODOT_MCP_RUNTIME=0` in scripts | Enforced by script | G0 | Section 2, check 3 |
+| Palette lock and art audit | Enforced by script from M4 | G1 (`art_check` in `scripts/gate_lib.sh`) | Section 3, checks 3 and 4. `SKIP` only while the script file does not exist. |
 | Evidence files exist and are not empty | Enforced by script | G2 | Section 6. The script checks the file, not what it says. |
 | The builder used the MCP for scenes and resources | Advisory only (the outcome is enforced) | Owner demo, review | The `mcp-audit.txt` excerpt, the BUILD_NOTES lists and the owner opening scenes in the editor |
 | Every evidence screenshot is a runtime screenshot | Advisory only | Owner demo, review | The BUILD_NOTES row of the screenshot call |

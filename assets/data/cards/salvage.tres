@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="CardDef" format=3]
 
 [ext_resource type="Script" path="res://src/data/CardDef.gd" id="1_card"]
+[ext_resource type="Texture2D" path="res://assets/sprites/cards/card_salvage_48.png" id="2_sprite"]
 
 [resource]
 script = ExtResource("1_card")
@@ -10,3 +11,4 @@ level_one_text = "Pick up the relic (or Lost Loot) on the current tile with dots
 level_two_text = "Pick up with dots <= X+2 (draw 1 tool if dots >= 4). Or drop 1 for +X+2 O2."
 tooltip = "Pick up a relic whose dots are within X, or drop one for O2."
 default_slot = 3
+icon = ExtResource("2_sprite")

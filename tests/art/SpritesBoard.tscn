@@ -1,0 +1,372 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/cards/card_propellers_48.png" id="1_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/cards/card_rebreather_48.png" id="2_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/cards/card_salvage_48.png" id="3_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/cards/card_sonar_48.png" id="4_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/cards/card_tow_cable_48.png" id="5_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tools/tool_ballast_balloon_48.png" id="6_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tools/tool_charge_pick_48.png" id="7_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tools/tool_conveyor_clutch_48.png" id="8_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tools/tool_emergency_overclock_48.png" id="9_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tools/tool_hydro_anchor_48.png" id="10_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tools/tool_lift_bag_48.png" id="11_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tools/tool_loaded_dice_48.png" id="12_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tools/tool_magnetic_grapple_48.png" id="13_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tools/tool_ping_48.png" id="14_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tools/tool_reverse_gear_48.png" id="15_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tools/tool_spare_tank_48.png" id="16_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tools/tool_thermal_siphon_48.png" id="17_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/relics/relic_hidden_64.png" id="18_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/relics/relic_hidden_orb_32.png" id="19_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/relics/relic_burned_cd_64.png" id="20_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/relics/relic_camcorder_64.png" id="21_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/relics/relic_digital_camera_64.png" id="22_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/relics/relic_external_hard_drive_64.png" id="23_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/relics/relic_flip_phone_64.png" id="24_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/relics/relic_game_boy_advance_64.png" id="25_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/relics/relic_games_console_64.png" id="26_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/relics/relic_gps_unit_64.png" id="27_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/relics/relic_ipod_64.png" id="28_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/relics/relic_netbook_64.png" id="29_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/relics/relic_seed_vault_64.png" id="30_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/relics/relic_tape_archive_64.png" id="31_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/relics/relic_usb_stick_64.png" id="32_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/relics/relic_weather_logger_64.png" id="33_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/relics/relic_wired_earbuds_64.png" id="34_t"]
+
+[node name="SpritesBoard" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+
+[node name="Ink" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.06666667, 0.07058824, 0.08235294, 1)
+
+[node name="CardsCaption" type="Label" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 1016.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(0.929, 0.902, 0.796, 1)
+text = "S4-08 card arts (5) and tool arts (12), 48 px at 1:1"
+
+[node name="Card_propellers" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 48.0
+offset_right = 64.0
+offset_bottom = 96.0
+texture = ExtResource("1_t")
+expand_mode = 1
+
+[node name="Card_rebreather" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 48.0
+offset_right = 120.0
+offset_bottom = 96.0
+texture = ExtResource("2_t")
+expand_mode = 1
+
+[node name="Card_salvage" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 48.0
+offset_right = 176.0
+offset_bottom = 96.0
+texture = ExtResource("3_t")
+expand_mode = 1
+
+[node name="Card_sonar" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 184.0
+offset_top = 48.0
+offset_right = 232.0
+offset_bottom = 96.0
+texture = ExtResource("4_t")
+expand_mode = 1
+
+[node name="Card_tow_cable" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 240.0
+offset_top = 48.0
+offset_right = 288.0
+offset_bottom = 96.0
+texture = ExtResource("5_t")
+expand_mode = 1
+
+[node name="Tool_ballast_balloon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 312.0
+offset_top = 48.0
+offset_right = 360.0
+offset_bottom = 96.0
+texture = ExtResource("6_t")
+expand_mode = 1
+
+[node name="Tool_charge_pick" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 368.0
+offset_top = 48.0
+offset_right = 416.0
+offset_bottom = 96.0
+texture = ExtResource("7_t")
+expand_mode = 1
+
+[node name="Tool_conveyor_clutch" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 424.0
+offset_top = 48.0
+offset_right = 472.0
+offset_bottom = 96.0
+texture = ExtResource("8_t")
+expand_mode = 1
+
+[node name="Tool_emergency_overclock" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 480.0
+offset_top = 48.0
+offset_right = 528.0
+offset_bottom = 96.0
+texture = ExtResource("9_t")
+expand_mode = 1
+
+[node name="Tool_hydro_anchor" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 536.0
+offset_top = 48.0
+offset_right = 584.0
+offset_bottom = 96.0
+texture = ExtResource("10_t")
+expand_mode = 1
+
+[node name="Tool_lift_bag" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 592.0
+offset_top = 48.0
+offset_right = 640.0
+offset_bottom = 96.0
+texture = ExtResource("11_t")
+expand_mode = 1
+
+[node name="Tool_loaded_dice" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 648.0
+offset_top = 48.0
+offset_right = 696.0
+offset_bottom = 96.0
+texture = ExtResource("12_t")
+expand_mode = 1
+
+[node name="Tool_magnetic_grapple" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 704.0
+offset_top = 48.0
+offset_right = 752.0
+offset_bottom = 96.0
+texture = ExtResource("13_t")
+expand_mode = 1
+
+[node name="Tool_ping" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 760.0
+offset_top = 48.0
+offset_right = 808.0
+offset_bottom = 96.0
+texture = ExtResource("14_t")
+expand_mode = 1
+
+[node name="Tool_reverse_gear" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 816.0
+offset_top = 48.0
+offset_right = 864.0
+offset_bottom = 96.0
+texture = ExtResource("15_t")
+expand_mode = 1
+
+[node name="Tool_spare_tank" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 872.0
+offset_top = 48.0
+offset_right = 920.0
+offset_bottom = 96.0
+texture = ExtResource("16_t")
+expand_mode = 1
+
+[node name="Tool_thermal_siphon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 928.0
+offset_top = 48.0
+offset_right = 976.0
+offset_bottom = 96.0
+texture = ExtResource("17_t")
+expand_mode = 1
+
+[node name="RelicsCaption" type="Label" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 128.0
+offset_right = 1016.0
+offset_bottom = 152.0
+theme_override_colors/font_color = Color(0.929, 0.902, 0.796, 1)
+text = "S4-08 hidden relic (64 px), world orb (32 px) and the 15 relics (64 px) at 1:1"
+
+[node name="HiddenRelic" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 160.0
+offset_right = 80.0
+offset_bottom = 224.0
+texture = ExtResource("18_t")
+expand_mode = 1
+
+[node name="HiddenOrb" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 176.0
+offset_right = 128.0
+offset_bottom = 208.0
+texture = ExtResource("19_t")
+expand_mode = 1
+
+[node name="Relic_burned_cd" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 256.0
+offset_right = 80.0
+offset_bottom = 320.0
+texture = ExtResource("20_t")
+expand_mode = 1
+
+[node name="Relic_camcorder" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 104.0
+offset_top = 256.0
+offset_right = 168.0
+offset_bottom = 320.0
+texture = ExtResource("21_t")
+expand_mode = 1
+
+[node name="Relic_digital_camera" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 192.0
+offset_top = 256.0
+offset_right = 256.0
+offset_bottom = 320.0
+texture = ExtResource("22_t")
+expand_mode = 1
+
+[node name="Relic_external_hard_drive" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 280.0
+offset_top = 256.0
+offset_right = 344.0
+offset_bottom = 320.0
+texture = ExtResource("23_t")
+expand_mode = 1
+
+[node name="Relic_flip_phone" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 368.0
+offset_top = 256.0
+offset_right = 432.0
+offset_bottom = 320.0
+texture = ExtResource("24_t")
+expand_mode = 1
+
+[node name="Relic_game_boy_advance" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 456.0
+offset_top = 256.0
+offset_right = 520.0
+offset_bottom = 320.0
+texture = ExtResource("25_t")
+expand_mode = 1
+
+[node name="Relic_games_console" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 544.0
+offset_top = 256.0
+offset_right = 608.0
+offset_bottom = 320.0
+texture = ExtResource("26_t")
+expand_mode = 1
+
+[node name="Relic_gps_unit" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 632.0
+offset_top = 256.0
+offset_right = 696.0
+offset_bottom = 320.0
+texture = ExtResource("27_t")
+expand_mode = 1
+
+[node name="Relic_ipod" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 344.0
+offset_right = 80.0
+offset_bottom = 408.0
+texture = ExtResource("28_t")
+expand_mode = 1
+
+[node name="Relic_netbook" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 104.0
+offset_top = 344.0
+offset_right = 168.0
+offset_bottom = 408.0
+texture = ExtResource("29_t")
+expand_mode = 1
+
+[node name="Relic_seed_vault" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 192.0
+offset_top = 344.0
+offset_right = 256.0
+offset_bottom = 408.0
+texture = ExtResource("30_t")
+expand_mode = 1
+
+[node name="Relic_tape_archive" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 280.0
+offset_top = 344.0
+offset_right = 344.0
+offset_bottom = 408.0
+texture = ExtResource("31_t")
+expand_mode = 1
+
+[node name="Relic_usb_stick" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 368.0
+offset_top = 344.0
+offset_right = 432.0
+offset_bottom = 408.0
+texture = ExtResource("32_t")
+expand_mode = 1
+
+[node name="Relic_weather_logger" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 456.0
+offset_top = 344.0
+offset_right = 520.0
+offset_bottom = 408.0
+texture = ExtResource("33_t")
+expand_mode = 1
+
+[node name="Relic_wired_earbuds" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 544.0
+offset_top = 344.0
+offset_right = 608.0
+offset_bottom = 408.0
+texture = ExtResource("34_t")
+expand_mode = 1

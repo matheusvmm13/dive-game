@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="CardDef" format=3]
 
 [ext_resource type="Script" path="res://src/data/CardDef.gd" id="1_card"]
+[ext_resource type="Texture2D" path="res://assets/sprites/cards/card_tow_cable_48.png" id="2_sprite"]
 
 [resource]
 script = ExtResource("1_card")
@@ -10,3 +11,4 @@ level_one_text = "Pull X tiles upward (ignores weight; costs 1 O2 per tile pulle
 level_two_text = "Pull X+2 tiles upward (ignores weight; costs 1 O2 per 2 tiles pulled, rounded up)."
 tooltip = "Pull tiles upward. Ignores weight."
 default_slot = 1
+icon = ExtResource("2_sprite")

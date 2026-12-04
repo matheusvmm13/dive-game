@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="CardDef" format=3]
 
 [ext_resource type="Script" path="res://src/data/CardDef.gd" id="1_card"]
+[ext_resource type="Texture2D" path="res://assets/sprites/cards/card_sonar_48.png" id="2_sprite"]
 
 [resource]
 script = ExtResource("1_card")
@@ -10,3 +11,4 @@ level_one_text = "Reveal tier, identity and exact points of the X nearest hidden
 level_two_text = "Reveal X+2 tiles. +1 Power Cell if a 4-dot or 5-dot tile is revealed."
 tooltip = "Read the nearest hidden relics ahead."
 default_slot = 4
+icon = ExtResource("2_sprite")

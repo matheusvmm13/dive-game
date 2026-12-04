@@ -14,15 +14,6 @@ var _focus: int = -1
 
 
 func _ready() -> void:
-	$LedgerGauge.position = Vector2(40, 24)
-	$StatusLabel.position = Vector2(40, 64)
-	$StatusLabel.size = Vector2(900, 40)
-	$Rows.position = Vector2(40, 110)
-	$Rows.size = Vector2(1000, 430)
-	$Tray.position = Vector2(40, 550)
-	$Tray.size = Vector2(1000, 48)
-	$ArchiveAllButton.position = Vector2(40, 640)
-	$ConfirmButton.position = Vector2(240, 640)
 	$ArchiveAllButton.pressed.connect(func() -> void: archive_all_pressed.emit())
 	$ConfirmButton.pressed.connect(func() -> void: confirm_pressed.emit())
 	$ConfirmButton.focus_mode = Control.FOCUS_ALL

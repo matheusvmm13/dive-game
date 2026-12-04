@@ -42,6 +42,12 @@ func refresh() -> void:
 	_rebuild_cards()
 
 
+## Power printed on the card in `slot`: what it will do, after Power Cells and, for
+## Propellers, after the carried weight.
+func card_power(slot: int) -> int:
+	return (_slot_buttons[slot] as ConvoyCard).power if _slot_buttons.has(slot) else 0
+
+
 func get_slot_global_rect(slot: int) -> Rect2:
 	if _slot_buttons.has(slot):
 		var card: ConvoyCard = _slot_buttons[slot]
@@ -115,9 +121,13 @@ func _make_card_button(slot: int, card_id: String, grows_to: int) -> ConvoyCard:
 	var planner := _session.planner
 	var selected := planner.slot == slot and not planner.flushing
 	var strength := slot + (planner.power_cells if selected else 0)
+	var penalty := 0
+	if card_id == ConveyorState.ID_PROPELLERS:
+		penalty = strength - PropellersCard.budget(_session.resolver(), strength)
+		strength -= penalty
 	var btn := ConvoyCard.new()
 	btn.custom_minimum_size = Vector2(100, 80)
-	btn.set_card(card_id, slot, strength, grows_to, _session.run.state.level_of(card_id), selected, _session.tutorial.permits_slot(slot))
+	btn.set_card(card_id, slot, strength, grows_to, _session.run.state.level_of(card_id), selected, _session.tutorial.permits_slot(slot), penalty)
 	var target_slot := slot
 	btn.pressed.connect(func() -> void: card_tapped.emit(target_slot))
 	return btn

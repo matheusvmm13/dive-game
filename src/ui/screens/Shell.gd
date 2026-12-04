@@ -21,6 +21,7 @@ var _booted: bool = false
 
 
 func _ready() -> void:
+	theme = load("res://src/ui/theme/main_theme.tres")
 	if not Run.screen_requested.is_connected(_on_screen_requested):
 		Run.screen_requested.connect(_on_screen_requested)
 	if not Run.state_changed.is_connected(_on_state_changed):
@@ -60,6 +61,7 @@ func go_to(screen: StringName, _args: Dictionary = {}) -> void:
 	if _booted and (screen == &"codex" or screen == &"title" or screen == &"run_end"):
 		Profile.load_from(SaveStore.new("user://"))
 	_screen = screen
+	_apply_backdrop(screen)
 	var host := $ScreenHost
 	for child in host.get_children():
 		host.remove_child(child)
@@ -70,6 +72,17 @@ func go_to(screen: StringName, _args: Dictionary = {}) -> void:
 	Run.attach_screen(view)
 	if view.has_method("show_state"):
 		view.show_state(_model_for(screen))
+
+
+func _apply_backdrop(screen: StringName) -> void:
+	var room := StratumView.room_for(screen)
+	$RoomBackdrop.texture = room
+	$RoomBackdrop.visible = room != null
+	$Backdrop.visible = room == null
+	if screen == &"dive":
+		var model: Variant = Run.view_models().dive
+		if model != null:
+			$Backdrop.apply_stratum(StratumView.id_from_name(model.hud.stratum_name))
 
 
 func open_modal(screen: StringName) -> void:

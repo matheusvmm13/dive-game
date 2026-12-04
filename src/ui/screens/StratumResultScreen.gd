@@ -4,10 +4,6 @@ signal action_pressed
 
 
 func _ready() -> void:
-	$HeadlineLabel.position = Vector2(80, 160)
-	$LedgerGauge.position = Vector2(80, 220)
-	$NextStratum.position = Vector2(80, 280)
-	$ActionButton.position = Vector2(80, 420)
 	$ActionButton.pressed.connect(func() -> void: action_pressed.emit())
 	$ActionButton.focus_mode = Control.FOCUS_ALL
 	$ActionButton.grab_focus()

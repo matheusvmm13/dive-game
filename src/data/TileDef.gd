@@ -9,4 +9,5 @@ extends Resource
 @export var caption: String
 @export var tooltip: String
 @export var sprite: Texture2D
+@export var stand_point: Vector2i
 @export var atlas_coords: Vector2i

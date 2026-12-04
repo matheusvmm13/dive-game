@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="ToolDef" format=3]
 
 [ext_resource type="Script" path="res://src/data/ToolDef.gd" id="1_tool"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tools/tool_loaded_dice_48.png" id="2_sprite"]
 
 [resource]
 script = ExtResource("1_tool")
@@ -12,3 +13,4 @@ effect_text = "Re-roll one hidden tile's tier within 3 tiles, then reveal it."
 number = 3
 unlocked_at_start = false
 tooltip = "Re-roll one hidden tile's tier within 3 tiles, then reveal it."
+icon = ExtResource("2_sprite")

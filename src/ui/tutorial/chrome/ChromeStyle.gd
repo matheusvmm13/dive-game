@@ -4,17 +4,30 @@ extends RefCounted
 ## Shared look for the quiet Lesson 1 chrome: one dark glass plate, one cool edge,
 ## and a handful of drawn glyphs (no font glyphs, so they survive the Web export).
 
-const PLATE := Color(0.03, 0.07, 0.11, 0.80)
-const PLATE_SOLID := Color("#0A1620")
-const EDGE := Color("#2E5468")
-const EDGE_DIM := Color("#1F3A4B")
-const TRACK := Color("#0E2230")
+static var PLATE: Color
+static var PLATE_SOLID: Color
+static var EDGE: Color
+static var EDGE_DIM: Color
+static var TRACK: Color
 const RADIUS := 7
+
+
+static func _static_init() -> void:
+	PLATE = Palette.colour("ink")
+	PLATE.a = 0.8
+	PLATE_SOLID = Palette.colour("ink")
+	EDGE = Palette.colour("sea")
+	EDGE_DIM = Palette.colour("trench")
+	TRACK = Palette.colour("deep")
 
 static var _plate_box: StyleBoxFlat = null
 
 
-static func plate(ci: CanvasItem, rect: Rect2, edge: Color = EDGE, fill: Color = PLATE) -> void:
+static func plate(ci: CanvasItem, rect: Rect2, edge: Color = Color(-1, -1, -1, -1), fill: Color = Color(-1, -1, -1, -1)) -> void:
+	if edge.a < 0.0:
+		edge = EDGE
+	if fill.a < 0.0:
+		fill = PLATE
 	if _plate_box == null:
 		_plate_box = StyleBoxFlat.new()
 		_plate_box.set_corner_radius_all(RADIUS)

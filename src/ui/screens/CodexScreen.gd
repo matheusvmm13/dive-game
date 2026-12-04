@@ -11,16 +11,8 @@ var _rows: Dictionary = {}
 
 
 func _ready() -> void:
-	$ProgressLabel.position = Vector2(40, 16)
-	$NextPickLabel.position = Vector2(40, 48)
-	$Grid.position = Vector2(40, 88)
 	$Grid.columns = 5
-	$EmptyLabel.position = Vector2(40, 660)
 	$EmptyLabel.text = "Dive to find relics"
-	$ErrorLabel.position = Vector2(40, 660)
-	$BackButton.position = Vector2(1080, 660)
-	$Detail.position = Vector2(820, 88)
-	$Detail.size = Vector2(400, 220)
 	$Detail.visible = false
 	$BackButton.pressed.connect(func() -> void: back_pressed.emit())
 	$BackButton.focus_mode = Control.FOCUS_ALL

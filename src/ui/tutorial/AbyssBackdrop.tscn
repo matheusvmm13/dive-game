@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://ce56jlgbcqx7w"]
 
-[ext_resource type="Script" path="res://src/ui/tutorial/AbyssBackdrop.gd" id="1_backdrop"]
+[ext_resource type="Script" uid="uid://dtckuym3hhrug" path="res://src/ui/tutorial/AbyssBackdrop.gd" id="1_backdrop"]
 
-[node name="AbyssBackdrop" type="Control"]
+[node name="AbyssBackdrop" type="Control" unique_id=324571578]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,7 +12,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_backdrop")
 
-[node name="BaseFill" type="ColorRect" parent="."]
+[node name="BaseFill" type="ColorRect" parent="." unique_id=1661304893]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,9 +20,21 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.02, 0.05, 0.09, 1)
+color = Color(0.0902, 0.2078, 0.2588, 1)
 
-[node name="FarLayer" type="TextureRect" parent="."]
+[node name="FarLayer" type="TextureRect" parent="." unique_id=1266192750]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 192.0
+grow_horizontal = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 1
+
+[node name="WaterLayer" type="TextureRect" parent="." unique_id=755808320]
+visible = false
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
@@ -32,9 +44,10 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 expand_mode = 1
-stretch_mode = 6
+stretch_mode = 1
 
-[node name="WaterLayer" type="TextureRect" parent="."]
+[node name="MidgroundLayer" type="TextureRect" parent="." unique_id=761858531]
+visible = false
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
@@ -44,35 +57,56 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 expand_mode = 1
-stretch_mode = 6
+stretch_mode = 1
 
-[node name="MidgroundLayer" type="TextureRect" parent="."]
-texture_filter = 1
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 6
-
-[node name="SeabedLayer" type="TextureRect" parent="."]
+[node name="SeabedLayer" type="TextureRect" parent="." unique_id=696038193]
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -180.0
+offset_top = -192.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
 expand_mode = 1
-stretch_mode = 6
+stretch_mode = 1
 
-[node name="Darken" type="ColorRect" parent="."]
+[node name="SilhouetteLayer" type="TextureRect" parent="."]
+visible = false
+texture_filter = 1
+layout_mode = 0
+mouse_filter = 2
+
+[node name="PropsRow" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Prop1" type="TextureRect" parent="PropsRow"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Prop2" type="TextureRect" parent="PropsRow"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Prop3" type="TextureRect" parent="PropsRow"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Darken" type="ColorRect" parent="." unique_id=1481052121]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -82,7 +116,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.02, 0.07, 0.14, 0.2)
 
-[node name="Bubbles" type="Control" parent="."]
+[node name="Bubbles" type="Control" parent="." unique_id=832860474]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -91,7 +125,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Vignette" type="ColorRect" parent="."]
+[node name="Vignette" type="ColorRect" parent="." unique_id=1101365477]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

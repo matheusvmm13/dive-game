@@ -1,0 +1,34 @@
+gate g2, milestone M4
+PASS: check_docs.sh
+PASS: core purity: no Node, Control or Resource base in src/core
+PASS: scripts/run_tests.sh sets GODOT_MCP_RUNTIME=0
+PASS: scripts/export_web.sh sets GODOT_MCP_RUNTIME=0
+PASS: .github/workflows/tests.yml sets GODOT_MCP_RUNTIME=0
+PASS: arch_lint.sh M4
+PASS: scope_guard.sh M4
+PASS: palette lock: every pixel of assets/sprites on the 16 colours or alpha 0
+PASS: art audit: names, folders, sizes, no partial alpha
+PASS: traceability: every core row up to milestone 4 has a test
+PASS: evidence docs/evidence/M4/tests.txt
+PASS: evidence docs/evidence/M4/mcp-audit.txt
+PASS: evidence docs/evidence/M4/palette-lock.txt
+PASS: evidence docs/evidence/M4/sprites-sheet.png
+PASS: evidence docs/evidence/M4/board.png
+PASS: evidence docs/evidence/M4/screen-title.png
+PASS: evidence docs/evidence/M4/screen-dive.png
+PASS: evidence docs/evidence/M4/screen-bench.png
+PASS: evidence docs/evidence/M4/screen-stratum_result.png
+PASS: evidence docs/evidence/M4/screen-run_end.png
+PASS: evidence docs/evidence/M4/screen-codex.png
+PASS: evidence docs/evidence/M4/screen-settings.png
+PASS: evidence docs/evidence/M4/screen-pause.png
+PASS: BUILD_NOTES.md: the ## M4 section has at least one filled table row
+PASS: SPRITE_FUSION_LEDGER.md exists (row currency: reviewer checks)
+PASS: godot 4.7.2.stable.official.ed1daf0bf at /usr/local/bin/godot
+PASS: run_tests.sh: the full suite is green
+WARN: sweep (informational before M6): level 0: depth 10, 3 dives, quota 27: win rate 76%, haul mean 31.3 p10 20 p50 32 p90 41, best first dive 21
+WARN: sweep (informational before M6): level 1: depth 14, 4 dives, quota 44: win rate 41%, haul mean 39.6 p10 24 p50 40 p90 53, best first dive 21
+WARN: sweep (informational before M6): level 2: depth 18, 2 dives, quota 20: win rate 48%, haul mean 18.7 p10 9 p50 19 p90 27, best first dive 21
+WARN: sweep (informational before M6): level 3: depth 18, 3 dives, quota 32: win rate 44%, haul mean 29.5 p10 18 p50 30 p90 41, best first dive 21
+WARN: Web export build failed (informational before M7; export templates may be missing)
+summary: 0 failure(s)

@@ -32,7 +32,6 @@ func _ready() -> void:
 	$SideMeters.tool_tapped.connect(func(index: int) -> void: tool_chosen.emit(index))
 	$CoachOverlay.dismiss_pressed.connect(func() -> void: coach_dismissed.emit())
 	$CoachOverlay.skip_pressed.connect(func() -> void: coach_skipped.emit())
-	_place()
 	grab_focus()
 
 
@@ -154,6 +153,8 @@ func _on_turn(report: TurnReport, _cues: Array[int]) -> void:
 	if report != null and report.legal:
 		$PlayColumn.animate_diver_to_current()
 	_refresh_columns()
+	if report != null and _session != null:
+		$SideMeters.show_turn(report, _session.planner.last_o2_before, _session.planner.last_relics_before)
 
 
 func _refresh_columns() -> void:
@@ -188,11 +189,3 @@ func _unbind() -> void:
 		_session.tutorial.changed.disconnect(_refresh_columns)
 	_session = null
 
-
-func _place() -> void:
-	$Left.position = Vector2(16, 16)
-	$Right.position = Vector2(1040, 16)
-	$RefusalLabel.position = Vector2(360, 16)
-	$RefusalLabel.size = Vector2(400, 32)
-	$BlackoutPanel.position = Vector2(360, 300)
-	$BlackoutPanel.size = Vector2(560, 80)

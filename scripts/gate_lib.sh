@@ -14,6 +14,11 @@
 # notes_has_rows N F    Exit 0 when the "## M<N>" section of the notes file F has at least one filled
 #                       table row: a "|" line that is not a table header, not a separator and has no
 #                       placeholder text ("<...>" or "TODO") and at least one non-empty cell.
+# art_check L S [A...]  Runs "python3 -I S A..." (an art script of docs/ASSETS.md section 3) and prints one
+#                       line: "SKIP: L: S not built yet" (return 0) when S does not exist, "PASS: L"
+#                       (return 0) when it exits 0, "FAIL: L ..." plus its output indented (return 1)
+#                       on any other exit, or "TOOL MISSING: python3 ..." (return 2) when S exists and
+#                       python3 is not on PATH.
 
 find_godot() {
 	_g=""
@@ -54,6 +59,29 @@ milestone_base() {
 	if git rev-parse --verify -q "HEAD~1^{commit}" >/dev/null 2>&1; then printf '%s' "HEAD~1"
 	elif git rev-parse --verify -q "HEAD^{commit}" >/dev/null 2>&1; then printf '%s' "HEAD"
 	else git hash-object -t tree /dev/null; fi
+}
+
+art_check() {
+	_label="$1"
+	_script="$2"
+	shift 2
+	if [ ! -f "$_script" ]; then
+		echo "SKIP: $_label: $_script not built yet"
+		return 0
+	fi
+	if ! command -v python3 >/dev/null 2>&1; then
+		echo "TOOL MISSING: python3 (needed for $_script)"
+		return 2
+	fi
+	_out="$(python3 -I "$_script" "$@" 2>&1)"
+	_rc=$?
+	if [ "$_rc" -eq 0 ]; then
+		echo "PASS: $_label"
+		return 0
+	fi
+	echo "FAIL: $_label ($_script exit $_rc, its lines follow)"
+	printf '%s\n' "$_out" | head -n 40 | sed 's/^/  art: /'
+	return 1
 }
 
 notes_has_rows() {

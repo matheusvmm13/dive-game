@@ -13,6 +13,8 @@ var card_id: String = ""
 var slot: int = 0
 var power: int = 0
 var grows_to: int = 0
+## Power the carried weight takes off Propellers (Level I); 0 for every other card.
+var penalty: int = 0
 var level: int = 1
 var selected: bool = false
 var permitted: bool = true
@@ -29,16 +31,18 @@ func _init() -> void:
 		add_theme_stylebox_override(state_name, none)
 
 
-func set_card(id: String, new_slot: int, new_power: int, new_grows_to: int, new_level: int, is_selected: bool, is_permitted: bool) -> void:
+func set_card(id: String, new_slot: int, new_power: int, new_grows_to: int, new_level: int, is_selected: bool, is_permitted: bool, new_penalty: int = 0) -> void:
 	card_id = id
 	slot = new_slot
 	power = new_power
 	grows_to = new_grows_to
-	grows_to = new_grows_to
+	penalty = new_penalty
 	level = new_level
 	selected = is_selected
 	permitted = is_permitted
 	tooltip_text = DisplayNames.card(id)
+	if penalty > 0:
+		tooltip_text += ": slot %d, -%d carried weight, moves %d" % [slot, penalty, power]
 	set_process(selected)
 	queue_redraw()
 
@@ -75,6 +79,10 @@ func _draw() -> void:
 	if level >= RunState.LEVEL_II:
 		ChromeStyle.rounded(self, Rect2(body.end.x - 22, body.position.y + 3, 18, 12), UiKit.GOLD, 4)
 		UiKit.number_in(self, Rect2(body.end.x - 22, body.position.y + 3, 18, 12), "II", 9, UiKit.PARCHMENT_INK)
+	if penalty > 0:
+		var weight := Rect2(body.end.x - 32, body.position.y + 3, 28, 13)
+		ChromeStyle.rounded(self, weight, Color(0, 0, 0, 0.6), 5, Color(UiKit.BAD, 0.9), 1)
+		UiKit.number_in(self, weight, "-%d" % penalty, 9, UiKit.BAD)
 	if grows_to > 0:
 		var chip := Rect2(body.position.x + 4, body.position.y + 3, 30, 13)
 		ChromeStyle.rounded(self, chip, Color(0, 0, 0, 0.6), 5, Color(UiKit.GOOD, 0.8), 1)
