@@ -30,9 +30,29 @@ const TUTORIAL_ORDER_SONAR: Array[StringName] = [ID_REBREATHER, ID_SALVAGE, ID_P
 const FIRST_FLUSH_SLOT := 3
 const POWER_CELL_FLUSH_SLOT := BELT_SIZE
 
+## The 4-slot belt experiment of the balance milestone (DECISIONS 0008, REQ-BELT-010): the
+## sweep sets this to 4 for its second table and back to BELT_SIZE. The game never sets it.
+## A 4-slot belt is DEFAULT_ORDER without the Sonar card, and the last slot earns the Power Cell.
+static var belt_size: int = BELT_SIZE
+const DROPPED_ON_SHORT_BELT: StringName = ID_SONAR
+
 var slots: Array[String] = []
 var power_cells: int = 0
 var max_power_cells: int = BASE_MAX_POWER_CELLS
+
+
+static func default_order() -> Array[StringName]:
+	if belt_size >= BELT_SIZE:
+		return DEFAULT_ORDER
+	var order: Array[StringName] = DEFAULT_ORDER.duplicate()
+	while order.size() > belt_size and order.has(DROPPED_ON_SHORT_BELT):
+		order.erase(DROPPED_ON_SHORT_BELT)
+	return order
+
+
+## The slot whose flush earns a Power Cell: the last one.
+static func power_cell_slot() -> int:
+	return belt_size
 
 
 static func strings(ids: Array[StringName]) -> Array[String]:
@@ -43,7 +63,7 @@ static func strings(ids: Array[StringName]) -> Array[String]:
 
 
 func reset_to_dive_default(order: Array = []) -> void:
-	var ids: Array = DEFAULT_ORDER if order.is_empty() else order
+	var ids: Array = default_order() if order.is_empty() else order
 	slots.clear()
 	for id in ids:
 		slots.append(String(id))
@@ -66,17 +86,19 @@ func play_card(slot_index: int) -> String:
 
 
 static func earns_power_cell(slot_index: int) -> bool:
-	return slot_index == POWER_CELL_FLUSH_SLOT
+	return slot_index == power_cell_slot()
 
 
 func can_flush(slot_index: int) -> bool:
-	return slot_index >= FIRST_FLUSH_SLOT and slot_index <= mini(slots.size(), POWER_CELL_FLUSH_SLOT)
+	return slot_index >= FIRST_FLUSH_SLOT and slot_index <= mini(slots.size(), power_cell_slot())
 
 
 ## Flush: the card in `slot_index` (3-5) goes to Slot 1 unplayed and the cards to its
 ## left shift right. Slot 5 also gains a power_cell (lost at the cap). Returns false,
 ## changing nothing, for a slot that cannot flush.
-func flush(slot_index: int = POWER_CELL_FLUSH_SLOT) -> bool:
+func flush(slot_index: int = -1) -> bool:
+	if slot_index < 0:
+		slot_index = power_cell_slot()
 	if not can_flush(slot_index):
 		return false
 	play_card(slot_index)

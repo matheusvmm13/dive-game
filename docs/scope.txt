@@ -155,15 +155,19 @@ docs/SPEC.md
 [M6]
 scripts/balance_sweep.gd
 src/session/DemoBot.gd
+src/session/RunSession.gd
+src/core/ConveyorState.gd
 src/core/TutorialCampaign.gd
 src/core/TutorialLevel.gd
 src/ui/presenters/TutorialCoach.gd
+src/ui/presenters/HazardTooltips.gd
 assets/data/strata/**
 assets/data/zone_odds.tres
 assets/data/start_values.tres
 assets/data/relics/**
 assets/levels/**
 assets/sprites/**
+docs/scope.txt
 tests/**
 # shared
 docs/evidence/**
