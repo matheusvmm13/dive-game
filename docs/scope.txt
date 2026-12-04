@@ -157,6 +157,7 @@ scripts/balance_sweep.gd
 src/session/DemoBot.gd
 src/session/RunSession.gd
 src/core/ConveyorState.gd
+src/core/RunState.gd
 src/core/TutorialCampaign.gd
 src/core/TutorialLevel.gd
 src/ui/presenters/TutorialCoach.gd

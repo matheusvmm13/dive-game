@@ -21,6 +21,20 @@ func test_req_belt_010_sweep_reports_both_belt_sizes():
 	assert_eq(ConveyorState.belt_size, ConveyorState.BELT_SIZE, "the experiment leaves the belt at its shipped size")
 
 
+func test_req_belt_010_the_four_slot_sweep_plays_a_four_card_belt_without_sonar():
+	ConveyorState.belt_size = 4
+	var session := GameSession.new(1)
+	session.start_stratum(1, 1)
+	var slots := session.resolver().conveyor.slots
+	assert_eq(slots.size(), 4)
+	assert_false(slots.has(ConveyorState.ID_SONAR))
+	assert_eq(slots[3], ConveyorState.ID_PROPELLERS)
+	ConveyorState.belt_size = ConveyorState.BELT_SIZE
+	var full := GameSession.new(1)
+	full.start_stratum(1, 1)
+	assert_eq(full.resolver().conveyor.slots.size(), ConveyorState.BELT_SIZE)
+
+
 func test_the_report_line_holds_what_the_gate_parses():
 	var line: String = Sweep.report_lines(Sweep.run(SEEDS, 2, {}), 2, {})[0]
 	var parsed := RegEx.create_from_string("^stratum 2: depth 14, 3 dives, quota (\\d+): win rate (\\d+)%, haul mean [\\d.]+ p10 \\d+ p50 \\d+ p90 \\d+, best first dive (\\d+)$")
