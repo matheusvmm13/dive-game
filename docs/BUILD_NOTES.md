@@ -354,6 +354,7 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-04 | S4-08 | S4-08 spent 90 credits (30 requests of 3 credits). Cumulative under the cap: 105 of 250. | Plain `generate` with `count` 1 for every sprite (see the S4-07 ruling). | None |
 | S4-09: story silhouettes, room walls and 8 of the 15 story props are made by script or ramp-swapped pack sprites (0 credits); Sprite Fusion made 6 props (64 px) and 3 room pieces (128 px) for 33 credits. Cumulative spend under the cap: 138 of 250. |
 | S4-09: Shell shows RoomBackdrop (script room plus SF piece) on bench, codex, stratum_result and run_end; the dive shows AbyssBackdrop.apply_stratum(<stratum>) with far band, seabed band, silhouette and 3 props. Parked: fish and shaft-prop placement (gap, listed in Known issues). |
+| S4-10: the drown and collect-treasure poses use the registry fallbacks (Hurt and Spin frames, already recoloured; 0 credits). Reason: lean plan under the 250 cap. The submarine is one Sprite Fusion sprite (5 credits, 128 px) drawn by SubmarineArt.gd over the berth. Cumulative spend under the cap: 143 of 250; M4 spend 143 of the 190 budget. |
 
 ### MCP calls
 

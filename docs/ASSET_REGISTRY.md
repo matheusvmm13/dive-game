@@ -365,6 +365,7 @@ One row for each PNG in the game. The builder adds a row when a sprite passes th
 | `assets/sprites/props/prop_vault_climate_display_18x18.png` | prop | `ramp` | assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/terminal.png, ramp swapped by scripts/art/ramp_swap.py | yes |
 | `assets/sprites/props/prop_vault_door_wheel_33x37.png` | prop | `ramp` | assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/Fan/fan1.png, ramp swapped by scripts/art/ramp_swap.py | yes |
 | `assets/sprites/props/prop_vault_tape_shelf_112x48.png` | prop | `ramp` | assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/back-panels.png, ramp swapped by scripts/art/ramp_swap.py | yes |
+| `assets/sprites/props/sub_hull_128.png` | prop | `SF` | req_d97ca077-c275-4093-91a3-1f3bdea21c73 (asset 1ecb6223-ef0b-4993-8373-019d41387753) | yes |
 | `assets/sprites/relics/relic_burned_cd_64.png` | relic | `SF` | req_5f692344-dbc9-429e-8f97-5ea054186f8d (asset 8c34ed9b-c26b-461e-83f1-c3d73a2c66cf) | yes |
 | `assets/sprites/relics/relic_camcorder_64.png` | relic | `SF` | req_87050668-f420-4726-bec8-3e50cf96c342 (asset 6c79c5c7-a604-416c-acf2-0b25634acabd) | yes |
 | `assets/sprites/relics/relic_digital_camera_64.png` | relic | `SF` | req_fac6f160-3891-4a2b-83f1-472aa5396517 (asset a820af20-0ab3-4e62-bd6c-e933abcf2553) | yes |

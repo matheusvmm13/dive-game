@@ -1,0 +1,9 @@
+[
+ {
+  "name": "sub_hull",
+  "out": "assets/sprites/props/sub_hull_128.png",
+  "size": 128,
+  "subject": "A small brass research submarine seen from the side, flat-bottomed hull with a round docking hatch under the middle, two round portholes, a small conning tower on top and rivets along the seams. Straight-on side view, not tilted.",
+  "note": "Submarine, ART_BIBLE 7. Style source: anchor look of the M4 props."
+ }
+]

@@ -82,3 +82,41 @@ func test_rooms_exist_for_the_non_dive_screens() -> void:
 	assert_null(StratumView.room_for(&"dive"), "the dive has no room")
 	assert_eq(StratumView.id_from_name("Foundations"), &"foundations")
 	assert_eq(StratumView.id_from_name("nowhere"), &"")
+
+
+const DERIVED_DIRS := ["backdrops", "cards", "characters", "fish", "fx", "glyphs", "ledges", "props", "relics", "tools", "ui", "walls"]
+
+
+func _registry_rows() -> Dictionary:
+	var rows := {}
+	var text := FileAccess.get_file_as_string("res://docs/ASSET_REGISTRY.md")
+	for line in text.split("\n"):
+		if not line.begins_with("| `assets/sprites/"):
+			continue
+		var cells := line.split("|")
+		var path := cells[1].strip_edges().trim_prefix("`").trim_suffix("`")
+		rows[path] = {"type": cells[3].strip_edges().trim_prefix("`").trim_suffix("`"), "source": cells[4].strip_edges()}
+	return rows
+
+
+func test_req_art_004_every_sprite_has_source_ledger() -> void:
+	var rows := _registry_rows()
+	var ledger := FileAccess.get_file_as_string("res://docs/SPRITE_FUSION_LEDGER.md")
+	var checked := 0
+	for dir_name in DERIVED_DIRS:
+		var dir_path := "assets/sprites/%s/" % dir_name
+		for file_name in DirAccess.get_files_at("res://" + dir_path):
+			if not file_name.ends_with(".png"):
+				continue
+			var path := dir_path + file_name
+			checked += 1
+			assert_true(rows.has(path), "%s has a registry row" % path)
+			if not rows.has(path):
+				continue
+			assert_false(String(rows[path].source).is_empty(), "%s names a source" % path)
+	assert_gt(checked, 200, "the sprite set was found")
+	for path in rows:
+		if rows[path].type == "SF":
+			assert_true(ledger.contains("`%s`" % path) or String(rows[path].source).begins_with("req_"), "%s has a ledger request" % path)
+			assert_true(String(rows[path].source).begins_with("req_"), "%s names its request id" % path)
+			assert_true(ledger.contains(String(rows[path].source).split(" ")[0]), "%s request is in the ledger" % path)
