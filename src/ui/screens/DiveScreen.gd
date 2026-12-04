@@ -153,6 +153,8 @@ func _on_turn(report: TurnReport, _cues: Array[int]) -> void:
 	if report != null and report.legal:
 		$PlayColumn.animate_diver_to_current()
 	_refresh_columns()
+	if report != null and _session != null:
+		$SideMeters.show_turn(report, _session.planner.last_o2_before, _session.planner.last_relics_before)
 
 
 func _refresh_columns() -> void:
