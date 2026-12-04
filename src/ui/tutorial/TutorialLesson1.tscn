@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" path="res://src/ui/tutorial/AbyssBackdrop.tscn" id="2_backdrop"]
 [ext_resource type="PackedScene" path="res://src/ui/tutorial/PlayColumn.tscn" id="3_column"]
 [ext_resource type="PackedScene" path="res://src/ui/tutorial/SideMeters.tscn" id="4_meters"]
-[ext_resource type="PackedScene" path="res://src/ui/tutorial/ConveyorStrip.tscn" id="5_conveyor"]
+[ext_resource type="PackedScene" path="res://src/ui/components/ConveyorStrip.tscn" id="5_conveyor"]
 [ext_resource type="PackedScene" path="res://src/ui/tutorial/CoachOverlay.tscn" id="6_coach"]
 
 [node name="TutorialLesson1" type="Control"]

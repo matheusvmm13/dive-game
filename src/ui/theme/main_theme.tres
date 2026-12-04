@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=8 format=3]
+[gd_resource type="Theme" load_steps=12 format=3]
 
 [ext_resource type="FontFile" path="res://assets/fonts/Silkscreen-Regular.ttf" id="1_silk"]
 [ext_resource type="FontFile" path="res://assets/fonts/PressStart2P-Regular.ttf" id="2_press"]
@@ -43,6 +43,54 @@ border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0.06666667, 0.07058824, 0.08235294, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_chip_good"]
+bg_color = Color(0.6039216, 0.6235294, 0.5294118, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.06666667, 0.07058824, 0.08235294, 1)
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_chip_warn"]
+bg_color = Color(0.9098039, 0.69803923, 0.43529412, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.06666667, 0.07058824, 0.08235294, 1)
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_chip_bad"]
+bg_color = Color(0.2509804, 0.13725491, 0.11764706, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9098039, 0.69803923, 0.43529412, 1)
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_chip_info"]
+bg_color = Color(0.4117647, 0.62352943, 0.6784314, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.06666667, 0.07058824, 0.08235294, 1)
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
 
 [resource]
 default_font = ExtResource("1_silk")
@@ -100,3 +148,23 @@ ChromeButton/colors/font_color = Color(0.92941177, 0.9019608, 0.79607844, 1)
 ChromeButton/styles/normal = SubResource("StyleBoxFlat_glass")
 HatchButton/base_type = &"Button"
 HatchButton/styles/normal = SubResource("StyleBoxFlat_brass")
+ChipGood/base_type = &"Label"
+ChipGood/colors/font_color = Color(0.06666667, 0.07058824, 0.08235294, 1)
+ChipGood/fonts/font = ExtResource("3_numbers")
+ChipGood/font_sizes/font_size = 16
+ChipGood/styles/normal = SubResource("StyleBoxFlat_chip_good")
+ChipWarn/base_type = &"Label"
+ChipWarn/colors/font_color = Color(0.06666667, 0.07058824, 0.08235294, 1)
+ChipWarn/fonts/font = ExtResource("3_numbers")
+ChipWarn/font_sizes/font_size = 16
+ChipWarn/styles/normal = SubResource("StyleBoxFlat_chip_warn")
+ChipBad/base_type = &"Label"
+ChipBad/colors/font_color = Color(0.92941177, 0.9019608, 0.79607844, 1)
+ChipBad/fonts/font = ExtResource("3_numbers")
+ChipBad/font_sizes/font_size = 16
+ChipBad/styles/normal = SubResource("StyleBoxFlat_chip_bad")
+ChipInfo/base_type = &"Label"
+ChipInfo/colors/font_color = Color(0.06666667, 0.07058824, 0.08235294, 1)
+ChipInfo/fonts/font = ExtResource("3_numbers")
+ChipInfo/font_sizes/font_size = 16
+ChipInfo/styles/normal = SubResource("StyleBoxFlat_chip_info")

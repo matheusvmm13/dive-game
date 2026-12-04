@@ -139,6 +139,11 @@ func animate_diver_to_current(report: TurnReport = null, cues: Array[int] = []) 
 	_diver_tween.tween_callback(_diver.idle)
 
 
+## The bubbles at the helmet when a cartridge arrives from the belt.
+func burst_at_diver() -> void:
+	_diver.burst(1)
+
+
 func _append_hop(start: Vector2, target: Vector2) -> void:
 	var arc := CharacterMotion.arc_height(start.distance_to(target))
 	var total := CharacterMotion.HOP_RISE + CharacterMotion.HOP_FALL

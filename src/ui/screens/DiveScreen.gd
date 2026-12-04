@@ -30,6 +30,10 @@ func _ready() -> void:
 	$ConveyorStrip.flush_tapped.connect(func(slot: int) -> void: flush_at.emit(slot))
 	$ConveyorStrip.confirm_tapped.connect(func() -> void: confirm_pressed.emit())
 	$ConveyorStrip.cancel_tapped.connect(func() -> void: cancel_pressed.emit())
+	$ConveyorStrip.tip_shown.connect(func(heading: String, text: String, rect: Rect2) -> void:
+		$TooltipPanel.show_tip(heading, text, rect, null, true))
+	$ConveyorStrip.tip_hidden.connect(func() -> void: $TooltipPanel.hide_tip())
+	$ConveyorStrip.card_arrived.connect(func() -> void: $PlayColumn.burst_at_diver())
 	$SideMeters.loot_tapped.connect(func(_index: int) -> void: backpack_cycled.emit())
 	$SideMeters.power_cell_tapped.connect(func(_spend: int) -> void: power_cell_added.emit())
 	$SideMeters.tool_tapped.connect(func(index: int) -> void: tool_chosen.emit(index))
@@ -153,9 +157,12 @@ func _show_tools() -> void:
 
 
 func _on_turn(report: TurnReport, cues: Array[int]) -> void:
+	var played := _session.planner.last_action if _session != null else null
 	if report != null and report.legal:
 		$PlayColumn.animate_diver_to_current(report, cues)
 	_refresh_columns()
+	if report != null and report.legal and played != null and played.tool_id == "":
+		$ConveyorStrip.play_turn(played.slot, $PlayColumn.get_diver_global_center(), played.kind == TurnAction.Kind.FLUSH)
 	if cues.has(FeedbackCues.SCAN):
 		$PlayColumn.play_scan()
 	if report != null and _session != null:
@@ -168,6 +175,7 @@ func _refresh_columns() -> void:
 	$PlayColumn.refresh()
 	$SideMeters.refresh()
 	$ConveyorStrip.refresh()
+	$ChipStrip.refresh(_session)
 	var over := _session.screen == RunSession.SCREEN_DIVING and _session.resolver().is_over()
 	$BlackoutPanel.visible = over
 	var prompt := _session.tutorial.prompt()

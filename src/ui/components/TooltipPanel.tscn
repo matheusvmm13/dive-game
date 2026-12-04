@@ -34,7 +34,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Text" type="VBoxContainer" parent="Margin/Row"]
-custom_minimum_size = Vector2(150, 0)
+custom_minimum_size = Vector2(230, 0)
 layout_mode = 2
 mouse_filter = 2
 

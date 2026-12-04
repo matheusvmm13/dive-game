@@ -55,6 +55,110 @@ def bubble():
     img.save("assets/sprites/fx/fx_bubble_6.png")
 
 
+def _cartridge(main, high, low, rim, window, rivet, plate, name):
+    """80x80 cartridge: brass frame, 4 rivets, a dark window for the 48 px card art at (16, 6), a slot plate bottom left."""
+    n = draw_kit.NAMED
+    ink = n["ink"]
+    img = draw_kit.Img(80, 80)
+    img.rect(1, 1, 78, 78, n[main])
+    img.rect(2, 1, 76, 2, n[high])
+    img.rect(1, 2, 1, 76, n[high])
+    img.rect(2, 77, 76, 2, n[low])
+    img.rect(78, 2, 1, 76, n[low])
+    img.frame(0, 0, 80, 80, ink)
+    for x, y in ((0, 0), (79, 0), (0, 79), (79, 79)):
+        img.px[(y * 80 + x) * 4 + 3] = 0
+    img.rect(14, 4, 52, 54, ink)
+    img.rect(15, 5, 50, 52, n[rim])
+    img.rect(16, 6, 48, 50, n[window])
+    img.rect(16, 54, 48, 2, n["ink"])
+    for x, y in ((6, 6), (71, 6), (6, 50), (71, 50)):
+        img.rect(x, y, 3, 3, n[rivet])
+        img.put(x + 2, y + 2, n[low])
+        img.put(x, y, n[high])
+    img.rect(6, 62, 30, 14, ink)
+    img.rect(7, 63, 28, 12, n[plate])
+    img.rect(7, 74, 28, 1, n[low])
+    for y in (64, 68, 72):
+        img.rect(44, y, 28, 2, n[low])
+        img.rect(44, y - 1 if y > 64 else y, 28, 1, n[high])
+    img.save("assets/sprites/ui/ui_cartridge_%s_80.png" % name)
+
+
+def cartridges():
+    _cartridge("brass", "amber", "bronze", "sea", "deep", "gold", "parchment", "idle")
+    _cartridge("brass", "gold", "bronze", "current", "deep", "gold", "parchment", "hover")
+    _cartridge("gold", "parchment", "brass", "parchment", "deep", "parchment", "parchment", "selected")
+    _cartridge("trench", "sea", "ink", "trench", "ink", "sea", "sea", "dim")
+
+
+def deck():
+    """The belt deck: 128x32 and seamless across x, chevrons every 16 px."""
+    n = draw_kit.NAMED
+    ink = n["ink"]
+    img = draw_kit.Img(128, 32)
+    img.rect(0, 0, 128, 32, n["trench"])
+    img.rect(0, 0, 128, 2, n["current"])
+    img.rect(0, 2, 128, 2, n["sea"])
+    img.rect(0, 28, 128, 4, ink)
+    img.rect(0, 26, 128, 2, n["sea"])
+    img.rect(0, 8, 128, 16, n["deep"])
+    img.rect(0, 7, 128, 1, ink)
+    img.rect(0, 24, 128, 1, ink)
+    for base in range(0, 128, 16):
+        for k in range(5):
+            img.put(base + 4 + k, 16 - 4 + k, n["current"])
+            img.put(base + 4 + k, 16 + 3 - k, n["current"])
+            img.put(base + 5 + k, 16 - 4 + k, n["sea"])
+            img.put(base + 5 + k, 16 + 3 - k, n["sea"])
+        img.put(base + 8, 5, n["gold"])
+        img.put(base + 8, 26, n["brass"])
+    img.save("assets/sprites/ui/ui_deck_128x32.png")
+
+
+def hatches():
+    """Deck hatches (ART_BIBLE 7.3): closed door, open cavity, and the lamp that sits over the Slot 5 hatch."""
+    n = draw_kit.NAMED
+    ink = n["ink"]
+
+    def base():
+        img = draw_kit.Img(32, 32)
+        img.rect(0, 0, 32, 32, ink)
+        img.rect(1, 1, 30, 30, n["brass"])
+        img.rect(2, 1, 28, 1, n["amber"])
+        img.rect(1, 29, 30, 2, n["bronze"])
+        img.rect(3, 3, 26, 26, ink)
+        img.rect(4, 4, 24, 24, n["trench"])
+        for x, y in ((0, 0), (31, 0), (0, 31), (31, 31)):
+            img.px[(y * 32 + x) * 4 + 3] = 0
+        return img
+
+    closed = base()
+    closed.rect(6, 6, 20, 20, ink)
+    closed.rect(7, 7, 18, 18, n["bronze"])
+    closed.rect(7, 7, 18, 1, n["amber"])
+    closed.rect(7, 7, 1, 18, n["brass"])
+    closed.rect(10, 14, 12, 4, ink)
+    closed.rect(11, 15, 10, 2, n["gold"])
+    for x, y in ((8, 8), (22, 8), (8, 22), (22, 22)):
+        closed.rect(x, y, 2, 2, n["sage"])
+    closed.save("assets/sprites/ui/ui_hatch_closed_32.png")
+    opened = base()
+    opened.rect(6, 6, 20, 20, ink)
+    opened.rect(7, 7, 18, 18, n["deep"])
+    opened.rect(7, 7, 18, 2, n["sea"])
+    opened.rect(7, 24, 18, 1, n["current"])
+    opened.rect(6, 6, 3, 20, n["bronze"])
+    opened.rect(6, 6, 1, 20, ink)
+    opened.save("assets/sprites/ui/ui_hatch_open_32.png")
+    lamp = draw_kit.Img(32, 32)
+    lamp.rect(11, 0, 10, 5, ink)
+    lamp.rect(12, 1, 8, 3, n["gold"])
+    lamp.rect(13, 1, 3, 1, n["parchment"])
+    lamp.rect(14, 4, 4, 1, n["brass"])
+    lamp.save("assets/sprites/ui/ui_hatch_lamp_32.png")
+
+
 def tier_badges():
     """The five tier shapes of ART_BIBLE 6.1 in the tier colours, outlined in `ink`. The numeral is drawn over it."""
     size = 16
@@ -186,6 +290,11 @@ if __name__ == "__main__" and len(sys.argv) > 1:
     if sys.argv[1] == "walls":
         for s in STRATA:
             wall_face(s)
+    elif sys.argv[1] == "hatches":
+        hatches()
+    elif sys.argv[1] == "cartridges":
+        cartridges()
+        deck()
     elif sys.argv[1] == "bubble":
         bubble()
     elif sys.argv[1] == "badges":
