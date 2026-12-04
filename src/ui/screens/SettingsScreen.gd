@@ -13,6 +13,7 @@ signal remap_captured(action: StringName, event: InputEventKey)
 const _ROW := preload("res://src/ui/screens/KeyRow.tscn")
 
 var _listening: StringName = &""
+var _credits_base: String = ""
 
 
 func _ready() -> void:
@@ -27,6 +28,7 @@ func _ready() -> void:
 		_add_row(action)
 	for action in ProfileSave.BENCH_ACTIONS:
 		_add_row(action)
+	_credits_base = $CreditsPanel/CreditsLabel.text
 	$BackButton.focus_mode = Control.FOCUS_ALL
 	$BackButton.grab_focus()
 
@@ -41,6 +43,11 @@ func show_state(model: SettingsModel) -> void:
 	$Rows/MotionToggle.button_pressed = model.motion
 	$ErrorLabel.text = model.error_line
 	refresh_keys()
+
+
+## Adds the music credit line to the credits when the owner's music files are on this machine.
+func show_credits(lines: Array[String]) -> void:
+	$CreditsPanel/CreditsLabel.text = _credits_base if lines.is_empty() else "%s  %s" % [_credits_base, "  ".join(lines)]
 
 
 func show_remap_error(text: String) -> void:

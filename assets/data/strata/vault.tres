@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/props/prop_vault_tape_shelf_112x48.png" id="4_tex"]
 [ext_resource type="Texture2D" path="res://assets/sprites/props/prop_vault_door_wheel_33x37.png" id="5_tex"]
 [ext_resource type="Texture2D" path="res://assets/sprites/props/prop_vault_climate_display_18x18.png" id="6_tex"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambient/ambient_vault.wav" id="9_amb"]
 
 [resource]
 script = ExtResource("1")
@@ -17,6 +18,7 @@ dives = 4
 start_quota = 26
 careful_bot_target = 0.45
 story_beat = "Someone sealed the records in. Someone meant them to be found."
+ambient_loop = ExtResource("9_amb")
 signature_hazard = &"all"
 palette = PackedColorArray(0.066667, 0.070588, 0.082353, 1, 0.090196, 0.207843, 0.258824, 1, 0.094118, 0.294118, 0.294118, 1, 0.713725, 0.513725, 0.298039, 1, 0.960784, 0.847059, 0.576471, 1)
 backdrop = ExtResource("2_tex")

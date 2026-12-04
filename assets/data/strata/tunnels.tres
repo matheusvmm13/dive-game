@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/props/prop_tunnels_station_sign_64.png" id="4_tex"]
 [ext_resource type="Texture2D" path="res://assets/sprites/props/prop_tunnels_ticket_gate_53x64.png" id="5_tex"]
 [ext_resource type="Texture2D" path="res://assets/sprites/props/prop_tunnels_escalator_16x48.png" id="6_tex"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambient/ambient_tunnels.wav" id="9_amb"]
 
 [resource]
 script = ExtResource("1")
@@ -17,6 +18,7 @@ dives = 3
 start_quota = 22
 careful_bot_target = 0.65
 story_beat = "A train waits with its doors open. Nobody is inside."
+ambient_loop = ExtResource("9_amb")
 signature_hazard = &"cable_snag"
 palette = PackedColorArray(0.066667, 0.070588, 0.082353, 1, 0.090196, 0.207843, 0.258824, 1, 0.094118, 0.294118, 0.294118, 1, 0.168627, 0.270588, 0.309804, 1, 0.411765, 0.623529, 0.678431, 1)
 backdrop = ExtResource("2_tex")

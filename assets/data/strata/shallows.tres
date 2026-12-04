@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/props/prop_shallows_satellite_dish_64.png" id="4_tex"]
 [ext_resource type="Texture2D" path="res://assets/sprites/props/prop_shallows_water_tank_64.png" id="5_tex"]
 [ext_resource type="Texture2D" path="res://assets/sprites/props/prop_shallows_bus_stop_sign_64.png" id="6_tex"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambient/ambient_shallows.wav" id="9_amb"]
 
 [resource]
 script = ExtResource("1")
@@ -17,6 +18,7 @@ dives = 3
 start_quota = 22
 careful_bot_target = 0.9
 story_beat = "People painted arrows on the roofs. The arrows point inland."
+ambient_loop = ExtResource("9_amb")
 signature_hazard = &""
 palette = PackedColorArray(0.090196, 0.207843, 0.258824, 1, 0.168627, 0.270588, 0.309804, 1, 0.227451, 0.439216, 0.556863, 1, 0.411765, 0.623529, 0.678431, 1, 0.929412, 0.901961, 0.796078, 1)
 backdrop = ExtResource("2_tex")
