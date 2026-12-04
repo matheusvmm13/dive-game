@@ -1,0 +1,1431 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[MCPRuntimeServer] off (GODOT_MCP_RUNTIME=0): not listening or registering this run.
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/matheus/Library/Application Support/Godot/app_userdata/No Oxygen Included] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/unit/core/test_archive_picks.gd
+[0m* test_req_codex_006_archive_picks_from_types_clears
+* test_req_codex_007_pick_unlocks_tool_next_run
+[1m2/2 passed.
+[0m[4m
+
+res://tests/unit/core/test_balance_sweep.gd
+[0m* test_req_belt_010_sweep_reports_both_belt_sizes
+* test_req_belt_010_the_four_slot_sweep_plays_a_four_card_belt_without_sonar
+* test_the_report_line_holds_what_the_gate_parses
+* test_the_sweep_plays_each_stratum_with_its_own_file_values
+* test_a_quota_override_changes_only_the_quota
+[1m5/5 passed.
+[0m[4m
+
+res://tests/unit/core/test_cards_move.gd
+[0m* test_level_one_propellers_move_strength_minus_treasures_carried
+* test_level_one_propellers_always_move_at_least_one
+* test_level_two_propellers_ignore_weight_entirely
+* test_the_vent_penalty_weighs_on_level_one_propellers_for_a_turn
+* test_level_one_propellers_pay_full_carried_weight
+* test_ballasted_treasure_is_weightless_for_propellers
+* test_propellers_move_down_or_up_by_the_chosen_amount
+* test_propellers_may_move_zero_tiles
+* test_propellers_cannot_exceed_their_budget_or_use_a_bad_direction
+* test_propellers_pay_the_extra_movement_to_smash_coral
+* test_level_one_tow_pulls_up_to_strength_tiles_for_one_oxygen_each
+* test_level_two_tow_pulls_two_extra_tiles_for_one_oxygen_per_two_tiles
+* test_level_two_tow_rounds_an_odd_pull_up
+* test_tow_cannot_pull_beyond_its_range_or_downward
+* test_tow_may_not_spend_the_last_oxygen
+* test_tow_to_the_submarine_surfaces_when_oxygen_remains
+* test_tow_pays_the_extra_pull_to_smash_coral_but_oxygen_per_tile_moved
+* test_tow_ignores_weight_and_penalties
+* test_rebreather_restores_strength_oxygen_up_to_the_maximum
+* test_level_one_rebreather_does_not_waive_treasure_drain
+* test_level_two_rebreather_also_waives_treasure_drain_for_the_next_turn
+[1m21/21 passed.
+[0m[4m
+
+res://tests/unit/core/test_cards_salvage_sonar.gd
+[0m* test_salvage_picks_up_treasure_up_to_the_strength_in_dots
+* test_level_two_salvage_reaches_two_dots_higher
+* test_salvage_needs_a_treasure_on_the_current_tile
+* test_the_backpack_holds_three_slots
+* test_a_level_two_pickup_of_a_four_or_five_dot_treasure_draws_a_gadget
+* test_lower_dots_or_level_one_draw_no_gadget
+* test_pickups_keep_their_weight_without_modules
+* test_a_ruin_stack_needs_strength_for_its_highest_dot
+* test_a_ruin_stack_takes_one_slot_and_comes_up_whole
+* test_a_full_backpack_cannot_take_a_ruin_stack
+* test_dropping_a_treasure_on_empty_sand_restores_strength_oxygen
+* test_level_two_drop_restores_two_extra_oxygen
+* test_drop_oxygen_is_capped_at_the_maximum
+* test_a_treasure_can_only_be_dropped_on_empty_sand
+* test_dropping_needs_a_carried_treasure_at_that_index
+* test_a_dropped_treasure_can_be_picked_up_again
+* test_dropping_a_stacked_treasure_leaves_the_rest_of_the_stack_in_one_slot
+* test_sonar_reveals_the_nearest_unrevealed_mystery_tiles_below
+* test_sonar_never_looks_behind_and_skips_what_it_already_showed
+* test_sonar_works_from_the_submarine
+* test_level_two_sonar_reveals_two_more_tiles
+* test_level_two_sonar_awards_a_battery_for_a_four_or_five_dot_reveal
+* test_level_two_sonar_without_a_high_dot_gives_no_battery
+* test_level_one_sonar_never_awards_batteries
+* test_sonar_with_nothing_to_reveal_is_legal_and_silent
+* test_req_card_003_salvage_takes_relic_within_strength
+* test_req_card_004_failed_salvage_reveals_tier_spends_turn
+* test_req_card_005_salvage_refusal_cases_spend_no_turn
+* test_req_card_010_sonar_reveals_tier_identity_and_points
+[1m29/29 passed.
+[0m[4m
+
+res://tests/unit/core/test_chunk_assembler.gd
+[0m* test_the_four_zones_add_up_to_an_eighteen_tile_trench
+* test_the_plan_has_one_entry_a_fork_and_an_obstacle_two_risks_and_a_jackpot
+* test_the_fork_comes_first_in_some_levels_and_second_in_others
+* test_an_exhausted_pool_still_yields_a_chunk_rather_than_failing
+* test_every_zone_is_filled_to_exactly_its_depths
+* test_zones_map_to_the_depths_in_the_design
+* test_the_same_seed_builds_the_identical_trench_loot_included
+* test_different_seeds_pick_different_chunks_and_roll_different_loot
+* test_the_same_chunk_never_sits_next_to_itself
+* test_the_two_high_risk_chunks_are_different_ones
+* test_the_shallows_hold_no_hazard_and_the_abyss_floor_ends_on_a_guarded_jackpot
+* test_deep_zone_chunks_carry_vents
+* test_a_fork_appears_in_the_mid_trench_with_equal_lanes_that_merge_back
+* test_both_lanes_of_the_generated_fork_can_be_dived
+* test_mystery_points_are_rolled_inside_their_tier_for_every_seed
+* test_only_locked_tile_kinds_appear_and_generated_currents_push_one
+* test_a_whole_generated_level_can_be_played_end_to_end
+* test_req_tile_002_tier_rolls_follow_zone_odds
+* test_req_relic_004_identity_is_picked_within_the_tier
+* test_req_tile_018_signature_hazard_counts_per_stratum
+* test_req_relic_006_vault_jackpot_is_five_dot
+[1m21/21 passed.
+[0m[4m
+
+res://tests/unit/core/test_chunk_library.gd
+[0m* test_the_pool_has_twelve_hand_authored_chunks
+* test_every_chunk_is_valid_and_has_a_unique_id_and_a_title
+* test_each_zone_has_chunks_of_exactly_its_picked_height
+* test_the_pools_the_assembler_draws_from_are_deep_enough
+* test_the_shallows_are_gentle_one_and_two_dot_loot_and_no_hazards
+* test_fork_chunks_are_the_only_ones_with_lanes_and_they_live_in_the_mid_trench
+* test_fork_chunks_offer_a_safe_lane_and_a_relic_lane
+* test_obstacle_chunks_mix_coral_or_a_current_with_two_or_three_dot_loot
+* test_high_risk_chunks_pair_a_vent_with_three_or_four_dot_loot
+* test_the_jackpot_is_a_four_or_five_dot_tile_guarded_by_a_current_above_it
+* test_no_chunk_uses_anything_the_locked_rules_do_not_have
+* test_the_trimmed_deep_chunks_are_four_tall_with_a_vent_and_three_or_four_dot_loot
+* test_the_full_deep_pool_is_untouched_by_the_trimmed_chunks
+[1m13/13 passed.
+[0m[4m
+
+res://tests/unit/core/test_chunk_template.gd
+[0m* test_a_plain_chunk_is_as_tall_as_it_has_tiles
+* test_a_fork_part_is_as_tall_as_one_of_its_equal_lanes
+* test_a_chunk_can_mix_plain_rows_and_a_fork
+* test_unequal_lanes_unknown_symbols_and_empty_chunks_are_invalid
+* test_each_symbol_builds_the_right_terrain
+* test_mystery_points_are_rolled_inside_the_tier
+* test_the_same_rng_state_rolls_the_same_loot
+* test_a_fork_part_builds_two_lanes_a_playable_branch_and_merge
+[1m8/8 passed.
+[0m[4m
+
+res://tests/unit/core/test_clone.gd
+[0m* test_a_dive_clone_shares_nothing_with_the_original
+* test_a_dive_clone_copies_every_rule_state_field
+* test_a_stacked_treasure_stays_stacked_in_the_clone
+[1m3/3 passed.
+[0m[4m
+
+res://tests/unit/core/test_codex.gd
+[0m* test_req_codex_001_codex_has_twenty_lore_entries
+* test_req_codex_002_relic_entry_unlocks_on_first_bench
+* test_req_codex_003_stratum_entry_unlocks_on_first_dive
+* test_req_codex_004_codex_persists_across_runs
+[1m4/4 passed.
+[0m[4m
+
+res://tests/unit/core/test_conveyor_state.gd
+[0m* test_default_belt_order
+* test_playing_a_card_slides_it_to_slot_one_and_shifts_the_cards_to_its_left_right
+* test_strength_is_the_slot_number_plus_batteries_spent
+* test_batteries_are_capped_at_three_by_default
+* test_extra_battery_slots_raise_the_cap
+* test_spending_batteries_needs_them_in_hand
+* test_flush_moves_slot_five_to_slot_one_unplayed_and_gains_a_battery
+* test_flush_at_full_batteries_still_shifts_the_belt
+* test_gadget_belt_moves
+* test_clone_is_independent
+* test_a_dive_can_start_with_a_shorter_belt
+* test_a_short_belt_shifts_like_the_full_one
+* test_the_default_belt_is_still_the_five_card_order
+* test_only_slots_three_to_five_can_flush
+* test_a_shorter_belt_only_flushes_the_slots_it_has
+* test_the_battery_slot_is_slot_five
+* test_flushing_slot_four_only_cycles_it_to_slot_one
+* test_flushing_slot_three_only_cycles_it_to_slot_one
+* test_flushing_slot_five_gains_a_battery_and_a_cycle_does_not_even_at_the_cap
+* test_a_refused_flush_changes_nothing
+* test_the_default_flush_is_still_slot_five
+* test_req_belt_001_belt_size_constant_is_five
+* test_req_belt_010_a_four_slot_belt_drops_sonar_and_the_last_slot_earns_the_power_cell
+* test_a_belt_left_at_the_shipped_size_is_the_default_order
+[1m24/24 passed.
+[0m[4m
+
+res://tests/unit/core/test_depth_ramp.gd
+[0m* test_the_assembler_builds_exactly_ten_fourteen_or_eighteen_tiles
+* test_each_depth_uses_its_own_zone_stitch
+* test_the_chunk_heights_of_every_plan_add_up_to_its_depth_with_no_padding
+* test_the_trimmed_deep_chunk_is_the_four_tall_lite_one_and_the_short_stitches_have_no_deep_or_abyss
+* test_the_ten_tile_trench_has_no_vent_and_no_jackpot_and_still_one_fork
+* test_the_fourteen_tile_trench_ends_in_a_vent_chunk_with_deep_loot_and_no_hoard
+* test_the_same_seed_keeps_its_top_of_the_trench_whatever_the_depth
+* test_each_depth_is_deterministic_per_seed_and_varies_across_seeds
+* test_a_full_depth_trench_is_unchanged_by_the_ramp_apart_from_its_loot_rolls
+* test_a_depth_off_the_ramp_snaps_to_the_nearest_step_down
+* test_every_depth_can_be_dived_and_the_bottom_tile_holds_loot_or_a_stack_tile
+* test_mean_loot_of_every_free_level_clears_its_quota
+* test_the_quota_cap_of_each_depth_is_at_most_three_quarters_of_its_mean_loot
+* test_the_ten_tile_levels_structural_loot_floor_is_exactly_the_cap
+[1m14/14 passed.
+[0m[4m
+
+res://tests/unit/core/test_dive_forks.gd
+[0m* test_a_lane_can_be_chosen_until_the_diver_is_inside_the_fork
+* test_a_lane_cannot_be_switched_after_passing_the_fork
+* test_a_turn_can_switch_lane_and_walk_into_it
+* test_without_a_lane_choice_the_turn_uses_the_current_route
+* test_a_refused_lane_choice_leaves_the_dive_untouched
+* test_an_unknown_fork_in_an_action_is_refused
+* test_previewing_a_lane_switch_does_not_touch_the_real_trench
+* test_tile_effects_reset_in_both_lanes_when_a_dive_starts
+[1m8/8 passed.
+[0m[4m
+
+res://tests/unit/core/test_dive_turns.gd
+[0m* test_a_dive_starts_at_the_submarine_with_full_oxygen
+* test_suit_boosts_raise_starting_oxygen_and_the_battery_cap
+* test_batteries_carry_between_dives_but_never_beyond_the_cap
+* test_dive_start_keeps_existing_power_cells_without_modules
+* test_each_turn_costs_one_oxygen_plus_one_per_treasure_carried
+* test_reaching_zero_oxygen_is_an_immediate_blackout
+* test_one_oxygen_left_survives_a_plain_turn
+* test_a_finished_dive_does_not_drain_again
+* test_a_ballasted_treasure_drains_nothing
+* test_the_vent_weight_penalty_arrives_with_the_next_turn_and_lasts_one_turn
+* test_the_flag_to_ignore_treasure_drain_applies_to_exactly_one_turn
+* test_the_backpack_has_three_slots_and_each_loose_treasure_fills_one
+* test_a_ruin_stack_fills_one_slot_however_many_treasures_it_holds
+* test_carried_weight_counts_every_treasure_and_honours_ballast
+* test_req_loop_002_lost_loot_relics_count_for_drain
+* test_req_loop_005_dive_two_starts_with_defaults
+[1m16/16 passed.
+[0m[4m
+
+res://tests/unit/core/test_gadget_hand.gd
+[0m* test_there_are_eight_distinct_gadgets
+* test_hand_holds_at_most_three_gadgets
+* test_remove_burns_one_copy
+* test_offer_keep_one_of_two
+* test_offer_allows_keeping_fewer_than_the_limit_including_none
+* test_choose_rejects_too_many_duplicates_and_bad_indices
+* test_a_full_hand_must_discard_to_keep_more
+* test_discard_indices_are_validated
+* test_offers_queue_and_resolve_in_order
+* test_choose_without_an_offer_is_refused
+* test_the_deck_turns_a_draw_signal_into_a_random_offer
+* test_the_deck_is_deterministic_for_a_seed
+* test_the_deck_can_draw_from_the_common_or_rare_pool_only
+* test_a_level_two_salvage_pickup_feeds_the_hand_through_the_deck
+* test_req_tool_006_salvage_draw_offers_unlocked_tool
+* test_gadgets_split_into_common_and_rare_tiers_covering_every_gadget
+* test_req_tool_001_twelve_tools_six_common_six_rare
+* test_req_tool_003_hand_clears_at_stratum_end
+[1m18/18 passed.
+[0m[4m
+
+res://tests/unit/core/test_gadgets.gd
+[0m* test_a_gadget_must_be_in_the_hand_and_is_burned_on_use
+* test_only_one_gadget_per_turn_until_the_next_turn_begins
+* test_gadgets_cannot_be_used_once_the_dive_is_over
+* test_an_illegal_target_does_not_burn_the_gadget_or_use_the_turn
+* test_clutch_slides_a_card_two_slots_right_shifting_the_others_left
+* test_clutch_is_clamped_at_slot_five
+* test_clutch_refuses_slot_five_and_out_of_range_slots
+* test_reverse_gear_swaps_slots_one_and_five
+* test_ballast_balloon_zeroes_weight_and_oxygen_drain_for_the_dive_but_keeps_the_points
+* test_ballast_balloon_needs_a_carried_treasure
+* test_hydro_anchor_flips_a_current_within_four_tiles
+* test_a_flipped_current_pushes_the_other_way_until_the_next_dive
+* test_hydro_anchor_refuses_distant_tiles_and_tiles_without_a_current
+* test_thermal_siphon_on_a_vent_gives_four_oxygen
+* test_thermal_siphon_works_next_to_a_vent_and_caps_at_max_oxygen
+* test_thermal_siphon_needs_a_vent_within_one_tile
+* test_thermal_siphon_adds_no_weight_penalty
+* test_spare_canister_restores_five_oxygen_capped
+* test_spare_canister_clutch_bonus_gives_a_battery_at_six_oxygen_or_less
+* test_grapple_pulls_any_dot_level_from_a_tile_within_two_tiles
+* test_grapple_refuses_far_or_empty_tiles_or_a_full_backpack
+* test_grapple_leaves_the_ruin_stack_alone
+* test_grapple_pickup_keeps_weight_without_modules
+* test_overclock_trades_two_oxygen_for_two_batteries
+* test_overclock_needs_at_least_three_oxygen_so_one_remains
+* test_overclock_batteries_respect_the_cap_of_three
+* test_req_tool_004_tools_never_change_turn_rules
+* test_req_tool_016_lift_bag_adds_one_slot
+* test_req_tool_018_charge_pick_clears_coral_and_snag
+* test_req_tool_012_ping_reveals_tier_and_identity_only
+* test_req_tool_013_loaded_dice_rerolls_and_reveals
+[1m31/31 passed.
+[0m[4m
+
+res://tests/unit/core/test_melt_tray.gd
+[0m* test_the_dot_level_picks_the_band
+* test_one_and_two_dot_relics_offer_three_different_common_gadgets
+* test_a_melted_three_to_five_dot_relic_offers_three_better_options
+* test_req_bench_005_high_tier_tray_has_no_modules
+* test_a_better_tray_always_holds_a_lasting_upgrade_not_only_gadgets
+* test_level_two_flips_are_only_offered_for_cards_still_at_one
+* test_options_already_picked_elsewhere_are_left_out
+* test_a_nearly_maxed_run_still_gets_options
+* test_the_same_seed_offers_the_same_tray
+* test_applying_a_gadget_opens_a_keep_one_offer
+* test_applying_suit_boosts_and_upgrades
+* test_lasting_options_are_the_ones_that_cannot_be_taken_twice
+* test_req_bench_007_tray_draws_only_unlocked_tools
+* test_req_bench_008_tool_option_fallback_order
+* test_req_bench_009_short_tray_and_empty_tray
+[1m15/15 passed.
+[0m[4m
+
+res://tests/unit/core/test_movement.gd
+[0m* test_every_tile_costs_one_movement_and_the_walk_stops_at_the_bottom
+* test_walking_up_into_the_submarine_surfaces
+* test_staying_at_the_submarine_is_not_surfacing
+* test_brittle_coral_costs_one_extra_movement_and_becomes_empty_sand
+* test_with_one_movement_left_you_can_only_smash_the_coral
+* test_coral_in_the_middle_of_a_long_walk_costs_one_extra
+* test_coral_blocks_walking_up_as_well
+* test_planning_a_walk_changes_nothing
+* test_a_vent_restores_two_oxygen_when_crossed_or_stopped_on
+* test_vent_oxygen_is_capped_at_the_maximum
+* test_a_vent_adds_one_weight_penalty_for_the_next_turn
+* test_standing_on_a_vent_does_not_trigger_it_again
+* test_ending_a_turn_on_a_current_pushes_one_tile_in_its_direction
+* test_a_plain_tile_does_not_push
+* test_a_current_never_chains_into_the_next_one
+* test_a_current_cannot_push_past_the_trench_bottom
+* test_a_current_can_carry_the_diver_up_to_the_submarine
+* test_a_current_cannot_push_through_brittle_coral
+* test_a_push_onto_a_vent_triggers_it
+* test_req_tile_004_current_pushes_exactly_one_tile
+* test_the_push_distance_is_reported_for_the_turn
+* test_a_flipped_current_keeps_pushing_one_tile
+* test_req_tile_010_cable_snag_costs_extra_movement
+* test_req_tile_011_toxic_pocket_costs_two_oxygen
+[1m24/24 passed.
+[0m[4m
+
+res://tests/unit/core/test_profile_save.gd
+[0m* test_req_save_004_profile_survives_restart_roundtrip
+* test_req_save_005_broken_save_shows_error_state
+ERROR: Parse JSON failed. Error at line 0: Expected key
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] read_document (res://src/save/SaveStore.gd:58)
+       [1] load (res://src/save/ProfileSave.gd:21)
+       [2] test_req_save_005_broken_save_shows_error_state (res://tests/unit/core/test_profile_save.gd:71)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0mExpected engine error containing 'Expected key'.  
+ERROR: Parse JSON failed. Error at line 0: Expected '}'
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] read_document (res://src/save/SaveStore.gd:58)
+       [1] test_req_save_005_broken_save_shows_error_state (res://tests/unit/core/test_profile_save.gd:113)
+       [2] _run_test (res://addons/gut/gut.gd:622)
+       [3] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0mExpected engine error containing 'Expected '}''.  
+[1m2/2 passed.
+[0m[4m
+
+res://tests/unit/core/test_relic_data.gd
+[0m* test_req_relic_001_fifteen_relics_three_per_tier
+[1m1/1 passed.
+[0m[4m
+
+res://tests/unit/core/test_run_loop.gd
+[0m* test_a_new_run_waits_between_dives_with_nothing_banked
+* test_beginning_a_dive_starts_turn_one_with_its_oxygen_drain
+* test_a_dive_cannot_begin_while_one_is_running
+* test_surfacing_with_relics_opens_the_salvage_press_and_banks_nothing_yet
+* test_surfacing_empty_handed_skips_the_workbench
+* test_confirming_banks_the_banked_relics_and_returns_to_between_dives
+* test_confirm_does_nothing_outside_the_workbench
+* test_the_next_dive_waits_for_the_workbench
+* test_a_blackout_banks_nothing_and_skips_the_workbench
+* test_blackout_loot_waits_in_a_ruin_stack_on_the_bottom_tile
+* test_empty_sand_vanishes_between_dives_and_the_rest_slides_up
+* test_coral_that_was_smashed_stays_smashed_and_then_vanishes_as_sand
+* test_batteries_the_hand_and_upgrades_carry_to_the_next_dive
+* test_per_dive_gadget_effects_end_with_the_dive
+* test_reaching_the_quota_wins_the_level_even_with_dives_to_spare
+* test_req_loop_015_lost_last_dive_ends_the_run
+* test_req_run_006_winning_stratum_five_wins_the_run
+* test_points_accumulate_across_dives_toward_the_quota
+* test_a_dive_must_be_over_before_it_is_ended
+* test_gadgets_drawn_during_a_dive_reach_the_hand_through_the_runs_deck
+* test_the_collapse_between_dives_is_remembered_for_the_ui
+* test_a_special_starting_belt_applies_to_the_first_dive_only
+* test_a_level_is_won_at_exactly_its_quota_and_not_one_point_short
+* test_the_last_dive_short_of_the_quota_loses_and_exactly_at_it_wins
+* test_melting_the_only_relic_on_the_last_dive_can_lose_the_level
+* test_banking_just_enough_and_melting_the_rest_still_wins
+* test_a_blackout_on_the_last_dive_below_the_quota_loses_without_a_workbench
+* test_a_mid_level_blackout_continues_to_the_next_dive
+* test_req_loop_013_three_dive_stratum_runs_in_order
+* test_req_loop_012_new_stratum_has_no_lost_loot
+* test_req_belt_009_power_cells_reset_at_new_stratum
+* test_req_run_003_lasting_upgrades_carry_to_next_stratum
+[1m32/32 passed.
+[0m[4m
+
+res://tests/unit/core/test_run_save.gd
+[0m* test_req_save_001_autosave_at_each_save_point
+* test_req_save_002_continue_restores_dive_start
+* test_req_save_003_run_save_deleted_at_run_end
+[1m3/3 passed.
+[0m[4m
+
+res://tests/unit/core/test_run_state.gd
+[0m* test_a_level_gives_x_dives_to_reach_a_quota
+* test_more_dives_ask_for_a_strictly_higher_quota
+* test_a_dive_count_outside_two_to_four_is_clamped_for_the_quota
+* test_free_levels_cycle_three_four_then_two_dives_by_level_index
+* test_every_level_uses_two_to_four_dives_and_the_matching_quota
+* test_the_first_free_level_is_the_friendly_three_dive_ten_tile_one
+* test_a_negative_level_index_wraps_instead_of_failing
+* test_no_level_can_be_won_by_one_dive_alone_on_the_per_dive_numbers
+* test_a_new_run_starts_with_the_locked_suit_stats
+* test_suit_stat_boosts_raise_max_oxygen_and_battery_slots
+* test_upgraded_cards_are_remembered_and_counted
+* test_clone_is_independent
+* test_a_run_uses_the_full_belt_unless_it_starts_with_a_special_one
+* test_the_starting_belt_is_cloned
+* test_a_dive_starts_with_the_runs_belt
+* test_free_levels_ramp_the_trench_depth_ten_fourteen_then_eighteen
+* test_the_depth_follows_the_same_level_index_as_the_dive_cycle_but_does_not_cycle
+* test_the_ramp_leaves_the_quota_formula_alone_except_where_the_trench_cannot_pay_it
+* test_the_quota_never_exceeds_the_cap_for_its_depth
+* test_the_capped_quota_is_still_a_real_target_not_a_giveaway
+* test_a_hand_built_level_defaults_to_the_full_depth
+* test_a_negative_level_index_uses_the_first_ramp_step
+* test_req_run_001_five_strata_in_order
+* test_req_run_002_quota_is_stratum_data_and_ap_resets
+* test_req_run_005_run_seed_gives_same_five_trenches
+[1m25/25 passed.
+[0m[4m
+
+res://tests/unit/core/test_tool_unlocks.gd
+[0m* test_req_codex_008_fresh_profile_unlocks_three_starter_tools
+[1m1/1 passed.
+[0m[4m
+
+res://tests/unit/core/test_treasure.gd
+[0m* test_point_ranges_per_dot_level
+* test_every_carried_treasure_costs_one_move_and_one_oxygen_whatever_its_dots
+* test_ballast_style_flags_zero_weight_and_drain_independently
+* test_clone_copies_everything
+[1m4/4 passed.
+[0m[4m
+
+res://tests/unit/core/test_treasure_known.gd
+[0m* test_a_fresh_relic_is_unknown
+* test_a_face_down_pickup_stays_unknown
+* test_a_sonar_revealed_pickup_is_known
+* test_a_ruin_stack_pickup_is_known
+* test_a_dropped_relic_lies_face_up_and_is_known_when_lifted_again
+* test_known_survives_a_clone
+* test_req_relic_005_reveal_flags_per_source
+[1m7/7 passed.
+[0m[4m
+
+res://tests/unit/core/test_trench_fork.gd
+[0m* test_the_route_follows_the_default_left_lane_then_the_rest_of_the_trench
+* test_a_fork_reports_where_it_starts_and_how_long_each_lane_is
+* test_choosing_the_other_lane_rebuilds_the_route_and_shifts_the_suffix
+* test_an_unknown_fork_or_lane_cannot_be_chosen
+* test_placements_list_both_lanes_at_their_depths_with_route_flags
+* test_tiles_in_the_other_lane_are_not_on_the_route
+* test_sonar_and_walking_only_see_the_route
+* test_each_lane_collapses_on_its_own_and_the_route_slides_up
+* test_a_fork_whose_lane_empties_unwraps_into_the_other_lane
+* test_unwrapping_works_even_when_the_emptied_lane_was_the_one_in_use
+* test_a_fork_with_both_lanes_empty_disappears
+* test_collapse_keeps_a_fork_while_both_lanes_keep_a_tile
+* test_a_clone_keeps_the_fork_and_the_lane_choice_separate
+* test_a_ruin_stack_goes_below_a_fork_that_ends_the_trench
+* test_the_suffix_is_drawn_below_the_longer_lane_even_when_the_route_is_shorter
+* test_the_row_of_a_depth_follows_the_lane_in_use
+* test_a_fork_knows_its_first_row
+* test_rows_after_two_forks_add_up
+[1m18/18 passed.
+[0m[4m
+
+res://tests/unit/core/test_trench_generator.gd
+[0m* test_the_facade_returns_what_the_assembler_builds
+* test_the_facade_keeps_the_depth_zones_the_ui_colours_by
+* test_the_same_seed_makes_the_same_trench_and_other_seeds_differ
+* test_the_first_tile_is_safe_and_the_bottom_is_a_rich_mystery
+* test_a_generated_dive_can_be_played_end_to_end
+* test_free_levels_get_a_chunk_trench_from_the_session
+* test_tutorial_lessons_stay_scripted_whatever_the_seed
+* test_the_facade_passes_the_depth_through_and_defaults_to_full
+[1m8/8 passed.
+[0m[4m
+
+res://tests/unit/core/test_trench_graph.gd
+[0m* test_depth_is_the_one_based_row_and_depth_zero_is_the_submarine
+* test_collapse_removes_empty_sand_and_pulls_deeper_tiles_up
+* test_collapse_keeps_currents_vents_coral_and_unemptied_mysteries
+* test_smashed_coral_is_sand_and_collapses_away_later
+* test_blackout_loot_goes_into_one_stack_on_the_very_bottom_tile
+* test_a_second_blackout_joins_the_same_stack_and_a_mystery_on_the_bottom_tile_is_absorbed
+* test_depositing_nothing_changes_nothing
+* test_a_stack_survives_collapse_and_stays_the_bottom_tile
+* test_tiles_below_lists_deeper_tiles_nearest_first
+* test_clone_is_deep
+* test_blackout_loot_on_an_empty_trench_makes_the_stack_tile
+* test_a_hazard_on_the_bottom_tile_is_kept_and_the_stack_goes_one_tile_deeper
+* test_collapse_reports_where_every_tile_goes
+* test_collapsing_an_empty_trench_reports_nothing
+* test_req_loop_009_lost_loot_four_placement_cases
+[1m15/15 passed.
+[0m[4m
+
+res://tests/unit/core/test_trench_tile.gd
+[0m* test_a_mystery_tile_is_face_down_and_holds_one_treasure
+* test_collecting_the_treasure_leaves_empty_sand
+* test_empty_sand_is_the_only_tile_that_vanishes_in_a_collapse
+* test_smashed_coral_becomes_empty_sand_for_good
+* test_a_ruin_stack_holds_many_treasures_and_reports_its_highest_dot
+* test_taking_the_whole_stack_leaves_empty_sand
+* test_ocean_current_has_a_direction_and_can_be_flipped_and_restored
+* test_dropping_a_treasure_onto_empty_sand_makes_a_face_up_mystery_tile
+* test_clone_is_independent
+* test_req_tile_008_sealed_case_opens_at_strength_two
+* test_req_tile_009_silt_cloud_blocks_sonar_reading
+[1m11/11 passed.
+[0m[4m
+
+res://tests/unit/core/test_turn_machine.gd
+[0m* test_a_card_is_played_at_its_slot_strength_and_slides_to_slot_one
+* test_batteries_add_strength_and_are_spent
+* test_spending_more_batteries_than_held_is_refused
+* test_the_card_must_match_the_card_in_the_slot
+* test_the_slot_must_exist
+* test_batteries_are_spent_before_the_effect_so_sonar_can_refill_them
+* test_the_next_turns_oxygen_drain_follows_the_belt_shift_and_tile_trigger
+* test_the_report_separates_the_breath_from_the_next_turns_drain
+* test_the_reported_breath_is_what_the_cap_allowed
+* test_other_cards_report_no_breath
+* test_a_current_pushes_after_the_action_and_before_the_next_drain
+* test_a_vent_entered_by_the_action_pays_oxygen_and_weighs_on_the_next_turn
+* test_blackout_happens_when_the_next_turns_drain_reaches_zero
+* test_surfacing_with_oxygen_ends_the_dive_without_another_drain
+* test_a_current_can_carry_you_home_but_a_surfaced_dive_is_not_drained
+* test_a_finished_dive_refuses_further_turns
+* test_flushing_slot_five_moves_it_to_slot_one_for_a_battery_without_its_effect
+* test_slots_one_and_two_cannot_flush
+* test_flushing_slot_four_cycles_without_a_battery_or_the_cards_effect
+* test_flushing_slot_three_cycles_salvage_to_the_front
+* test_a_cycle_flush_still_pays_the_next_drain_and_triggers_tiles
+* test_a_cycle_flush_cannot_spend_batteries_either
+* test_a_cycle_at_the_battery_cap_wastes_nothing_and_shifts_the_belt
+* test_the_preview_of_a_cycle_matches_the_real_one
+* test_a_flush_at_the_battery_cap_still_shifts_the_belt
+* test_a_flush_cannot_also_spend_batteries
+* test_a_flush_still_pays_the_drain_for_the_next_turn_and_ends_on_tiles
+* test_salvage_pickup_and_drop_run_through_a_turn
+* test_salvage_that_cannot_lift_or_drop_is_refused_atomically
+* test_a_gadget_is_played_before_the_action_and_does_not_shift_the_belt
+* test_gadget_batteries_can_be_spent_on_the_same_turns_action
+* test_a_refused_card_after_a_gadget_leaves_the_whole_dive_untouched
+* test_a_gadget_that_is_not_held_refuses_the_turn
+* test_gadget_targets_name_treasures_and_tiles_by_index_and_depth
+* test_the_report_counts_sonar_reveals_and_gadget_draws
+* test_simulating_a_turn_never_touches_the_dive
+* test_the_preview_matches_the_real_turn_exactly
+* test_a_three_card_belt_can_cycle_slot_three_but_has_no_slot_four_or_five_to_flush
+* test_a_three_card_belt_plays_and_shifts_normally
+* test_req_loop_001_turn_runs_five_steps_in_order
+* test_req_loop_006_any_legal_play_at_depth_zero
+[1m41/41 passed.
+[0m[4m
+
+res://tests/unit/core/test_tutorial_campaign.gd
+[0m* test_there_are_four_scripted_levels_and_level_one_is_the_original_tutorial
+* test_every_level_has_a_name_dives_and_a_quota
+* test_every_treasure_value_in_every_level_is_inside_its_locked_range
+* test_each_call_builds_a_fresh_trench
+* test_level_two_starts_with_four_cards_and_sonar_in_slot_four
+* test_a_two_dot_tile_waits_ahead_of_the_first_sonar_ping
+* test_the_first_sonar_play_reveals_the_two_dot_tile
+* test_level_two_hands_the_full_belt_from_dive_two
+* test_level_three_splits_right_below_the_submarine_into_a_safe_and_a_relic_lane
+* test_level_three_uses_the_full_belt_and_adds_no_new_hazards
+* test_both_lanes_of_level_three_can_be_dived_into
+* test_the_safe_lane_gets_to_the_suffix_faster_than_the_relic_lane
+* test_level_four_has_coral_on_the_first_dive_and_a_current_further_down
+* test_the_level_four_coral_is_in_range_of_a_full_propellers_play
+* test_the_level_four_current_pushes_one_tile_at_the_end_of_a_turn
+* test_each_lesson_has_three_dives_and_the_quota_of_the_table
+* test_lesson_one_holds_only_one_and_two_dot_relics_in_the_scripted_order
+* test_the_painted_lesson_one_matches_the_scripted_one
+* test_the_fork_of_lesson_three_has_two_sand_tiles_and_a_2_2_3_dot_relic_lane
+* test_lesson_four_has_coral_at_depth_three_and_a_current_at_depth_six_pushing_one
+* test_every_lesson_belt_matches_the_table
+* test_every_lesson_can_be_won_and_lost_with_its_own_dives_and_quota
+[1m22/22 passed.
+[0m[4m
+
+res://tests/unit/core/test_tutorial_level.gd
+[0m* test_the_tutorial_belt_is_rebreather_salvage_propellers
+* test_the_tutorial_level_gives_three_dives_and_a_small_quota
+* test_the_trench_is_scripted_with_a_one_dot_mystery_three_tiles_down
+* test_the_trench_has_only_sand_and_mystery_tiles_so_no_extra_mechanic_appears
+* test_every_treasure_value_is_inside_its_locked_range
+* test_a_fresh_trench_each_call_so_a_replay_starts_clean
+* test_the_dive_starts_at_the_submarine_with_three_cards_and_24_oxygen
+* test_propellers_in_slot_three_dive_three_tiles_onto_the_one_dot_mystery
+* test_salvage_in_slot_three_then_grabs_the_relic_and_costs_extra_oxygen_each_turn
+* test_the_whole_tutorial_level_can_be_won_with_the_three_card_belt_then_the_full_belt
+[1m10/10 passed.
+[0m[4m
+
+res://tests/unit/core/test_workbench.gd
+[0m* test_an_empty_backpack_is_already_complete_and_banks_nothing
+* test_every_relic_starts_undecided_and_blocks_confirm
+* test_banking_every_relic_adds_all_its_points_to_the_run
+* test_melting_every_relic_banks_no_points_but_needs_a_pick_each
+* test_a_mixed_bench_banks_only_the_banked_relics
+* test_a_melted_one_or_two_dot_relic_offers_three_commons
+* test_a_melted_three_to_five_dot_relic_offers_three_better_options
+* test_only_a_melted_relic_has_a_tray
+* test_the_tray_is_stable_when_a_relic_is_re_melted
+* test_picks_outside_the_tray_or_on_an_unmelted_relic_are_refused
+* test_switching_a_melted_relic_to_bank_drops_its_pick
+* test_re_melting_clears_the_old_pick
+* test_the_same_lasting_option_cannot_be_picked_for_two_relics
+* test_confirm_applies_the_picks_and_only_once
+* test_a_confirmed_bench_takes_no_more_changes
+* test_each_melted_gadget_becomes_its_own_pending_offer
+* test_the_same_seed_gives_the_same_trays
+* test_the_bench_copies_the_relics_it_is_given
+* test_req_bench_002_lost_loot_one_row_per_relic
+* test_req_bench_004_low_tier_tray_uses_unlocked_commons
+* test_req_bench_006_only_level_two_pick_is_unique
+[1m21/21 passed.
+[0m[4m
+
+res://tests/unit/data/test_content_loader.gd
+[0m* test_cards_tiers_and_start_values_match_the_gdd
+* test_a_missing_catalog_is_a_load_error
+* test_a_file_that_is_not_a_catalog_is_a_load_error
+[1m3/3 passed.
+[0m[4m
+
+res://tests/unit/data/test_content_tables.gd
+[0m* test_tiles_chunks_strata_and_zone_odds_match_the_gdd
+[1m1/1 passed.
+[0m[4m
+
+res://tests/unit/test_layers.gd
+[0m* test_eight_screen_ids
+* test_hosts_have_no_class_name_and_do_not_touch_the_tree
+* test_autoload_order_is_profile_audio_run
+* test_screens_do_not_name_the_autoloads
+* test_raw_keys_only_in_the_settings_screen
+* test_audio_director_is_the_object_tests_use
+[1m6/6 passed.
+[0m[4m
+
+res://tests/unit/test_old_names.gd
+[0m* test_no_script_in_src_uses_an_old_name
+[1m1/1 passed.
+[0m[4m
+
+res://tests/unit/ui/test_art_assets.gd
+[0m* test_req_art_005_hidden_and_fifteen_relic_sprites
+* test_req_art_005_cards_and_tools_have_48_px_art
+* test_ledge_tiles_have_sprite_and_stand_point
+* test_req_art_003_each_stratum_has_ramp_backdrop_props
+* test_rooms_exist_for_the_non_dive_screens
+* test_req_art_004_every_sprite_has_source_ledger
+* test_req_audio_004_asset_list_has_no_voice_files
+[1m7/7 passed.
+[0m[4m
+
+res://tests/unit/ui/test_breathe_feedback.gd
+[0m* test_breathe_restores_its_slot_strength_in_the_core
+* test_the_tube_rises_by_x_then_falls_by_the_drain_and_notes_name_both
+[33m    --- Awaiting 1.6 seconds  ---
+[0m[1m2/2 passed.
+[0m[4m
+
+res://tests/unit/ui/test_character_motion.gd
+[0m* test_req_art_008_turn_result_maps_to_states
+* test_travel_kind_and_arc
+* test_every_state_has_frames
+[1m3/3 passed.
+[0m[4m
+
+res://tests/unit/ui/test_collapse_animation.gd
+[0m* test_at_the_start_every_tile_is_where_it_was_and_fully_visible
+* test_empty_sand_fades_out_first_while_the_rest_hold_still
+* test_after_the_fade_deeper_tiles_slide_up_into_the_gaps
+* test_at_the_end_survivors_sit_at_their_new_depths_and_sand_is_gone
+* test_progress_outside_zero_to_one_is_clamped
+* test_a_time_in_seconds_maps_onto_progress
+* test_each_frame_carries_its_tile_so_the_painter_can_draw_it
+[1m7/7 passed.
+[0m[4m
+
+res://tests/unit/ui/test_demo_bot.gd
+[0m* test_the_bot_finishes_a_level_on_every_seed
+* test_the_bot_scores_points_and_uses_the_press_somewhere
+* test_a_plan_selects_in_the_ui_before_the_commit
+* test_the_bot_resolves_gadget_offers_and_keeps_playing
+* test_the_bot_banks_the_biggest_relics_until_the_dive_is_on_pace_and_melts_the_surplus
+* test_on_the_last_dive_the_bot_banks_whatever_it_needs_for_the_quota
+* test_the_bot_never_melts_when_it_is_behind_the_pace
+* test_the_bot_prefers_lasting_picks_over_gadgets_when_it_melts
+* test_the_bot_continues_after_a_blackout
+* test_the_bot_stops_at_the_result_screen
+* test_the_bot_defaults_are_the_careful_player_the_quotas_were_calibrated_against
+* test_b1_and_b2_the_careful_bot_caps_at_depth_six_and_the_reckless_one_climbs_by_three
+* test_b11_the_likely_tier_of_a_hidden_relic_follows_its_zone_with_ties_going_up
+* test_b4_the_turnaround_threshold_is_half_the_depth_times_the_drain_plus_five
+* test_b4_the_bot_adds_two_oxygen_per_toxic_pocket_above_the_diver_and_none_for_the_tile_it_stands_on
+* test_b4_the_bot_heads_home_at_the_threshold_but_not_above_it
+* test_b11_the_bot_does_not_lift_a_hidden_relic_that_its_strength_may_not_cover
+* test_b11_a_revealed_relic_needs_only_its_shown_tier
+* test_b5_the_bot_spends_the_fewest_power_cells_that_lift_the_relic
+* test_b14_the_bot_plays_spare_tank_at_the_threshold_and_not_above_it
+* test_b14_thermal_siphon_replaces_spare_tank_next_to_a_vent
+* test_b13_a_tray_is_ranked_affinity_tool_then_upgrade_then_max_o2_then_power_cell_then_any_tool
+* test_b12_the_bot_scraps_the_lowest_relics_first_and_banks_the_highest
+[1m23/23 passed.
+[0m[4m
+
+res://tests/unit/ui/test_display_names.gd
+[0m* test_every_card_gadget_and_module_item_has_a_title
+* test_titles_match_the_gdd_wording
+* test_level_results_read_plainly
+* test_every_refusal_reason_reads_as_a_hint
+* test_every_reward_card_has_a_title_and_detail
+* test_gadget_initials_use_each_word_of_the_name
+* test_every_level_two_card_has_a_plain_title_and_the_locked_effect
+* test_no_card_copy_promises_what_the_locked_rules_do_not_give
+* test_every_card_face_label_fits_a_card_in_the_pixel_font
+* test_req_card_015_level_two_name_has_suffix
+* test_req_ui_013_every_glossary_name_has_a_tooltip
+[1m11/11 passed.
+[0m[4m
+
+res://tests/unit/ui/test_dive_reach_view.gd
+[0m* test_every_reachable_tile_and_the_diver_are_visible_at_any_depth
+* test_window_zooms_out_in_integer_steps_for_a_long_reach_and_returns_to_normal
+* test_fork_lanes_are_drawn_and_the_lane_can_be_picked
+[1m3/3 passed.
+[0m[4m
+
+res://tests/unit/ui/test_feedback_cues.gd
+[0m* test_a_refused_play_only_buzzes
+* test_every_legal_play_clacks_the_conveyor
+* test_movement_cues_need_the_depth_to_change
+* test_a_current_push_has_its_own_cue
+* test_card_specific_cues
+* test_gadgets_and_draws_are_announced
+* test_dive_endings_and_low_oxygen
+* test_haptic_strength_scales_with_the_moment
+* test_only_the_slot_five_flush_earns_the_battery_cue
+[1m9/9 passed.
+[0m[4m
+
+res://tests/unit/ui/test_feel.gd
+[0m* test_light_shafts_fade_with_depth_and_vanish_in_the_last_third
+* test_light_shafts_stand_still_with_motion_off
+[1m2/2 passed.
+[0m[4m
+
+res://tests/unit/ui/test_flush_labels.gd
+[0m* test_slot_five_is_labelled_for_the_battery_and_three_and_four_for_cycling
+* test_a_full_belt_offers_tabs_on_three_four_and_five
+* test_a_shorter_belt_offers_only_the_slots_it_has
+* test_the_battery_tab_is_marked_wasted_only_at_the_cap
+* test_each_flush_has_a_plain_one_line_hint
+[1m5/5 passed.
+[0m[4m
+
+res://tests/unit/ui/test_full_run.gd
+[0m* test_a_level_from_first_descent_to_quota
+* test_req_ui_018_scripted_five_strata_run_clean
+[1m2/2 passed.
+[0m[4m
+
+res://tests/unit/ui/test_game_session.gd
+[0m* test_a_session_starts_diving_with_the_first_turns_drain_paid
+* test_the_same_seed_gives_the_same_level_and_trench
+* test_a_committed_turn_announces_its_report_and_cues
+* test_a_refused_play_announces_a_denied_cue_and_changes_nothing
+* test_surfacing_with_relics_opens_the_salvage_press_and_banks_nothing_yet
+* test_surfacing_empty_handed_goes_straight_to_the_intermission
+* test_confirming_the_press_banks_and_starts_the_next_dive
+* test_workbench_calls_are_refused_away_from_the_workbench
+* test_bad_relic_or_option_indices_change_nothing
+* test_melting_focuses_the_tray_and_banking_clears_it
+* test_bank_all_banks_only_the_undecided_relics
+* test_a_blackout_loses_the_loot_to_a_ruin_stack_and_skips_the_workbench
+* test_continue_is_refused_while_the_press_is_open
+* test_meeting_the_quota_ends_the_level_in_a_win
+* test_running_out_of_dives_ends_the_level_in_a_loss
+* test_a_new_run_starts_the_next_seed_fresh
+* test_the_screen_changes_are_announced
+* test_gadget_offers_pass_through_to_the_hand
+* test_a_melted_gadget_arrives_as_an_offer_on_the_next_dive
+* test_winning_by_melting_nothing_and_banking_enough_goes_to_the_result
+* test_melting_the_only_relic_on_the_last_dive_lands_on_the_failed_result
+* test_the_tutorial_level_starts_with_the_scripted_trench_and_three_card_belt
+* test_a_restart_leaves_the_tutorial_and_gets_the_full_belt
+* test_a_new_run_after_the_last_lesson_is_a_normal_level
+* test_the_collapse_plan_is_available_to_the_ui_after_a_dive
+* test_new_runs_step_through_three_four_and_two_dives
+* test_restarting_a_seed_goes_back_to_the_first_level
+* test_the_seed_only_picks_the_trench_contents_not_the_dive_count
+* test_free_levels_ramp_the_trench_depth_with_the_level_index
+* test_the_level_config_and_the_trench_agree_on_the_depth
+* test_restarting_returns_to_the_ten_tile_level
+* test_the_same_seed_keeps_its_top_tiles_as_the_depth_grows
+* test_lessons_stay_scripted_and_off_the_ramp
+* test_the_first_free_level_after_the_lessons_is_level_zero
+* test_a_lost_free_level_still_moves_on_to_the_next_level
+* test_lessons_have_no_free_level_index
+* test_skipping_the_lessons_also_starts_free_play_at_level_zero
+* test_a_session_can_start_any_free_level_directly
+[1m38/38 passed.
+[0m[4m
+
+res://tests/unit/ui/test_hazard_tooltips.gd
+[0m* test_the_tooltip_texts_are_the_taught_wording
+* test_nothing_shows_before_a_card_is_selected
+* test_selecting_propellers_with_coral_in_the_path_explains_the_coral
+* test_no_coral_tooltip_while_the_coral_is_out_of_reach
+* test_only_propellers_explain_the_coral
+* test_a_smashed_coral_stops_being_explained
+* test_previewing_a_move_onto_the_current_explains_the_current
+* test_hovering_a_current_destination_shows_the_current_tooltip
+* test_hovering_a_plain_tile_falls_back_to_the_preview_rules
+* test_no_current_tooltip_when_no_reachable_tile_has_one
+* test_other_levels_and_normal_play_show_no_hazard_tooltips
+* test_a_skipped_tutorial_silences_the_tooltips
+* test_for_destinations_reuses_cached_destinations_without_recomputing
+[1m13/13 passed.
+[0m[4m
+
+res://tests/unit/ui/test_hint_text.gd
+[0m* test_no_hint_when_nothing_is_selected
+* test_targeted_cards_ask_for_a_tile
+* test_a_ready_non_targeted_card_asks_for_confirmation
+* test_a_refused_card_says_why
+* test_an_armed_gadget_that_needs_a_target_explains_it
+* test_a_previewed_tile_asks_for_a_second_tap_or_confirm
+[1m6/6 passed.
+[0m[4m
+
+res://tests/unit/ui/test_hud_model.gd
+[0m* test_a_stratum_run_names_the_stratum_quota_and_advances
+* test_the_hud_reads_the_dive_and_run
+* test_batteries_and_gadgets_are_listed_for_the_tray
+* test_the_backpack_is_drawn_one_bubble_per_slot
+* test_a_ruin_stack_is_one_bubble_naming_its_first_treasure
+* test_oxygen_alert_follows_the_gauge
+* test_the_hud_lists_the_drain_the_next_turn_will_take_and_the_dive_pips
+* test_short_tutorial_belt_hides_battery_and_gadget_ui_until_unlocked
+* test_full_five_card_belt_shows_battery_and_gadget_ui
+* test_req_relic_003_hud_shows_drain_per_turn
+[1m10/10 passed.
+[0m[4m
+
+res://tests/unit/ui/test_input_map.gd
+[0m* test_req_ui_012_remapped_key_survives_restart
+* test_the_legend_key_is_remappable_and_clash_checked
+[1m2/2 passed.
+[0m[4m
+
+res://tests/unit/ui/test_juice_table.gd
+[0m* test_req_art_011_every_event_has_a_row
+* test_landing_shake_grows_with_the_drop_and_starts_at_two_rows
+* test_an_illegal_turn_raises_no_event
+* test_req_art_012_the_dim_follows_each_third_of_the_trench
+* test_req_art_012_tunnel_vision_steps_in_as_the_air_falls
+* test_the_shake_toggle_removes_only_the_shakes
+[1m6/6 passed.
+[0m[4m
+
+res://tests/unit/ui/test_launch_options.gd
+[0m* test_tutorial_flag_after_double_dash_starts_lesson_one_even_when_completed
+* test_tutorial_flag_without_double_dash_also_starts_lesson_one
+* test_tutorial_level_picks_and_clamps_the_requested_lesson
+* test_user_args_take_precedence_over_engine_cmdline_args
+* test_first_launch_with_no_flags_starts_at_lesson_one
+* test_req_run_007_first_launch_opens_lesson_one_then_title
+* test_no_tutorial_and_seed_flags_skip_lessons
+* test_tutorial_overrides_seed_when_both_are_passed
+* test_seed_value_parses_from_user_or_cmdline_args_and_falls_back
+* test_demo_is_marked_automated_so_it_does_not_save_progress
+[1m10/10 passed.
+[0m[4m
+
+res://tests/unit/ui/test_ledger_model.gd
+[0m* test_an_empty_pack_has_no_ghost
+* test_known_relics_add_their_exact_points
+* test_unknown_relics_show_the_point_range_of_their_tier
+* test_a_mixed_pack_adds_exact_points_to_the_range_of_the_rest
+* test_the_range_ignores_the_stored_points_of_an_unknown_relic
+* test_a_ruin_stack_in_the_pack_is_exact
+* test_pace_ticks_split_the_quota_equally_per_dive
+* test_the_model_carries_the_levels_pace_ticks
+* test_pips_mark_used_current_and_remaining_dives_while_diving
+* test_pips_between_dives_count_the_finished_dive_as_used
+* test_the_last_dive_warns_while_the_bar_cannot_fill_from_what_is_banked_and_certain
+* test_unknown_relics_count_at_their_minimum_for_the_warning
+* test_earlier_dives_never_warn
+* test_the_press_shows_gold_and_the_pending_banks_as_an_exact_ghost
+* test_the_press_ghost_never_includes_melted_relics
+* test_level_screens_show_gold_only
+* test_the_stamp_is_set_only_when_the_last_confirm_crossed_the_quota
+* test_a_lost_level_has_no_stamp
+* test_a_fresh_level_clears_the_stamp
+* test_the_gauge_fill_shares_clamp_to_the_tube
+* test_without_a_slam_the_gold_is_what_is_banked
+* test_a_slam_frame_replaces_the_gold_and_carries_its_flash
+* test_the_stamp_alpha_follows_the_slam_and_needs_the_crossing
+* test_an_idle_snap_never_overrides_the_banked_gold
+* test_the_warning_clears_exactly_when_the_certain_total_meets_the_quota
+[1m25/25 passed.
+[0m[4m
+
+res://tests/unit/ui/test_ledger_snap.gd
+[0m* test_a_snap_starts_on_the_old_total_and_ends_on_the_new_one
+* test_the_gold_rises_monotonically_during_the_slam
+* test_the_flash_fades_out_and_the_shake_dies_away
+* test_a_snap_that_banks_nothing_is_still_and_silent
+* test_the_stamp_lands_after_the_slam_only_when_the_quota_was_crossed
+* test_every_begin_bumps_the_serial_so_screens_know_to_restart_the_clock
+* test_a_reset_is_a_still_snap_at_the_given_total
+* test_confirming_banked_points_starts_a_snap_from_the_old_total
+* test_a_melt_only_confirm_starts_no_snap
+* test_the_snap_records_whether_the_confirm_crossed_the_quota
+* test_exactly_meeting_the_quota_counts_as_crossing_and_already_being_over_does_not_apply
+* test_a_new_level_resets_the_snap
+* test_a_frame_is_active_only_while_a_moving_snap_plays
+* test_the_active_time_covers_the_flash_and_the_stamp
+[1m14/14 passed.
+[0m[4m
+
+res://tests/unit/ui/test_lesson_highlights_and_power.gd
+[0m* test_only_the_tile_the_coach_allows_is_highlighted
+[33m    --- Awaiting 0.5 seconds  ---
+[0m* test_propellers_card_shows_the_power_it_will_use_with_weight
+[33m    --- Awaiting 0.5 seconds  ---
+[0m[1m2/2 passed.
+[0m[4m
+
+res://tests/unit/ui/test_level_authoring.gd
+[0m* test_every_shipped_level_scene_loads_with_no_problems
+* test_every_shipped_level_uses_the_shared_tileset_on_both_layers
+* test_every_treasure_is_inside_its_locked_range_and_the_quota_is_reachable
+* test_the_paint_scene_ships_a_playable_sample_with_every_obstacle_kind
+* test_lesson_one_keeps_its_teaching_beats
+* test_painted_kinds_convert_to_matching_tiles
+* test_the_submarine_berth_row_is_ignored_and_a_fresh_graph_is_built_each_call
+* test_a_gap_in_the_path_is_reported_and_filled_with_sand
+* test_tiles_that_cannot_be_played_are_reported
+* test_an_empty_path_or_an_unwinnable_quota_is_a_problem
+* test_the_reader_does_not_change_the_base_resource
+* test_walls_come_from_wall_tiles_beside_the_path_only
+* test_belt_presets_map_to_the_scripted_belts
+* test_lesson_one_is_played_from_the_authored_level
+* test_an_authored_level_plays_as_a_plain_level_and_retries_itself
+* test_launch_option_names_the_level_scene
+* test_the_shell_plays_a_level_scene_named_on_the_command_line
+* test_running_a_level_scene_hands_it_to_the_shell
+* test_backdrop_layers_override_only_the_slots_a_level_fills
+* test_extra_backdrop_layers_stack_between_midground_and_seabed_and_drift_with_depth
+[1m20/20 passed.
+[0m[4m
+
+res://tests/unit/ui/test_level_balance.gd
+[0m* test_req_run_010_no_stratum_won_on_dive_one
+* test_the_smallest_quota_is_above_the_richest_first_dive_the_chunk_pool_model_finds
+* test_req_run_009_careful_bot_win_rate_inside_band
+* test_a_stratum_is_only_won_after_the_second_dive
+* test_the_gentlest_stratum_asks_for_less_than_the_last
+[1m5/5 passed.
+[0m[4m
+
+res://tests/unit/ui/test_offer_model.gd
+[0m* test_a_new_offer_lists_its_options_with_nothing_kept
+* test_keeping_is_limited_to_the_offered_count
+* test_finishing_adds_the_kept_gadgets_to_the_hand
+* test_a_full_hand_must_discard_before_finishing
+* test_an_unneeded_discard_is_not_required_and_can_be_toggled_off
+* test_a_model_can_be_made_for_each_queued_offer_in_turn
+[1m6/6 passed.
+[0m[4m
+
+res://tests/unit/ui/test_palette_source.gd
+[0m* test_palette_file_matches_art_bible_table
+* test_palette_file_text_pairs_match_art_bible
+[1m2/2 passed.
+[0m[4m
+
+res://tests/unit/ui/test_play_column_tiles.gd
+[0m* test_every_row_has_a_ledge_node_with_its_kind
+* test_ledges_follow_the_seeded_layout_and_keep_the_minimum_pitch
+* test_diver_lands_on_the_stand_point_of_the_chosen_ledge
+[33m    --- Awaiting 1.2 seconds  ---
+[0m* test_the_camera_scrolls_to_keep_the_diver_on_screen
+* test_ledges_stay_inside_the_column_at_other_resolutions
+* test_hit_areas_are_finger_sized_and_stay_near_their_ledge
+* test_the_submarine_hangs_over_the_berth_and_scrolls_away
+[1m7/7 passed.
+[0m[4m
+
+res://tests/unit/ui/test_preview_highlights.gd
+[0m* test_cyan_when_at_least_six_oxygen_remains
+* test_amber_between_one_and_five_oxygen
+* test_red_when_the_turn_ends_at_zero_or_blacks_out
+* test_reaching_the_submarine_is_always_safe
+* test_a_refused_play_is_not_highlighted
+* test_the_oxygen_bar_splits_into_solid_and_a_drain_segment
+* test_the_bar_turns_red_when_the_play_is_fatal_and_never_goes_below_zero
+* test_an_extraction_or_refused_play_shows_no_drain_segment
+* test_oxygen_alert_levels
+* test_the_crimson_vignette_starts_at_five_and_deepens
+* test_the_heartbeat_runs_only_while_critical_and_alive
+[1m11/11 passed.
+[0m[4m
+
+res://tests/unit/ui/test_preview_summary.gd
+[0m* test_a_move_shows_depth_and_the_air_after_the_next_drain
+* test_a_refused_play_says_why
+* test_picking_up_a_relic_shows_the_relic_and_the_bigger_drain
+* test_dropping_a_relic_shows_it_leaving_and_the_air_it_buys
+* test_breathing_shows_the_gain_and_the_drain_apart_from_the_net_air
+* test_breathing_that_the_drain_cancels_does_not_read_as_nothing
+* test_breathing_is_capped_at_max_air_in_the_gain_chip
+* test_every_turn_shows_the_drain_before_the_air
+* test_a_flush_shows_the_battery
+* test_spending_batteries_shows_them_leaving
+* test_sonar_shows_how_many_tiles_it_reveals
+* test_a_current_push_is_shown_in_tiles
+* test_surfacing_and_blackout_lead_the_summary_with_a_clear_outcome
+* test_air_is_toned_by_how_much_is_left
+* test_a_summary_never_has_more_than_the_max_chips
+* test_chips_are_plain_ascii
+* test_when_everything_happens_at_once_the_most_important_chips_win
+* test_a_cycle_flush_says_it_only_cycles_and_earns_no_battery
+* test_the_slot_five_flush_shows_the_battery_and_no_cycle_chip
+* test_a_battery_flush_at_the_cap_says_the_battery_is_wasted
+[1m20/20 passed.
+[0m[4m
+
+res://tests/unit/ui/test_result_model.gd
+[0m* test_a_missing_session_gives_empty_models
+* test_a_dive_over_result_lists_ap_dives_and_the_ledger
+* test_the_run_end_reads_the_seed_stratum_and_points
+[1m3/3 passed.
+[0m[4m
+
+res://tests/unit/ui/test_run_end.gd
+[0m* test_req_codex_005_vault_win_plays_climate_sequence
+[1m1/1 passed.
+[0m[4m
+
+res://tests/unit/ui/test_scenes_smoke.gd
+[0m* test_every_screen_scene_opens_without_a_model
+* test_the_screens_with_buttons_give_one_of_them_the_focus
+* test_req_ui_020_every_screen_works_with_keys_only
+* test_req_audio_003_runs_without_music_and_shows_credits
+[1m4/4 passed.
+[0m[4m
+
+res://tests/unit/ui/test_settings.gd
+[0m* test_req_audio_005_volumes_persist_in_profile
+* test_req_ui_015_motion_and_shake_toggles_stop_effects
+* test_the_toggles_are_saved_in_the_profile_settings
+[1m3/3 passed.
+[0m[4m
+
+res://tests/unit/ui/test_sfx_bank.gd
+[0m* test_every_feedback_cue_has_a_sound
+* test_sounds_are_deterministic
+* test_a_blackout_rings_longer_than_a_conveyor_clack
+* test_different_cues_sound_different
+* test_the_heartbeat_is_a_loopable_double_thump
+* test_samples_stay_inside_sixteen_bit_range
+* test_req_audio_001_every_sfx_event_plays
+* test_every_juice_event_with_a_sound_resolves_to_a_def
+* test_the_pool_hands_out_six_players_in_turn
+* test_an_unknown_event_makes_no_sound_and_no_error
+* test_req_audio_002_each_stratum_plays_its_ambient_loop
+* test_a_stratum_change_crossfades_between_the_two_ambient_players
+* test_the_heartbeat_runs_only_on_a_dive_with_critical_oxygen
+* test_volumes_reach_the_named_bus_in_decibels
+* test_the_bus_layout_has_music_sfx_and_an_ambient_child_of_music
+* test_the_music_is_optional_and_its_credit_shows_only_with_the_files
+[1m16/16 passed.
+[0m[4m
+
+res://tests/unit/ui/test_shell_dive_input.gd
+[0m* test_req_ui_001_mode_button_toggles_salvage_pick_up_and_drop
+* test_req_ui_001_dive_keys_do_nothing_while_pause_is_open
+* test_req_ui_001_satchel_shows_the_lift_bag_slot
+* test_req_ui_001_legend_button_in_the_hud_opens_the_legend
+* test_req_ui_001_two_quick_belt_turns_leave_the_cards_at_rest
+[33m    --- Awaiting 1.6 seconds  ---
+[0m[1m5/5 passed.
+[0m[4m
+
+res://tests/unit/ui/test_shell_flow.gd
+[0m* test_quit_saves_a_run_continue_reloads_the_seed
+* test_title_without_a_save_says_no_run_saved
+* test_skip_marks_the_tutorial_done
+* test_seed_field_accepts_focus
+* test_bench_row_emits_archive_and_scrap
+* test_codex_model_has_twenty_entries
+[1m6/6 passed.
+[0m[4m
+
+res://tests/unit/ui/test_shell_layout.gd
+[0m* test_req_ui_002_shell_has_four_areas_at_1280x720
+* test_req_ui_001_all_eight_screens_open
+[1m2/2 passed.
+[0m[4m
+
+res://tests/unit/ui/test_shell_viewport_layout.gd
+[0m* test_req_ui_002_dive_column_and_convoy_inside_and_centred_at_every_size
+* test_req_ui_001_every_screen_content_inside_the_viewport_at_every_size
+* test_req_ui_002_menu_screens_are_centred
+* test_req_art_001_backdrop_layers_do_not_stripe
+[1m4/4 passed.
+[0m[4m
+
+res://tests/unit/ui/test_spotlight_mask.gd
+[0m* test_without_a_hole_the_whole_canvas_is_dimmed
+* test_a_hole_is_left_clear_and_everything_else_is_dimmed
+* test_two_holes_are_both_clear
+* test_overlapping_holes_are_not_double_counted
+* test_a_hole_hanging_off_the_canvas_is_clipped
+* test_no_dim_rectangle_overlaps_another
+* test_a_hole_inside_another_hole_changes_nothing
+[1m7/7 passed.
+[0m[4m
+
+res://tests/unit/ui/test_tap_router.gd
+[0m* test_tapping_a_highlighted_row_previews_it_and_a_second_tap_moves_there
+* test_tapping_another_tile_moves_the_preview_instead_of_committing
+* test_tapping_the_submarine_row_heads_home
+* test_tapping_empty_water_cancels_the_selection
+* test_a_tile_gadget_takes_the_tapped_tile
+* test_a_single_lane_row_ignores_which_side_was_tapped
+* test_the_mode_button_only_shows_for_salvage
+* test_the_tray_buttons_pick_a_tool_and_toggle_a_power_cell_spend
+* test_tapping_a_backpack_bubble_names_that_treasure_for_the_gadget
+* test_a_stack_bubble_names_the_first_treasure_of_the_stack
+* test_tapping_the_right_tile_of_a_fork_row_takes_that_lane
+[1m11/11 passed.
+[0m[4m
+
+res://tests/unit/ui/test_teaching_campaign.gd
+[0m* test_level_two_opens_by_spotlighting_sonar_and_a_two_dot_tile_ahead
+* test_the_sonar_lesson_points_at_the_nearest_two_dot_tile_not_yet_revealed
+* test_the_sonar_lesson_waits_for_sonar_and_nothing_else
+* test_playing_sonar_reveals_the_tile_and_clears_the_prompt
+* test_the_sonar_lesson_does_not_come_back
+* test_the_first_lesson_belt_prompts_do_not_appear_in_level_two
+* test_level_three_announces_the_split_from_the_submarine_with_both_lanes_pulsing
+* test_the_fork_prompt_shows_once_and_dismisses_with_a_tap
+* test_the_fork_prompt_is_cleared_as_soon_as_the_player_acts
+* test_other_levels_have_no_fork_prompt
+* test_gaining_the_first_gadget_spotlights_the_tray
+* test_only_the_first_gadget_triggers_the_lesson
+* test_gaining_a_gadget_again_after_using_the_first_does_not_repeat_the_lesson
+* test_a_gadget_already_in_the_hand_does_not_count_as_the_first
+* test_a_refused_choice_is_not_a_gain
+* test_choosing_nothing_from_an_offer_teaches_nothing
+* test_the_gadget_lesson_waits_behind_a_prompt_that_is_already_showing
+* test_normal_play_and_skipped_tutorials_never_show_the_gadget_lesson
+* test_melting_the_relic_after_dive_one_of_level_one_delivers_the_gadget_lesson_after_the_collapse
+* test_the_gadget_lesson_is_only_taught_once_across_the_whole_campaign
+* test_level_four_teaches_through_tooltips_not_prompts
+* test_winning_a_lesson_saves_it_and_the_next_button_starts_the_next_lesson
+* test_the_lessons_run_in_order_to_the_end_and_then_normal_levels_begin
+* test_losing_a_lesson_offers_a_retry_of_the_same_lesson
+* test_skipping_the_tutorial_makes_the_next_level_a_normal_one
+* test_a_normal_levels_button_says_new_level
+* test_lessons_use_their_own_scripted_trench_and_level
+* test_restarting_normally_leaves_the_campaign
+[1m28/28 passed.
+[0m[4m
+
+res://tests/unit/ui/test_tile_badges.gd
+[0m* test_the_five_mystery_tiers_each_have_their_own_silhouette_and_colour
+* test_a_tier_wears_a_roman_numeral_and_that_many_pips
+* test_the_numeral_converter_covers_one_to_five_and_nothing_else
+* test_a_badge_is_ascii_text_so_the_web_build_never_shows_boxes
+* test_the_badge_colours_read_against_their_plate_ink
+[1m5/5 passed.
+[0m[4m
+
+res://tests/unit/ui/test_tile_labels.gd
+[0m* test_each_terrain_names_itself_and_its_rule
+* test_cable_snag_and_toxic_pocket_name_their_costs
+* test_a_face_down_relic_is_hidden_and_a_revealed_one_shows_its_points
+* test_a_ruin_stack_counts_its_relics
+* test_narrow_lane_tiles_get_shorter_labels
+* test_labels_fit_their_tiles
+[1m6/6 passed.
+[0m[4m
+
+res://tests/unit/ui/test_trench_layout.gd
+[0m* test_one_cell_per_tile_with_its_depth
+* test_a_face_down_mystery_shows_only_its_dots
+* test_req_tile_001_hidden_relics_share_one_badge
+* test_sonar_reveals_the_points
+* test_terrain_flags_come_through
+* test_a_ruin_stack_is_face_up_with_its_combined_points
+* test_rows_include_the_submarine
+* test_the_view_follows_the_diver_without_scrolling_past_either_end
+* test_plain_tiles_sit_in_the_centre_and_fork_lanes_in_the_left_and_right_columns
+* test_the_lane_not_taken_is_marked_off_route
+* test_rows_cover_the_longest_lane
+* test_a_fork_cell_remembers_its_lane_and_fork_for_lane_switching
+* test_cells_carry_the_display_row_which_leaves_a_gap_below_the_shorter_lane
+* test_a_tap_row_and_column_find_the_depth_of_the_route_tile_there
+* test_req_art_007_layout_same_for_seed_and_within_ranges
+* test_fork_lanes_sit_one_gap_apart
+* test_the_cached_chain_equals_the_naive_chain
+[1m17/17 passed.
+[0m[4m
+
+res://tests/unit/ui/test_trench_tileset.gd
+[0m* test_tileset_resource_has_every_documented_atlas_tile
+* test_atlas_coords_are_unique_per_kind
+* test_row_zero_is_the_submarine_berth
+* test_cell_kinds_map_to_tiles
+[1m4/4 passed.
+[0m[4m
+
+res://tests/unit/ui/test_turn_floaters.gd
+[0m* test_every_turn_floats_the_air_it_cost
+* test_breathing_floats_the_air_gained
+* test_breathing_that_the_drain_cancels_still_floats_the_gain_and_the_cost
+* test_breathing_with_relics_floats_the_bigger_drain
+* test_breathing_at_full_air_floats_only_the_drain
+* test_picking_up_a_relic_floats_it_at_the_diver_as_well
+* test_dropping_a_relic_floats_it_leaving
+* test_surfacing_floats_nothing_because_the_screen_changes
+* test_a_refused_turn_floats_nothing
+* test_the_planner_remembers_the_air_and_relics_from_before_the_commit
+* test_surfacing_by_winch_floats_no_air_cost_because_the_screen_changes
+[1m11/11 passed.
+[0m[4m
+
+res://tests/unit/ui/test_turn_planner.gd
+[0m* test_tapping_a_card_selects_it_and_announces_the_change
+* test_tapping_a_targeted_card_again_deselects_it
+* test_tapping_a_non_targeted_card_again_confirms_it
+* test_a_refused_confirm_keeps_the_selection_and_the_dive
+* test_the_planner_remembers_the_last_play_for_feedback
+* test_ghost_slots_are_the_cards_that_slide_right
+* test_propellers_offer_every_tile_in_range_each_with_a_preview
+* test_propellers_reach_back_up_to_the_submarine
+* test_destinations_cost_the_coral_smash
+* test_a_lone_movement_point_can_still_smash_coral
+* test_weight_shrinks_the_level_one_range
+* test_batteries_extend_the_range
+* test_tow_cable_only_offers_tiles_above
+* test_a_previewed_blackout_is_marked_fatal
+* test_tapping_a_destination_commits_and_clears
+* test_batteries_are_limited_to_what_is_held
+* test_flush_selects_slot_five_and_a_second_tap_confirms
+* test_a_flush_spends_no_batteries
+* test_selecting_a_card_after_a_flush_leaves_flush_mode
+* test_salvage_picks_up_by_default
+* test_salvage_pickup_is_refused_when_the_treasure_is_too_deep_for_the_slot
+* test_the_mode_button_switches_salvage_to_dropping_the_cheapest_loot
+* test_tapping_a_carried_treasure_chooses_what_a_drop_gives_up
+* test_arming_a_gadget_reports_what_it_needs
+* test_a_gadget_not_in_the_hand_cannot_be_armed
+* test_a_ready_gadget_rewrites_the_displayed_conveyor_and_rides_with_the_play
+* test_the_clutch_waits_for_a_slot_tap_before_a_card_is_selected
+* test_tile_gadgets_take_the_tapped_tile_by_depth
+* test_treasure_gadgets_take_the_tapped_loot
+* test_destinations_wait_until_an_armed_gadget_is_ready
+* test_clear_drops_everything
+* test_a_short_belt_ignores_taps_on_slots_it_does_not_have
+* test_both_lanes_of_a_fork_are_offered_as_separate_destinations
+* test_the_lane_in_use_needs_no_switch_and_the_other_one_carries_it
+* test_tapping_a_right_lane_destination_takes_that_lane
+* test_once_inside_a_lane_the_other_lane_is_no_longer_offered
+* test_the_suffix_after_a_fork_follows_the_lane_in_use
+* test_destinations_remember_the_coral_they_smash_and_the_tile_they_land_on
+* test_destinations_carry_the_row_they_are_drawn_on
+* test_the_first_tap_on_a_tile_only_previews_it
+* test_focus_is_matched_by_tile_not_by_object
+* test_confirm_commits_the_focused_tile
+* test_without_a_focused_tile_a_moving_card_is_not_confirmable
+* test_focus_is_dropped_whenever_the_selection_changes
+* test_cancel_is_just_clear
+* test_the_cards_that_slide_right_show_their_new_strength
+* test_flush_can_be_chosen_from_slots_three_four_and_five
+* test_slots_one_and_two_cannot_be_flush_selected
+* test_a_cycle_flush_confirms_on_the_second_tap_without_a_battery
+* test_choosing_another_flush_slot_moves_the_selection_instead_of_confirming
+* test_the_cards_left_of_a_cycled_slot_show_their_growth
+* test_a_short_belt_flushes_only_its_own_slots
+* test_req_ui_003_preview_equals_real_turn_over_seeds
+[1m53/53 passed.
+[0m[4m
+
+res://tests/unit/ui/test_turnaround_warning.gd
+[0m* test_a_comfortable_dive_has_no_warning
+* test_half_oxygen_or_less_with_a_relic_says_head_home
+* test_the_half_way_mark_follows_the_suit_s_maximum
+* test_the_tutorial_threshold_is_the_same_half_way_mark
+* test_low_air_without_a_relic_is_not_a_turnaround_call
+* test_when_the_next_drain_would_take_all_the_air_it_warns_of_a_blackout
+* test_a_finished_dive_shows_no_warning
+* test_each_level_has_its_own_short_ascii_text
+* test_the_submarine_pulses_for_either_warning
+* test_the_hud_carries_the_warning
+[1m10/10 passed.
+[0m[4m
+
+res://tests/unit/ui/test_tutorial_coach.gd
+[0m* test_the_tutorial_opens_by_spotlighting_propellers_in_slot_three
+* test_step_one_only_accepts_propellers_and_the_tile_three_down
+* test_after_the_first_card_the_shifted_cards_pulse_with_the_slide_message
+* test_dismissing_the_slide_message_reveals_the_pickup_step_on_the_one_dot_tile
+* test_the_pickup_step_only_accepts_salvage
+* test_grabbing_the_relic_clears_the_prompt_and_the_lock
+* test_acting_while_the_slide_message_is_up_skips_what_no_longer_applies
+* test_low_air_with_a_relic_pulses_the_submarine
+* test_low_air_does_not_fire_above_twelve_or_without_a_relic
+* test_each_prompt_is_shown_only_once
+* test_leaving_a_dive_clears_whatever_prompt_was_up
+* test_starting_dive_two_teaches_the_collapse_and_hands_over_the_animation
+* test_dismissing_the_collapse_step_leaves_the_coach_watching_for_later_lessons
+* test_a_blackout_in_dive_one_still_shows_the_collapse_in_dive_two
+* test_skip_ends_the_tutorial_at_once_and_remembers_it
+* test_dismissing_with_nothing_showing_does_nothing
+* test_a_normal_level_has_no_tutorial
+* test_losing_the_lesson_does_not_complete_it
+* test_winning_the_lesson_marks_it_done
+* test_starting_a_normal_level_switches_the_coach_off
+* test_replaying_the_tutorial_starts_from_step_one_again
+* test_the_session_without_a_progress_store_still_runs_the_tutorial
+* test_the_coach_announces_changes_so_views_can_redraw
+* test_the_first_surfaced_backpack_teaches_bank_versus_melt_in_one_prompt
+* test_the_press_prompt_is_dismissed_and_not_shown_again
+* test_the_press_prompt_goes_away_when_the_dive_resumes
+* test_no_press_prompt_after_skipping_or_outside_the_first_lesson
+* test_every_locked_step_has_a_hint
+[1m28/28 passed.
+[0m[4m
+
+res://tests/unit/ui/test_tutorial_lesson1_scene.gd
+[0m* test_scene_composes_the_five_child_scenes_and_injects_lesson_one_core
+* test_full_five_step_lesson_one_flow_collapses_on_dive_two_and_hands_off_to_main
+* test_skip_marks_progress_completed_and_hands_off_to_main
+* test_returning_launch_with_saved_completion_hands_off_immediately_to_main
+* test_layout_has_centered_column_side_meters_and_zero_overlaps_across_resolutions
+[1m5/5 passed.
+[0m[4m
+
+res://tests/unit/ui/test_tutorial_progress.gd
+[0m* test_a_new_player_has_not_completed_the_tutorial
+* test_completion_is_remembered_by_a_later_session
+* test_reset_forgets_it
+* test_a_damaged_file_counts_as_not_completed
+* test_marking_twice_is_harmless
+* test_the_default_location_is_in_the_user_directory
+* test_a_new_player_starts_at_lesson_one
+* test_finished_lessons_are_remembered_and_never_go_backwards
+* test_finishing_the_last_lesson_completes_the_tutorial
+* test_a_flag_written_by_the_first_tutorial_still_counts_as_completed
+* test_reset_also_forgets_the_finished_lessons
+* test_req_run_008_training_does_not_touch_the_codex
+[1m12/12 passed.
+[0m[4m
+
+res://tests/unit/ui/test_ui_kit.gd
+[0m* test_contrast_follows_the_wcag_formula
+* test_req_ui_014_one_pair_list_meets_wcag_aa
+* test_req_ui_019_contrast_tests_pass_in_final_gate
+* test_the_brass_and_parchment_palette_is_warm_not_the_old_blue_grey
+* test_the_pixel_fonts_load
+* test_ui_scenes_use_palette_colours_only
+* test_no_ui_font_is_smaller_than_ten
+* test_no_ui_script_holds_a_hex_colour
+[1m8/8 passed.
+[0m[4m
+
+res://tests/unit/ui/test_ui_text_is_font_safe.gd
+[0m* test_ui_code_uses_only_ascii_outside_comments
+[1m1/1 passed.
+[0m[4m
+
+res://tests/unit/ui/test_workbench_model.gd
+[0m* test_each_relic_is_a_row_with_its_badge_and_points
+* test_the_live_preview_counts_only_banked_points_against_the_quota
+* test_confirm_waits_until_every_relic_is_decided_and_every_melt_picked
+* test_melting_shows_that_relics_tray_of_three_and_the_pick
+* test_a_common_tray_is_not_marked_better
+* test_banking_the_focused_relic_closes_its_tray
+* test_the_status_line_says_what_is_left_to_do
+* test_a_pile_longer_than_the_screen_hides_the_extra_rows
+* test_the_model_is_empty_away_from_the_workbench
+* test_banking_exactly_the_remaining_points_reaches_the_quota
+[1m10/10 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts              90
+Tests              1019
+Passing Tests      1019
+Asserts           37130
+Time              71.136s
+
+
+[32m---- All tests passed! ----
+[0m
+WARNING: 34202 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 29 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
