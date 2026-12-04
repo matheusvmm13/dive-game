@@ -2,6 +2,7 @@ extends GutTest
 
 ## ARCHITECTURE 3c. Autoload names stay in Shell.gd. Hosts do not reach into the tree.
 ## Tests construct the RefCounted objects. They do not call the autoload nodes.
+## AudioHost is a scene: it owns its player children and names them with `$`.
 
 const HOSTS := [
 	"res://src/save/ProfileHost.gd",
@@ -32,7 +33,8 @@ func test_hosts_have_no_class_name_and_do_not_touch_the_tree():
 				continue
 			assert_false(code.contains("get_node"), path)
 			assert_false(code.contains("get_tree().root"), path)
-			assert_false(code.contains("$"), path)
+			if path != "res://src/audio/AudioHost.gd":
+				assert_false(code.contains("$"), path)
 
 
 func test_autoload_order_is_profile_audio_run():
@@ -58,7 +60,8 @@ func test_raw_keys_only_in_the_settings_screen():
 
 func test_audio_director_is_the_object_tests_use():
 	var director := AudioDirector.new()
-	director.play_sfx(&"flush")
+	director.load_defs()
+	assert_false(director.sfx_plan(&"flush").is_empty())
 	director.set_bus_volume(&"Master", 0.0)
 	assert_not_null(director)
 
