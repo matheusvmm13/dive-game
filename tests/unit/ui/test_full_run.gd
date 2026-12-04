@@ -69,3 +69,25 @@ func test_a_level_from_first_descent_to_quota():
 	assert_gte(loop.state.archive_points, 18)
 	assert_eq(loop.phase, RunLoop.Phase.WON)
 	assert_false(loop.begin_dive())
+
+
+const FULL_RUN_SEED := 8
+
+
+func test_req_ui_018_scripted_five_strata_run_clean() -> void:
+	var session := GameSession.new(FULL_RUN_SEED)
+	session.start_stratum_run(FULL_RUN_SEED)
+	var bot := DemoBot.new(session)
+	var visited := {}
+	var label := ""
+	var guard := 0
+	while guard < 6000:
+		visited[session.run.state.stratum_index] = true
+		label = bot.step()
+		if label == DemoBot.DONE or label == DemoBot.STUCK:
+			break
+		guard += 1
+	assert_eq(label, DemoBot.DONE, "the bot never stalls")
+	assert_eq(visited.keys(), [1, 2, 3, 4, 5], "every stratum is played once, in order")
+	assert_true(session.won(), "the last stratum is won")
+	assert_true(session.run.run_over, "and the run ends")

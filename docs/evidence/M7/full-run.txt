@@ -1,0 +1,50 @@
+M7 full run: Title to Run End over 5 strata through the real Shell (headless), seed 8, DemoBot plays the dives and benches, the result and run-end buttons are pressed on the screens.
+Driver: a one-shot script outside the repo (/tmp/w/fullrun.gd, GODOT_MCP_RUNTIME=0). Repeatable in the suite by tests/unit/ui/test_full_run.gd::test_req_ui_018_scripted_five_strata_run_clean.
+Lines after RUN COMPLETE are not kept: Godot prints its exit diagnostics there (ObjectDB and resource counts at process exit) for every headless script, even an empty one.
+
+full run, seed 8
+screen: title/
+screen: dive/Shallows
+screen: bench/
+screen: dive/Shallows
+screen: bench/
+screen: dive/Shallows
+screen: bench/
+screen: stratum_result/
+stratum result: stratum 1, won true
+screen: dive/Streets
+screen: bench/
+screen: dive/Streets
+screen: bench/
+screen: dive/Streets
+screen: bench/
+screen: stratum_result/
+stratum result: stratum 2, won true
+screen: dive/Tunnels
+screen: bench/
+screen: dive/Tunnels
+screen: bench/
+screen: stratum_result/
+stratum result: stratum 3, won true
+screen: dive/Foundations
+screen: bench/
+screen: dive/Foundations
+screen: bench/
+screen: dive/Foundations
+screen: bench/
+screen: dive/Foundations
+screen: bench/
+screen: stratum_result/
+stratum result: stratum 4, won true
+screen: dive/Vault
+screen: bench/
+screen: dive/Vault
+screen: bench/
+screen: dive/Vault
+screen: bench/
+screen: stratum_result/
+stratum result: stratum 5, won true
+screen: run_end/
+run end: stratum 5, won true
+screen: title/
+RUN COMPLETE: true steps 163

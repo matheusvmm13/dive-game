@@ -26,6 +26,14 @@ func test_req_ui_014_one_pair_list_meets_wcag_aa() -> void:
 			assert_true(allowed.has(_key(colour)), "%s/%s is not a palette colour" % [type_name, colour_name])
 
 
+func test_req_ui_019_contrast_tests_pass_in_final_gate() -> void:
+	for pair in Palette.text_pairs():
+		assert_gte(Palette.contrast(pair[0], pair[1]), 4.5, "WCAG AA: %s" % pair[2])
+	for dots in range(1, 6):
+		var badge := TileBadges.for_dots(dots)
+		assert_gte(Palette.contrast(badge.colour, Palette.token("PARCHMENT_INK")), 3.0, "tier %d badge 3:1" % dots)
+
+
 func test_the_brass_and_parchment_palette_is_warm_not_the_old_blue_grey():
 	for name in ["brass", "gold", "parchment", "sage"]:
 		var colour := Palette.colour(name)
