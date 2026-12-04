@@ -105,7 +105,10 @@ func bind(session: GameSession) -> void:
 func refresh() -> void:
 	if _session == null or not is_node_ready():
 		return
-	_destinations = _session.planner.destinations()
+	_destinations = []
+	for d in _session.planner.destinations():
+		if _session.tutorial.permits_row(d.row):
+			_destinations.append(d)
 	_fit_reach()
 	_rebuild_rows()
 	_layout()
@@ -190,6 +193,22 @@ func get_diver_global_center() -> Vector2:
 
 func get_cell_edge() -> float:
 	return _edge
+
+
+## (row, column) of every highlighted tile: the targets the player may actually tap now.
+func highlighted_cells() -> Array[Vector2i]:
+	var found: Array[Vector2i] = []
+	for key in _highlights:
+		if _highlights[key].visible and _is_destination(key):
+			found.append(key)
+	return found
+
+
+func _is_destination(key: Vector2i) -> bool:
+	for d in _destinations:
+		if d.row == key.x and d.column == key.y:
+			return true
+	return false
 
 
 ## Rows the window currently shows (VISIBLE_ROWS normally, more while a card's reach
