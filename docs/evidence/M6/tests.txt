@@ -2,7 +2,7 @@ Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
 [MCPRuntimeServer] off (GODOT_MCP_RUNTIME=0): not listening or registering this run.
 ---  GUT  ---
-[1m[INFO]:  [0musing [/Users/matheus/Library/Application Support/Godot/app_userdata/No Oxygen Included] for temporary output.
+[1m[INFO]:  [0musing [/home/ubuntu/.local/share/godot/app_userdata/No Oxygen Included] for temporary output.
 Godot version:  4.7.2
 GUT version:  9.7.1
 [4m
@@ -15,10 +15,11 @@ res://tests/unit/core/test_archive_picks.gd
 
 res://tests/unit/core/test_balance_sweep.gd
 [0m* test_req_belt_010_sweep_reports_both_belt_sizes
+* test_req_belt_010_the_four_slot_sweep_plays_a_four_card_belt_without_sonar
 * test_the_report_line_holds_what_the_gate_parses
 * test_the_sweep_plays_each_stratum_with_its_own_file_values
 * test_a_quota_override_changes_only_the_quota
-[1m4/4 passed.
+[1m5/5 passed.
 [0m[4m
 
 res://tests/unit/core/test_cards_move.gd
@@ -589,7 +590,7 @@ res://tests/unit/core/test_tutorial_campaign.gd
 * test_the_fork_of_lesson_three_has_two_sand_tiles_and_a_2_2_3_dot_relic_lane
 * test_lesson_four_has_coral_at_depth_three_and_a_current_at_depth_six_pushing_one
 * test_every_lesson_belt_matches_the_table
-* test_every_lesson_can_be_won_and_lost
+* test_every_lesson_can_be_won_and_lost_with_its_own_dives_and_quota
 [1m22/22 passed.
 [0m[4m
 
@@ -709,6 +710,7 @@ res://tests/unit/ui/test_demo_bot.gd
 * test_b1_and_b2_the_careful_bot_caps_at_depth_six_and_the_reckless_one_climbs_by_three
 * test_b11_the_likely_tier_of_a_hidden_relic_follows_its_zone_with_ties_going_up
 * test_b4_the_turnaround_threshold_is_half_the_depth_times_the_drain_plus_five
+* test_b4_the_bot_adds_two_oxygen_per_toxic_pocket_above_the_diver_and_none_for_the_tile_it_stands_on
 * test_b4_the_bot_heads_home_at_the_threshold_but_not_above_it
 * test_b11_the_bot_does_not_lift_a_hidden_relic_that_its_strength_may_not_cover
 * test_b11_a_revealed_relic_needs_only_its_shown_tier
@@ -717,7 +719,7 @@ res://tests/unit/ui/test_demo_bot.gd
 * test_b14_thermal_siphon_replaces_spare_tank_next_to_a_vent
 * test_b13_a_tray_is_ranked_affinity_tool_then_upgrade_then_max_o2_then_power_cell_then_any_tool
 * test_b12_the_bot_scraps_the_lowest_relics_first_and_banks_the_highest
-[1m22/22 passed.
+[1m23/23 passed.
 [0m[4m
 
 res://tests/unit/ui/test_display_names.gd
@@ -1381,15 +1383,15 @@ res://tests/unit/ui/test_workbench_model.gd
 Totals
 ------
 Scripts              87
-Tests               995
-Passing Tests       995
-Asserts           36548
-Time              158.032s
+Tests               997
+Passing Tests       997
+Asserts           36481
+Time              37.968s
 
 
 [32m---- All tests passed! ----
 [0m
-WARNING: 33905 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 35708 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 29 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)

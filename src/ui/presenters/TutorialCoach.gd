@@ -9,7 +9,7 @@ extends RefCounted
 ## Lessons, each shown at most once for the whole campaign:
 ##   level 1: the belt (Propellers, Slot 3), the slide, the pickup (Salvage, with the
 ##            oxygen cost of relics), low air, the between-dive collapse, and the
-##            Salvage Press (Bank scores a relic, Melt trades it for a tool)
+##            Salvage Press (Archive scores a relic, Scrap trades it for a tool)
 ##   level 2: Sonar clicks onto Slot 4
 ##   level 3: the first two-lane fork
 ##   any:     the first tool gained (spotlight the tool tray)

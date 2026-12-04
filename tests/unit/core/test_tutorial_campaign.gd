@@ -203,12 +203,13 @@ func test_every_lesson_belt_matches_the_table():
 	assert_eq(TutorialCampaign.belt(4).size(), 0)
 
 
-func test_every_lesson_can_be_won_and_lost():
+func test_every_lesson_can_be_won_and_lost_with_its_own_dives_and_quota():
 	for n in range(1, TutorialCampaign.LEVEL_COUNT + 1):
+		var table := TutorialCampaign.level(n)
 		var won := GameSession.new(1)
 		won.start_tutorial(n)
-		won.run.state.level = StratumConfig.new(3, 1)
-		won.resolver().set_carried([Treasure.of_dots(2, 5)] as Array[Treasure])
+		assert_eq([won.run.state.level.dives, won.run.state.level.quota], [table.dives, table.quota], "lesson %d keeps its table row" % n)
+		won.resolver().set_carried([Treasure.of_dots(5, TutorialCampaign.POINTS[5])] as Array[Treasure])
 		won.resolver().extracted = true
 		won.finish_dive_if_over()
 		BenchHelper.proceed(won)
@@ -216,8 +217,10 @@ func test_every_lesson_can_be_won_and_lost():
 		assert_true(won.won(), "lesson %d can be won" % n)
 		var lost := GameSession.new(1)
 		lost.start_tutorial(n)
-		lost.run.state.level = StratumConfig.new(1, 99)
-		lost.resolver().blacked_out = true
-		lost.finish_dive_if_over()
-		assert_eq(lost.screen, GameSession.SCREEN_RESULT, "lesson %d ends" % n)
+		for _dive in table.dives:
+			lost.resolver().blacked_out = true
+			lost.finish_dive_if_over()
+			if lost.screen == GameSession.SCREEN_INTERMISSION:
+				lost.continue_from_intermission()
+		assert_eq(lost.screen, GameSession.SCREEN_RESULT, "lesson %d ends after %d blackouts" % [n, table.dives])
 		assert_false(lost.won(), "lesson %d can be lost" % n)

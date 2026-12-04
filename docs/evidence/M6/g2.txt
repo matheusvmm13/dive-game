@@ -23,7 +23,7 @@ PASS: evidence docs/evidence/M6/screen-settings.png
 PASS: evidence docs/evidence/M6/screen-pause.png
 PASS: BUILD_NOTES.md: the ## M6 section has at least one filled table row
 PASS: SPRITE_FUSION_LEDGER.md exists (row currency: reviewer checks)
-PASS: godot 4.7.2.stable.official.ed1daf0bf at /usr/local/bin/godot
+PASS: godot 4.7.2.stable.official.ed1daf0bf at /tmp/godot/Godot_v4.7.2-stable_linux.x86_64
 PASS: run_tests.sh: the full suite is green
 PASS: sweep stratum 1: win rate 93% in band 90-100%
 PASS: sweep stratum 1: best first dive 20 below quota 22

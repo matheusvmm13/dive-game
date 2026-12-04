@@ -64,7 +64,7 @@ func max_power_cells() -> int:
 
 
 func belt_order() -> Array[String]:
-	return starting_belt if not starting_belt.is_empty() else ConveyorState.strings(ConveyorState.DEFAULT_ORDER)
+	return starting_belt if not starting_belt.is_empty() else ConveyorState.strings(ConveyorState.default_order())
 
 
 func level_of(card_id: String) -> int:
