@@ -1,0 +1,2 @@
+source: BUILD_NOTES MCP calls table (the toolkit audit log is not readable)
+no MCP calls in M5 (the MCP bridge was dead for the whole milestone: ws://127.0.0.1:-1; every scene is a logged hand-written fallback)

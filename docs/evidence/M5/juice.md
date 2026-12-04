@@ -30,3 +30,8 @@ Light (ART_BIBLE 4.6): `light-steps.png` shows the dim at three depths, `light-a
 - The dim is a diagonal dither over the shaft only; the HUD and the belt do not dim. It is correct for the ART_BIBLE but flat.
 - Spark bursts are single-colour squares. M7 S7-04 tunes counts, gravity and colours.
 - The surface has no rise-to-submarine motion (needs frames of the character that do not exist).
+
+## Update at S5-07
+
+- The `blackout` row: the drown frames and the fade do not show in play. `RunHost` starts the next dive at once after a blackout, so the blackout panel opens over the fresh dive. Needs a session change (M7).
+- The Bench and Codex rows (`archive_stamp`, `scrap`, `bench_confirm`, `quota_met_stamp`, `ui_move`, `codex_new`) are not built: Known issues for M7.
