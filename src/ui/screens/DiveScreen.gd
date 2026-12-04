@@ -8,6 +8,7 @@ signal cancel_pressed
 signal flush_pressed
 signal flush_at(slot: int)
 signal power_cell_added
+signal mode_pressed
 signal tool_chosen(index: int)
 signal backpack_cycled
 signal pause_requested
@@ -29,6 +30,7 @@ func _ready() -> void:
 	$PlayColumn.tile_unhovered.connect(func() -> void: $TooltipPanel.hide_tip())
 	$ConveyorStrip.card_tapped.connect(func(slot: int) -> void: card_selected.emit(slot - 1))
 	$ConveyorStrip.flush_tapped.connect(func(slot: int) -> void: flush_at.emit(slot))
+	$ConveyorStrip.mode_tapped.connect(func() -> void: mode_pressed.emit())
 	$ConveyorStrip.confirm_tapped.connect(func() -> void: confirm_pressed.emit())
 	$ConveyorStrip.cancel_tapped.connect(func() -> void: cancel_pressed.emit())
 	$ConveyorStrip.tip_shown.connect(func(heading: String, text: String, rect: Rect2) -> void:

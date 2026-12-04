@@ -211,6 +211,13 @@ func power_cell_added() -> void:
 	state_changed.emit()
 
 
+func mode_pressed() -> void:
+	if _session == null:
+		return
+	TapRouter.tray_tap(_session, TapRouter.BTN_MODE, 0)
+	state_changed.emit()
+
+
 func tool_chosen(index: int) -> void:
 	if _session == null:
 		return
