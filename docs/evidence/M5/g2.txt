@@ -29,3 +29,4 @@ WARN: sweep (informational before M6): level 2: depth 18, 2 dives, quota 20: win
 WARN: sweep (informational before M6): level 3: depth 18, 3 dives, quota 32: win rate 44%, haul mean 29.5 p10 18 p50 30 p90 41, best first dive 21
 WARN: Web export build failed (informational before M7; export templates may be missing)
 summary: 0 failure(s)
+G2_EXIT=0
