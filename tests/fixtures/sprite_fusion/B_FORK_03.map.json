@@ -1,0 +1,25 @@
+{
+  "tileSize": 64,
+  "mapWidth": 3,
+  "mapHeight": 3,
+  "layers": [
+    {
+      "name": "decor",
+      "tiles": [
+        { "id": "55", "x": 1, "y": 1 }
+      ],
+      "collider": false
+    },
+    {
+      "name": "path",
+      "tiles": [
+        { "id": "0", "x": 1, "y": 0 },
+        { "id": "8", "x": 0, "y": 1 },
+        { "id": "16", "x": 2, "y": 1 },
+        { "id": "16", "x": 0, "y": 2 },
+        { "id": "9", "x": 2, "y": 2 }
+      ],
+      "collider": false
+    }
+  ]
+}

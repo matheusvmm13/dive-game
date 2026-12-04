@@ -383,6 +383,7 @@ One row for each PNG in the game. The builder adds a row when a sprite passes th
 | `assets/sprites/relics/relic_usb_stick_64.png` | relic | `SF` | req_58a1f7bb-c81f-4dc0-bff1-2ecac269572e (asset be6dc986-68be-4185-9890-9e5dc998e2fd) | yes |
 | `assets/sprites/relics/relic_weather_logger_64.png` | relic | `SF` | req_bf831b05-5f0e-4d3e-8015-dda0bc6b72f0 (asset 3cdde0ad-aee9-4c08-9edb-934b3b774e47) | yes |
 | `assets/sprites/relics/relic_wired_earbuds_64.png` | relic | `SF` | req_c6c308c0-a47d-44fd-b67f-9fd0fd838fa6 (asset 97d32a1e-c707-41be-9c15-61e107d6c174) | yes |
+| `assets/sprites/tilesets/tileset_trench_512x512.png` | tileset | `compose` | scripts/art/pack_tileset.py: the ledges of assets/sprites/ledges copied pixel for pixel into one 8x8 sheet of 64 px tiles; the vertical current tiles and relic pip tiles are script art on the ledge_kit.py base (index in tileset_trench_index.json) | yes |
 | `assets/sprites/tools/tool_ballast_balloon_48.png` | tool | `SF` | req_0f278a7b-682f-4b56-8fbb-6db5a28689e3 (asset 3f98c8ae-d4bb-41ad-b633-3482bcd4b372) | yes |
 | `assets/sprites/tools/tool_charge_pick_48.png` | tool | `SF` | req_e88e0a80-d2b9-44f9-a0d8-b14afd8ee406 (asset 379112b6-54d4-4667-b77e-8a465370d476) | yes |
 | `assets/sprites/tools/tool_conveyor_clutch_48.png` | tool | `SF` | req_d5819499-e70a-4f3b-bdd8-987bf607b210 (asset 628b513b-7317-47d3-ad5f-b5d121708a73) | yes |
