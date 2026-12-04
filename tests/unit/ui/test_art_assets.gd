@@ -45,3 +45,40 @@ func test_ledge_tiles_have_sprite_and_stand_point() -> void:
 		assert_not_null(tile.sprite, "tile %s has a ledge sprite" % tile.id)
 		assert_eq(tile.sprite.get_size(), Vector2(64, 64), "tile %s ledge is 64 px" % tile.id)
 		assert_true(tile.stand_point.x > 0 and tile.stand_point.y > 0, "tile %s has a stand point" % tile.id)
+
+
+const RAMPS := {
+	&"shallows": ["deep", "trench", "sea", "current", "parchment"],
+	&"streets": ["ink-plum", "kelp", "moss", "sage", "parchment"],
+	&"tunnels": ["ink", "deep", "kelp-teal", "trench", "current"],
+	&"foundations": ["ink-plum", "oxblood", "bronze", "brass", "amber"],
+	&"vault": ["ink", "deep", "kelp-teal", "brass", "gold"],
+}
+
+
+func test_req_art_003_each_stratum_has_ramp_backdrop_props() -> void:
+	assert_eq(StratumView.ids().size(), 5, "5 strata")
+	for id in StratumView.ids():
+		var def := StratumView.definition(id)
+		assert_not_null(def, "%s has a definition" % id)
+		var ramp := StratumView.ramp(id)
+		assert_eq(ramp.size(), 5, "%s ramp has 5 colours" % id)
+		for i in 5:
+			assert_true(ramp[i].is_equal_approx(Palette.colour(RAMPS[id][i])), "%s ramp colour %d is %s" % [id, i, RAMPS[id][i]])
+		var layers := StratumView.layers(id)
+		assert_not_null(layers.far, "%s far layer" % id)
+		assert_not_null(layers.mid, "%s mid layer" % id)
+		assert_not_null(layers.silhouette, "%s silhouette" % id)
+		assert_eq(layers.props.size(), 3, "%s has 3 story props" % id)
+		for prop in layers.props:
+			assert_not_null(prop, "%s prop is loaded" % id)
+
+
+func test_rooms_exist_for_the_non_dive_screens() -> void:
+	for screen in [&"bench", &"codex", &"stratum_result", &"run_end"]:
+		var room := StratumView.room_for(screen)
+		assert_not_null(room, "%s has a room" % screen)
+		assert_eq(room.get_size(), Vector2(1280, 720), "%s room is 1280x720" % screen)
+	assert_null(StratumView.room_for(&"dive"), "the dive has no room")
+	assert_eq(StratumView.id_from_name("Foundations"), &"foundations")
+	assert_eq(StratumView.id_from_name("nowhere"), &"")

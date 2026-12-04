@@ -10,6 +10,7 @@ extends Resource
 @export var careful_bot_target: float
 @export var palette: PackedColorArray
 @export var backdrop: Texture2D
+@export var silhouette: Texture2D
 @export var props: Array[Texture2D]
 @export var ambient_loop: AudioStream
 @export var story_beat: String

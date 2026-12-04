@@ -19,12 +19,17 @@ const TEX_SAND := preload("res://assets/sprites/backdrops/backdrop_shallows_mid_
 const TEX_BUBBLES := preload("res://assets/sprites/fx/fx_bubbles_92x40.png")
 
 const BUBBLE_COUNT := 5
+const SEABED_RISE := 120.0
+const PROP_SINK := 24.0
+const PROP_X := [40.0, 170.0, 1070.0]
 
 @onready var _base_fill: ColorRect = $BaseFill
 @onready var _far_layer: TextureRect = $FarLayer
 @onready var _water_layer: TextureRect = $WaterLayer
 @onready var _mid_layer: TextureRect = $MidgroundLayer
 @onready var _sand_layer: TextureRect = $SeabedLayer
+@onready var _silhouette: TextureRect = $SilhouetteLayer
+@onready var _props_row: Control = $PropsRow
 @onready var _bubbles_root: Control = $Bubbles
 @onready var _darken_rect: ColorRect = $Darken
 @onready var _vignette_rect: ColorRect = $Vignette
@@ -69,6 +74,39 @@ func apply_level(data: LevelData) -> void:
 		if layer != null and layer.texture != null:
 			_add_extra_layer(layer)
 	_apply_drift()
+
+
+## Swap in the art of one stratum: its far and mid layers, the story silhouette on the
+## seabed and the 3 story props. An unknown id leaves the current art.
+func apply_stratum(id: StringName) -> void:
+	var layers := StratumView.layers(id)
+	if layers.is_empty():
+		return
+	_set_band(_far_layer, layers.far, true)
+	_set_band(_sand_layer, layers.mid, false)
+	var floor_y := minf(float(layers.mid.get_height()), SEABED_RISE)
+	_place(_silhouette, layers.silhouette, 360.0, floor_y)
+	var props: Array = layers.props
+	for i in 3:
+		var rect: TextureRect = _props_row.get_child(i)
+		_place(rect, props[i] if i < props.size() else null, PROP_X[i], floor_y)
+
+
+func _place(rect: TextureRect, tex: Texture2D, x: float, floor_y: float) -> void:
+	rect.texture = tex
+	rect.visible = tex != null
+	if tex == null:
+		return
+	var tex_size := tex.get_size()
+	rect.stretch_mode = TextureRect.STRETCH_KEEP
+	rect.anchor_left = 0.0
+	rect.anchor_right = 0.0
+	rect.anchor_top = 1.0
+	rect.anchor_bottom = 1.0
+	rect.offset_left = x
+	rect.offset_right = x + tex_size.x
+	rect.offset_top = -floor_y - tex_size.y + PROP_SINK
+	rect.offset_bottom = -floor_y + PROP_SINK
 
 
 func _clear_extra_layers() -> void:

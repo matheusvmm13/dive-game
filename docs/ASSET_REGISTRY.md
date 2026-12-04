@@ -157,16 +157,24 @@ One row for each PNG in the game. The builder adds a row when a sprite passes th
 | :--- | :--- | :--- | :--- | :-: |
 | `assets/sprites/backdrops/backdrop_foundations_far_352x240.png` | backdrop | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/far.png` | yes |
 | `assets/sprites/backdrops/backdrop_foundations_mid_368x240.png` | backdrop | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/middle.png` | yes |
+| `assets/sprites/backdrops/backdrop_foundations_silhouette_256x128.png` | backdrop | `script` | scripts/art/scenery_kit.py: story silhouette drawn by script in the 3 darkest colours of the stratum ramp | yes |
 | `assets/sprites/backdrops/backdrop_shallows_edge_256x192.png` | backdrop | `ramp` | `assets/sprites/underwater-fantasy-files/Assets/PNG/layers/foreground-1.png` | yes |
 | `assets/sprites/backdrops/backdrop_shallows_far_256x192.png` | backdrop | `ramp` | `assets/sprites/underwater-fantasy-files/Assets/PNG/layers/far.png` | yes |
 | `assets/sprites/backdrops/backdrop_shallows_mid_256x192.png` | backdrop | `ramp` | `assets/sprites/underwater-fantasy-files/Assets/PNG/layers/sand.png` | yes |
+| `assets/sprites/backdrops/backdrop_shallows_silhouette_256x112.png` | backdrop | `script` | scripts/art/scenery_kit.py: story silhouette drawn by script in the 3 darkest colours of the stratum ramp | yes |
 | `assets/sprites/backdrops/backdrop_streets_far_288x256.png` | backdrop | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/background.png` | yes |
 | `assets/sprites/backdrops/backdrop_streets_mid_960x512.png` | backdrop | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/midground.png` | yes |
+| `assets/sprites/backdrops/backdrop_streets_silhouette_256x112.png` | backdrop | `script` | scripts/art/scenery_kit.py: story silhouette drawn by script in the 3 darkest colours of the stratum ramp | yes |
 | `assets/sprites/backdrops/backdrop_tunnels_edge_368x240.png` | backdrop | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/middle.png` | yes |
 | `assets/sprites/backdrops/backdrop_tunnels_far_304x240.png` | backdrop | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/back.png` | yes |
 | `assets/sprites/backdrops/backdrop_tunnels_mid_352x240.png` | backdrop | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/far.png` | yes |
+| `assets/sprites/backdrops/backdrop_tunnels_silhouette_256x128.png` | backdrop | `script` | scripts/art/scenery_kit.py: story silhouette drawn by script in the 3 darkest colours of the stratum ramp | yes |
 | `assets/sprites/backdrops/backdrop_vault_far_960x512.png` | backdrop | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/midground.png` | yes |
 | `assets/sprites/backdrops/backdrop_vault_mid_288x256.png` | backdrop | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/background.png` | yes |
+| `assets/sprites/backdrops/backdrop_vault_silhouette_192x192.png` | backdrop | `script` | scripts/art/scenery_kit.py: story silhouette drawn by script in the 3 darkest colours of the stratum ramp | yes |
+| `assets/sprites/backdrops/room_bench_1280x720.png` | backdrop | `compose` | scripts/art/scenery_kit.py: script wall, floor and portholes, pack props of Super Grotto Escape (big-crate, console, terminal) and the Sprite Fusion room piece (ledger rows of prop_room_*_128.png) | yes |
+| `assets/sprites/backdrops/room_cabinet_1280x720.png` | backdrop | `compose` | scripts/art/scenery_kit.py: script wall, floor and portholes, pack props of Super Grotto Escape (big-crate, console, terminal) and the Sprite Fusion room piece (ledger rows of prop_room_*_128.png) | yes |
+| `assets/sprites/backdrops/room_log_1280x720.png` | backdrop | `compose` | scripts/art/scenery_kit.py: script wall, floor and portholes, pack props of Super Grotto Escape (big-crate, console, terminal) and the Sprite Fusion room piece (ledger rows of prop_room_*_128.png) | yes |
 | `assets/sprites/cards/card_propellers_48.png` | card | `SF` | req_b3ceabb2-bd50-4ba3-aebf-3f58d8e7a7c1 (asset 3578f449-bebf-4e4d-9492-a1b9a4877a07) | yes |
 | `assets/sprites/cards/card_rebreather_48.png` | card | `SF` | req_c9fcb1af-f28c-4c00-bf60-0797957af919 (asset dac9a446-b17e-41df-b27c-d4fb73a687ec) | yes |
 | `assets/sprites/cards/card_salvage_48.png` | card | `SF` | req_f186bd14-f9ec-4090-bc9a-093cafdcf875 (asset a9d5517c-cc28-4e31-a38e-57b4d04813da) | yes |
@@ -339,7 +347,24 @@ One row for each PNG in the game. The builder adds a row when a sprite passes th
 | `assets/sprites/ledges/ledge_toxic_pocket_streets_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
 | `assets/sprites/ledges/ledge_toxic_pocket_tunnels_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
 | `assets/sprites/ledges/ledge_toxic_pocket_vault_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
+| `assets/sprites/props/prop_foundations_generator_24x24.png` | prop | `ramp` | assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/Battery/battery1.png, ramp swapped by scripts/art/ramp_swap.py | yes |
+| `assets/sprites/props/prop_foundations_pump_valve_80x32.png` | prop | `ramp` | assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/vent-pipes.png, ramp swapped by scripts/art/ramp_swap.py | yes |
+| `assets/sprites/props/prop_foundations_server_rack_44x37.png` | prop | `ramp` | assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/console.png, ramp swapped by scripts/art/ramp_swap.py | yes |
+| `assets/sprites/props/prop_room_cabinet_128.png` | prop | `SF` | req_900eaaf3-5e5b-4839-a623-c9e8550b196c (asset 4211c875-43c0-4abf-a551-958312de3f76) | yes |
+| `assets/sprites/props/prop_room_logdesk_128.png` | prop | `SF` | req_a62bd466-f771-49e4-98eb-251842f67c5a (asset 15dacf1e-5f03-45a6-a7b7-c8e5d97a1a7b) | yes |
+| `assets/sprites/props/prop_room_workbench_128.png` | prop | `SF` | req_4eb41665-dc69-4963-ab53-d8de08b2d174 (asset 7e7c5c0e-696a-4cf9-adc3-0451a2a0584b) | yes |
+| `assets/sprites/props/prop_shallows_bus_stop_sign_64.png` | prop | `SF` | req_6c03065f-fd59-4d19-8b72-85e41a24f1e7 (asset 342cfe6c-63f4-4173-8439-3d97d8df4ec2) | yes |
+| `assets/sprites/props/prop_shallows_satellite_dish_64.png` | prop | `SF` | req_9c909735-d9c2-486e-8a09-8d514c66b088 (asset 98778c2b-0ac1-439f-99b3-f83052a36947) | yes |
+| `assets/sprites/props/prop_shallows_water_tank_64.png` | prop | `SF` | req_d38b61c2-99fc-4491-b36b-db24f509156e (asset 1cebab15-9fe4-4c14-b67c-71fd525d7d71) | yes |
 | `assets/sprites/props/prop_streets_phone_booth_64.png` | prop | `SF` | req_4ed141f0-1fd9-4cf4-b1e5-099f7b98a0cb (asset fc8b5745-9f79-4233-9a60-d4f757852d2d) | yes |
+| `assets/sprites/props/prop_streets_shopping_trolley_64.png` | prop | `SF` | req_59e600c9-9655-48e4-b87d-f53ee75d9808 (asset bac87271-750e-4cec-95fc-63ee669aff3b) | yes |
+| `assets/sprites/props/prop_streets_traffic_light_64.png` | prop | `SF` | req_ec00e204-1e9e-443b-8307-b9877b8372f3 (asset 811bb93d-d037-46ee-a596-0ae958dc42e2) | yes |
+| `assets/sprites/props/prop_tunnels_escalator_16x48.png` | prop | `ramp` | assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/ladder-metal.png, ramp swapped by scripts/art/ramp_swap.py | yes |
+| `assets/sprites/props/prop_tunnels_station_sign_64.png` | prop | `SF` | req_ca48a9c5-98d1-4e39-9868-27d783c02a0f (asset 3f2c5bd4-0db8-4861-96a3-431306f139ec) | yes |
+| `assets/sprites/props/prop_tunnels_ticket_gate_53x64.png` | prop | `ramp` | assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/gate.png, ramp swapped by scripts/art/ramp_swap.py | yes |
+| `assets/sprites/props/prop_vault_climate_display_18x18.png` | prop | `ramp` | assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/terminal.png, ramp swapped by scripts/art/ramp_swap.py | yes |
+| `assets/sprites/props/prop_vault_door_wheel_33x37.png` | prop | `ramp` | assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/Fan/fan1.png, ramp swapped by scripts/art/ramp_swap.py | yes |
+| `assets/sprites/props/prop_vault_tape_shelf_112x48.png` | prop | `ramp` | assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites/back-panels.png, ramp swapped by scripts/art/ramp_swap.py | yes |
 | `assets/sprites/relics/relic_burned_cd_64.png` | relic | `SF` | req_5f692344-dbc9-429e-8f97-5ea054186f8d (asset 8c34ed9b-c26b-461e-83f1-c3d73a2c66cf) | yes |
 | `assets/sprites/relics/relic_camcorder_64.png` | relic | `SF` | req_87050668-f420-4726-bec8-3e50cf96c342 (asset 6c79c5c7-a604-416c-acf2-0b25634acabd) | yes |
 | `assets/sprites/relics/relic_digital_camera_64.png` | relic | `SF` | req_fac6f160-3891-4a2b-83f1-472aa5396517 (asset a820af20-0ab3-4e62-bd6c-e933abcf2553) | yes |

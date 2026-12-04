@@ -99,6 +99,7 @@ assets/data/tools/**
 assets/data/cards/**
 assets/data/tiles/**
 src/data/TileDef.gd
+src/data/StratumDef.gd
 assets/data/strata/**
 assets/tiles/trench_tileset.tres
 src/ui/theme/**

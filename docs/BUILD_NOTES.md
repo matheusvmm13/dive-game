@@ -352,6 +352,8 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-04 | S4-08 | The data fields are `icon` on `CardDef` and `ToolDef` and `sprite` on `RelicDef` (the ROADMAP says `sprite` for all). `assets/data/cards/**` is added to the [M4] scope. | The fields already exist with these names and tests read them. Renaming would touch code outside the slice. | Low |
 | 2026-12-04 | S4-08 | The hidden relic from Sprite Fusion came with a dark square behind the orb. `ledge_kit.py` cuts it to a circle (`relic_hidden_64.png`, source kept in `scripts/art/src/`) and scales the circle to the 32 px orb. All 14 other relics, 12 tool arts and 5 card arts are the first result of one 3-credit request each: none was rejected. | Transparent corners like every other relic. | Low |
 | 2026-12-04 | S4-08 | S4-08 spent 90 credits (30 requests of 3 credits). Cumulative under the cap: 105 of 250. | Plain `generate` with `count` 1 for every sprite (see the S4-07 ruling). | None |
+| S4-09: story silhouettes, room walls and 8 of the 15 story props are made by script or ramp-swapped pack sprites (0 credits); Sprite Fusion made 6 props (64 px) and 3 room pieces (128 px) for 33 credits. Cumulative spend under the cap: 138 of 250. |
+| S4-09: Shell shows RoomBackdrop (script room plus SF piece) on bench, codex, stratum_result and run_end; the dive shows AbyssBackdrop.apply_stratum(<stratum>) with far band, seabed band, silhouette and 3 props. Parked: fish and shaft-prop placement (gap, listed in Known issues). |
 
 ### MCP calls
 
@@ -465,6 +467,13 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-04 | S4-08 | `assets/data/relics/14_seed_vault.tres` | MCP not connected: `sprite` set by `scripts/art/apply_sprite_data.py` |
 | 2026-12-04 | S4-08 | `assets/data/relics/15_tape_archive.tres` | MCP not connected: `sprite` set by `scripts/art/apply_sprite_data.py` |
 | 2026-12-04 | S4-08 | `tests/art/SpritesBoard.tscn` | MCP not connected: named TextureRect nodes for the 5 card arts, 12 tool arts, hidden relic, orb and 15 relics, written once by a throwaway script, reopened and screenshotted |
+| `assets/data/strata/foundations.tres` | MCP unavailable (ws 127.0.0.1:-1) | scripts/art/apply_strata_data.py sets palette, backdrop, silhouette and props; reimported headless |
+| `assets/data/strata/shallows.tres` | MCP unavailable (ws 127.0.0.1:-1) | scripts/art/apply_strata_data.py sets palette, backdrop, silhouette and props; reimported headless |
+| `assets/data/strata/streets.tres` | MCP unavailable (ws 127.0.0.1:-1) | scripts/art/apply_strata_data.py sets palette, backdrop, silhouette and props; reimported headless |
+| `assets/data/strata/tunnels.tres` | MCP unavailable (ws 127.0.0.1:-1) | scripts/art/apply_strata_data.py sets palette, backdrop, silhouette and props; reimported headless |
+| `assets/data/strata/vault.tres` | MCP unavailable (ws 127.0.0.1:-1) | scripts/art/apply_strata_data.py sets palette, backdrop, silhouette and props; reimported headless |
+| `src/ui/screens/Shell.tscn` | MCP unavailable (ws 127.0.0.1:-1) | S4-09 added RoomBackdrop (Shell) and SilhouetteLayer, PropsRow, Prop1-3 (AbyssBackdrop); reimported headless |
+| `src/ui/tutorial/AbyssBackdrop.tscn` | MCP unavailable (ws 127.0.0.1:-1) | S4-09 added RoomBackdrop (Shell) and SilhouetteLayer, PropsRow, Prop1-3 (AbyssBackdrop); reimported headless |
 
 ## M5 UI migration
 

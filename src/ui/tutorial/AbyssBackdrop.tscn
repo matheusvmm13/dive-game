@@ -73,6 +73,39 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 1
 
+[node name="SilhouetteLayer" type="TextureRect" parent="."]
+visible = false
+texture_filter = 1
+layout_mode = 0
+mouse_filter = 2
+
+[node name="PropsRow" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Prop1" type="TextureRect" parent="PropsRow"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Prop2" type="TextureRect" parent="PropsRow"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Prop3" type="TextureRect" parent="PropsRow"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+mouse_filter = 2
+
 [node name="Darken" type="ColorRect" parent="." unique_id=1481052121]
 layout_mode = 1
 anchors_preset = 15

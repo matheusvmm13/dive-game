@@ -1,0 +1,65 @@
+[
+ {
+  "name": "prop_shallows_satellite_dish",
+  "out": "assets/sprites/props/prop_shallows_satellite_dish_64.png",
+  "size": 64,
+  "subject": "A rusted satellite dish on a short mount, tilted up, with a bent arm and a dangling cable, from a drowned rooftop.",
+  "note": "Story prop, GDD 5.9 (shallows). Style source: prop_streets_phone_booth anchor look."
+ },
+ {
+  "name": "prop_shallows_water_tank",
+  "out": "assets/sprites/props/prop_shallows_water_tank_64.png",
+  "size": 64,
+  "subject": "A rooftop water tank: a barrel-shaped wooden tank on a steel stand with iron hoops, partly rusted.",
+  "note": "Story prop, GDD 5.9 (shallows). Style source: prop_streets_phone_booth anchor look."
+ },
+ {
+  "name": "prop_shallows_bus_stop_sign",
+  "out": "assets/sprites/props/prop_shallows_bus_stop_sign_64.png",
+  "size": 64,
+  "subject": "A roadside bus-stop sign on a pole: a round sign with a simple bus pictogram, bent and rusted, with a small timetable box.",
+  "note": "Story prop, GDD 5.9 (shallows). Style source: prop_streets_phone_booth anchor look."
+ },
+ {
+  "name": "prop_streets_traffic_light",
+  "out": "assets/sprites/props/prop_streets_traffic_light_64.png",
+  "size": 64,
+  "subject": "A bent traffic light on a pole with three round lamps, dark and cracked, leaning to one side.",
+  "note": "Story prop, GDD 5.9 (streets). Style source: prop_streets_phone_booth anchor look."
+ },
+ {
+  "name": "prop_streets_shopping_trolley",
+  "out": "assets/sprites/props/prop_streets_shopping_trolley_64.png",
+  "size": 64,
+  "subject": "A wire shopping trolley, tipped slightly, rusted, with a plastic handle.",
+  "note": "Story prop, GDD 5.9 (streets). Style source: prop_streets_phone_booth anchor look."
+ },
+ {
+  "name": "prop_tunnels_station_sign",
+  "out": "assets/sprites/props/prop_tunnels_station_sign_64.png",
+  "size": 64,
+  "subject": "A metro station sign: a hanging rectangular sign on two chains with a bold arrow and a simple train pictogram, no letters.",
+  "note": "Story prop, GDD 5.9 (tunnels). Style source: prop_streets_phone_booth anchor look."
+ },
+ {
+  "name": "prop_room_workbench",
+  "out": "assets/sprites/props/prop_room_workbench_128.png",
+  "size": 128,
+  "subject": "A sturdy workbench seen from the front: a wooden top with brass trays holding parchment cards, two drawers with brass handles, on thick legs.",
+  "note": "Room piece, ART_BIBLE 4.5. Style source: the approved anchor look."
+ },
+ {
+  "name": "prop_room_cabinet",
+  "out": "assets/sprites/props/prop_room_cabinet_128.png",
+  "size": 128,
+  "subject": "A tall relic display cabinet seen from the front: a brass frame with glass doors, shelves with empty glowing alcoves and a small plaque.",
+  "note": "Room piece, ART_BIBLE 4.5. Style source: the approved anchor look."
+ },
+ {
+  "name": "prop_room_logdesk",
+  "out": "assets/sprites/props/prop_room_logdesk_128.png",
+  "size": 128,
+  "subject": "A captain's log desk seen from the front: a wooden desk with an open ledger book, a brass lamp, a rubber stamp and an inkwell.",
+  "note": "Room piece, ART_BIBLE 4.5. Style source: the approved anchor look."
+ }
+]
