@@ -6,7 +6,7 @@ signal back_pressed
 
 const COLUMNS := 7
 const RELIC_DIR := "res://assets/sprites/relics/"
-const _CARD := preload("res://src/ui/screens/CodexCard.tscn")
+const _CARD := preload("res://src/ui/components/CodexCard.tscn")
 
 var _detail_open: bool = false
 var _rows: Dictionary = {}
@@ -54,7 +54,7 @@ func _open_id(id: String) -> void:
 
 func _open(id: String, row: Dictionary, found: bool) -> void:
 	_set_detail(true)
-	$Detail/Body/Sprite.texture = $Grid.get_child(_index_of(id)).get_node("Art").texture
+	$Detail/Body/Sprite.texture = $Grid.get_child(_index_of(id)).get_node("Sprite").texture
 	$Detail/Body/Sprite.self_modulate = Color.WHITE if found else Color("#111215")
 	$Detail/Body/Text/NameLabel.text = String(row.get("name", id)) if found else "???"
 	$Detail/Body/Text/TierBadge.text = ("TIER %d" % CodexModel.tier_of(id)) if found and CodexModel.tier_of(id) > 0 else ""

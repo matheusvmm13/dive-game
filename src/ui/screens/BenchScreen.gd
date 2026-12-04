@@ -9,7 +9,7 @@ signal keep_one(choice: int)
 
 const COMPACT_ABOVE := 4
 const _ROW := preload("res://src/ui/screens/BenchRow.tscn")
-const _PICK := preload("res://src/ui/screens/PickCard.tscn")
+const _PICK := preload("res://src/ui/components/PickCard.tscn")
 
 var _focus: int = -1
 

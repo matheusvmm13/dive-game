@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bu8on6qty7vuw"]
 
 [ext_resource type="Script" uid="uid://cfmibyf06bnd5" path="res://src/ui/screens/DiveScreen.gd" id="1_dive"]
-[ext_resource type="PackedScene" path="res://src/ui/tutorial/PlayColumn.tscn" id="2_column"]
+[ext_resource type="PackedScene" path="res://src/ui/components/PlayColumn.tscn" id="2_column"]
 [ext_resource type="Script" path="res://src/ui/tutorial/SideMeters.gd" id="31_meters"]
 [ext_resource type="PackedScene" path="res://src/ui/components/O2Gauge.tscn" id="h_2_o2"]
 [ext_resource type="PackedScene" path="res://src/ui/components/DepthTrack.tscn" id="h_3_depth"]
@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" path="res://src/ui/components/PowerCellRack.tscn" id="h_7_rack"]
 [ext_resource type="Texture2D" path="res://assets/sprites/ui/ui_satchel_32.png" id="h_8_satchel"]
 [ext_resource type="PackedScene" path="res://src/ui/components/ConveyorStrip.tscn" id="4_conveyor"]
-[ext_resource type="PackedScene" uid="uid://du8xe0mgugrsl" path="res://src/ui/tutorial/CoachOverlay.tscn" id="5_coach"]
+[ext_resource type="PackedScene" uid="uid://du8xe0mgugrsl" path="res://src/ui/components/CoachOverlay.tscn" id="5_coach"]
 [ext_resource type="PackedScene" path="res://src/ui/components/TooltipPanel.tscn" id="6_tip"]
 [ext_resource type="PackedScene" path="res://src/ui/components/ChipStrip.tscn" id="7_chips"]
 [ext_resource type="PackedScene" path="res://src/ui/components/TunnelVision.tscn" id="8_tunnel"]

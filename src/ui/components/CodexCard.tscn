@@ -1,13 +1,13 @@
 [gd_scene load_steps=2 format=3]
 
-[ext_resource type="Script" path="res://src/ui/screens/CodexCard.gd" id="1_card"]
+[ext_resource type="Script" path="res://src/ui/components/CodexCard.gd" id="1_card"]
 
 [node name="CodexCard" type="Button"]
 custom_minimum_size = Vector2(120, 112)
 theme_type_variation = &"CardButton"
 script = ExtResource("1_card")
 
-[node name="Art" type="TextureRect" parent="."]
+[node name="Sprite" type="TextureRect" parent="."]
 texture_filter = 1
 layout_mode = 0
 offset_left = 28.0

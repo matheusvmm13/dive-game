@@ -27,7 +27,7 @@ if [ "$status" -ne 0 ]; then
 	exit "$status"
 fi
 # M0 allowlist (owner reply of 2026-12-02: "accept the 19 known failures. Mark those tests as skipped."):
-# commit 8b70347 deleted the player sprites that src/ui/tutorial/PlayColumn.gd preloads. The 7 script
+# commit 8b70347 deleted the player sprites that src/ui/components/PlayColumn.gd preloads. The 7 script
 # errors below (with the file named on their "at:" line) and exactly 19 pending tests that say
 # "M0 known failure" are accepted. Anything else still fails. Milestone M1 removes this block.
 known_pending=19

@@ -17,6 +17,8 @@ const HEAD_WORLD := 118.0
 const ABOVE_WORLD := 112.0
 const BELOW_WORLD := 24.0
 const HEAD_EXTRA := 40.0
+const HIT_SCENE := preload("res://src/ui/components/HitArea.tscn")
+const GHOST_SCENE := preload("res://src/ui/components/CollapseGhost.tscn")
 const BERTH_FOOT := 34.0
 const REACH_MARGIN := 20.0
 const MIN_HIT_PX := 28.0
@@ -24,13 +26,13 @@ const DIVER_SIZE := Vector2(32, 38)
 
 @onready var _shaft_panel: PanelContainer = $ShaftPanel
 @onready var _tile_host: Control = $ShaftPanel/InnerMargin/TileHost
-@onready var _walls: WallProps = $ShaftPanel/InnerMargin/TileHost/WallProps
+@onready var _walls: WallProps = $ShaftPanel/InnerMargin/TileHost/TerrainMap
 @onready var _dim: DitherOverlay = $ShaftPanel/InnerMargin/TileHost/DitherOverlay
 @onready var _sub_art: SubmarineArt = $ShaftPanel/InnerMargin/TileHost/SubmarineArt
-@onready var _ledges: Control = $ShaftPanel/InnerMargin/TileHost/Ledges
+@onready var _ledges: Control = $ShaftPanel/InnerMargin/TileHost/TileMap
 @onready var _berth_ring: Panel = $ShaftPanel/InnerMargin/TileHost/BerthRing
 @onready var _collapse_layer: Control = $ShaftPanel/InnerMargin/TileHost/CollapseLayer
-@onready var _diver: CharacterView = $ShaftPanel/InnerMargin/TileHost/Diver
+@onready var _diver: CharacterView = $ShaftPanel/InnerMargin/TileHost/CharacterView
 @onready var _scan_ring: ScanRing = $ShaftPanel/InnerMargin/TileHost/ScanRing
 @onready var _hit_layer: Control = $ShaftPanel/InnerMargin/TileHost/HitLayer
 
@@ -510,12 +512,7 @@ func _add_tile(key: Vector2i) -> void:
 
 
 func _make_hit(key: Vector2i) -> Button:
-	var hit := Button.new()
-	hit.flat = true
-	hit.focus_mode = Control.FOCUS_NONE
-	hit.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	for state_name in ["normal", "hover", "pressed", "focus"]:
-		hit.add_theme_stylebox_override(state_name, StyleBoxEmpty.new())
+	var hit: Button = HIT_SCENE.instantiate()
 	hit.pressed.connect(func() -> void: row_tapped.emit(key.x, key.y))
 	hit.mouse_entered.connect(func() -> void: _hover(key))
 	hit.mouse_exited.connect(func() -> void: tile_unhovered.emit())
@@ -550,11 +547,8 @@ func _update_collapse_overlay() -> void:
 		return
 	var frames := CollapseAnimation.frames(_collapse_plan, CollapseAnimation.progress_at(_collapse_time))
 	while _ghosts.size() < frames.size():
-		var rect := TextureRect.new()
-		rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		var rect: TextureRect = GHOST_SCENE.instantiate()
 		rect.stretch_mode = TextureRect.STRETCH_SCALE
-		rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		_collapse_layer.add_child(rect)
 		_ghosts.append(rect)
 	for i in _ghosts.size():

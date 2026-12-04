@@ -18,8 +18,8 @@ func setup(id: String, title: String, found: bool, is_new: bool, art: Texture2D 
 	_id = id
 	$NameLabel.text = title if found else "???"
 	$NewTag.visible = found and is_new
-	$Art.texture = art if art != null else STRATA.get(id)
-	$Art.self_modulate = Color.WHITE if found else INK
+	$Sprite.texture = art if art != null else STRATA.get(id)
+	$Sprite.self_modulate = Color.WHITE if found else INK
 	tooltip_text = title if found else "Not found yet"
 
 

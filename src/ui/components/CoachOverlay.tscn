@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://du8xe0mgugrsl"]
 
-[ext_resource type="Script" uid="uid://bt043656jvoxa" path="res://src/ui/tutorial/CoachOverlay.gd" id="1_coach"]
+[ext_resource type="Script" uid="uid://bt043656jvoxa" path="res://src/ui/components/CoachOverlay.gd" id="1_coach"]
 [ext_resource type="Shader" path="res://src/ui/theme/Spotlight.gdshader" id="2_spot"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_spot"]

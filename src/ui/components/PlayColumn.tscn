@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/ui/tutorial/PlayColumn.gd" id="1_column"]
+[ext_resource type="Script" path="res://src/ui/components/PlayColumn.gd" id="1_column"]
 [ext_resource type="PackedScene" path="res://src/ui/components/WallProps.tscn" id="2_walls"]
 [ext_resource type="Script" path="res://src/ui/tutorial/SubmarineArt.gd" id="3_sub"]
 [ext_resource type="Texture2D" path="res://assets/sprites/props/sub_hull_128.png" id="3_hull"]
@@ -52,7 +52,7 @@ size_flags_vertical = 3
 mouse_filter = 2
 texture_filter = 1
 
-[node name="WallProps" parent="ShaftPanel/InnerMargin/TileHost" instance=ExtResource("2_walls")]
+[node name="TerrainMap" parent="ShaftPanel/InnerMargin/TileHost" instance=ExtResource("2_walls")]
 layout_mode = 1
 
 [node name="DitherOverlay" parent="ShaftPanel/InnerMargin/TileHost" instance=ExtResource("9_dim")]
@@ -80,7 +80,7 @@ layout_mode = 0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hatch")
 
-[node name="Ledges" type="Control" parent="ShaftPanel/InnerMargin/TileHost"]
+[node name="TileMap" type="Control" parent="ShaftPanel/InnerMargin/TileHost"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -104,7 +104,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Diver" parent="ShaftPanel/InnerMargin/TileHost" instance=ExtResource("5_char")]
+[node name="CharacterView" parent="ShaftPanel/InnerMargin/TileHost" instance=ExtResource("5_char")]
 layout_mode = 0
 
 [node name="ScanRing" parent="ShaftPanel/InnerMargin/TileHost" instance=ExtResource("4_ring")]
