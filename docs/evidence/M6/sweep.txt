@@ -1,0 +1,29 @@
+# Before tuning: the v2 bot (final policy) at the M5 quotas 27/32/32/44/44, fresh profile, 5-slot belt, 300 seeds. The win rates are far outside the bands, which is why the quotas moved.
+# bash: ... -- --seeds=300 --stratum=N --quota=<old quota>
+
+stratum 1: depth 10, 3 dives, quota 27: win rate 71%, haul mean 27.6 p10 23 p50 28 p90 32, best first dive 20
+dive 1: n=300 hauled mean=7.5 p10=2 p50=7 p90=13 max=20 blackouts=0
+dive 2: n=300 hauled mean=11.4 p10=5 p50=11 p90=18 max=28 blackouts=0
+dive 3: n=299 hauled mean=12.4 p10=7 p50=12 p90=18 max=26 blackouts=0
+
+stratum 2: depth 14, 3 dives, quota 32: win rate 53%, haul mean 30.2 p10 22 p50 32 p90 37, best first dive 21
+dive 1: n=300 hauled mean=7.5 p10=3 p50=7 p90=13 max=21 blackouts=0
+dive 2: n=300 hauled mean=11.9 p10=7 p50=12 p90=18 max=23 blackouts=0
+dive 3: n=300 hauled mean=12.5 p10=7 p50=13 p90=20 max=29 blackouts=14
+
+stratum 3: depth 18, 3 dives, quota 32: win rate 20%, haul mean 24.3 p10 16 p50 24 p90 33, best first dive 21
+dive 1: n=300 hauled mean=7.2 p10=2 p50=6 p90=13 max=21 blackouts=0
+dive 2: n=300 hauled mean=7.4 p10=0 p50=7 p90=14 max=24 blackouts=37
+dive 3: n=300 hauled mean=10.3 p10=0 p50=11 p90=18 max=29 blackouts=38
+
+stratum 4: depth 18, 4 dives, quota 44: win rate 9%, haul mean 23.3 p10 8 p50 23 p90 43, best first dive 18
+dive 1: n=300 hauled mean=6.7 p10=2 p50=6 p90=12 max=18 blackouts=11
+dive 2: n=300 hauled mean=3.5 p10=0 p50=2 p90=9 max=14 blackouts=144
+dive 3: n=300 hauled mean=6.6 p10=0 p50=7 p90=15 max=22 blackouts=105
+dive 4: n=300 hauled mean=6.9 p10=0 p50=5 p90=18 max=31 blackouts=67
+
+stratum 5: depth 18, 4 dives, quota 44: win rate 7%, haul mean 26.6 p10 12 p50 27 p90 40, best first dive 17
+dive 1: n=300 hauled mean=6.6 p10=2 p50=6 p90=12 max=17 blackouts=0
+dive 2: n=300 hauled mean=6.5 p10=0 p50=7 p90=12 max=23 blackouts=59
+dive 3: n=300 hauled mean=7.1 p10=0 p50=7 p90=16 max=25 blackouts=79
+dive 4: n=299 hauled mean=6.7 p10=0 p50=5 p90=15 max=28 blackouts=63
