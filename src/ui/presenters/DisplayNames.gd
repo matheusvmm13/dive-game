@@ -203,3 +203,22 @@ static func reward_detail(reward: RewardCard) -> String:
 
 static func level_result(won: bool) -> String:
 	return "QUOTA MET" if won else "QUOTA MISSED"
+
+
+const LEGEND := {
+	"Air": "Air. At zero you black out.",
+	"Drain": "Drain: air lost each turn, 1 plus the relics you carry.",
+	"Depth": "Depth. Deeper ledges hold better relics.",
+	"Quota": "Quota: points to bank to clear the stratum.",
+	"Cartridge": "Cartridge. Its slot number is its power. A played one goes to slot 1, the rest slide right.",
+	"PowerCell": "Power Cell: add one to a cartridge for more power.",
+	"Tier": "Relic tier: the shape and the number show its worth.",
+	"Fork": "Fork: pick the left or the right ledge.",
+	"Hatch": "Hatch: surface to bank what you carry.",
+	"Fatal": "X: a move here would black you out.",
+}
+
+
+## The one-line explanation of a legend row (REQ-UI-013 wording, shown once).
+static func legend_line(row: StringName) -> String:
+	return LEGEND.get(String(row), "")

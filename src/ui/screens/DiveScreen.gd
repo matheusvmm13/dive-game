@@ -42,6 +42,8 @@ func _ready() -> void:
 	$SideMeters.power_cell_tapped.connect(func(_spend: int) -> void: power_cell_added.emit())
 	$SideMeters.tool_tapped.connect(func(index: int) -> void: tool_chosen.emit(index))
 	$BlackoutPanel.continue_pressed.connect(_close_blackout)
+	$LegendPanel.closed.connect(grab_focus)
+	$LegendButton.pressed.connect($LegendPanel.open)
 	$CoachOverlay.dismiss_pressed.connect(func() -> void: coach_dismissed.emit())
 	$CoachOverlay.skip_pressed.connect(func() -> void: coach_skipped.emit())
 	grab_focus()
@@ -102,6 +104,15 @@ func _close_blackout() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _blackout_open:
+		get_viewport().set_input_as_handled()
+		return
+	if $LegendPanel.visible:
+		if event.is_action_pressed(&"legend") or event.is_action_pressed(&"cancel") or event.is_action_pressed(&"pause"):
+			$LegendPanel.close()
+		get_viewport().set_input_as_handled()
+		return
+	if event.is_action_pressed(&"legend"):
+		$LegendPanel.open()
 		get_viewport().set_input_as_handled()
 		return
 	if _tool_mode and event.is_action_pressed(&"ui_left"):
