@@ -1,8 +1,8 @@
 class_name Palette
 extends RefCounted
-## The 16 colours and the text pairs of docs/ART_BIBLE.md. This file does not list them.
+## The 16 colours and the text pairs of docs/ART_BIBLE.md, read from `palette.json`.
 
-const BIBLE := "res://docs/ART_BIBLE.md"
+const SOURCE := "res://src/ui/theme/palette.json"
 
 static var _hex: Dictionary = {}
 static var _pairs: Array = []
@@ -88,64 +88,31 @@ static func dot_colours() -> Dictionary:
 
 
 static func _table() -> Dictionary:
-	if not _hex.is_empty():
-		return _hex
-	var text := FileAccess.get_file_as_string(BIBLE)
-	var section := _section(text, "### 2.1 ")
-	var pattern := RegEx.new()
-	pattern.compile("\\|\\s*([a-z0-9-]+)\\s*\\|\\s*`#([0-9A-Fa-f]{6})`")
-	for line in section.split("\n"):
-		var match := pattern.search(line)
-		if match:
-			_hex[match.get_string(1)] = "#" + match.get_string(2).to_lower()
+	if _hex.is_empty():
+		for entry in _data().get("colours", []):
+			_hex[entry["name"]] = entry["hex"]
 	return _hex
 
 
 static func _names_in_order() -> PackedStringArray:
-	var text := FileAccess.get_file_as_string(BIBLE)
-	var section := _section(text, "### 2.1 ")
-	var pattern := RegEx.new()
-	pattern.compile("\\|\\s*([a-z0-9-]+)\\s*\\|\\s*`#([0-9A-Fa-f]{6})`")
 	var found := PackedStringArray()
-	for line in section.split("\n"):
-		var match := pattern.search(line)
-		if match:
-			found.append(match.get_string(1))
+	for entry in _data().get("colours", []):
+		found.append(entry["name"])
 	return found
 
 
 static func _read_pairs() -> Array:
-	var text := FileAccess.get_file_as_string(BIBLE)
-	var section := _section(text, "### 2.4 ")
-	var pattern := RegEx.new()
-	pattern.compile("`([a-z0-9-]+)`")
 	var pairs: Array = []
-	for line in section.split("\n"):
-		if line.contains("large text"):
-			continue
-		if not line.begins_with("|") or line.contains(":---") or line.contains("Text"):
-			continue
-		var names: PackedStringArray = []
-		var from := 0
-		while true:
-			var match := pattern.search(line, from)
-			if match == null:
-				break
-			names.append(match.get_string(1))
-			from = match.get_end()
-		if names.size() >= 2 and _table().has(names[0]) and _table().has(names[1]):
-			pairs.append([colour(names[0]), colour(names[1]), "%s on %s" % [names[0], names[1]]])
+	for pair in _data().get("text_pairs", []):
+		pairs.append([colour(pair[0]), colour(pair[1]), "%s on %s" % [pair[0], pair[1]]])
 	return pairs
 
 
-static func _section(text: String, heading: String) -> String:
-	var start := text.find(heading)
-	if start < 0:
-		return ""
-	var next := text.find("\n### ", start + heading.length())
-	if next < 0:
-		return text.substr(start)
-	return text.substr(start, next - start)
+## `palette.json` is a copy of the ART_BIBLE section 2.1 table and the section 2.4 pairs.
+## It ships with the game (the export leaves `docs/` out); a test keeps it equal to the doc.
+static func _data() -> Dictionary:
+	var file := load(SOURCE) as JSON
+	return file.data if file != null else {}
 
 
 ## WCAG contrast ratio of two colours (1 to 21).

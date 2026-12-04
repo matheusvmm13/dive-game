@@ -1,0 +1,154 @@
+{
+	"colours": [
+		{
+			"name": "ink",
+			"hex": "#111215"
+		},
+		{
+			"name": "ink-plum",
+			"hex": "#151015"
+		},
+		{
+			"name": "deep",
+			"hex": "#173542"
+		},
+		{
+			"name": "trench",
+			"hex": "#2b454f"
+		},
+		{
+			"name": "kelp-teal",
+			"hex": "#184b4b"
+		},
+		{
+			"name": "kelp",
+			"hex": "#314e3f"
+		},
+		{
+			"name": "moss",
+			"hex": "#4f5d42"
+		},
+		{
+			"name": "sea",
+			"hex": "#3a708e"
+		},
+		{
+			"name": "current",
+			"hex": "#699fad"
+		},
+		{
+			"name": "sage",
+			"hex": "#9a9f87"
+		},
+		{
+			"name": "parchment",
+			"hex": "#ede6cb"
+		},
+		{
+			"name": "gold",
+			"hex": "#f5d893"
+		},
+		{
+			"name": "amber",
+			"hex": "#e8b26f"
+		},
+		{
+			"name": "brass",
+			"hex": "#b6834c"
+		},
+		{
+			"name": "bronze",
+			"hex": "#704d2b"
+		},
+		{
+			"name": "oxblood",
+			"hex": "#40231e"
+		}
+	],
+	"text_pairs": [
+		[
+			"parchment",
+			"ink"
+		],
+		[
+			"gold",
+			"ink"
+		],
+		[
+			"amber",
+			"ink"
+		],
+		[
+			"current",
+			"ink"
+		],
+		[
+			"sage",
+			"ink"
+		],
+		[
+			"brass",
+			"ink"
+		],
+		[
+			"parchment",
+			"deep"
+		],
+		[
+			"gold",
+			"deep"
+		],
+		[
+			"amber",
+			"deep"
+		],
+		[
+			"parchment",
+			"trench"
+		],
+		[
+			"gold",
+			"trench"
+		],
+		[
+			"amber",
+			"trench"
+		],
+		[
+			"parchment",
+			"bronze"
+		],
+		[
+			"parchment",
+			"oxblood"
+		],
+		[
+			"oxblood",
+			"parchment"
+		],
+		[
+			"oxblood",
+			"gold"
+		],
+		[
+			"oxblood",
+			"amber"
+		],
+		[
+			"ink",
+			"amber"
+		],
+		[
+			"ink",
+			"gold"
+		],
+		[
+			"ink",
+			"current"
+		],
+		[
+			"ink",
+			"sage"
+		]
+	]
+}
