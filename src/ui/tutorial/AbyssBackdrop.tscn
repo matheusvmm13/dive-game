@@ -20,21 +20,21 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.02, 0.05, 0.09, 1)
+color = Color(0.0902, 0.2078, 0.2588, 1)
 
 [node name="FarLayer" type="TextureRect" parent="." unique_id=1266192750]
 texture_filter = 1
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = 10
 anchor_right = 1.0
-anchor_bottom = 1.0
+offset_bottom = 192.0
 grow_horizontal = 2
-grow_vertical = 2
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 1
 
 [node name="WaterLayer" type="TextureRect" parent="." unique_id=755808320]
+visible = false
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
@@ -47,6 +47,7 @@ expand_mode = 1
 stretch_mode = 1
 
 [node name="MidgroundLayer" type="TextureRect" parent="." unique_id=761858531]
+visible = false
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
@@ -65,7 +66,7 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -180.0
+offset_top = -192.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2

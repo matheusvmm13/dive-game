@@ -6,14 +6,6 @@ signal quit_confirmed
 
 
 func _ready() -> void:
-	position = Vector2(440, 180)
-	$InfoLabel.position = Vector2(0, 0)
-	$ResumeButton.position = Vector2(0, 48)
-	$SettingsButton.position = Vector2(0, 96)
-	$QuitButton.position = Vector2(0, 144)
-	$ResumeButton.custom_minimum_size = Vector2(280, 0)
-	$SettingsButton.custom_minimum_size = Vector2(280, 0)
-	$QuitButton.custom_minimum_size = Vector2(280, 0)
 	$ResumeButton.pressed.connect(func() -> void: resume_pressed.emit())
 	$SettingsButton.pressed.connect(func() -> void: settings_pressed.emit())
 	$QuitButton.pressed.connect(_ask_quit)

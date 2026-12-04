@@ -5,10 +5,6 @@ signal done_pressed
 
 
 func _ready() -> void:
-	$HeadlineLabel.position = Vector2(80, 160)
-	$SeedLabel.position = Vector2(80, 220)
-	$Picks.position = Vector2(80, 280)
-	$DoneButton.position = Vector2(80, 420)
 	$DoneButton.pressed.connect(func() -> void: done_pressed.emit())
 	$DoneButton.focus_mode = Control.FOCUS_ALL
 	$DoneButton.grab_focus()

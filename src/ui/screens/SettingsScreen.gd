@@ -16,12 +16,6 @@ var _listening: StringName = &""
 
 
 func _ready() -> void:
-	$Rows.position = Vector2(40, 24)
-	$KeyMap.position = Vector2(420, 24)
-	$ResetKeysButton.position = Vector2(420, 620)
-	$BackButton.position = Vector2(40, 660)
-	$ErrorLabel.position = Vector2(40, 620)
-	$ErrorLabel.size = Vector2(360, 32)
 	$Rows/MasterSlider.value_changed.connect(func(v: float) -> void: volume_changed.emit(&"master", v))
 	$Rows/MusicSlider.value_changed.connect(func(v: float) -> void: volume_changed.emit(&"music", v))
 	$Rows/SfxSlider.value_changed.connect(func(v: float) -> void: volume_changed.emit(&"sfx", v))

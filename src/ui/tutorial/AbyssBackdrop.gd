@@ -1,16 +1,20 @@
 class_name AbyssBackdrop
 extends Control
 
-## Full-bleed underwater backdrop built from repo `assets/` images (open water, reef
-## silhouettes, seabed), darkened by a Darken layer so the bright tile path stays the
-## focus. Reacts subtly to depth and the critical-oxygen vignette.
+## Full-bleed underwater backdrop built from repo `assets/` images, darkened by a Darken
+## layer so the bright tile path stays the focus. Reacts subtly to depth and the
+## critical-oxygen vignette.
+##
+## Layout: the far scene is one native-size band pinned to the top and the seabed one
+## band pinned to the bottom; both tile across the width only. The `deep` base fill
+## shows between them, so no layer repeats vertically into stripes. The water and
+## midground layers stay hidden until a level supplies a texture for them, and then
+## tile in both axes.
 
 const DARKEN_BASE := 0.10
 const DARKEN_PER_DEPTH := 0.015
 
 const TEX_FAR := preload("res://assets/sprites/backdrops/backdrop_shallows_far_256x192.png")
-const TEX_WATER := preload("res://assets/sprites/backdrops/backdrop_streets_far_288x256.png")
-const TEX_MID := preload("res://assets/sprites/backdrops/backdrop_streets_mid_960x512.png")
 const TEX_SAND := preload("res://assets/sprites/backdrops/backdrop_shallows_mid_256x192.png")
 const TEX_BUBBLES := preload("res://assets/sprites/fx/fx_bubbles_92x40.png")
 
@@ -35,14 +39,14 @@ var _extra_drift: Array[float] = []
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_far_layer.texture = TEX_FAR
-	_water_layer.texture = TEX_WATER
-	_mid_layer.texture = TEX_MID
-	_sand_layer.texture = TEX_SAND
 	_tile(_far_layer)
 	_tile(_water_layer)
 	_tile(_mid_layer)
 	_tile(_sand_layer)
+	_set_band(_far_layer, TEX_FAR, true)
+	_set_band(_sand_layer, TEX_SAND, false)
+	_set_full(_water_layer, null)
+	_set_full(_mid_layer, null)
 	_spawn_bubbles()
 	_apply_palette()
 
@@ -53,13 +57,13 @@ func apply_level(data: LevelData) -> void:
 	if data == null:
 		return
 	if data.far_layer != null:
-		_far_layer.texture = data.far_layer
+		_set_band(_far_layer, data.far_layer, true)
 	if data.water_layer != null:
-		_water_layer.texture = data.water_layer
+		_set_full(_water_layer, data.water_layer)
 	if data.midground_layer != null:
-		_mid_layer.texture = data.midground_layer
+		_set_full(_mid_layer, data.midground_layer)
 	if data.seabed_layer != null:
-		_sand_layer.texture = data.seabed_layer
+		_set_band(_sand_layer, data.seabed_layer, false)
 	_clear_extra_layers()
 	for layer in data.extra_layers:
 		if layer != null and layer.texture != null:
@@ -84,6 +88,7 @@ func _add_extra_layer(layer: BackdropLayer) -> void:
 	if layer.placement == BackdropLayer.Placement.BOTTOM:
 		rect.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 		rect.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		rect.offset_top = -float(layer.texture.get_height())
 	else:
 		rect.set_anchors_preset(Control.PRESET_FULL_RECT)
 		rect.offset_bottom = BackdropLayer.DRIFT_LIMIT
@@ -131,12 +136,41 @@ func _process(delta: float) -> void:
 
 
 func _apply_palette() -> void:
-	_base_fill.color = Palette.colour("ink")
+	_base_fill.color = Palette.colour("deep")
 	_far_layer.modulate = Color.WHITE
 	_water_layer.modulate = Color(1, 1, 1, 0.55)
 	_mid_layer.modulate = Color(1, 1, 1, 0.35)
 	_sand_layer.modulate = Color.WHITE
 	_darken_rect.color = Color(Palette.colour("ink"), clampf(DARKEN_BASE + _depth * DARKEN_PER_DEPTH, 0.0, 0.7))
+
+
+## A layer one texture tall, pinned to the top or the bottom edge, tiled across the width.
+func _set_band(rect: TextureRect, tex: Texture2D, at_top: bool) -> void:
+	rect.texture = tex
+	rect.visible = tex != null
+	var height := float(tex.get_height()) if tex != null else 0.0
+	rect.anchor_left = 0.0
+	rect.anchor_right = 1.0
+	rect.offset_left = 0.0
+	rect.offset_right = 0.0
+	if at_top:
+		rect.anchor_top = 0.0
+		rect.anchor_bottom = 0.0
+		rect.offset_top = 0.0
+		rect.offset_bottom = height
+		rect.grow_vertical = Control.GROW_DIRECTION_END
+	else:
+		rect.anchor_top = 1.0
+		rect.anchor_bottom = 1.0
+		rect.offset_top = -height
+		rect.offset_bottom = 0.0
+		rect.grow_vertical = Control.GROW_DIRECTION_BEGIN
+
+
+## A layer that fills the screen and tiles in both axes; hidden without a texture.
+func _set_full(rect: TextureRect, tex: Texture2D) -> void:
+	rect.texture = tex
+	rect.visible = tex != null
 
 
 func _tile(rect: TextureRect) -> void:

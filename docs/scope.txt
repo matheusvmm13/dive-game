@@ -110,6 +110,8 @@ src/ui/tutorial/AbyssBackdrop.tscn
 docs/ASSET_REGISTRY.md
 src/ui/presenters/StratumView.gd
 src/ui/screens/Shell.gd
+src/ui/screens/**
+docs/scope.txt
 project.godot
 tests/**
 # shared
