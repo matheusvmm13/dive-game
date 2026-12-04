@@ -21,6 +21,12 @@ func _ready() -> void:
 	$ConfirmButton.grab_focus()
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"archive_all"):
+		archive_all_pressed.emit()
+		get_viewport().set_input_as_handled()
+
+
 func show_state(model: BenchModel) -> void:
 	if model == null:
 		return

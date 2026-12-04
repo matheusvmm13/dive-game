@@ -1,0 +1,3 @@
+M7 MCP audit
+2026-12-04, start of M7: scene_get_tree retried once. Result: Invalid URL: ws://127.0.0.1:-1 (code INTERNAL). Registry projects.json still {"by_path": {}}.
+No scene was authored through the MCP in M7. Every scene or resource change is a row under "Hand-written fallback" in docs/BUILD_NOTES.md, section M7.
