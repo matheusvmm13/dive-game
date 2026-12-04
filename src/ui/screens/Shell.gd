@@ -37,6 +37,7 @@ func _boot_disk() -> void:
 	var store := SaveStore.new("user://")
 	Profile.load_from(store)
 	MotionSetting.enabled = Profile.view_models().settings.motion
+	MotionSetting.shake_enabled = Profile.view_models().settings.screen_shake
 	Run.use_save_dir("user://")
 
 
@@ -259,6 +260,8 @@ func _on_toggle(toggle_name: StringName, on: bool) -> void:
 	Profile.set_toggle(toggle_name, on)
 	if toggle_name == &"motion":
 		MotionSetting.enabled = on
+	elif toggle_name == &"screen_shake":
+		MotionSetting.shake_enabled = on
 
 
 func _screen_of(view: Node) -> StringName:

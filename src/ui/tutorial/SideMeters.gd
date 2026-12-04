@@ -88,6 +88,10 @@ func _float_air(floater: TurnFloaters.Floater, delay: float) -> void:
 	note.play(floater.text, Palette.token("GOOD") if floater.tone == PreviewSummary.GOOD else Palette.token("WARN"), delay)
 
 
+func get_rack_global_center() -> Vector2:
+	return _rack.get_global_rect().get_center() if _rack != null else Vector2.ZERO
+
+
 func get_o2_global_rect() -> Rect2:
 	return _o2_gauge.get_global_rect() if _o2_gauge != null else Rect2()
 

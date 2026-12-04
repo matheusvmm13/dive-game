@@ -14,6 +14,8 @@
 [ext_resource type="PackedScene" uid="uid://du8xe0mgugrsl" path="res://src/ui/tutorial/CoachOverlay.tscn" id="5_coach"]
 [ext_resource type="PackedScene" path="res://src/ui/components/TooltipPanel.tscn" id="6_tip"]
 [ext_resource type="PackedScene" path="res://src/ui/components/ChipStrip.tscn" id="7_chips"]
+[ext_resource type="PackedScene" path="res://src/ui/components/TunnelVision.tscn" id="8_tunnel"]
+[ext_resource type="PackedScene" path="res://src/ui/components/SparkBurst.tscn" id="9_spark"]
 
 [node name="DiveScreen" type="Control" unique_id=436122901]
 layout_mode = 3
@@ -36,6 +38,9 @@ offset_right = 220.0
 offset_bottom = -194.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="TunnelVision" parent="." instance=ExtResource("8_tunnel")]
+layout_mode = 1
 
 [node name="SideMeters" type="Control" parent="."]
 layout_mode = 3
@@ -72,7 +77,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 0
 mouse_filter = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 34
 
 [node name="MeterRow" type="HBoxContainer" parent="SideMeters/Margin/Row/Left"]
 layout_mode = 2
@@ -255,6 +260,17 @@ autowrap_mode = 3
 [node name="CoachOverlay" parent="." unique_id=263634087 instance=ExtResource("5_coach")]
 layout_mode = 1
 
+[node name="Fade" type="ColorRect" parent="."]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.06666667, 0.07058824, 0.08235294, 1)
+
 [node name="BlackoutPanel" type="PanelContainer" parent="." unique_id=534030203]
 visible = false
 layout_mode = 1
@@ -272,3 +288,9 @@ grow_vertical = 2
 
 [node name="TooltipPanel" parent="." instance=ExtResource("6_tip")]
 layout_mode = 1
+
+[node name="SparksRack" parent="." instance=ExtResource("9_spark")]
+
+[node name="SparksDiver" parent="." instance=ExtResource("9_spark")]
+
+[node name="SparksTile" parent="." instance=ExtResource("9_spark")]

@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://src/ui/tutorial/PlayColumn.gd" id="1_column"]
 [ext_resource type="PackedScene" path="res://src/ui/components/WallProps.tscn" id="2_walls"]
 [ext_resource type="Script" path="res://src/ui/tutorial/SubmarineArt.gd" id="3_sub"]
+[ext_resource type="PackedScene" path="res://src/ui/components/DitherOverlay.tscn" id="9_dim"]
 [ext_resource type="PackedScene" path="res://src/ui/components/ScanRing.tscn" id="4_ring"]
 [ext_resource type="PackedScene" path="res://src/ui/components/CharacterView.tscn" id="5_char"]
 
@@ -45,6 +46,9 @@ mouse_filter = 2
 texture_filter = 1
 
 [node name="WallProps" parent="ShaftPanel/InnerMargin/TileHost" instance=ExtResource("2_walls")]
+layout_mode = 1
+
+[node name="DitherOverlay" parent="ShaftPanel/InnerMargin/TileHost" instance=ExtResource("9_dim")]
 layout_mode = 1
 
 [node name="SubmarineArt" type="Control" parent="ShaftPanel/InnerMargin/TileHost"]

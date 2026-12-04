@@ -25,6 +25,7 @@ const DIVER_SIZE := Vector2(32, 38)
 @onready var _shaft_panel: PanelContainer = $ShaftPanel
 @onready var _tile_host: Control = $ShaftPanel/InnerMargin/TileHost
 @onready var _walls: WallProps = $ShaftPanel/InnerMargin/TileHost/WallProps
+@onready var _dim: DitherOverlay = $ShaftPanel/InnerMargin/TileHost/DitherOverlay
 @onready var _sub_art: SubmarineArt = $ShaftPanel/InnerMargin/TileHost/SubmarineArt
 @onready var _ledges: Control = $ShaftPanel/InnerMargin/TileHost/Ledges
 @onready var _berth_ring: Panel = $ShaftPanel/InnerMargin/TileHost/BerthRing
@@ -55,6 +56,7 @@ var _ghosts: Array[TextureRect] = []
 var _collapse_plan: CollapsePlan = null
 var _collapse_time: float = 0.0
 var _animated_plan: CollapsePlan = null
+var _shake_tween: Tween = null
 
 
 func _ready() -> void:
@@ -85,14 +87,15 @@ func refresh() -> void:
 	if stratum == &"":
 		stratum = &"shallows"
 	_rebuild_rows(stratum)
+	_dim.set_depth(_session.resolver().depth, _session.run.trench.length())
 	_layout()
 
 
 ## Plays the turn on the diver: the move (hop or dive), then the states that
 ## `CharacterMotion` lists for what the turn did.
-func animate_diver_to_current(report: TurnReport = null, cues: Array[int] = []) -> void:
+func animate_diver_to_current(report: TurnReport = null, cues: Array[int] = []) -> Dictionary:
 	if _session == null or not is_node_ready():
-		return
+		return {}
 	var row := _current_row()
 	var target := _foot_world(row, _diver_column())
 	var start := _diver_pos
@@ -101,6 +104,7 @@ func animate_diver_to_current(report: TurnReport = null, cues: Array[int] = []) 
 	_last_row = row
 	var landed_on := tile_id_at(row, _diver_column())
 	var after := CharacterMotion.after_states(report, cues, moved, landed_on)
+	var played := {"rows": rows, "landed_on": landed_on if moved else &"", "land_in": 0.0}
 	if _diver_tween != null and _diver_tween.is_running():
 		_diver_tween.kill()
 	_diver_lift = 0.0
@@ -114,7 +118,7 @@ func animate_diver_to_current(report: TurnReport = null, cues: Array[int] = []) 
 			_diver_tween = create_tween()
 			_diver_tween.tween_interval(0.1)
 			_diver_tween.tween_callback(_diver.idle)
-		return
+		return played
 	var kind := CharacterMotion.travel_kind(rows, moved)
 	_diver_tween = create_tween()
 	if kind != CharacterMotion.Travel.NONE:
@@ -132,16 +136,52 @@ func animate_diver_to_current(report: TurnReport = null, cues: Array[int] = []) 
 			_diver.stretch(1.0)
 			_diver.face(0)
 			_diver.burst(CharacterMotion.burst_strength(maxi(rows, 1)))
+			shake(JuiceTable.shake_px(JuiceTable.LAND, rows))
 			_layout())
 	for state in after:
 		_diver_tween.tween_callback(_diver.play_state.bind(state))
+		_diver_tween.tween_callback(shake.bind(_state_shake(state, landed_on)))
 		_diver_tween.tween_interval(CharacterMotion.state_seconds(state))
 	_diver_tween.tween_callback(_diver.idle)
+	played["land_in"] = CharacterMotion.travel_seconds(kind, rows)
+	return played
+
+
+static func _state_shake(state: StringName, landed_on: StringName) -> float:
+	if state == CharacterMotion.SMASH:
+		return JuiceTable.shake_px(JuiceTable.CORAL_SMASH)
+	if state == CharacterMotion.HURT and landed_on == &"cable_snag":
+		return JuiceTable.shake_px(JuiceTable.CABLE_TUG)
+	if state == CharacterMotion.DROWN:
+		return JuiceTable.shake_px(JuiceTable.BLACKOUT)
+	return 0.0
 
 
 ## The bubbles at the helmet when a cartridge arrives from the belt.
-func burst_at_diver() -> void:
-	_diver.burst(1)
+func burst_at_diver(strength: int = 1) -> void:
+	_diver.burst(strength)
+
+
+## Camera shake of the shaft (ART_BIBLE 12): `px` pixels, decaying over 0.25 s. The shake toggle
+## off, or the motion toggle off, plays nothing.
+func shake(px: float) -> void:
+	if px <= 0.0 or not MotionSetting.shakes() or not is_node_ready():
+		return
+	if _shake_tween != null and _shake_tween.is_running():
+		_shake_tween.kill()
+	_shake_tween = create_tween()
+	for step in 4:
+		var strength := px * (1.0 - step / 4.0)
+		_shake_tween.tween_property(_shaft_panel, "position", Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)).normalized() * strength, 0.04)
+	_shake_tween.tween_property(_shaft_panel, "position", Vector2.ZERO, 0.04)
+
+
+func get_tile_global_center(row: int, column: int = TrenchLayout.CENTRE) -> Vector2:
+	return get_row_global_rect(row, column).get_center()
+
+
+func fresh_reveal_keys() -> Array[Vector2i]:
+	return _fresh_reveals
 
 
 func _append_hop(start: Vector2, target: Vector2) -> void:

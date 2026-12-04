@@ -44,7 +44,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 0
 mouse_filter = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 34
 
 [node name="MeterRow" type="HBoxContainer" parent="Margin/Row/Left"]
 layout_mode = 2
