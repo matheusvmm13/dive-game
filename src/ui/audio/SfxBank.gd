@@ -28,6 +28,47 @@ const RECIPES := {
 	FeedbackCues.BATTERY: [[700, 1000, 90, SQUARE, 0.3]],
 }
 
+## The 25 events of GDD 8.3 as recipes (REQ-AUDIO-001). The `SfxDef` file of an event carries the
+## volume and the haptic; its stream stays empty until real files exist and this recipe fills it.
+const EVENT_RECIPES := {
+	&"card_play": RECIPES[FeedbackCues.SHIFT],
+	&"belt_slide": [[0, 0, 90, NOISE, 0.22]],
+	&"flush": [[300, 150, 120, SQUARE, 0.3], [0, 0, 60, NOISE, 0.3]],
+	&"power_cell_gain": RECIPES[FeedbackCues.BATTERY],
+	&"power_cell_spend": [[1000, 600, 90, SQUARE, 0.3]],
+	&"tool_play": RECIPES[FeedbackCues.GADGET],
+	&"relic_pickup": RECIPES[FeedbackCues.GRAB],
+	&"tier_reveal": RECIPES[FeedbackCues.SCAN],
+	&"coral_smash": [[0, 0, 110, NOISE, 0.7], [140, 70, 90, SQUARE, 0.4]],
+	&"vent_hiss": [[0, 0, 320, NOISE, 0.28]],
+	&"current_push": RECIPES[FeedbackCues.CURRENT],
+	&"cable_snag_tug": [[90, 60, 150, SQUARE, 0.5]],
+	&"toxic_pocket_hiss": [[0, 0, 250, NOISE, 0.4], [200, 120, 120, SINE, 0.25]],
+	&"sealed_case_open": [[400, 800, 100, SINE, 0.4], [1000, 1000, 100, SINE, 0.4]],
+	&"low_o2_alarm": RECIPES[FeedbackCues.LOW_OXYGEN],
+	&"blackout": RECIPES[FeedbackCues.BLACKOUT],
+	&"surface": RECIPES[FeedbackCues.EXTRACT],
+	&"archive_stamp": [[120, 60, 80, SQUARE, 0.8], [0, 0, 50, NOISE, 0.5]],
+	&"scrap": [[300, 100, 160, SQUARE, 0.35]],
+	&"bench_confirm": [[500, 500, 70, SQUARE, 0.3], [750, 750, 110, SQUARE, 0.3]],
+	&"quota_met_stamp": [[110, 55, 110, SQUARE, 0.8], [520, 520, 90, SINE, 0.45], [780, 780, 90, SINE, 0.45], [1040, 1040, 220, SINE, 0.45]],
+	&"ui_move": [[900, 900, 25, SINE, 0.25]],
+	&"ui_confirm": [[700, 900, 50, SINE, 0.35]],
+	&"ui_back": [[600, 400, 60, SINE, 0.3]],
+	&"codex_new": [[800, 800, 70, SINE, 0.4], [1000, 1000, 70, SINE, 0.4], [1300, 1300, 140, SINE, 0.4]],
+}
+
+
+static func event_ids() -> Array[StringName]:
+	var ids: Array[StringName] = []
+	for key in EVENT_RECIPES:
+		ids.append(key)
+	return ids
+
+
+static func for_event(event: StringName) -> AudioStreamWAV:
+	return _stream(_render(EVENT_RECIPES[event]), false)
+
 
 static func for_cue(cue: int) -> AudioStreamWAV:
 	return _stream(_render(RECIPES[cue]), false)
