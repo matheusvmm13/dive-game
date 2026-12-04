@@ -23,6 +23,9 @@ var _tool_index: int = 0
 func _ready() -> void:
 	focus_mode = Control.FOCUS_ALL
 	$PlayColumn.row_tapped.connect(func(row: int, column: int) -> void: tile_chosen.emit(row, column))
+	$PlayColumn.tile_hovered.connect(func(view: TileView, rect: Rect2) -> void:
+		$TooltipPanel.show_tip(view.title, view.body, rect, view.relic_sprite))
+	$PlayColumn.tile_unhovered.connect(func() -> void: $TooltipPanel.hide_tip())
 	$ConveyorStrip.card_tapped.connect(func(slot: int) -> void: card_selected.emit(slot - 1))
 	$ConveyorStrip.flush_tapped.connect(func(slot: int) -> void: flush_at.emit(slot))
 	$ConveyorStrip.confirm_tapped.connect(func() -> void: confirm_pressed.emit())
@@ -149,10 +152,12 @@ func _show_tools() -> void:
 	$RefusalLabel.text = "Tools %d/%d" % [_tool_index + 1, count]
 
 
-func _on_turn(report: TurnReport, _cues: Array[int]) -> void:
+func _on_turn(report: TurnReport, cues: Array[int]) -> void:
 	if report != null and report.legal:
 		$PlayColumn.animate_diver_to_current()
 	_refresh_columns()
+	if cues.has(FeedbackCues.SCAN):
+		$PlayColumn.play_scan()
 	if report != null and _session != null:
 		$SideMeters.show_turn(report, _session.planner.last_o2_before, _session.planner.last_relics_before)
 

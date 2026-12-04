@@ -68,16 +68,16 @@ func test_every_reachable_tile_and_the_diver_are_visible_at_any_depth() -> void:
 			_assert_reach_on_screen("depth %d slot %d" % [depth, slot])
 
 
-func test_window_zooms_out_for_a_long_reach_and_returns_to_normal() -> void:
+func test_window_zooms_out_in_integer_steps_for_a_long_reach_and_returns_to_normal() -> void:
 	_dive_to(7)
 	Run.card_selected(4)
 	await wait_process_frames(2)
-	assert_gt(_column.view_rows(), PlayColumn.VISIBLE_ROWS, "zoomed out to fit the reach")
-	assert_lte(_column.view_rows(), PlayColumn.MAX_VISIBLE_ROWS)
-	assert_gt(_column.get_cell_edge(), 16.0 - 0.01, "tiles keep a readable size")
+	assert_lt(_column.zoom(), 1.0, "zoomed out to fit the reach")
+	assert_true(PlayColumn.ZOOM_STEPS.has(_column.zoom()), "only the integer-ratio steps 1, 0.5 and 0.25")
+	assert_gte(_column.get_cell_edge(), 16.0 - 0.01, "tiles keep a readable size")
 	Run.cancel_pressed()
 	await wait_process_frames(2)
-	assert_eq(_column.view_rows(), PlayColumn.VISIBLE_ROWS, "back to the normal window once nothing is highlighted")
+	assert_eq(_column.zoom(), 1.0, "back to 1:1 once nothing is highlighted")
 
 
 func test_fork_lanes_are_drawn_and_the_lane_can_be_picked() -> void:
@@ -86,10 +86,8 @@ func test_fork_lanes_are_drawn_and_the_lane_can_be_picked() -> void:
 		if cell.column != TrenchLayout.CENTRE:
 			lanes[Vector2i(cell.row, cell.column)] = true
 	assert_true(lanes.has(Vector2i(FORK_ROW, TrenchLayout.LEFT)), "seed %d has a fork at row %d" % [SEED, FORK_ROW])
-	var layer := _column.tile_layer()
 	for key in lanes:
-		var coords := layer.get_cell_atlas_coords(Vector2i(key.y - TrenchLayout.CENTRE, key.x))
-		assert_ne(coords, Vector2i(-1, -1), "lane tile at row %d column %d is drawn" % [key.x, key.y])
+		assert_not_null(_column.tile_node(key.x, key.y), "lane tile at row %d column %d is drawn" % [key.x, key.y])
 	_dive_to(3)
 	Run.card_selected(4)
 	await wait_process_frames(2)

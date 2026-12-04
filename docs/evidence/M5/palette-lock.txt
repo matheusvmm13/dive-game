@@ -1,0 +1,4 @@
+palette lock: every checked pixel is on the palette or alpha 0
+palette lock: every checked pixel is on the palette or alpha 0
+palette lock: every checked pixel is on the palette or alpha 0
+palette lock: every checked pixel is on the palette or alpha 0

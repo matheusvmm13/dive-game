@@ -482,6 +482,15 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 
 | Date | Slice | Ruling | Why | Cost if wrong |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-04 | S5-01 | Narrowed the [M4] scope of docs/scope.txt: removed src/ui/screens/**, PlayColumn.gd, ConveyorStrip.gd, SideMeters.gd, chrome/ConvoyCard.gd, chrome/O2Gauge.gd, presenters/TutorialCoach.gd and docs/proposals/** (the M4 owner-fix additions; M5 owns the screens). The M4 art globs stay. [M5] gained src/ui/theme/**, assets/sprites/**, scripts/art/**, docs/ASSET_REGISTRY.md, docs/scope.txt and project.godot (the legend key `L` needs an InputMap action; the editor-saved section reorder of the owner's working tree is committed with it) so the M5 art (overlays, UI sprites) and this edit are in scope. | Owner instruction of 2026-12-04; M5 needs PNG overlays (REQ-ART-012) and the registry rows. | Low: a later milestone adds back what it needs |
+| 2026-12-04 | pre-flight | Branch m5-ui starts from origin/m1-rules (6bf7e1b), the head of the stack: PR #22 (m4-art) was merged into m1-rules, not main. main holds only M0 (squashed) and the art docs. M5 draft PR base: m1-rules. The working tree had an uncommitted project.godot (the editor re-ordered the [display], [editor_plugins] and [gui] sections, no value changed): left as found until S5-01, whose commit carries it (project.godot is in the [M5] scope for the legend key). | The merged M4 state is on m1-rules; a chained branch is allowed by the kickoff prompt. | Low |
+| 2026-12-04 | pre-flight | The Godot MCP bridge is still dead (every call fails with Invalid URL ws://127.0.0.1:-1). Scenes and resources are hand-written, one row each in the Hand-written fallback table, imported with godot --headless --import and checked by windowed one-shot scripts at 1280x720 (GODOT_MCP_RUNTIME=0). Sprite Fusion stays API only (143 of 250 credits used under the cap before M5). | AGENTS.md section 7 allows a hand-written scene when the MCP cannot do it. | Medium: no editor check of the scenes; each is loaded by a runtime script |
+| 2026-12-04 | S5-01 | The shaft is one PlayColumn scene with world-pixel layout: ledges are 64 px sprites (never scaled), the camera zoom takes only the integer-ratio steps 1, 0.5 and 0.25 (the largest step that fits the diver and the card reach), rock walls, water, props and fish live in WallProps, and the ledge offsets/pitch come from `TrenchLayout` (offsets +-56, pitch 96-128, same seed gives the same shaft). | ART_BIBLE forbids scaled sprites; integer zoom keeps pixels square. | Medium: feel pass in M7 may retune pitch and steps |
+| 2026-12-04 | S5-01 | The five tier badges `ui_badge_<shape>_16.png` were tinted squares in M4. They are redrawn as the five shapes of ART_BIBLE 6.1 (circle, diamond, triangle, square, star), ink outline and tier colour, by `scripts/art/draw_m5.py badges`; the registry rows now name that script. Pips under the badge are `ink`. | ART_BIBLE 6.1 and section 7: the shape carries the tier. | Low |
+| 2026-12-04 | S5-01 | The fatal-lip X glyph and the tooltip keep their on-screen size at every zoom step (the glyph counter-scales by 1/zoom, an integer at the three steps). The tooltip is placed one frame after its text is set, because wrapped labels know their height only after one layout pass. | A 16 px glyph at zoom 0.25 was 4 px wide; the first tooltip frame was 470 px tall. | Low |
+| 2026-12-04 | S5-01 | `MotionSetting.enabled` follows the profile setting `motion` (Shell sets it at boot and on the toggle). Fish, frame animation and the scan sweep read it. | ART_BIBLE 6.1: motion off means instant, no animation. | Low |
+| 2026-12-04 | S5-01 | The painters inside components are replaced by scene nodes: WallProps = Water, World/{Walls, Props, Floor, FloorEdge} with instances of WallBand and PropSprite and a Fish node with five Sprite2D; ScanRing = a ColorRect with the shader `src/ui/theme/ScanRing.gdshader` (dither ring); the numeral and pips are `Tile/Numeral` and `Tile/Pips`; RelicTile keeps `TierBadge` and the unused `Sprite`, `PointsLabel` and `NewTag` that the table of ARCHITECTURE names (the Codex card of S5-06 uses them). | arch_lint (b) forbids `_draw` and node trees in code under components. | Low |
+| 2026-12-04 | S5-01 | parked: scan ring evidence uses tutorial lesson 2 (the one seed with a Sonar on the belt); a dive with several hidden relics inside the ring is a feel-pass check for M7. | Out of scope for S5-01. | Low |
 
 ### MCP calls
 
@@ -492,6 +501,15 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 
 | Date | Slice | File | Why the MCP could not |
 | :--- | :--- | :--- | :--- |
+| 2026-12-04 | S5-01 | `src/ui/components/Tile.tscn` | Godot MCP bridge dead (ws://127.0.0.1:-1); hand-written, loaded by a one-shot windowed script and screenshotted |
+| 2026-12-04 | S5-01 | `src/ui/components/RelicTile.tscn` | Godot MCP bridge dead (ws://127.0.0.1:-1); hand-written, loaded by a one-shot windowed script and screenshotted |
+| 2026-12-04 | S5-01 | `src/ui/components/TooltipPanel.tscn` | Godot MCP bridge dead (ws://127.0.0.1:-1); hand-written, loaded by a one-shot windowed script and screenshotted |
+| 2026-12-04 | S5-01 | `src/ui/components/ScanRing.tscn` | Godot MCP bridge dead (ws://127.0.0.1:-1); hand-written, loaded by a one-shot windowed script and screenshotted |
+| 2026-12-04 | S5-01 | `src/ui/components/WallProps.tscn` | Godot MCP bridge dead (ws://127.0.0.1:-1); hand-written, loaded by a one-shot windowed script and screenshotted |
+| 2026-12-04 | S5-01 | `src/ui/tutorial/PlayColumn.tscn` | Godot MCP bridge dead (ws://127.0.0.1:-1); hand-written, loaded by a one-shot windowed script and screenshotted |
+| 2026-12-04 | S5-01 | `src/ui/screens/DiveScreen.tscn` | Godot MCP bridge dead (ws://127.0.0.1:-1); hand-written, loaded by a one-shot windowed script and screenshotted |
+| 2026-12-04 | S5-01 | `src/ui/components/WallBand.tscn` | Godot MCP bridge dead (ws://127.0.0.1:-1); hand-written, loaded by a one-shot windowed script and screenshotted |
+| 2026-12-04 | S5-01 | `src/ui/components/PropSprite.tscn` | Godot MCP bridge dead (ws://127.0.0.1:-1); hand-written, loaded by a one-shot windowed script and screenshotted |
 
 ## M6 Balance and content
 

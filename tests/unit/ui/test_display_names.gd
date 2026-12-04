@@ -81,3 +81,20 @@ func test_req_card_015_level_two_name_has_suffix():
 	var run := RunState.new()
 	assert_true(ScrapTray.apply(RewardCard.upgrade(ConveyorState.ID_SONAR), run))
 	assert_false(ScrapTray.apply(RewardCard.upgrade(ConveyorState.ID_SONAR), run), "no second upgrade of Sonar")
+
+
+func test_req_ui_013_every_glossary_name_has_a_tooltip() -> void:
+	assert_eq(TileView.TILE_IDS.size(), 12, "the 12 tile types")
+	for id in TileView.TILE_IDS:
+		var tip := DisplayNames.tip(&"tile", String(id))
+		assert_ne(tip.get("title", ""), "", "tile %s has a title" % id)
+		assert_ne(tip.get("body", ""), "", "tile %s has a tooltip" % id)
+	for id in ConveyorState.DEFAULT_ORDER:
+		var tip := DisplayNames.tip(&"card", id)
+		assert_ne(tip.get("body", ""), "", "card %s has a tooltip" % id)
+	for id in Tools.ALL:
+		assert_ne(DisplayNames.tip(&"tool", id).get("body", ""), "", "tool %s has a tooltip" % id)
+	for id in DisplayNames.TERMS:
+		assert_ne(DisplayNames.tip(&"term", id).get("body", ""), "", "term %s has a tooltip" % id)
+	assert_true(DisplayNames.tip(&"tile", "no_such_tile").is_empty())
+	assert_true(DisplayNames.TERMS.has("power_cell") and DisplayNames.TERMS.has("lost_loot") and DisplayNames.TERMS.has("bench"))

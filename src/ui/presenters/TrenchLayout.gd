@@ -9,6 +9,13 @@ const LEFT := 0
 const CENTRE := 1
 const RIGHT := 2
 
+## Drawn layout (ART_BIBLE 4.2), world pixels at zoom 1. Not a rule: the core never sees it.
+const OFFSET_MAX := 56
+const PITCH_MIN := 96
+const PITCH_MAX := 128
+const FORK_GAP := 144
+const SAME_SIGN_MAX := 2
+
 
 class Cell:
 	var tile: TrenchTile
@@ -37,6 +44,9 @@ class Cell:
 	var has_silt_cloud: bool = false
 	## True once the tier is shown (Sonar, failed Salvage, pick-up, Lost Loot).
 	var revealed: bool = false
+	## The relic of the first treasure, once its identity is known (Sonar, Ping, pick-up).
+	var relic_id: String = ""
+	var relic_name: String = ""
 
 	func _init(tile_ref: TrenchTile, tile_depth: int) -> void:
 		tile = tile_ref
@@ -53,6 +63,9 @@ class Cell:
 		revealed = tile.revealed or tile.is_lost_loot
 		treasure_count = tile.treasures.size()
 		dots = tile.highest_dots()
+		if not tile.treasures.is_empty() and tile.treasures[0].known_identity:
+			relic_id = tile.treasures[0].relic_id
+			relic_name = tile.treasures[0].relic_name
 		if tile.revealed and not tile.treasures.is_empty():
 			points = 0
 			for treasure in tile.treasures:
@@ -97,3 +110,58 @@ static func depth_at(dive: TurnResolver, row: int, column: int) -> int:
 static func first_visible_row(player_depth: int, visible_rows: int, total: int) -> int:
 	var top := player_depth - floori(visible_rows / 3.0)
 	return clampi(top, 0, maxi(0, total - visible_rows))
+
+
+static func mix(seed_value: int, row: int, salt: int) -> int:
+	var x := (seed_value * 73856093 + row * 19349663 + salt * 83492791 + 0x5bd1e995) & 0xFFFFFFFF
+	x = ((x >> 16) ^ x) * 0x45d9f3b & 0xFFFFFFFF
+	x = ((x >> 16) ^ x) * 0x45d9f3b & 0xFFFFFFFF
+	return (x >> 16) ^ x
+
+
+## Sideways offset of the ledge on `row` from the column centre, -OFFSET_MAX to +OFFSET_MAX.
+## Row 0 (the berth) is centred. No sign repeats more than SAME_SIGN_MAX times in a row.
+static func offset_for(seed_value: int, row: int) -> int:
+	if row <= 0:
+		return 0
+	var run_sign := 0
+	var run_len := 0
+	var offset := 0
+	for r in range(1, row + 1):
+		var raw := int(mix(seed_value, r, 1) % (OFFSET_MAX * 2 + 1)) - OFFSET_MAX
+		var sign_now := 1 if raw >= 0 else -1
+		if sign_now == run_sign and run_len >= SAME_SIGN_MAX:
+			raw = -raw if raw != 0 else -1
+			sign_now = -sign_now
+		if sign_now == run_sign:
+			run_len += 1
+		else:
+			run_sign = sign_now
+			run_len = 1
+		offset = raw
+	return offset
+
+
+## Distance in world pixels from the ledge on `row - 1` down to the ledge on `row`.
+static func pitch_for(seed_value: int, row: int) -> int:
+	if row <= 0:
+		return 0
+	return PITCH_MIN + int(mix(seed_value, row, 2) % (PITCH_MAX - PITCH_MIN + 1))
+
+
+## World y (top of the ledge sprite) of `row`, counted from the berth ledge at 0.
+static func row_y(seed_value: int, row: int) -> int:
+	var y := 0
+	for r in range(1, row + 1):
+		y += pitch_for(seed_value, r)
+	return y
+
+
+## World x (centre of the ledge sprite) of a cell, relative to the column centre.
+static func cell_x(seed_value: int, row: int, column: int) -> int:
+	var base := offset_for(seed_value, row)
+	if column == LEFT:
+		return base - FORK_GAP / 2
+	if column == RIGHT:
+		return base + FORK_GAP / 2
+	return base

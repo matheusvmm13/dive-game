@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[node name="PropSprite" type="TextureRect"]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2

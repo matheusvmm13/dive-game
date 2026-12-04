@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/components/WallBand.gd" id="1_band"]
+
+[node name="WallBand" type="Control"]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 24.0
+offset_bottom = 32.0
+mouse_filter = 2
+script = ExtResource("1_band")
+
+[node name="Face" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 64.0
+mouse_filter = 2
+
+[node name="Edge" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 2.0
+offset_bottom = 32.0
+mouse_filter = 2

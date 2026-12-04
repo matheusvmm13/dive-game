@@ -74,6 +74,40 @@ const REASONS := {
 }
 
 
+## In-world names that are not tiles, cards or tools (GDD section 2, "every in-world name has a tooltip").
+const TERMS := {
+	"power_cell": ["Power Cell", "+1 strength for one card. Flushing slot 5 earns one."],
+	"ap": ["Archive Points (AP)", "Your only score. Archive relics at the Sorting Bench to reach the quota."],
+	"lost_loot": ["Lost Loot", "A blackout drops every carried relic here. It takes one backpack slot."],
+	"bench": ["Sorting Bench", "Archive a relic for AP, or Scrap it for one pick from 3."],
+	"archive_pick": ["Archive Pick", "The tool or upgrade you take for scrapping a relic."],
+	"drain": ["Drain", "Oxygen lost each turn: 1 plus the relics you carry."],
+	"o2": ["Oxygen", "At 0 the dive ends in a blackout."],
+	"backpack": ["Backpack", "Relics you carry. Each one adds 1 to the drain."],
+}
+
+
+## `{title, body}` of the tooltip for an in-world name. `kind` is &"tile", &"card", &"tool"
+## or &"term"; an unknown name gives {}.
+static func tip(kind: StringName, id: String) -> Dictionary:
+	match kind:
+		&"tile":
+			var tile_def: Resource = load("res://assets/data/tiles/%s.tres" % id) if ResourceLoader.exists("res://assets/data/tiles/%s.tres" % id) else null
+			if tile_def != null:
+				return {"title": tile_def.display_name, "body": tile_def.tooltip}
+		&"card":
+			var card_def: Resource = load("res://assets/data/cards/%s.tres" % id) if ResourceLoader.exists("res://assets/data/cards/%s.tres" % id) else null
+			if card_def != null:
+				return {"title": card_def.display_name, "body": card_def.tooltip}
+		&"tool":
+			if GADGET_TITLES.has(id):
+				return {"title": GADGET_TITLES[id], "body": GADGET_HINTS.get(id, "")}
+		&"term":
+			if TERMS.has(id):
+				return {"title": TERMS[id][0], "body": TERMS[id][1]}
+	return {}
+
+
 static func reason(code: String) -> String:
 	return REASONS.get(code, "Can't do that now")
 

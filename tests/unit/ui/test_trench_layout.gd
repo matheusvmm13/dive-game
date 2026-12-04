@@ -129,3 +129,32 @@ func test_a_tap_row_and_column_find_the_depth_of_the_route_tile_there():
 	assert_eq(TrenchLayout.depth_at(dive, 2, TrenchLayout.RIGHT), -1, "the lane not taken is not on the route")
 	assert_eq(TrenchLayout.depth_at(dive, 5, TrenchLayout.CENTRE), 4)
 	assert_eq(TrenchLayout.depth_at(dive, 9, TrenchLayout.CENTRE), -1)
+
+
+func test_req_art_007_layout_same_for_seed_and_within_ranges() -> void:
+	for seed_value in [1, 7, 12345, 999983]:
+		var run_sign := 0
+		var run_len := 0
+		for row in range(1, 40):
+			var offset := TrenchLayout.offset_for(seed_value, row)
+			assert_eq(offset, TrenchLayout.offset_for(seed_value, row), "same seed, same offset")
+			assert_between(offset, -TrenchLayout.OFFSET_MAX, TrenchLayout.OFFSET_MAX, "offset in range")
+			var pitch := TrenchLayout.pitch_for(seed_value, row)
+			assert_between(pitch, TrenchLayout.PITCH_MIN, TrenchLayout.PITCH_MAX, "pitch in range")
+			var sign_now := 1 if offset >= 0 else -1
+			run_len = run_len + 1 if sign_now == run_sign else 1
+			run_sign = sign_now
+			assert_lte(run_len, TrenchLayout.SAME_SIGN_MAX, "no sign repeats more than twice (seed %d row %d)" % [seed_value, row])
+		assert_eq(TrenchLayout.offset_for(seed_value, 0), 0, "the berth is centred")
+		assert_eq(TrenchLayout.row_y(seed_value, 0), 0)
+		assert_gt(TrenchLayout.row_y(seed_value, 5), TrenchLayout.row_y(seed_value, 4), "rows go down")
+	var distinct := {}
+	for seed_value in range(1, 30):
+		distinct[TrenchLayout.offset_for(seed_value, 3)] = true
+	assert_gt(distinct.size(), 5, "different seeds give different layouts")
+
+
+func test_fork_lanes_sit_one_gap_apart() -> void:
+	var left := TrenchLayout.cell_x(5, 4, TrenchLayout.LEFT)
+	var right := TrenchLayout.cell_x(5, 4, TrenchLayout.RIGHT)
+	assert_eq(right - left, TrenchLayout.FORK_GAP)

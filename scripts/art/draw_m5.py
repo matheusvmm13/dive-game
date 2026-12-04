@@ -1,0 +1,187 @@
+"""Draw the M5 small art that the UI needs and that the kit lacks. Standard library only."""
+
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import draw_kit  # noqa: E402
+
+AMBER = draw_kit.AMBER
+OXBLOOD = draw_kit.OXBLOOD
+
+
+def lip_fatal():
+    """Amber stripes on oxblood, the lip of a tile that ends the dive (ART_BIBLE 4.5)."""
+    img = draw_kit.Img(8, 8)
+    for y in range(8):
+        for x in range(8):
+            img.put(x, y, AMBER if (x + y) % 4 < 2 else OXBLOOD)
+    img.save("assets/sprites/ui/ui_lip_fatal_8.png")
+
+
+
+
+def _star_mask(size):
+    import math
+    cx = cy = (size - 1) / 2.0
+    pts = []
+    for i in range(10):
+        r = 7.6 if i % 2 == 0 else 3.4
+        a = -math.pi / 2 + i * math.pi / 5
+        pts.append((cx + r * math.cos(a), cy + 0.6 + r * math.sin(a)))
+    mask = set()
+    for y in range(size):
+        for x in range(size):
+            inside = False
+            j = len(pts) - 1
+            for i in range(len(pts)):
+                xi, yi = pts[i]
+                xj, yj = pts[j]
+                if (yi > y) != (yj > y) and x < (xj - xi) * (y - yi) / (yj - yi) + xi:
+                    inside = not inside
+                j = i
+            if inside:
+                mask.add((x, y))
+    return mask
+
+
+def tier_badges():
+    """The five tier shapes of ART_BIBLE 6.1 in the tier colours, outlined in `ink`. The numeral is drawn over it."""
+    size = 16
+    named = draw_kit.NAMED
+    ink = named["ink"]
+    cx = cy = (size - 1) / 2.0
+    masks = {}
+    masks["circle"] = {(x, y) for y in range(size) for x in range(size) if (x - cx) ** 2 + (y - cy) ** 2 <= 7.2 ** 2}
+    masks["diamond"] = {(x, y) for y in range(size) for x in range(size) if abs(x - cx) + abs(y - cy) <= 7.6}
+    masks["triangle"] = {(x, y) for y in range(size) for x in range(size)
+                         if 1 <= y <= 14 and abs(x - cx) <= (y - 0.5) * 0.52 + 0.5}
+    masks["square"] = {(x, y) for y in range(1, 15) for x in range(1, 15)}
+    masks["star"] = _star_mask(size)
+    colours = {"circle": "current", "diamond": "sage", "triangle": "amber", "square": "gold", "star": "parchment"}
+    for shape, mask in masks.items():
+        img = draw_kit.Img(size, size)
+        for (x, y) in mask:
+            edge = any((x + dx, y + dy) not in mask for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+            img.put(x, y, ink if edge else named[colours[shape]])
+        img.save("assets/sprites/ui/ui_badge_%s_16.png" % shape)
+
+
+STRATA = ("shallows", "streets", "tunnels", "foundations", "vault")
+D_PROPS = "assets/sprites/underwater-diving-files/PNG/environment/props.png"
+G_PROPS = "assets/sprites/Super Grotto Escape Files/Assets/Props/Sprites"
+# name -> (source, crop rect in the source or None for the whole file)
+WALL_PROP_SOURCES = {
+    "kelp": (D_PROPS, (608, 310, 64, 80)),
+    "coral": (D_PROPS, (508, 320, 62, 66)),
+    "bush": (D_PROPS, (428, 326, 66, 62)),
+    "crate": (G_PROPS + "/crate.png", None),
+    "bigcrate": (G_PROPS + "/big-crate.png", None),
+    "pipes": (G_PROPS + "/pipes.png", None),
+    "ventpipes": (G_PROPS + "/vent-pipes.png", None),
+    "column": (G_PROPS + "/metal-column.png", None),
+    "support": (G_PROPS + "/support.png", None),
+    "platform": (G_PROPS + "/floating-platform.png", None),
+    "terminal": (G_PROPS + "/terminal.png", None),
+}
+WALL_PROP_SETS = {
+    "shallows": ("kelp", "coral", "bush"),
+    "streets": ("kelp", "crate", "bigcrate"),
+    "tunnels": ("pipes", "column", "support", "crate"),
+    "foundations": ("pipes", "ventpipes", "column", "bigcrate"),
+    "vault": ("support", "platform", "terminal", "column"),
+}
+
+
+def _hash(x, y, salt):
+    n = (x * 374761393 + y * 668265263 + salt * 2147483647) & 0xFFFFFFFF
+    n = ((n ^ (n >> 13)) * 1274126177) & 0xFFFFFFFF
+    return (n ^ (n >> 16)) & 0xFFFFFFFF
+
+
+def wall_face(stratum):
+    """A seamless 64x64 rock face: stones with ink cracks and a lit top-left edge (ART_BIBLE 4.1)."""
+    import png_io
+    ramps = png_io.read_ramps()
+    named = {name: (r, g, b) for name, r, g, b in png_io.read_palette()}
+    ramp = [named[name] for name in ramps[stratum]]
+    size, cell = 64, 16
+    points = []
+    for gy in range(size // cell):
+        for gx in range(size // cell):
+            jx = _hash(gx, gy, 1) % 9 - 4
+            jy = _hash(gx, gy, 2) % 9 - 4
+            points.append((gx * cell + cell // 2 + jx, gy * cell + cell // 2 + jy))
+    img = draw_kit.Img(size, size)
+    for y in range(size):
+        for x in range(size):
+            best, second, which = 1e9, 1e9, 0
+            for index, (px, py) in enumerate(points):
+                dx = min(abs(x - px), size - abs(x - px))
+                dy = min(abs(y - py), size - abs(y - py))
+                dist = (dx * dx + dy * dy) ** 0.5
+                if dist < best:
+                    second, best, which = best, dist, index
+                elif dist < second:
+                    second = dist
+            if second - best < 1.6:
+                colour = png_io_ink(named)
+            else:
+                body = ramp[1] if _hash(which, 7, 3) % 3 else ramp[0]
+                px, py = points[which]
+                lit = (x - px) + (y - py) < -6 and second - best < 4.2
+                colour = ramp[2] if lit else body
+            img.put(x, y, colour)
+    img.save("assets/sprites/walls/wall_face_%s_64.png" % stratum)
+
+
+def png_io_ink(named):
+    return named["ink"]
+
+
+def wall_props():
+    import subprocess
+    import tempfile
+    import png_io
+    root = draw_kit.ROOT
+    here = os.path.dirname(os.path.abspath(__file__))
+    written = []
+    for name, (src, rect) in WALL_PROP_SOURCES.items():
+        width, height, rgba = png_io.read_png(os.path.join(root, src))
+        x0, y0, rw, rh = rect if rect else (0, 0, width, height)
+        min_x, min_y, max_x, max_y = width, height, -1, -1
+        for y in range(y0, min(y0 + rh, height)):
+            for x in range(x0, min(x0 + rw, width)):
+                if rgba[(y * width + x) * 4 + 3] > 0:
+                    min_x, min_y = min(min_x, x), min(min_y, y)
+                    max_x, max_y = max(max_x, x), max(max_y, y)
+        cw, ch = max_x - min_x + 1, max_y - min_y + 1
+        crop = bytearray(cw * ch * 4)
+        for y in range(ch):
+            row = ((min_y + y) * width + min_x) * 4
+            crop[y * cw * 4:(y + 1) * cw * 4] = rgba[row:row + cw * 4]
+        tmp = os.path.join(tempfile.gettempdir(), "wallprop_%s.png" % name)
+        png_io.write_png(tmp, cw, ch, bytes(crop))
+        for stratum in STRATA:
+            if name not in WALL_PROP_SETS[stratum]:
+                continue
+            dest = "assets/sprites/props/prop_wall_%s_%s_%dx%d.png" % (name, stratum, cw, ch)
+            subprocess.run([sys.executable, "-I", os.path.join(here, "ramp_swap.py"), tmp,
+                            os.path.join(root, dest), stratum], check=True, cwd=root)
+            written.append(dest)
+    return written
+
+
+if __name__ == "__main__" and len(sys.argv) > 1:
+    if sys.argv[1] == "walls":
+        for s in STRATA:
+            wall_face(s)
+    elif sys.argv[1] == "badges":
+        tier_badges()
+    elif sys.argv[1] == "props":
+        for path in wall_props():
+            print(path)
+
+
+if __name__ == "__main__" and len(sys.argv) == 1:
+    lip_fatal()

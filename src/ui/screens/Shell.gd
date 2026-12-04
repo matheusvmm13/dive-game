@@ -36,6 +36,7 @@ func _boot_disk() -> void:
 	ContentLoader.ensure()
 	var store := SaveStore.new("user://")
 	Profile.load_from(store)
+	MotionSetting.enabled = Profile.view_models().settings.motion
 	Run.use_save_dir("user://")
 
 
@@ -256,6 +257,8 @@ func _on_volume(bus: StringName, linear: float) -> void:
 
 func _on_toggle(toggle_name: StringName, on: bool) -> void:
 	Profile.set_toggle(toggle_name, on)
+	if toggle_name == &"motion":
+		MotionSetting.enabled = on
 
 
 func _screen_of(view: Node) -> StringName:

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cekcb3d8q0ie0" path="res://src/ui/tutorial/SideMeters.tscn" id="3_meters"]
 [ext_resource type="PackedScene" path="res://src/ui/tutorial/ConveyorStrip.tscn" id="4_conveyor"]
 [ext_resource type="PackedScene" uid="uid://du8xe0mgugrsl" path="res://src/ui/tutorial/CoachOverlay.tscn" id="5_coach"]
+[ext_resource type="PackedScene" path="res://src/ui/components/TooltipPanel.tscn" id="6_tip"]
 
 [node name="DiveScreen" type="Control" unique_id=436122901]
 layout_mode = 3
@@ -135,6 +136,5 @@ offset_bottom = 40.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TooltipPanel" type="PanelContainer" parent="." unique_id=362078348]
-visible = false
+[node name="TooltipPanel" parent="." instance=ExtResource("6_tip")]
 layout_mode = 1
