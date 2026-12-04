@@ -167,6 +167,11 @@ One row for each PNG in the game. The builder adds a row when a sprite passes th
 | `assets/sprites/backdrops/backdrop_tunnels_mid_352x240.png` | backdrop | `ramp` | `assets/sprites/Super Grotto Escape Files/Assets/Environment/Layers/far.png` | yes |
 | `assets/sprites/backdrops/backdrop_vault_far_960x512.png` | backdrop | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/midground.png` | yes |
 | `assets/sprites/backdrops/backdrop_vault_mid_288x256.png` | backdrop | `ramp` | `assets/sprites/underwater-diving-files/PNG/environment/background.png` | yes |
+| `assets/sprites/cards/card_propellers_48.png` | card | `SF` | req_b3ceabb2-bd50-4ba3-aebf-3f58d8e7a7c1 (asset 3578f449-bebf-4e4d-9492-a1b9a4877a07) | yes |
+| `assets/sprites/cards/card_rebreather_48.png` | card | `SF` | req_c9fcb1af-f28c-4c00-bf60-0797957af919 (asset dac9a446-b17e-41df-b27c-d4fb73a687ec) | yes |
+| `assets/sprites/cards/card_salvage_48.png` | card | `SF` | req_f186bd14-f9ec-4090-bc9a-093cafdcf875 (asset a9d5517c-cc28-4e31-a38e-57b4d04813da) | yes |
+| `assets/sprites/cards/card_sonar_48.png` | card | `SF` | req_b3c7221c-1c35-4a84-b1e3-bb8228775748 (asset 7a8a42de-3d60-4c9a-a4f4-ab525db05332) | yes |
+| `assets/sprites/cards/card_tow_cable_48.png` | card | `SF` | req_dccbbaa9-d213-4df1-bf48-93ba64645208 (asset 7a44f3ef-b7b4-42bc-b6eb-a368c2088746) | yes |
 | `assets/sprites/characters/char_diver_fall_f01_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
 | `assets/sprites/characters/char_diver_hop_f01_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
 | `assets/sprites/characters/char_diver_hurt_f01_32x38.png` | character | `recolour` | `assets/sprites/Super Grotto Escape Files/Assets/Characters/Player` | yes |
@@ -335,10 +340,35 @@ One row for each PNG in the game. The builder adds a row when a sprite passes th
 | `assets/sprites/ledges/ledge_toxic_pocket_tunnels_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
 | `assets/sprites/ledges/ledge_toxic_pocket_vault_64.png` | ledge | `ramp` | scripts/art/ledge_kit.py: body colours swapped onto the stratum ramp of ART_BIBLE section 2.5 | yes |
 | `assets/sprites/props/prop_streets_phone_booth_64.png` | prop | `SF` | req_4ed141f0-1fd9-4cf4-b1e5-099f7b98a0cb (asset fc8b5745-9f79-4233-9a60-d4f757852d2d) | yes |
-| `assets/sprites/relics/relic_hidden_64.png` | ledge | `SF` | req_5521964a-e2a2-4f5f-94df-81e5cb2cebe4 (asset 7fe1b297-ef77-43ed-8998-593f4b75668f) | yes |
+| `assets/sprites/relics/relic_burned_cd_64.png` | relic | `SF` | req_5f692344-dbc9-429e-8f97-5ea054186f8d (asset 8c34ed9b-c26b-461e-83f1-c3d73a2c66cf) | yes |
+| `assets/sprites/relics/relic_camcorder_64.png` | relic | `SF` | req_87050668-f420-4726-bec8-3e50cf96c342 (asset 6c79c5c7-a604-416c-acf2-0b25634acabd) | yes |
+| `assets/sprites/relics/relic_digital_camera_64.png` | relic | `SF` | req_fac6f160-3891-4a2b-83f1-472aa5396517 (asset a820af20-0ab3-4e62-bd6c-e933abcf2553) | yes |
+| `assets/sprites/relics/relic_external_hard_drive_64.png` | relic | `SF` | req_e55a30c8-978a-49e5-895b-b545ed6e6633 (asset 035fa259-9ca5-4eb1-885d-48c2b4f1fa4a) | yes |
+| `assets/sprites/relics/relic_flip_phone_64.png` | relic | `SF` | req_67824e7f-f5a0-4705-9729-5002b6106ca0 (asset 3d35e0eb-5cf1-4687-afe0-5530c74092f4) | yes |
+| `assets/sprites/relics/relic_game_boy_advance_64.png` | relic | `SF` | req_21cd53dc-5bd0-45c3-85ec-4b745b9a0b07 (asset 39b3fad0-febb-4f4b-b301-215a65586c12) | yes |
+| `assets/sprites/relics/relic_games_console_64.png` | relic | `SF` | req_e03967e5-b707-47fd-aaf4-a14479fcefd0 (asset 5f79ec55-16c5-4c7b-b950-03f86db6baa1) | yes |
+| `assets/sprites/relics/relic_gps_unit_64.png` | relic | `SF` | req_6e7676ca-42d1-4bba-9eb6-245599649c51 (asset 084f6fe9-b33e-465d-943e-e85848a5eaea) | yes |
+| `assets/sprites/relics/relic_hidden_64.png` | relic | `compose` | scripts/art/src/relic_hidden_raw_64.png (req_5521964a-e2a2-4f5f-94df-81e5cb2cebe4, asset in the ledger row of this file) cut to a circle by scripts/art/ledge_kit.py | yes |
 | `assets/sprites/relics/relic_hidden_orb_32.png` | relic | `compose` | scripts/art/ledge_kit.py: circle cut of relic_hidden_64.png, scaled to 32 px | yes |
+| `assets/sprites/relics/relic_ipod_64.png` | relic | `SF` | req_6beb7065-8b07-4034-876b-9ade3315dcf7 (asset 54517f28-cfe6-4da0-bca8-b6e4aee162ca) | yes |
+| `assets/sprites/relics/relic_netbook_64.png` | relic | `SF` | req_274138c7-dc18-45cb-9980-c544109f3527 (asset ab107e77-c05f-420e-97e7-384657b840da) | yes |
+| `assets/sprites/relics/relic_seed_vault_64.png` | relic | `SF` | req_018c0763-68c5-4ac1-a273-0f5ffeb6457f (asset 5cbc713a-413d-4302-b4c8-dd572819d148) | yes |
+| `assets/sprites/relics/relic_tape_archive_64.png` | relic | `SF` | req_c596f213-2c08-4bb4-837c-8914dfecbf65 (asset 3f150c9a-bddc-41ca-b305-904c7ccca2b7) | yes |
 | `assets/sprites/relics/relic_usb_stick_64.png` | relic | `SF` | req_58a1f7bb-c81f-4dc0-bff1-2ecac269572e (asset be6dc986-68be-4185-9890-9e5dc998e2fd) | yes |
+| `assets/sprites/relics/relic_weather_logger_64.png` | relic | `SF` | req_bf831b05-5f0e-4d3e-8015-dda0bc6b72f0 (asset 3cdde0ad-aee9-4c08-9edb-934b3b774e47) | yes |
+| `assets/sprites/relics/relic_wired_earbuds_64.png` | relic | `SF` | req_c6c308c0-a47d-44fd-b67f-9fd0fd838fa6 (asset 97d32a1e-c707-41be-9c15-61e107d6c174) | yes |
+| `assets/sprites/tools/tool_ballast_balloon_48.png` | tool | `SF` | req_0f278a7b-682f-4b56-8fbb-6db5a28689e3 (asset 3f98c8ae-d4bb-41ad-b633-3482bcd4b372) | yes |
+| `assets/sprites/tools/tool_charge_pick_48.png` | tool | `SF` | req_e88e0a80-d2b9-44f9-a0d8-b14afd8ee406 (asset 379112b6-54d4-4667-b77e-8a465370d476) | yes |
+| `assets/sprites/tools/tool_conveyor_clutch_48.png` | tool | `SF` | req_d5819499-e70a-4f3b-bdd8-987bf607b210 (asset 628b513b-7317-47d3-ad5f-b5d121708a73) | yes |
+| `assets/sprites/tools/tool_emergency_overclock_48.png` | tool | `SF` | req_c12f011d-c0cf-47eb-a19f-648d01b1f573 (asset 2d11ce03-ee27-4a24-8720-38e4a831dbc4) | yes |
+| `assets/sprites/tools/tool_hydro_anchor_48.png` | tool | `SF` | req_a8421d7d-5fba-4e5e-b83e-446270bbbecc (asset 60ac8d11-e179-4ef2-b78c-30778a874244) | yes |
+| `assets/sprites/tools/tool_lift_bag_48.png` | tool | `SF` | req_cd061e79-6435-4433-889e-5143fc27a609 (asset c9c70f3d-d23a-4b26-b1de-9593a055811b) | yes |
+| `assets/sprites/tools/tool_loaded_dice_48.png` | tool | `SF` | req_0b744214-6281-459f-bd9c-b9bc9fd0e69a (asset b445dcce-8ae3-4a46-8804-ec0a18e266cd) | yes |
+| `assets/sprites/tools/tool_magnetic_grapple_48.png` | tool | `SF` | req_6abcdefc-5612-4ceb-8415-93b22d6aed0a (asset eb595214-411e-4bf3-8305-41ad677fca40) | yes |
 | `assets/sprites/tools/tool_ping_48.png` | tool | `SF` | req_55a24b53-8969-4d51-86a4-ba6db0d1a55c (asset 7d80c1a5-592d-4b09-83b7-b65b5527689e) | yes |
+| `assets/sprites/tools/tool_reverse_gear_48.png` | tool | `SF` | req_28dc0970-c9d7-4f35-ac88-217bc953affc (asset 83d64771-cdef-41eb-8587-fd5f5a5d1c64) | yes |
+| `assets/sprites/tools/tool_spare_tank_48.png` | tool | `SF` | req_8836c928-1e8b-428b-ab93-6feb72c52320 (asset 5b38b4b8-aa78-4de1-87aa-848e176d941a) | yes |
+| `assets/sprites/tools/tool_thermal_siphon_48.png` | tool | `SF` | req_6f71b3a9-3045-4c08-844f-b26f0685e009 (asset cb1fc39e-a048-4dcf-b553-7cecc6991b53) | yes |
 | `assets/sprites/ui/ui_badge_circle_16.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
 | `assets/sprites/ui/ui_badge_diamond_16.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |
 | `assets/sprites/ui/ui_badge_square_16.png` | ui | `script` | `scripts/art/draw_kit.py` | yes |

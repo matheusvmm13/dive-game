@@ -127,7 +127,7 @@ Palette: the 4 anchors were generated with the 16 colours of ART_BIBLE section 2
 
 ### 5.5 Credit cap
 
-- Credit cap: **250 credits** of Sprite Fusion spend in total from 2026-12-04 on, set by the owner on 2026-12-04. The account balance after the top-up is 498. The 12 credits of the S4-06 anchor batch do not count toward the 250. Spent under this cap so far: 15 (after S4-07). The ledger total minus those 12 is the number to compare with the cap.
+- Credit cap: **250 credits** of Sprite Fusion spend in total from 2026-12-04 on, set by the owner on 2026-12-04. The account balance after the top-up is 498. The 12 credits of the S4-06 anchor batch do not count toward the 250. Spent under this cap so far: 105 (after S4-08). The ledger total minus those 12 is the number to compare with the cap.
 - Never start a generation whose worst-case cost would take the cumulative spend over the cap. The worst case is the price of the request (section 5.4) with no refund for an empty or rejected result. Stop under stop rule 3 and report the credits used, the sprites made and the sprites not made. Do not send a smaller request to squeeze under the cap without the owner's word.
 - Credits used by the first batch of S4-06: **12** (4 requests of `generate` with `count` 1 at 3 credits each, 4 free snaps). Account balance before: 15. After: 3. Ledger: [SPRITE_FUSION_LEDGER.md](SPRITE_FUSION_LEDGER.md). The batch made 4 sprites: `relic_usb_stick_64.png`, `tool_ping_48.png`, `prop_streets_phone_booth_64.png`, `ledge_cable_snag_64.png`. S4-06 stopped here (stop rule 3).
 - Rule: stop at the credit cap.

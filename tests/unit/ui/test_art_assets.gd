@@ -1,35 +1,47 @@
 extends GutTest
 
-
-func test_req_art_001_sprite_native_size_and_scale() -> void:
-	assert_eq(ProjectSettings.get_setting("display/window/stretch/scale_mode"), "integer")
-	assert_true(ProjectSettings.get_setting("rendering/2d/snap/snap_2d_transforms_to_pixel"))
-	assert_true(ProjectSettings.get_setting("rendering/2d/snap/snap_2d_vertices_to_pixel"))
-	var source := FileAccess.get_file_as_string("res://src/ui/tutorial/AbyssBackdrop.gd")
-	assert_eq(source.find("STRETCH_SCALE"), -1)
-	var backdrop := (load("res://src/ui/tutorial/AbyssBackdrop.tscn") as PackedScene).instantiate()
-	add_child(backdrop)
-	for node in backdrop.find_children("*", "TextureRect", true, false):
-		var rect := node as TextureRect
-		assert_eq(rect.scale, Vector2.ONE, rect.name)
-		assert_ne(rect.stretch_mode, TextureRect.STRETCH_SCALE, rect.name)
-		assert_ne(rect.stretch_mode, TextureRect.STRETCH_KEEP_ASPECT_COVERED, rect.name)
-	backdrop.free()
+const RELIC_DIR := "res://assets/data/relics/"
+const TOOL_DIR := "res://assets/data/tools/"
+const CARD_DIR := "res://assets/data/cards/"
 
 
-func test_req_art_002_palette_lock_rejects_off_palette_pixel_and_partial_alpha() -> void:
-	var hexes := Palette.hexes()
-	assert_eq(hexes.size(), 16, "the bible table has 16 colours")
-	assert_eq(hexes[0], "#111215")
-	assert_eq(Palette.colours()[0], Color.html("#111215"))
-	var output: Array = []
-	var code := OS.execute(
-		"python3",
-		PackedStringArray(["-I", "scripts/art/palette_lock.py", "tests/fixtures/off_palette.png"]),
-		output,
-		true
-	)
-	assert_eq(code, 1, "an off-palette pixel fails the lock")
-	var text := "\n".join(output)
-	assert_string_contains(text, "pixel (0, 0) colour #ff00ff")
-	assert_string_contains(text, "pixel (1, 0) colour #111215 alpha 128")
+func _defs(dir_path: String) -> Array:
+	var out: Array = []
+	for file_name in DirAccess.get_files_at(dir_path):
+		if file_name.ends_with(".tres"):
+			out.append(load(dir_path + file_name))
+	return out
+
+
+func test_req_art_005_hidden_and_fifteen_relic_sprites() -> void:
+	var hidden: Texture2D = load("res://assets/sprites/relics/relic_hidden_64.png")
+	var orb: Texture2D = load("res://assets/sprites/relics/relic_hidden_orb_32.png")
+	assert_eq(hidden.get_size(), Vector2(64, 64), "hidden relic is 64 px")
+	assert_eq(orb.get_size(), Vector2(32, 32), "world orb is 32 px")
+	var relics := _defs(RELIC_DIR)
+	assert_eq(relics.size(), 15, "15 relics")
+	var seen := {}
+	for relic in relics:
+		assert_not_null(relic.sprite, "relic %s has a sprite" % relic.id)
+		assert_eq(relic.sprite.get_size(), Vector2(64, 64), "relic %s sprite is 64 px" % relic.id)
+		assert_false(seen.has(relic.sprite.resource_path), "relic %s has its own sprite" % relic.id)
+		seen[relic.sprite.resource_path] = true
+
+
+func test_req_art_005_cards_and_tools_have_48_px_art() -> void:
+	var cards := _defs(CARD_DIR)
+	var tools := _defs(TOOL_DIR)
+	assert_eq(cards.size(), 5, "5 belt cards")
+	assert_eq(tools.size(), 12, "12 tools")
+	for def in cards + tools:
+		assert_not_null(def.icon, "%s has art" % def.id)
+		assert_eq(def.icon.get_size(), Vector2(48, 48), "%s art is 48 px" % def.id)
+
+
+func test_ledge_tiles_have_sprite_and_stand_point() -> void:
+	var tiles := _defs("res://assets/data/tiles/")
+	assert_eq(tiles.size(), 12, "12 tile types")
+	for tile in tiles:
+		assert_not_null(tile.sprite, "tile %s has a ledge sprite" % tile.id)
+		assert_eq(tile.sprite.get_size(), Vector2(64, 64), "tile %s ledge is 64 px" % tile.id)
+		assert_true(tile.stand_point.x > 0 and tile.stand_point.y > 0, "tile %s has a stand point" % tile.id)

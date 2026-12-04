@@ -96,6 +96,7 @@ scripts/art/**
 assets/sprites/**
 assets/data/relics/**
 assets/data/tools/**
+assets/data/cards/**
 assets/data/tiles/**
 src/data/TileDef.gd
 assets/data/strata/**

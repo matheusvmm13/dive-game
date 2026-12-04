@@ -349,6 +349,9 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-04 | S4-07 | Value gate for ledges: `value_check.py` now reads `scripts/art/ledge_stands.json` and requires that the top face next to each stand point reads at 3:1 or more against `ink`, the outline of the character. The character suit (amber) is not the reference: the amber top face would fail it by design. | ART_BIBLE sections 2.2 and 13 say 3:1 for the character against the ledge top and the pack character always carries an ink outline. | Low: one function in value_check.py |
 | 2026-12-04 | S4-07 | The base ledge is drawn by script (`scripts/art/ledge_kit.py`) in the look of the approved Cable Snag anchor, not cut from the pack brick slab. The 11 other ledges differ by silhouette (low slab, coral crown, flared wedge, vent steam, silt puff, L pillar, case, loot, fork, stepped orb). Cable Snag stays the Sprite Fusion anchor plus the tile glyph. Silt, Toxic, Case and Loot place a 32 px Sprite Fusion piece (4 x 3 credits). Hidden relic is a 64 px Sprite Fusion sprite (3 credits); its transparent circle cut gives the 32 px orb. | Registry section 4 allows a script base when the pack slab does not fit. The pack slab is a brick ruin and does not match the anchor. | Low: ledges are one script, rerun after any change |
 | 2026-12-04 | S4-07 | Owner-preferred level music: `SuperGrottoEscape` (.ogg and .wav, ansimuz). Copy in the working tree: `assets/audio/music/SuperGrottoEScape Audio Music Files/` (git-ignored, local). A second copy is tracked in git at `assets/music/SuperGrottoEScape Audio Music Files/`, outside the ignored folder. Wire it in M7, slice S7-03 (Ambient loops and music); S7-01 owns the `Music` player. Not wired now. | Owner message of 2026-12-04. Its `public-license.txt` (Luis Zuno, ansimuz) allows personal and commercial use and redistribution, credit appreciated and not required. SETUP.md and ASSETS.md say credit is required and the files stay out of git: that text names Pascal Belisle's music, so it may need an update. The tracked copy under `assets/music/` is for the owner to decide (keep, move or untrack); the builder did not touch it. | Low: music is M7 and S7-03 has a no-music path |
+| 2026-12-04 | S4-08 | The data fields are `icon` on `CardDef` and `ToolDef` and `sprite` on `RelicDef` (the ROADMAP says `sprite` for all). `assets/data/cards/**` is added to the [M4] scope. | The fields already exist with these names and tests read them. Renaming would touch code outside the slice. | Low |
+| 2026-12-04 | S4-08 | The hidden relic from Sprite Fusion came with a dark square behind the orb. `ledge_kit.py` cuts it to a circle (`relic_hidden_64.png`, source kept in `scripts/art/src/`) and scales the circle to the 32 px orb. All 14 other relics, 12 tool arts and 5 card arts are the first result of one 3-credit request each: none was rejected. | Transparent corners like every other relic. | Low |
+| 2026-12-04 | S4-08 | S4-08 spent 90 credits (30 requests of 3 credits). Cumulative under the cap: 105 of 250. | Plain `generate` with `count` 1 for every sprite (see the S4-07 ruling). | None |
 
 ### MCP calls
 
@@ -396,6 +399,7 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-04 | S4-fix-lesson | (none) | The MCP bridge still returned `ws://127.0.0.1:-1`. Scripts only, no scene change. | docs/evidence/M4/lesson-highlight-and-weight-fixed.png |
 | 2026-12-04 | S4-fix-breathe | (none) | The MCP bridge still returned `ws://127.0.0.1:-1`. Scripts only, no scene change. | docs/evidence/M4/breathe-feedback-fixed.png |
 | 2026-12-04 | S4-07 | none (MCP not connected) | Board `tests/art/LedgeBoard.tscn` instantiated and screenshotted by a one-shot Godot script | docs/evidence/M4/ledges-board.png |
+| 2026-12-04 | S4-08 | none (MCP not connected) | `tests/art/SpritesBoard.tscn` instantiated and screenshotted at 1280x720 by a one-shot Godot script | docs/evidence/M4/sprites-sheet.png |
 
 ### Hand-written fallback
 
@@ -428,6 +432,39 @@ The builder writes these notes. The owner reads them at each demo. Rules:
 | 2026-12-04 | S4-07 | `assets/data/tiles/cable_snag.tres` | MCP not connected: `sprite` and `stand_point` set by `scripts/art/apply_ledge_data.py` |
 | 2026-12-04 | S4-07 | `assets/data/tiles/brittle_coral.tres` | MCP not connected: `sprite` and `stand_point` set by `scripts/art/apply_ledge_data.py` |
 | 2026-12-04 | S4-07 | `assets/data/tiles/*.tres` (12), `tests/art/LedgeBoard.tscn` | The Godot MCP is not connected (ws://127.0.0.1:-1). The tile resources are set by `scripts/art/apply_ledge_data.py`; the board scene is plain TextureRect nodes with named children, written once by a throwaway script. `godot --headless --import` ran with GODOT_MCP_RUNTIME=0 and the board was reopened and screenshotted at 1280x720. |
+| 2026-12-04 | S4-08 | `assets/data/cards/propellers.tres` | MCP not connected: `icon` set by `scripts/art/apply_sprite_data.py` |
+| 2026-12-04 | S4-08 | `assets/data/cards/rebreather.tres` | MCP not connected: `icon` set by `scripts/art/apply_sprite_data.py` |
+| 2026-12-04 | S4-08 | `assets/data/cards/salvage.tres` | MCP not connected: `icon` set by `scripts/art/apply_sprite_data.py` |
+| 2026-12-04 | S4-08 | `assets/data/cards/sonar.tres` | MCP not connected: `icon` set by `scripts/art/apply_sprite_data.py` |
+| 2026-12-04 | S4-08 | `assets/data/cards/tow_cable.tres` | MCP not connected: `icon` set by `scripts/art/apply_sprite_data.py` |
+| 2026-12-04 | S4-08 | `assets/data/tools/ballast_balloon.tres` | MCP not connected: `icon` set by `scripts/art/apply_sprite_data.py` |
+| 2026-12-04 | S4-08 | `assets/data/tools/charge_pick.tres` | MCP not connected: `icon` set by `scripts/art/apply_sprite_data.py` |
+| 2026-12-04 | S4-08 | `assets/data/tools/conveyor_clutch.tres` | MCP not connected: `icon` set by `scripts/art/apply_sprite_data.py` |
+| 2026-12-04 | S4-08 | `assets/data/tools/emergency_overclock.tres` | MCP not connected: `icon` set by `scripts/art/apply_sprite_data.py` |
+| 2026-12-04 | S4-08 | `assets/data/tools/hydro_anchor.tres` | MCP not connected: `icon` set by `scripts/art/apply_sprite_data.py` |
+| 2026-12-04 | S4-08 | `assets/data/tools/lift_bag.tres` | MCP not connected: `icon` set by `scripts/art/apply_sprite_data.py` |
+| 2026-12-04 | S4-08 | `assets/data/tools/loaded_dice.tres` | MCP not connected: `icon` set by `scripts/art/apply_sprite_data.py` |
+| 2026-12-04 | S4-08 | `assets/data/tools/magnetic_grapple.tres` | MCP not connected: `icon` set by `scripts/art/apply_sprite_data.py` |
+| 2026-12-04 | S4-08 | `assets/data/tools/ping.tres` | MCP not connected: `icon` set by `scripts/art/apply_sprite_data.py` |
+| 2026-12-04 | S4-08 | `assets/data/tools/reverse_gear.tres` | MCP not connected: `icon` set by `scripts/art/apply_sprite_data.py` |
+| 2026-12-04 | S4-08 | `assets/data/tools/spare_tank.tres` | MCP not connected: `icon` set by `scripts/art/apply_sprite_data.py` |
+| 2026-12-04 | S4-08 | `assets/data/tools/thermal_siphon.tres` | MCP not connected: `icon` set by `scripts/art/apply_sprite_data.py` |
+| 2026-12-04 | S4-08 | `assets/data/relics/01_usb_stick.tres` | MCP not connected: `sprite` set by `scripts/art/apply_sprite_data.py` |
+| 2026-12-04 | S4-08 | `assets/data/relics/02_burned_cd.tres` | MCP not connected: `sprite` set by `scripts/art/apply_sprite_data.py` |
+| 2026-12-04 | S4-08 | `assets/data/relics/03_wired_earbuds.tres` | MCP not connected: `sprite` set by `scripts/art/apply_sprite_data.py` |
+| 2026-12-04 | S4-08 | `assets/data/relics/04_flip_phone.tres` | MCP not connected: `sprite` set by `scripts/art/apply_sprite_data.py` |
+| 2026-12-04 | S4-08 | `assets/data/relics/05_digital_camera.tres` | MCP not connected: `sprite` set by `scripts/art/apply_sprite_data.py` |
+| 2026-12-04 | S4-08 | `assets/data/relics/06_game_boy_advance.tres` | MCP not connected: `sprite` set by `scripts/art/apply_sprite_data.py` |
+| 2026-12-04 | S4-08 | `assets/data/relics/07_ipod.tres` | MCP not connected: `sprite` set by `scripts/art/apply_sprite_data.py` |
+| 2026-12-04 | S4-08 | `assets/data/relics/08_camcorder.tres` | MCP not connected: `sprite` set by `scripts/art/apply_sprite_data.py` |
+| 2026-12-04 | S4-08 | `assets/data/relics/09_netbook.tres` | MCP not connected: `sprite` set by `scripts/art/apply_sprite_data.py` |
+| 2026-12-04 | S4-08 | `assets/data/relics/10_games_console.tres` | MCP not connected: `sprite` set by `scripts/art/apply_sprite_data.py` |
+| 2026-12-04 | S4-08 | `assets/data/relics/11_external_hard_drive.tres` | MCP not connected: `sprite` set by `scripts/art/apply_sprite_data.py` |
+| 2026-12-04 | S4-08 | `assets/data/relics/12_gps_unit.tres` | MCP not connected: `sprite` set by `scripts/art/apply_sprite_data.py` |
+| 2026-12-04 | S4-08 | `assets/data/relics/13_weather_logger.tres` | MCP not connected: `sprite` set by `scripts/art/apply_sprite_data.py` |
+| 2026-12-04 | S4-08 | `assets/data/relics/14_seed_vault.tres` | MCP not connected: `sprite` set by `scripts/art/apply_sprite_data.py` |
+| 2026-12-04 | S4-08 | `assets/data/relics/15_tape_archive.tres` | MCP not connected: `sprite` set by `scripts/art/apply_sprite_data.py` |
+| 2026-12-04 | S4-08 | `tests/art/SpritesBoard.tscn` | MCP not connected: named TextureRect nodes for the 5 card arts, 12 tool arts, hidden relic, orb and 15 relics, written once by a throwaway script, reopened and screenshotted |
 
 ## M5 UI migration
 

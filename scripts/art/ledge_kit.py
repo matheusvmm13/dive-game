@@ -166,8 +166,20 @@ def piece_on_top(img, piece, yt, drop, cx=32):
     paste(img, src, ox, oy)
 
 
+def cut_hidden_relic():
+    """The Sprite Fusion hidden relic has a dark square behind the orb. Keep the circle only."""
+    src = load(os.path.join(ROOT, "scripts/art/src/relic_hidden_raw_64.png"))
+    out = Img(64, 64)
+    for y in range(64):
+        for x in range(64):
+            if (x - 31.5) ** 2 + (y - 31.5) ** 2 <= 29.5 ** 2 and opaque(src, x, y):
+                out.put(x, y, get(src, x, y))
+    out.save("assets/sprites/relics/relic_hidden_64.png")
+
+
 def make_orb():
-    src = load(os.path.join(RELICS, "relic_hidden_64.png"))
+    cut_hidden_relic()
+    src = load(os.path.join(ROOT, "scripts/art/src/relic_hidden_raw_64.png"))
     orb = Img(32, 32)
     cx, cy, radius = 31.5, 31.5, 27.5
     for y in range(32):
