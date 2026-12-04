@@ -9,7 +9,7 @@ extends RefCounted
 enum Kind { CORAL, CURRENT }
 
 const CORAL_TEXT := "Brittle Coral: Costs +1 Movement to smash through, clearing the path permanently."
-const CURRENT_TEXT := "Ocean Current: Pushes you 1-2 tiles in the arrow's direction at turn end."
+const CURRENT_TEXT := "Ocean Current: Pushes you 1 tile in the arrow's direction at turn end."
 
 
 class Tooltip:
