@@ -20,3 +20,9 @@ M7 Web export (S7-07, REQ-UI-021, R-31)
    bash scripts/export_web.sh        (expect: Built build/web)
    python3 -m http.server 8060 --directory build/web ; open http://127.0.0.1:8060/index.html
    Start a run, play a turn, reload the page, check that the profile (codex) was saved.
+
+4. Review fix R5 (2026-12-05): the pack of step 2 also held the tracked music duplicate `assets/music/` (about 7 MB, never loaded by code). `exclude_filter` now has `assets/music/*`.
+   godot --headless --export-pack "Web" /tmp/w/web2.pck   (run from the repo)
+   Result: DONE, 4.5 MB (was 11.6 MB on this machine). From a folder outside the repo, `godot --headless --main-pack web2.pck -s <script>` finds
+   palette.json, the 25 SfxDef files, the ambient loops, the bus layout and AudioHost.tscn; it finds no path under src/dev/ and none under assets/music/.
+   `--main-pack web2.pck --quit-after 150 -- --demo --seed=3` prints no error from game code.

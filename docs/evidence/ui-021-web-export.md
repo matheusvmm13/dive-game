@@ -4,7 +4,7 @@ Status: **not yet verified in a browser.** The export needs the Godot 4.7.2 Web 
 
 ## What was done (S7-07)
 
-- `export_presets.cfg`: `exclude_filter` gained `src/dev/*` (R-31). `addons/*`, `tests/*`, `docs/*`, `scripts/*`, `.github/*` were already excluded.
+- `export_presets.cfg`: `exclude_filter` gained `src/dev/*` (R-31) and, in the PR review, `assets/music/*` (the tracked music duplicate, unused by code). `addons/*`, `tests/*`, `docs/*`, `scripts/*`, `.github/*` were already excluded.
 - `Shell.gd`: the `--demo` flag loads `res://src/dev/DemoDriver.gd` by path only when the file exists, and never on the `web` feature. No script outside `src/dev/` names `DemoDriver` any more, so the export has no dangling reference.
 - Pack check without the template: `godot --headless --export-pack "Web"` builds an 18.8 MB pack with no `src/dev/` path; the game boots from that pack with no error. Log in `docs/evidence/M7/web-export.txt`.
 
