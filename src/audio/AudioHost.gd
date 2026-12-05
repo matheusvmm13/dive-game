@@ -45,10 +45,14 @@ func play_ambient(stratum_id: StringName) -> void:
 		return
 	if _ambient_tween != null and _ambient_tween.is_valid():
 		_ambient_tween.kill()
-	_ambient_tween = create_tween().set_parallel(true)
-	var seconds: float = plan["seconds"] if MotionSetting.enabled else 0.01
 	var fade_in: StringName = plan["fade_in"]
 	var fade_out: StringName = plan["fade_out"]
+	# A killed crossfade never runs its stop callback: silence any loop the new plan does not name.
+	for player_name in [&"AmbientA", &"AmbientB"]:
+		if player_name != fade_in and player_name != fade_out:
+			_silence(get_node(NodePath(player_name)) as AudioStreamPlayer)
+	_ambient_tween = create_tween().set_parallel(true)
+	var seconds: float = plan["seconds"] if MotionSetting.enabled else 0.01
 	if fade_in != &"":
 		var incoming := get_node(NodePath(fade_in)) as AudioStreamPlayer
 		var stream: AudioStream = plan["stream"]
@@ -88,6 +92,11 @@ func set_bus_volume(bus: StringName, db: float) -> void:
 
 func credit_lines() -> Array[String]:
 	return _director.credit_lines()
+
+
+func _silence(player: AudioStreamPlayer) -> void:
+	player.stop()
+	player.volume_db = AudioDirector.SILENT_DB
 
 
 func _looped(stream: AudioStreamWAV) -> AudioStreamWAV:

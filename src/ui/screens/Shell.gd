@@ -127,6 +127,7 @@ func _apply_backdrop(screen: StringName) -> void:
 
 func open_modal(screen: StringName) -> void:
 	$ModalHost.visible = true
+	Audio.set_heartbeat(99, false)
 	_set_screen_processing(false)
 	for child in $ModalHost.get_children():
 		$ModalHost.remove_child(child)
@@ -145,6 +146,7 @@ func open_modal(screen: StringName) -> void:
 func close_modal() -> void:
 	_back_to_pause = false
 	$ModalHost.visible = false
+	_update_heartbeat()
 	_set_screen_processing(true)
 	for child in $ModalHost.get_children():
 		$ModalHost.remove_child(child)
@@ -385,6 +387,8 @@ func _play_screen_audio(screen: StringName) -> void:
 			Audio.play_ambient(StratumView.id_from_name(model.hud.stratum_name))
 	else:
 		Audio.set_heartbeat(99, false)
+		if screen == &"title" or screen == &"run_end":
+			Audio.play_ambient(&"")
 	if screen == &"bench":
 		Audio.play_sfx(&"surface")
 	elif screen == &"stratum_result":
