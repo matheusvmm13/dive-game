@@ -7,6 +7,11 @@ extends RefCounted
 
 var card_id: String = ""
 var slot: int = 0
+## The strength X of the card: its slot number plus the Power Cells spent on it. This is the
+## number on the plate (REQ-UI-005).
+var strength: int = 0
+## What the card can do at that strength. It equals `strength` except for Propellers I, which
+## loses the carried weight (REQ-CARD-001); `penalty` is that loss.
 var power: int = 0
 var penalty: int = 0
 var level: int = 1
@@ -28,9 +33,10 @@ static func for_slot(session: GameSession, slot_number: int) -> CardView:
 	view.slot = slot_number
 	view.selected = planner.slot == slot_number and not planner.flushing
 	view.spent_cells = planner.power_cells if view.selected else 0
-	view.power = slot_number + view.spent_cells
+	view.strength = slot_number + view.spent_cells
+	view.power = view.strength
 	if view.card_id == ConveyorState.ID_PROPELLERS:
-		view.penalty = view.power - PropellersCard.budget(session.resolver(), view.power)
+		view.penalty = view.strength - PropellersCard.budget(session.resolver(), view.strength)
 		view.power -= view.penalty
 	view.level = session.run.state.level_of(view.card_id)
 	view.permitted = session.tutorial.permits_slot(slot_number)
@@ -50,11 +56,11 @@ static func icon_for(id: String) -> Texture2D:
 
 func tooltip_body(effect: String) -> String:
 	var lines: PackedStringArray = [effect]
-	var numbers := "Slot %d. Power %d." % [slot, power]
+	var numbers := "Slot %d. Power %d." % [slot, strength]
 	if spent_cells > 0:
 		numbers += " %d Power Cell%s spent." % [spent_cells, "" if spent_cells == 1 else "s"]
 	if penalty > 0:
-		numbers += " Carried weight takes %d." % penalty
+		numbers += " Carried weight takes %d, so it moves at most %d." % [penalty, power]
 	lines.append(numbers)
 	if level >= RunState.LEVEL_II and DisplayNames.card_level_two(card_id) != "":
 		lines.append(DisplayNames.card_level_two(card_id))

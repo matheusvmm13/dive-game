@@ -3,7 +3,8 @@ extends Button
 
 ## One cartridge on the belt (ART_BIBLE 7.1): brass frame, the 48 px card art in the window,
 ## the slot number on the plate (the strength it will play with), Power Cell pips and the
-## Level II tag. No name or effect text: the tooltip says those.
+## Level II tag (Propellers I shows the carried weight it loses there instead). No name or
+## effect text: the tooltip says those.
 
 const FRAME_IDLE := preload("res://assets/sprites/ui/ui_cartridge_idle_80.png")
 const FRAME_HOVER := preload("res://assets/sprites/ui/ui_cartridge_hover_80.png")
@@ -44,12 +45,23 @@ func _apply() -> void:
 	if view == null or view.card_id == "":
 		return
 	tool_art.texture = view.icon
-	slot_plate.text = str(view.power)
-	level_tag.visible = view.level >= RunState.LEVEL_II
+	slot_plate.text = str(view.strength)
+	_apply_tag()
 	for index in pips.get_child_count():
 		pips.get_child(index).visible = index < view.spent_cells
 	pips.visible = view.spent_cells > 0
 	_pick_frame()
+
+
+## The small tag at the foot of the cartridge: the carried weight a Propellers I loses ("-2"),
+## else the "II" of an upgraded card. A Level II Propellers has no weight, so they never meet.
+func _apply_tag() -> void:
+	if view.penalty > 0:
+		level_tag.text = "-%d" % view.penalty
+		level_tag.visible = true
+	else:
+		level_tag.text = "II"
+		level_tag.visible = view.level >= RunState.LEVEL_II
 
 
 func _pick_frame() -> void:
