@@ -15,7 +15,13 @@ var state: StringName = CharacterMotion.IDLE
 
 
 func _ready() -> void:
+	add_to_group(&"motion_aware")
 	idle()
+
+
+## Called by `Shell` when the Motion toggle changes: the current state plays or freezes.
+func apply_motion() -> void:
+	play_state(state)
 
 
 func play_state(next: StringName) -> void:

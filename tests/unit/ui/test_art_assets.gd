@@ -120,3 +120,13 @@ func test_req_art_004_every_sprite_has_source_ledger() -> void:
 			assert_true(ledger.contains("`%s`" % path) or String(rows[path].source).begins_with("req_"), "%s has a ledger request" % path)
 			assert_true(String(rows[path].source).begins_with("req_"), "%s names its request id" % path)
 			assert_true(ledger.contains(String(rows[path].source).split(" ")[0]), "%s request is in the ledger" % path)
+
+
+func test_req_audio_004_asset_list_has_no_voice_files() -> void:
+	var voice_words := ["voice", "vo_", "speech", "dialogue", "narrat"]
+	for dir_path in ["res://assets/audio/ambient", "res://assets/data/sfx"]:
+		for file_name in DirAccess.get_files_at(dir_path):
+			for word in voice_words:
+				assert_false(file_name.to_lower().contains(word), "%s looks like a voice file" % file_name)
+	for file_name in DirAccess.get_files_at("res://assets/audio/ambient"):
+		assert_true(file_name.begins_with("ambient_") or file_name.ends_with(".import"), file_name)

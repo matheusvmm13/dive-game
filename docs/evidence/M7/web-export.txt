@@ -1,0 +1,28 @@
+M7 Web export (S7-07, REQ-UI-021, R-31)
+2026-12-04
+
+1. bash scripts/export_web.sh
+   Result: FAILED, no Web export template on this machine.
+   ERROR: No export template found at the expected path:
+   /Users/matheus/Library/Application Support/Godot/export_templates/4.7.2.stable/web_nothreads_release.zip
+   ERROR: Project export for preset "Web" failed.
+   Installing the templates (Godot > Editor > Manage Export Templates, 4.7.2) is a download outside the repo: owner action (stop rule 5). No build/web was produced.
+
+2. What can be checked without the template (the pack is the game content, the template is only the engine):
+   godot --headless --export-pack "Web" /tmp/w/web_test.pck
+   Result: DONE, 18.8 MB, src/ui/screens/Shell present, no path under src/dev/ in the pack (export_presets.cfg exclude_filter now has src/dev/*).
+   godot --headless --main-pack /tmp/w/web_test.pck --quit-after 150
+   Result: the game boots from the pack with no error and no warning from game code.
+   godot --headless --main-pack /tmp/w/web_test.pck --quit-after 150 -- --demo --seed=3
+   Result: no error. The flag does nothing in the pack (Shell._start_demo_driver finds no src/dev/DemoDriver.gd, and it also ignores the flag on the web feature).
+
+3. Still to do by the owner once the templates are installed:
+   bash scripts/export_web.sh        (expect: Built build/web)
+   python3 -m http.server 8060 --directory build/web ; open http://127.0.0.1:8060/index.html
+   Start a run, play a turn, reload the page, check that the profile (codex) was saved.
+
+4. Review fix R5 (2026-12-05): the pack of step 2 also held the tracked music duplicate `assets/music/` (about 7 MB, never loaded by code). `exclude_filter` now has `assets/music/*`.
+   godot --headless --export-pack "Web" /tmp/w/web2.pck   (run from the repo)
+   Result: DONE, 4.5 MB (was 11.6 MB on this machine). From a folder outside the repo, `godot --headless --main-pack web2.pck -s <script>` finds
+   palette.json, the 25 SfxDef files, the ambient loops, the bus layout and AudioHost.tscn; it finds no path under src/dev/ and none under assets/music/.
+   `--main-pack web2.pck --quit-after 150 -- --demo --seed=3` prints no error from game code.

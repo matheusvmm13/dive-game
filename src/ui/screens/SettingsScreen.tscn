@@ -207,7 +207,7 @@ theme_type_variation = &"BrassPanel"
 layout_mode = 2
 theme_type_variation = &"MutedLabel"
 theme_override_font_sizes/font_size = 10
-text = "CREDITS  Art: Sprite Fusion and the itch.io packs listed in docs/ASSET_REGISTRY.md. Fonts: Silkscreen, Press Start 2P, Atkinson Hyperlegible (SIL Open Font License). Built with Godot 4."
+text = "CREDITS  Art: Sprite Fusion and the ansimuz packs by Luis Zuno (docs/ASSET_REGISTRY.md). Fonts: Silkscreen, Press Start 2P, Atkinson Hyperlegible (SIL Open Font License). Built with Godot 4."
 autowrap_mode = 3
 
 [node name="BackButton" type="Button" parent="."]

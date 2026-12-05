@@ -259,6 +259,8 @@ One row for each PNG in the game. The builder adds a row when a sprite passes th
 | `assets/sprites/fx/fx_scan_f02_32.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
 | `assets/sprites/fx/fx_scan_f03_32.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
 | `assets/sprites/fx/fx_scan_f04_32.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
+| `assets/sprites/fx/fx_shafts_1_312x249.png` | fx | `script` | scripts/art/make_shafts.py: light shaft dither bands in current from the top left, fading with y (ART_BIBLE 4.6) | yes |
+| `assets/sprites/fx/fx_shafts_2_312x249.png` | fx | `script` | scripts/art/make_shafts.py: light shaft dither bands in current from the top left, fading with y (ART_BIBLE 4.6) | yes |
 | `assets/sprites/fx/fx_tunnel_f01_128.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
 | `assets/sprites/fx/fx_tunnel_f02_128.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |
 | `assets/sprites/fx/fx_tunnel_f03_128.png` | fx | `script` | `scripts/art/draw_kit.py` | yes |

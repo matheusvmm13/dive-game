@@ -12,6 +12,7 @@ signal mode_pressed
 signal tool_chosen(index: int)
 signal backpack_cycled
 signal pause_requested
+signal events_played(events: Array[StringName])
 signal coach_dismissed
 signal coach_skipped
 
@@ -223,6 +224,7 @@ func _on_turn(report: TurnReport, cues: Array[int]) -> void:
 ## Here: the sparks, the extra bubbles, the fade, and the effects that wait for the landing.
 func _play_juice(report: TurnReport, cues: Array[int], played: TurnAction, move: Dictionary, cells_before: int) -> void:
 	var events := JuiceTable.events_for(report, cues, played, int(move.get("rows", 0)), move.get("landed_on", &""), cells_before)
+	events_played.emit(events)
 	var land_in := float(move.get("land_in", 0.0)) if MotionSetting.enabled else 0.0
 	var diver: Vector2 = $PlayColumn.get_diver_global_center()
 	var rack: Vector2 = $SideMeters.get_rack_global_center()
@@ -278,6 +280,7 @@ func _refresh_columns() -> void:
 		$Fade.modulate.a = 0.0
 	var dive := _session.resolver()
 	$TunnelVision.set_air(dive.o2, dive.max_o2(), dive.next_turn_drain())
+	$LightShafts.set_depth(dive.depth, _session.run.trench.length())
 	$PlayColumn.refresh()
 	$SideMeters.refresh()
 	$ConveyorStrip.refresh()

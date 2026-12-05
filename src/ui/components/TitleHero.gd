@@ -13,16 +13,29 @@ const BUBBLE_EVERY := 2.6
 @onready var stern_bubbles: CPUParticles2D = $SternBubbles
 @onready var timer: Timer = $BubbleTimer
 
+var _base_y: float = 0.0
+var _bob: Tween = null
+
 
 func _ready() -> void:
+	_base_y = sub.position.y
+	timer.wait_time = BUBBLE_EVERY
+	timer.timeout.connect(func() -> void: diver.burst(1))
+	add_to_group(&"motion_aware")
+	apply_motion()
+
+
+## Called at once and again by `Shell` when the Motion toggle changes.
+func apply_motion() -> void:
+	if _bob != null and _bob.is_valid():
+		_bob.kill()
+	_bob = null
 	stern_bubbles.emitting = MotionSetting.enabled
+	sub.position.y = _base_y
 	if not MotionSetting.enabled:
 		timer.stop()
 		return
-	var base := sub.position.y
-	var bob := create_tween().set_loops()
-	bob.tween_property(sub, "position:y", base + BOB_PIXELS, BOB_SECONDS).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	bob.tween_property(sub, "position:y", base - BOB_PIXELS, BOB_SECONDS).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	timer.wait_time = BUBBLE_EVERY
-	timer.timeout.connect(func() -> void: diver.burst(1))
+	_bob = create_tween().set_loops()
+	_bob.tween_property(sub, "position:y", _base_y + BOB_PIXELS, BOB_SECONDS).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_bob.tween_property(sub, "position:y", _base_y - BOB_PIXELS, BOB_SECONDS).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	timer.start()
