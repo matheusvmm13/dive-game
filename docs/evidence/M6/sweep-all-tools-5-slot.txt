@@ -1,0 +1,28 @@
+# Informational: careful bot, profile all (every tool unlocked), 5-slot belt, final quotas, 300 seeds.
+
+stratum 1: depth 10, 3 dives, quota 22: win rate 93%, haul mean 24.7 p10 22 p50 25 p90 29, best first dive 20
+dive 1: n=300 hauled mean=7.5 p10=2 p50=7 p90=13 max=20 blackouts=0
+dive 2: n=300 hauled mean=11.4 p10=5 p50=11 p90=18 max=28 blackouts=0
+dive 3: n=297 hauled mean=12.4 p10=7 p50=12 p90=18 max=26 blackouts=0
+
+stratum 2: depth 14, 3 dives, quota 26: win rate 78%, haul mean 27.6 p10 22 p50 28 p90 33, best first dive 21
+dive 1: n=300 hauled mean=7.5 p10=3 p50=7 p90=13 max=21 blackouts=0
+dive 2: n=300 hauled mean=11.9 p10=7 p50=12 p90=18 max=22 blackouts=0
+dive 3: n=298 hauled mean=12.5 p10=7 p50=13 p90=20 max=29 blackouts=14
+
+stratum 3: depth 18, 3 dives, quota 22: win rate 60%, haul mean 21.8 p10 15 p50 22 p90 27, best first dive 21
+dive 1: n=300 hauled mean=7.2 p10=2 p50=6 p90=13 max=21 blackouts=0
+dive 2: n=300 hauled mean=7.6 p10=0 p50=7 p90=14 max=24 blackouts=35
+dive 3: n=294 hauled mean=10.3 p10=0 p50=11 p90=18 max=29 blackouts=37
+
+stratum 4: depth 18, 4 dives, quota 19: win rate 53%, haul mean 17.4 p10 6 p50 19 p90 27, best first dive 18
+dive 1: n=300 hauled mean=6.7 p10=2 p50=6 p90=12 max=18 blackouts=11
+dive 2: n=300 hauled mean=3.8 p10=0 p50=3 p90=10 max=20 blackouts=136
+dive 3: n=296 hauled mean=6.7 p10=0 p50=7 p90=15 max=23 blackouts=106
+dive 4: n=229 hauled mean=6.0 p10=0 p50=4 p90=16 max=27 blackouts=65
+
+stratum 5: depth 18, 4 dives, quota 26: win rate 45%, haul mean 23.1 p10 12 p50 24 p90 32, best first dive 17
+dive 1: n=300 hauled mean=6.6 p10=2 p50=6 p90=12 max=17 blackouts=0
+dive 2: n=300 hauled mean=6.7 p10=0 p50=7 p90=13 max=23 blackouts=56
+dive 3: n=300 hauled mean=7.1 p10=0 p50=7 p90=16 max=27 blackouts=77
+dive 4: n=277 hauled mean=6.7 p10=0 p50=5 p90=15 max=28 blackouts=57

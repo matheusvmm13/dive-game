@@ -148,3 +148,79 @@ func test_the_level_four_current_pushes_one_tile_at_the_end_of_a_turn():
 	loop.resolver.depth = TutorialCampaign.CURRENT_DEPTH
 	loop.resolver.resolve_tiles()
 	assert_eq(loop.resolver.depth, TutorialCampaign.CURRENT_DEPTH + 1)
+
+
+# --- GDD 5.10: the lesson table ------------------------------------------------------------------
+
+func test_each_lesson_has_three_dives_and_the_quota_of_the_table():
+	var quotas: Array[int] = []
+	for n in range(1, TutorialCampaign.LEVEL_COUNT + 1):
+		assert_eq(TutorialCampaign.level(n).dives, 3, "lesson %d" % n)
+		quotas.append(TutorialCampaign.level(n).quota)
+	assert_eq(quotas, [8, 12, 14, 10] as Array[int])
+
+
+func test_lesson_one_holds_only_one_and_two_dot_relics_in_the_scripted_order():
+	var dots: Array[int] = []
+	var graph := TutorialLevel.trench()
+	for depth in range(1, graph.length() + 1):
+		dots.append(graph.tile_at(depth).highest_dots())
+	assert_eq(dots, [0, 0, 1, 0, 2, 0, 2, 2] as Array[int])
+
+
+func test_the_painted_lesson_one_matches_the_scripted_one():
+	var data := LevelCatalog.lesson(1)
+	assert_not_null(data)
+	assert_true(data.problems().is_empty())
+	var painted := data.to_graph()
+	var scripted := TutorialLevel.trench()
+	assert_eq(painted.length(), scripted.length())
+	for depth in range(1, scripted.length() + 1):
+		assert_eq(painted.tile_at(depth).highest_dots(), scripted.tile_at(depth).highest_dots(), "depth %d" % depth)
+	assert_eq([data.to_config().dives, data.to_config().quota], [3, 8])
+
+
+func test_the_fork_of_lesson_three_has_two_sand_tiles_and_a_2_2_3_dot_relic_lane():
+	var fork: TrenchGraph.ForkInfo = TutorialCampaign.trench(3).forks()[0]
+	assert_eq(fork.lane_length(0), 2)
+	var relic_dots: Array[int] = []
+	for tile in fork.lane_tiles(1):
+		relic_dots.append(tile.highest_dots())
+	assert_eq(relic_dots, [2, 2, 3] as Array[int])
+
+
+func test_lesson_four_has_coral_at_depth_three_and_a_current_at_depth_six_pushing_one():
+	var graph := TutorialCampaign.trench(4)
+	assert_true(graph.tile_at(3).has_coral)
+	assert_true(graph.tile_at(6).has_current())
+	assert_eq(TutorialCampaign.CURRENT_DEPTH, 6)
+
+
+func test_every_lesson_belt_matches_the_table():
+	assert_eq(TutorialCampaign.belt(1), ConveyorState.strings([REB, SALV, PROPS]))
+	assert_eq(TutorialCampaign.belt(2), ConveyorState.strings([REB, SALV, PROPS, SONAR]))
+	assert_eq(TutorialCampaign.belt(3).size(), 0)
+	assert_eq(TutorialCampaign.belt(4).size(), 0)
+
+
+func test_every_lesson_can_be_won_and_lost_with_its_own_dives_and_quota():
+	for n in range(1, TutorialCampaign.LEVEL_COUNT + 1):
+		var table := TutorialCampaign.level(n)
+		var won := GameSession.new(1)
+		won.start_tutorial(n)
+		assert_eq([won.run.state.level.dives, won.run.state.level.quota], [table.dives, table.quota], "lesson %d keeps its table row" % n)
+		won.resolver().set_carried([Treasure.of_dots(5, TutorialCampaign.POINTS[5])] as Array[Treasure])
+		won.resolver().extracted = true
+		won.finish_dive_if_over()
+		BenchHelper.proceed(won)
+		assert_eq(won.screen, GameSession.SCREEN_RESULT, "lesson %d ends" % n)
+		assert_true(won.won(), "lesson %d can be won" % n)
+		var lost := GameSession.new(1)
+		lost.start_tutorial(n)
+		for _dive in table.dives:
+			lost.resolver().blacked_out = true
+			lost.finish_dive_if_over()
+			if lost.screen == GameSession.SCREEN_INTERMISSION:
+				lost.continue_from_intermission()
+		assert_eq(lost.screen, GameSession.SCREEN_RESULT, "lesson %d ends after %d blackouts" % [n, table.dives])
+		assert_false(lost.won(), "lesson %d can be lost" % n)

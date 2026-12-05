@@ -1,0 +1,39 @@
+gate g2, milestone M6
+PASS: check_docs.sh
+PASS: core purity: no Node, Control or Resource base in src/core
+PASS: scripts/run_tests.sh sets GODOT_MCP_RUNTIME=0
+PASS: scripts/export_web.sh sets GODOT_MCP_RUNTIME=0
+PASS: .github/workflows/tests.yml sets GODOT_MCP_RUNTIME=0
+PASS: arch_lint.sh M6
+PASS: scope_guard.sh M6
+PASS: palette lock: every pixel of assets/sprites on the 16 colours or alpha 0
+PASS: art audit: names, folders, sizes, no partial alpha
+PASS: traceability: every core row up to milestone 6 has a test
+PASS: evidence docs/evidence/M6/tests.txt
+PASS: evidence docs/evidence/M6/mcp-audit.txt
+PASS: evidence docs/evidence/M6/sweep-5-slot.txt
+PASS: evidence docs/evidence/M6/sweep-4-slot.txt
+PASS: evidence docs/evidence/M6/screen-title.png
+PASS: evidence docs/evidence/M6/screen-dive.png
+PASS: evidence docs/evidence/M6/screen-bench.png
+PASS: evidence docs/evidence/M6/screen-stratum_result.png
+PASS: evidence docs/evidence/M6/screen-run_end.png
+PASS: evidence docs/evidence/M6/screen-codex.png
+PASS: evidence docs/evidence/M6/screen-settings.png
+PASS: evidence docs/evidence/M6/screen-pause.png
+PASS: BUILD_NOTES.md: the ## M6 section has at least one filled table row
+PASS: SPRITE_FUSION_LEDGER.md exists (row currency: reviewer checks)
+PASS: godot 4.7.2.stable.official.ed1daf0bf at /tmp/godot/Godot_v4.7.2-stable_linux.x86_64
+PASS: run_tests.sh: the full suite is green
+PASS: sweep stratum 1: win rate 93% in band 90-100%
+PASS: sweep stratum 1: best first dive 20 below quota 22
+PASS: sweep stratum 2: win rate 78% in band 70-80%
+PASS: sweep stratum 2: best first dive 21 below quota 26
+PASS: sweep stratum 3: win rate 61% in band 60-70%
+PASS: sweep stratum 3: best first dive 21 below quota 22
+PASS: sweep stratum 4: win rate 54% in band 50-60%
+PASS: sweep stratum 4: best first dive 18 below quota 19
+PASS: sweep stratum 5: win rate 46% in band 40-50%
+PASS: sweep stratum 5: best first dive 17 below quota 26
+WARN: Web export build failed (informational before M7; export templates may be missing)
+summary: 0 failure(s)

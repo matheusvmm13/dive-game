@@ -1,0 +1,6 @@
+source: BUILD_NOTES MCP calls table (the toolkit audit log is not readable)
+M6 start: one retry, scene_get_tree -> `Invalid URL: ws://127.0.0.1:-1` (code INTERNAL). The bridge is still dead.
+cause (unchanged since M5): the editor of this project listens on 6551, but ~/Library/Application Support/godot-mcp-toolkit/projects.json holds `by_path: {}` and entries/ is empty, so the server resolves no port.
+no scene was re-saved through the MCP, so the M5 scene uids (review N6) are not rewritten. B1 (the hand-written M5 scenes) stays an owner decision pending; the owner did not rule on it.
+M6 changed one scene file (assets/levels/lesson_1.tscn, a data patch), logged under Hand-written fallback.
+second retry, after the owner reported the bridge running and green: scene_get_tree and extensions_refresh -> `Invalid URL: ws://127.0.0.1:-1` again. projects.json still `by_path: {}`, entries/ empty; editors listen on 6550 (pid 31796) and 6551 (pid 95328, this project) but are not registered.

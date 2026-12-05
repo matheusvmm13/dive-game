@@ -1,70 +1,72 @@
 extends GutTest
 
-## The demo bot as a yardstick for the quota and depth numbers. These are sample sweeps
-## on fixed seeds (so deterministic), not statistics: they guard the shape of the
-## balance, i.e. no level is won on dive 1, the first levels are the gentlest, and the
-## bot neither always nor never wins the later ones. The full sweep that picked the
-## numbers is scripts/balance_sweep.gd.
+## The reference bots (GDD section 10.3) as a yardstick for the stratum quotas (section 10.2). The full
+## sweep that sets the quotas is scripts/balance_sweep.gd; its report is kept in
+## docs/evidence/M6/sweep-5-slot.txt. These are small deterministic samples that guard the shape.
 
-const SEEDS := 16
-const MAX_STEPS := 3000
-const LEVELS := [0, 1, 2, 3]
-
-## index -> Array of {won, dives_used, first_dive}
-var _runs := {}
+const Sweep := preload("res://scripts/balance_sweep.gd")
+const FIRST_DIVE_SEEDS := 12
+const SWEEP_REPORT := "res://docs/evidence/M6/sweep-5-slot.txt"
+## GDD 10.2 accepted bands, stratum 1 to 5 (percent).
+const BANDS := [[90, 100], [70, 80], [60, 70], [50, 60], [40, 50]]
 
 
-func _play(seed_value: int, index: int) -> Dictionary:
+func _first_dive_haul(seed_value: int, stratum: int, reckless: bool) -> int:
 	var session := GameSession.new(seed_value)
-	session.start_free_level(seed_value, index)
+	session.start_stratum(seed_value, stratum)
 	var bot := DemoBot.new(session)
+	if reckless:
+		bot.depth_cap_base = 5
+		bot.depth_cap_step = 3
 	var steps := 0
-	var first_dive := -1
-	while session.screen != GameSession.SCREEN_RESULT and steps < MAX_STEPS:
+	while session.last_dive == null and steps < Sweep.MAX_STEPS:
 		if bot.step() == DemoBot.STUCK:
 			break
-		if first_dive < 0 and session.last_dive != null and not session.has_bench():
-			first_dive = session.run.state.archive_points
 		steps += 1
-	return {"won": session.won(), "dives_used": session.run.state.dive_number, "first_dive": maxi(first_dive, 0)}
+	return session.last_dive.points_hauled if session.last_dive != null else 0
 
 
-func before_all() -> void:
-	for index in LEVELS:
-		_runs[index] = []
-		for seed_value in SEEDS:
-			_runs[index].append(_play(seed_value, index))
+func test_req_run_010_no_stratum_won_on_dive_one():
+	for stratum in range(1, 6):
+		var quota := Strata.at(stratum).quota
+		for reckless in [false, true]:
+			var best := 0
+			for seed_value in FIRST_DIVE_SEEDS:
+				best = maxi(best, _first_dive_haul(seed_value, stratum, reckless))
+			assert_lt(best, quota, "stratum %d, %s bot" % [stratum, "reckless" if reckless else "careful"])
 
 
-func _rate(index: int) -> float:
-	var wins := 0
-	for run in _runs[index]:
-		if run.won:
-			wins += 1
-	return float(wins) / SEEDS
+func test_the_smallest_quota_is_above_the_richest_first_dive_the_chunk_pool_model_finds():
+	assert_gt(Strata.quotas().min(), StratumConfig.BEST_MODELED_DIVE)
 
 
-func test_no_level_is_ever_won_on_its_first_dive():
-	for index in LEVELS:
-		var quota := StratumConfig.for_level(index).quota
-		for run in _runs[index]:
-			assert_lt(run.first_dive, quota, "level %d" % index)
-			if run.won:
-				assert_gte(run.dives_used, 2, "level %d" % index)
+func test_req_run_009_careful_bot_win_rate_inside_band():
+	var report := FileAccess.get_file_as_string(SWEEP_REPORT)
+	assert_ne(report, "", "the 5-slot sweep report is committed")
+	var found := 0
+	for line in report.split("\n"):
+		var parsed := RegEx.create_from_string("^stratum (\\d): ").search(line)
+		if parsed == null:
+			continue
+		var stratum := int(parsed.get_string(1))
+		var band: Array = BANDS[stratum - 1]
+		var rate := Sweep.win_rate_of(line)
+		assert_between(rate, band[0], band[1], "stratum %d" % stratum)
+		var quota := RegEx.create_from_string("quota (\\d+):").search(line)
+		assert_eq(int(quota.get_string(1)), Strata.at(stratum).quota, "the report was made with the quota in the stratum file (stratum %d)" % stratum)
+		found += 1
+	assert_eq(found, 5)
 
 
-func test_the_bot_wins_the_first_ramp_levels_most_of_the_time_and_the_full_depth_ones_sometimes():
-	assert_gt(_rate(0), 0.6, "the ten-tile level is the gentle opener")
-	for index in [1, 2, 3]:
-		assert_gt(_rate(index), 0.2, "level %d" % index)
-		assert_lt(_rate(index), 0.95, "level %d" % index)
+func test_a_stratum_is_only_won_after_the_second_dive():
+	for stratum in range(1, 6):
+		for seed_value in 4:
+			var row: Dictionary = Sweep.play(seed_value, stratum, {})
+			assert_false(row.stuck, "stratum %d seed %d" % [stratum, seed_value])
+			assert_lte(row.dives_used, Strata.at(stratum).dives)
+			if row.won:
+				assert_gte(row.dives_used, 2, "stratum %d seed %d" % [stratum, seed_value])
 
 
-func test_the_opening_level_is_no_harder_than_the_next_one():
-	assert_gte(_rate(0), _rate(1))
-
-
-func test_every_level_the_bot_plays_ends_in_a_result_it_did_not_get_stuck():
-	for index in LEVELS:
-		for run in _runs[index]:
-			assert_lte(run.dives_used, StratumConfig.for_level(index).dives)
+func test_the_gentlest_stratum_asks_for_less_than_the_last():
+	assert_lte(Strata.at(1).quota, Strata.at(5).quota)

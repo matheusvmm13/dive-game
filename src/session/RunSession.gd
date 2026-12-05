@@ -97,11 +97,17 @@ func start_tutorial(lesson: int = 1) -> void:
 
 ## Stratum 1 of a five-stratum run. The legacy shell uses this until the Title exists.
 func start_stratum_run(new_seed: int) -> void:
+	start_stratum(new_seed, 1)
+
+
+## Stratum `stratum_number` (1-5) on its own, from a fresh state: the balance sweep and the
+## tests play each stratum like this.
+func start_stratum(new_seed: int, stratum_number: int) -> void:
 	tutorial_level = 0
 	level_index = 0
 	level_data = null
-	var level := Strata.at(1)
-	_begin(new_seed, Strata.trench_for(new_seed, 1), level, [] as Array[String])
+	var level := Strata.at(stratum_number)
+	_begin(new_seed, Strata.trench_for(new_seed, stratum_number), level, [] as Array[String])
 
 
 ## A painted level scene played as a plain level (no coach), for trying a level out.

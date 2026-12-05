@@ -18,10 +18,10 @@ const QUOTA := 8
 static func belt_cards() -> Array[String]:
 	return ConveyorState.strings(ConveyorState.TUTORIAL_ORDER)
 
-## Depth 1..8: sand, sand, 1-dot, sand, 2-dot, sand, 2-dot, 3-dot.
-const LAYOUT: Array[int] = [0, 0, 1, 0, 2, 0, 2, 3]
+## Depth 1..8: sand, sand, 1-dot, sand, 2-dot, sand, 2-dot, 2-dot (GDD 5.10: only 1-2 dot relics).
+const LAYOUT: Array[int] = [0, 0, 1, 0, 2, 0, 2, 2]
 ## Points inside each dot level's locked range.
-const POINTS := {1: 3, 2: 5, 3: 8}
+const POINTS := {1: 3, 2: 5}
 
 
 static func level() -> StratumConfig:

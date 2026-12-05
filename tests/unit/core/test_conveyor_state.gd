@@ -184,3 +184,25 @@ func test_req_belt_001_belt_size_constant_is_five():
 	assert_eq(ConveyorState.BELT_SIZE, 5)
 	assert_eq(ConveyorState.DEFAULT_ORDER.size(), ConveyorState.BELT_SIZE)
 	assert_eq(ConveyorState.POWER_CELL_FLUSH_SLOT, ConveyorState.BELT_SIZE)
+
+
+func test_req_belt_010_a_four_slot_belt_drops_sonar_and_the_last_slot_earns_the_power_cell():
+	ConveyorState.belt_size = 4
+	var c := ConveyorState.new()
+	c.reset_to_dive_default()
+	assert_eq(c.slots.size(), 4)
+	assert_false(c.slots.has(ConveyorState.ID_SONAR))
+	assert_eq(c.slots[3], ConveyorState.ID_PROPELLERS)
+	assert_true(c.can_flush(4))
+	assert_false(c.can_flush(5))
+	assert_true(c.flush())
+	assert_eq(c.power_cells, 1)
+	assert_true(c.flush(3))
+	assert_eq(c.power_cells, 1, "only the last slot earns")
+	ConveyorState.belt_size = ConveyorState.BELT_SIZE
+
+
+func test_a_belt_left_at_the_shipped_size_is_the_default_order():
+	assert_eq(ConveyorState.belt_size, ConveyorState.BELT_SIZE)
+	assert_eq(ConveyorState.default_order(), ConveyorState.DEFAULT_ORDER)
+	assert_eq(ConveyorState.power_cell_slot(), 5)

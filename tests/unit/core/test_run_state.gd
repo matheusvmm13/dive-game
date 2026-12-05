@@ -160,7 +160,7 @@ func test_req_run_001_five_strata_in_order():
 	assert_eq(Strata.names(), ["Shallows", "Streets", "Tunnels", "Foundations", "Vault"])
 	assert_eq(Strata.depths(), [10, 14, 18, 18, 18])
 	assert_eq(Strata.dives(), [3, 3, 3, 4, 4])
-	assert_eq(Strata.quotas(), [27, 32, 32, 44, 44])
+	assert_eq(Strata.quotas(), [22, 26, 22, 19, 26])
 	for i in rows.size():
 		assert_eq(rows[i].stratum_name, Strata.names()[i])
 		assert_eq([rows[i].index, rows[i].depth, rows[i].dives, rows[i].quota], [i + 1, Strata.depths()[i], Strata.dives()[i], Strata.quotas()[i]])
@@ -171,11 +171,11 @@ func test_req_run_002_quota_is_stratum_data_and_ap_resets():
 	var run := RunState.new()
 	run.run_seed = 7
 	run.begin_stratum(1)
-	assert_eq(run.level.quota, 27)
+	assert_eq(run.level.quota, 22)
 	run.archive_points = 15
 	run.begin_stratum(2)
 	assert_eq(run.archive_points, 0, "stratum 2 starts at 0 toward its quota")
-	assert_eq(run.level.quota, 32)
+	assert_eq(run.level.quota, 26)
 	assert_eq(run.run_ap, 15)
 	assert_eq(run.total_ap(), 15)
 	assert_eq(run.stratum_index, 2)

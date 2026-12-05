@@ -1,0 +1,29 @@
+# Careful bot, fresh profile (3 starter tools), 5-slot belt, 300 seeds per stratum, quotas from assets/data/strata/*.tres.
+# bash: GODOT_MCP_RUNTIME=0 godot --headless -s scripts/balance_sweep.gd -- --seeds=300 --stratum=N
+
+stratum 1: depth 10, 3 dives, quota 22: win rate 93%, haul mean 24.7 p10 22 p50 25 p90 29, best first dive 20
+dive 1: n=300 hauled mean=7.5 p10=2 p50=7 p90=13 max=20 blackouts=0
+dive 2: n=300 hauled mean=11.4 p10=5 p50=11 p90=18 max=28 blackouts=0
+dive 3: n=297 hauled mean=12.5 p10=7 p50=12 p90=19 max=28 blackouts=0
+
+stratum 2: depth 14, 3 dives, quota 26: win rate 78%, haul mean 27.6 p10 22 p50 28 p90 33, best first dive 21
+dive 1: n=300 hauled mean=7.5 p10=3 p50=7 p90=13 max=21 blackouts=0
+dive 2: n=300 hauled mean=12.0 p10=7 p50=12 p90=18 max=23 blackouts=0
+dive 3: n=298 hauled mean=12.5 p10=7 p50=13 p90=20 max=29 blackouts=14
+
+stratum 3: depth 18, 3 dives, quota 22: win rate 61%, haul mean 21.8 p10 15 p50 22 p90 27, best first dive 21
+dive 1: n=300 hauled mean=7.2 p10=2 p50=6 p90=13 max=21 blackouts=0
+dive 2: n=300 hauled mean=7.7 p10=0 p50=7 p90=14 max=24 blackouts=33
+dive 3: n=294 hauled mean=10.4 p10=0 p50=11 p90=18 max=29 blackouts=36
+
+stratum 4: depth 18, 4 dives, quota 19: win rate 54%, haul mean 17.4 p10 6 p50 19 p90 27, best first dive 18
+dive 1: n=300 hauled mean=6.7 p10=2 p50=6 p90=12 max=18 blackouts=11
+dive 2: n=300 hauled mean=3.8 p10=0 p50=3 p90=10 max=20 blackouts=139
+dive 3: n=296 hauled mean=7.0 p10=0 p50=7 p90=16 max=24 blackouts=101
+dive 4: n=225 hauled mean=6.0 p10=0 p50=4 p90=16 max=27 blackouts=62
+
+stratum 5: depth 18, 4 dives, quota 26: win rate 46%, haul mean 23.2 p10 12 p50 24 p90 32, best first dive 17
+dive 1: n=300 hauled mean=6.6 p10=2 p50=6 p90=12 max=17 blackouts=0
+dive 2: n=300 hauled mean=6.8 p10=0 p50=7 p90=13 max=23 blackouts=55
+dive 3: n=300 hauled mean=7.2 p10=0 p50=7 p90=16 max=27 blackouts=77
+dive 4: n=274 hauled mean=6.9 p10=0 p50=5 p90=15 max=38 blackouts=56

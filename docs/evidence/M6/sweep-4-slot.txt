@@ -1,0 +1,35 @@
+# Careful bot, fresh profile (3 starter tools), 4-slot belt (Tow Cable, Rebreather, Salvage, Propellers; Sonar dropped, the Power Cell flush on slot 4), 300 seeds per stratum, quotas from assets/data/strata/*.tres.
+# Re-made after S6-fix-R2: the first file played a 5-card belt with the flush on slot 4 (RunState.belt_order ignored the belt size).
+# bash: GODOT_MCP_RUNTIME=0 godot --headless -s scripts/balance_sweep.gd -- --seeds=300 --stratum=N --belt-size=4
+
+stratum 1: depth 10, 3 dives, quota 22: win rate 51%, haul mean 19.0 p10 5 p50 22 p90 26, best first dive 12
+setup: 300 seeds, bot careful, belt 4 slots, profile fresh, stuck 0
+dive 1: n=300 hauled mean=3.9 p10=0 p50=3 p90=8 max=12 blackouts=37
+dive 2: n=300 hauled mean=7.2 p10=0 p50=7 p90=15 max=25 blackouts=67
+dive 3: n=300 hauled mean=9.8 p10=2 p50=10 p90=17 max=25 blackouts=29
+
+stratum 2: depth 14, 3 dives, quota 26: win rate 27%, haul mean 17.5 p10 2 p50 20 p90 28, best first dive 11
+setup: 300 seeds, bot careful, belt 4 slots, profile fresh, stuck 0
+dive 1: n=300 hauled mean=3.8 p10=0 p50=4 p90=6 max=11 blackouts=36
+dive 2: n=300 hauled mean=5.8 p10=0 p50=6 p90=13 max=21 blackouts=108
+dive 3: n=300 hauled mean=8.7 p10=0 p50=9 p90=16 max=25 blackouts=67
+
+stratum 3: depth 18, 3 dives, quota 22: win rate 42%, haul mean 18.1 p10 5 p50 20 p90 25, best first dive 12
+setup: 300 seeds, bot careful, belt 4 slots, profile fresh, stuck 0
+dive 1: n=300 hauled mean=3.4 p10=0 p50=3 p90=6 max=12 blackouts=33
+dive 2: n=300 hauled mean=8.5 p10=0 p50=9 p90=15 max=22 blackouts=37
+dive 3: n=299 hauled mean=7.5 p10=0 p50=8 p90=16 max=24 blackouts=59
+
+stratum 4: depth 18, 4 dives, quota 19: win rate 55%, haul mean 18.2 p10 11 p50 19 p90 24, best first dive 10
+setup: 300 seeds, bot careful, belt 4 slots, profile fresh, stuck 0
+dive 1: n=300 hauled mean=3.2 p10=0 p50=3 p90=6 max=10 blackouts=40
+dive 2: n=300 hauled mean=5.6 p10=0 p50=6 p90=12 max=20 blackouts=82
+dive 3: n=299 hauled mean=8.0 p10=0 p50=8 p90=14 max=21 blackouts=34
+dive 4: n=240 hauled mean=4.9 p10=0 p50=2 p90=14 max=26 blackouts=91
+
+stratum 5: depth 18, 4 dives, quota 26: win rate 28%, haul mean 19.7 p10 7 p50 21 p90 29, best first dive 10
+setup: 300 seeds, bot careful, belt 4 slots, profile fresh, stuck 0
+dive 1: n=300 hauled mean=3.3 p10=0 p50=3 p90=6 max=10 blackouts=36
+dive 2: n=300 hauled mean=6.1 p10=0 p50=6 p90=12 max=23 blackouts=80
+dive 3: n=300 hauled mean=7.7 p10=0 p50=8 p90=14 max=23 blackouts=54
+dive 4: n=292 hauled mean=4.6 p10=0 p50=3 p90=12 max=38 blackouts=127

@@ -9,7 +9,7 @@ extends RefCounted
 ## Lessons, each shown at most once for the whole campaign:
 ##   level 1: the belt (Propellers, Slot 3), the slide, the pickup (Salvage, with the
 ##            oxygen cost of relics), low air, the between-dive collapse, and the
-##            Salvage Press (Bank scores a relic, Melt trades it for a tool)
+##            Salvage Press (Archive scores a relic, Scrap trades it for a tool)
 ##   level 2: Sonar clicks onto Slot 4
 ##   level 3: the first two-lane fork
 ##   any:     the first tool gained (spotlight the tool tray)
@@ -31,13 +31,13 @@ const HINTS := {
 const TEXT := {
 	Step.BELT: "Slot position = Action Power. Tap Propellers (3) to dive 3 tiles down.",
 	Step.SLIDE: "Used cards reset to Slot 1. Unused cards slide right and grow stronger.",
-	Step.PICKUP: "Tap Salvage to grab the relic. Warning: Each relic drains -1 Extra Oxygen per turn and slows movement!",
+	Step.PICKUP: "Tap Salvage to grab the relic. Relics hide their tier until you lift them. Each relic drains 1 extra O2 per turn and slows you down!",
 	Step.LOW_AIR: "Air is getting low! Head back to the submarine before hitting 0 O2, or you'll drop everything.",
 	Step.COLLAPSE: "Empty tiles vanish between dives, pulling deeper relics closer to the surface.",
-	Step.SONAR: "Sonar reveals the exact point values of hidden relics ahead.",
+	Step.SONAR: "Sonar reveals the tier and the point value of hidden relics ahead.",
 	Step.FORK: "The trench splits! Choose the safe fast lane or the risky relic lane.",
-	Step.GADGET: "Tools are free single-use tools. Play them anytime without shifting your belt.",
-	Step.WORKBENCH: "BANK scores a relic toward the quota. MELT trades it for a new tool. Choose one for every relic.",
+	Step.GADGET: "Tools are free single-use items. Play one per turn without shifting your belt.",
+	Step.WORKBENCH: "ARCHIVE scores a relic toward the quota. SCRAP trades it for a new tool.",
 }
 
 ## Which lessons each scripted level can teach (the tool lesson is open to all).

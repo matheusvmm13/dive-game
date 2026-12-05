@@ -8,16 +8,16 @@ extends RefCounted
 ## 1  Belt     three cards, Propellers in Slot 3 (TutorialLevel)
 ## 2  Sonar    four cards: Sonar clicks onto Slot 4
 ## 3  Fork     full belt; the trench splits into a safe fast lane and a relic lane
-## 4  Hazards  full belt; Brittle Coral in the way, a strength-2 Ocean Current
+## 4  Hazards  full belt; Brittle Coral at depth 3, an Ocean Current at depth 6 (push 1)
 ##
-## Normal levels and generated trenches never use forks or strength-2 currents; the
-## locked rules stay as they are for normal play.
+## Normal levels and generated trenches never use forks; the locked rules stay as they
+## are for normal play.
 
 const LEVEL_COUNT := 4
 
 ## Depth of the 2-dot tile the Sonar lesson points at.
 const SONAR_TARGET_DEPTH := 3
-## Depth of the strength-2 current in level 4.
+## Depth of the current in level 4.
 const CURRENT_DEPTH := 6
 
 const TITLES := {1: "Belt", 2: "Sonar", 3: "The Fork", 4: "Hazards"}
@@ -29,7 +29,7 @@ const POINTS := {1: 3, 2: 5, 3: 8, 4: 13, 5: 20}
 const LEVEL_2 := "..2.1.2.3"
 ## Level 3 suffix after the fork.
 const LEVEL_3_AFTER := ".2.34"
-## Level 4 trench: ..c1.S2.3 (c coral, S strength-2 current down).
+## Level 4 trench: ..c1.S2.3 (c coral at depth 3, S a current at depth 6; it pushes 1).
 const LEVEL_4 := "..c1.S2.3"
 
 

@@ -16,7 +16,7 @@ func test_tiles_chunks_strata_and_zone_odds_match_the_gdd() -> void:
 	assert_eq(fork.height, 3)
 	var streets: GameContent.StratumInfo = content.stratum(&"streets")
 	assert_eq(streets.depth, 14)
-	assert_eq(streets.start_quota, 32)
+	assert_eq(streets.start_quota, 26)
 	assert_eq(streets.signature_hazard, &"silt_cloud")
 	for zone in content.zones:
 		var sum := 0.0
