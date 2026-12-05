@@ -31,7 +31,7 @@ PASS: polish: full 5-stratum run log has no error or warning line
 PASS: polish: keyboard path evidence for every screen
 PASS: polish: 8 evidence screenshots
 PASS: polish: contrast and text tests present (they run in the suite)
-PASS: godot 4.7.2.stable.official.ed1daf0bf at /usr/local/bin/godot
+PASS: godot 4.7.2.stable.official.ed1daf0bf at /tmp/godot/Godot_v4.7.2-stable_linux.x86_64
 PASS: run_tests.sh: the full suite is green
 PASS: sweep stratum 1: win rate 93% in band 90-100%
 PASS: sweep stratum 1: best first dive 20 below quota 22
@@ -46,13 +46,13 @@ PASS: sweep stratum 5: best first dive 17 below quota 26
 PASS: polish: bot win bands
 FAIL: polish: Web export build failed (last 10 lines follow)
   web: No export template found at the expected path:
-  web: /Users/matheus/Library/Application Support/Godot/export_templates/4.7.2.stable/web_nothreads_debug.zip
+  web: /home/ubuntu/.local/share/godot/export_templates/4.7.2.stable/web_nothreads_debug.zip
   web: No export template found at the expected path:
-  web: /Users/matheus/Library/Application Support/Godot/export_templates/4.7.2.stable/web_nothreads_release.zip
+  web: /home/ubuntu/.local/share/godot/export_templates/4.7.2.stable/web_nothreads_release.zip
   web: 
   web:    at: _fs_changed (editor/editor_node.cpp:1401)
   web: ERROR: Project export for preset "Web" failed.
   web:    at: _fs_changed (editor/editor_node.cpp:1417)
   web: [MCPServer] stopped
-  web: [MCPRegistry] deregistered /users/matheus/documents/projects/dive-game
+  web: [MCPRegistry] deregistered /agent/repos/dive-game
 summary: 1 failure(s)

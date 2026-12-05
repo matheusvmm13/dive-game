@@ -2,7 +2,7 @@ Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
 [MCPRuntimeServer] off (GODOT_MCP_RUNTIME=0): not listening or registering this run.
 ---  GUT  ---
-[1m[INFO]:  [0musing [/Users/matheus/Library/Application Support/Godot/app_userdata/No Oxygen Included] for temporary output.
+[1m[INFO]:  [0musing [/home/ubuntu/.local/share/godot/app_userdata/No Oxygen Included] for temporary output.
 Godot version:  4.7.2
 GUT version:  9.7.1
 [4m
@@ -671,6 +671,13 @@ res://tests/unit/ui/test_art_assets.gd
 [1m7/7 passed.
 [0m[4m
 
+res://tests/unit/ui/test_audio_host.gd
+[0m* test_a_crossfade_cut_short_by_a_stop_leaves_no_loop_playing
+* test_a_new_stratum_during_a_fade_keeps_one_loop_after_the_fade
+* test_the_ambient_loop_stops_on_the_title_screen
+[1m3/3 passed.
+[0m[4m
+
 res://tests/unit/ui/test_breathe_feedback.gd
 [0m* test_breathe_restores_its_slot_strength_in_the_core
 * test_the_tube_rises_by_x_then_falls_by_the_drain_and_notes_name_both
@@ -761,7 +768,10 @@ res://tests/unit/ui/test_feedback_cues.gd
 res://tests/unit/ui/test_feel.gd
 [0m* test_light_shafts_fade_with_depth_and_vanish_in_the_last_third
 * test_light_shafts_stand_still_with_motion_off
-[1m2/2 passed.
+* test_light_shafts_keep_their_breath_between_refreshes
+* test_the_motion_toggle_reaches_the_effects_that_are_already_on_screen
+* test_a_second_screen_flash_is_not_cut_short_by_the_first
+[1m5/5 passed.
 [0m[4m
 
 res://tests/unit/ui/test_flush_labels.gd
@@ -1416,16 +1426,16 @@ res://tests/unit/ui/test_workbench_model.gd
 [0m
 Totals
 ------
-Scripts              90
-Tests              1019
-Passing Tests      1019
-Asserts           37130
-Time              71.136s
+Scripts              91
+Tests              1025
+Passing Tests      1025
+Asserts           37078
+Time              40.313s
 
 
 [32m---- All tests passed! ----
 [0m
-WARNING: 34202 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 35999 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 29 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)
