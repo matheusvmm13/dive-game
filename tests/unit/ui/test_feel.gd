@@ -69,3 +69,15 @@ func test_the_motion_toggle_reaches_the_effects_that_are_already_on_screen() -> 
 	assert_not_null(title._bob)
 	assert_false(title.timer.is_stopped())
 	assert_not_null(shafts._tween)
+
+
+func test_a_second_screen_flash_is_not_cut_short_by_the_first() -> void:
+	var shell: Node = autofree(preload("res://src/ui/screens/Shell.tscn").instantiate())
+	add_child(shell)
+	await wait_process_frames(2)
+	shell._cue(&"archive_stamp")
+	var first: Tween = shell._flash_tween
+	shell._cue(&"quota_met_stamp")
+	assert_false(first.is_valid(), "the first flash tween is replaced")
+	await wait_seconds(0.15)
+	assert_true(shell.get_node("Flash").visible, "the gold flash is still fading")

@@ -31,6 +31,7 @@ const _FLASHES := {&"quota_met_stamp": [&"gold", 0.3], &"codex_new": [&"gold", 0
 
 var _fade_tween: Tween = null
 var _feel_tween: Tween = null
+var _flash_tween: Tween = null
 var _screen: StringName = &"title"
 var _back_to_pause: bool = false
 var _booted: bool = false
@@ -433,9 +434,11 @@ func _cue(event: StringName) -> void:
 		flash.color = Palette.colour(tint[0])
 		flash.modulate.a = tint[1]
 		flash.visible = true
-		var fading := create_tween()
-		fading.tween_property(flash, "modulate:a", 0.0, 0.3)
-		fading.tween_callback(func() -> void: flash.visible = false)
+		if _flash_tween != null and _flash_tween.is_valid():
+			_flash_tween.kill()
+		_flash_tween = create_tween()
+		_flash_tween.tween_property(flash, "modulate:a", 0.0, 0.3)
+		_flash_tween.tween_callback(func() -> void: flash.visible = false)
 
 
 ## Every screen change fades up from `ink` (0.2 s). Motion off cuts straight to the screen.
