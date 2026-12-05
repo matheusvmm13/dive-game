@@ -19,6 +19,10 @@ var _tween: Tween = null
 @onready var shafts: TextureRect = $Shafts
 
 
+func _ready() -> void:
+	add_to_group(&"motion_aware")
+
+
 func set_depth(depth: int, length: int) -> void:
 	show_step(LightSteps.dim_step(depth, length))
 
@@ -28,16 +32,22 @@ func show_step(value: int) -> void:
 	visible = STEPS.has(step)
 	if visible:
 		shafts.texture = STEPS[step]
-	_breathe()
+	if _breathing() != (_tween != null and _tween.is_valid()):
+		apply_motion()
 
 
-func _breathe() -> void:
+## Called when the shafts show or hide, and by `Shell` when the Motion toggle changes.
+func apply_motion() -> void:
 	if _tween != null and _tween.is_valid():
 		_tween.kill()
 	_tween = null
 	shafts.modulate.a = 1.0
-	if not visible or not MotionSetting.enabled:
+	if not _breathing():
 		return
 	_tween = create_tween().set_loops()
 	_tween.tween_property(shafts, "modulate:a", BREATH_LOW, BREATH_SECONDS).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_tween.tween_property(shafts, "modulate:a", 1.0, BREATH_SECONDS).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+func _breathing() -> bool:
+	return visible and MotionSetting.enabled

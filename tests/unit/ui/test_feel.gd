@@ -34,3 +34,38 @@ func test_light_shafts_stand_still_with_motion_off() -> void:
 	MotionSetting.enabled = true
 	shafts.set_depth(0, 9)
 	assert_not_null(shafts._tween, "motion on breathes")
+
+
+func test_light_shafts_keep_their_breath_between_refreshes() -> void:
+	var shafts: LightShafts = autofree(SHAFTS.instantiate())
+	add_child(shafts)
+	shafts.set_depth(0, 9)
+	var breath := shafts._tween
+	assert_not_null(breath)
+	shafts.set_depth(1, 9)
+	assert_same(shafts._tween, breath, "a refresh on the same step does not restart the breath")
+
+
+func test_the_motion_toggle_reaches_the_effects_that_are_already_on_screen() -> void:
+	var title: TitleHero = autofree(preload("res://src/ui/components/TitleHero.tscn").instantiate())
+	var shafts: LightShafts = autofree(SHAFTS.instantiate())
+	var diver: CharacterView = title.get_node("Diver")
+	add_child(title)
+	add_child(shafts)
+	shafts.set_depth(0, 9)
+	await wait_process_frames(2)
+	assert_true(title.stern_bubbles.emitting)
+	assert_false(title.timer.is_stopped())
+	assert_true(diver.body.is_playing())
+	MotionSetting.enabled = false
+	get_tree().call_group(&"motion_aware", &"apply_motion")
+	assert_false(title.stern_bubbles.emitting)
+	assert_true(title.timer.is_stopped())
+	assert_null(title._bob)
+	assert_false(diver.body.is_playing(), "the diver freezes")
+	assert_null(shafts._tween)
+	MotionSetting.enabled = true
+	get_tree().call_group(&"motion_aware", &"apply_motion")
+	assert_not_null(title._bob)
+	assert_false(title.timer.is_stopped())
+	assert_not_null(shafts._tween)

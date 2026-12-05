@@ -190,6 +190,8 @@ src/ui/screens/**
 src/ui/components/LedgerGauge.tscn
 src/ui/components/LightShafts.tscn
 src/ui/components/LightShafts.gd
+src/ui/components/TitleHero.gd
+src/ui/components/CharacterView.gd
 src/ui/presenters/JuiceTable.gd
 src/ui/tutorial/AbyssBackdrop.tscn
 src/ui/tutorial/AbyssBackdrop.gd

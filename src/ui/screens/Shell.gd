@@ -344,6 +344,7 @@ func _on_toggle(toggle_name: StringName, on: bool) -> void:
 		MotionSetting.enabled = on
 	elif toggle_name == &"screen_shake":
 		MotionSetting.shake_enabled = on
+	get_tree().call_group(&"motion_aware", &"apply_motion")
 
 
 func _screen_of(view: Node) -> StringName:
