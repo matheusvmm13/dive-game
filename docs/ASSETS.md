@@ -31,6 +31,7 @@ All art is drawn at native size and shown 1:1. Nothing is scaled. (REQ-ART-001)
 | Character | `char` | `assets/sprites/characters/` | `char_diver_idle_f01_32x38.png` |
 | Ledge (tile) | `ledge` | `assets/sprites/ledges/` | `ledge_brittle_coral_64.png` |
 | Wall rock | `wall` | `assets/sprites/walls/` | `wall_rock_streets_64.png` |
+| Tileset (authoring sheet) | `tileset` | `assets/sprites/tilesets/` | `tileset_trench_512x512.png` |
 | Relic | `relic` | `assets/sprites/relics/` | `relic_hidden_64.png` |
 | Card art | `card` | `assets/sprites/cards/` | `card_sonar_48.png` |
 | Tool art | `tool` | `assets/sprites/tools/` | `tool_ping_48.png` |

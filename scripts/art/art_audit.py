@@ -15,6 +15,7 @@ FOLDERS = {
     "char": "characters",
     "ledge": "ledges",
     "wall": "walls",
+    "tileset": "tilesets",
     "relic": "relics",
     "card": "cards",
     "tool": "tools",

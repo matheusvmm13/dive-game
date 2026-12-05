@@ -1,0 +1,712 @@
+{
+ "tile_size": 64,
+ "columns": 8,
+ "rows": 8,
+ "width": 512,
+ "height": 512,
+ "id_rule": "id = row * columns + column, left to right, top to bottom (Sprite Fusion JSON tile id)",
+ "layers": {
+  "path": "the layer that the chunk importer reads; every other layer is ignored"
+ },
+ "lanes": {
+  "left": 0,
+  "center": 1,
+  "right": 2
+ },
+ "kinds": {
+  "sand": {
+   "chunk": ".",
+   "core": "TrenchTile.sand()",
+   "note": "Empty Sand. Costs 1 movement. Vanishes between dives."
+  },
+  "relic": {
+   "chunk": "1-5",
+   "core": "TrenchTile.mystery(RelicSource.roll_treasure(zone, rng))",
+   "note": "Mystery relic slot. The chunk digit 1-5 is the author's intent only; the zone odds roll the tier (DECISIONS 0002)."
+  },
+  "coral": {
+   "chunk": "c",
+   "core": "TrenchTile.coral()",
+   "note": "Brittle Coral. Blocks until smashed (+1 movement), then Empty Sand."
+  },
+  "vent": {
+   "chunk": "v",
+   "core": "TrenchTile.vent()",
+   "note": "Thermal Vent. +2 O2 on crossing or stopping, +1 weight next turn."
+  },
+  "current_down": {
+   "chunk": ">",
+   "core": "TrenchTile.current(Direction.DOWN)",
+   "note": "Ocean Current pushing the diver 1 tile down (DECISIONS 0005)."
+  },
+  "current_up": {
+   "chunk": "<",
+   "core": "TrenchTile.current(Direction.UP)",
+   "note": "Ocean Current pushing the diver 1 tile up (DECISIONS 0005)."
+  },
+  "cable_snag": {
+   "chunk": "",
+   "core": "TrenchTile.cable_snag()",
+   "note": "Preview only. Placed by the stratum on Empty Sand in zones B-D (DECISIONS 0007). A chunk cannot hold it."
+  },
+  "toxic_pocket": {
+   "chunk": "",
+   "core": "TrenchTile.toxic_pocket()",
+   "note": "Preview only. Placed by the stratum on Empty Sand in zones B-D (DECISIONS 0007). A chunk cannot hold it."
+  },
+  "sealed_case": {
+   "chunk": "",
+   "core": "TrenchTile.sealed_case()",
+   "note": "Preview only. No generator places it yet. A chunk cannot hold it."
+  },
+  "silt_cloud": {
+   "chunk": "",
+   "core": "TrenchTile.silt_cloud(treasure)",
+   "note": "Preview only. Placed by the stratum over relic tiles in zones B-C (DECISIONS 0007). A chunk cannot hold it."
+  },
+  "lost_loot": {
+   "chunk": "",
+   "core": "TrenchTile.lost_loot(loot)",
+   "note": "Preview only. Made by a blackout on the bottom tile. Never authored."
+  },
+  "revealed_relic": {
+   "chunk": "",
+   "core": "TrenchTile.mystery(...) with revealed = true",
+   "note": "Preview only. Runtime state after a Sonar read. Never authored."
+  },
+  "fork_marker": {
+   "chunk": "",
+   "core": "TrenchGraph.add_fork(left, right)",
+   "note": "Preview only. A fork is two lanes (left and right columns), not a tile. Use it as a visual note on a decor layer."
+  }
+ },
+ "tiles": [
+  {
+   "id": 0,
+   "column": 0,
+   "row": 0,
+   "key": "sand_shallows",
+   "kind": "sand",
+   "stratum": "shallows",
+   "authorable_in_chunk": true,
+   "chunk_symbol": ".",
+   "core": "TrenchTile.sand()",
+   "source": "assets/sprites/ledges/ledge_empty_sand_64.png",
+   "attributes": {
+    "kind": "sand",
+    "authorable": true,
+    "chunk": "."
+   }
+  },
+  {
+   "id": 1,
+   "column": 1,
+   "row": 0,
+   "key": "sand_streets",
+   "kind": "sand",
+   "stratum": "streets",
+   "authorable_in_chunk": true,
+   "chunk_symbol": ".",
+   "core": "TrenchTile.sand()",
+   "source": "assets/sprites/ledges/ledge_empty_sand_streets_64.png",
+   "attributes": {
+    "kind": "sand",
+    "authorable": true,
+    "chunk": "."
+   }
+  },
+  {
+   "id": 2,
+   "column": 2,
+   "row": 0,
+   "key": "sand_tunnels",
+   "kind": "sand",
+   "stratum": "tunnels",
+   "authorable_in_chunk": true,
+   "chunk_symbol": ".",
+   "core": "TrenchTile.sand()",
+   "source": "assets/sprites/ledges/ledge_empty_sand_tunnels_64.png",
+   "attributes": {
+    "kind": "sand",
+    "authorable": true,
+    "chunk": "."
+   }
+  },
+  {
+   "id": 3,
+   "column": 3,
+   "row": 0,
+   "key": "sand_foundations",
+   "kind": "sand",
+   "stratum": "foundations",
+   "authorable_in_chunk": true,
+   "chunk_symbol": ".",
+   "core": "TrenchTile.sand()",
+   "source": "assets/sprites/ledges/ledge_empty_sand_foundations_64.png",
+   "attributes": {
+    "kind": "sand",
+    "authorable": true,
+    "chunk": "."
+   }
+  },
+  {
+   "id": 4,
+   "column": 4,
+   "row": 0,
+   "key": "sand_vault",
+   "kind": "sand",
+   "stratum": "vault",
+   "authorable_in_chunk": true,
+   "chunk_symbol": ".",
+   "core": "TrenchTile.sand()",
+   "source": "assets/sprites/ledges/ledge_empty_sand_vault_64.png",
+   "attributes": {
+    "kind": "sand",
+    "authorable": true,
+    "chunk": "."
+   }
+  },
+  {
+   "id": 8,
+   "column": 0,
+   "row": 1,
+   "key": "relic_1",
+   "kind": "relic",
+   "stratum": "shallows",
+   "authorable_in_chunk": true,
+   "chunk_symbol": "1",
+   "core": "TrenchTile.mystery(RelicSource.roll_treasure(zone, rng))",
+   "source": "assets/sprites/ledges/ledge_hidden_relic_64.png + 1 gold pips (script)",
+   "attributes": {
+    "kind": "relic",
+    "authorable": true,
+    "chunk": "1"
+   },
+   "dots": 1
+  },
+  {
+   "id": 9,
+   "column": 1,
+   "row": 1,
+   "key": "relic_2",
+   "kind": "relic",
+   "stratum": "shallows",
+   "authorable_in_chunk": true,
+   "chunk_symbol": "2",
+   "core": "TrenchTile.mystery(RelicSource.roll_treasure(zone, rng))",
+   "source": "assets/sprites/ledges/ledge_hidden_relic_64.png + 2 gold pips (script)",
+   "attributes": {
+    "kind": "relic",
+    "authorable": true,
+    "chunk": "2"
+   },
+   "dots": 2
+  },
+  {
+   "id": 10,
+   "column": 2,
+   "row": 1,
+   "key": "relic_3",
+   "kind": "relic",
+   "stratum": "shallows",
+   "authorable_in_chunk": true,
+   "chunk_symbol": "3",
+   "core": "TrenchTile.mystery(RelicSource.roll_treasure(zone, rng))",
+   "source": "assets/sprites/ledges/ledge_hidden_relic_64.png + 3 gold pips (script)",
+   "attributes": {
+    "kind": "relic",
+    "authorable": true,
+    "chunk": "3"
+   },
+   "dots": 3
+  },
+  {
+   "id": 11,
+   "column": 3,
+   "row": 1,
+   "key": "relic_4",
+   "kind": "relic",
+   "stratum": "shallows",
+   "authorable_in_chunk": true,
+   "chunk_symbol": "4",
+   "core": "TrenchTile.mystery(RelicSource.roll_treasure(zone, rng))",
+   "source": "assets/sprites/ledges/ledge_hidden_relic_64.png + 4 gold pips (script)",
+   "attributes": {
+    "kind": "relic",
+    "authorable": true,
+    "chunk": "4"
+   },
+   "dots": 4
+  },
+  {
+   "id": 12,
+   "column": 4,
+   "row": 1,
+   "key": "relic_5",
+   "kind": "relic",
+   "stratum": "shallows",
+   "authorable_in_chunk": true,
+   "chunk_symbol": "5",
+   "core": "TrenchTile.mystery(RelicSource.roll_treasure(zone, rng))",
+   "source": "assets/sprites/ledges/ledge_hidden_relic_64.png + 5 gold pips (script)",
+   "attributes": {
+    "kind": "relic",
+    "authorable": true,
+    "chunk": "5"
+   },
+   "dots": 5
+  },
+  {
+   "id": 16,
+   "column": 0,
+   "row": 2,
+   "key": "coral_shallows",
+   "kind": "coral",
+   "stratum": "shallows",
+   "authorable_in_chunk": true,
+   "chunk_symbol": "c",
+   "core": "TrenchTile.coral()",
+   "source": "assets/sprites/ledges/ledge_brittle_coral_64.png",
+   "attributes": {
+    "kind": "coral",
+    "authorable": true,
+    "chunk": "c"
+   }
+  },
+  {
+   "id": 17,
+   "column": 1,
+   "row": 2,
+   "key": "coral_streets",
+   "kind": "coral",
+   "stratum": "streets",
+   "authorable_in_chunk": true,
+   "chunk_symbol": "c",
+   "core": "TrenchTile.coral()",
+   "source": "assets/sprites/ledges/ledge_brittle_coral_streets_64.png",
+   "attributes": {
+    "kind": "coral",
+    "authorable": true,
+    "chunk": "c"
+   }
+  },
+  {
+   "id": 18,
+   "column": 2,
+   "row": 2,
+   "key": "coral_tunnels",
+   "kind": "coral",
+   "stratum": "tunnels",
+   "authorable_in_chunk": true,
+   "chunk_symbol": "c",
+   "core": "TrenchTile.coral()",
+   "source": "assets/sprites/ledges/ledge_brittle_coral_tunnels_64.png",
+   "attributes": {
+    "kind": "coral",
+    "authorable": true,
+    "chunk": "c"
+   }
+  },
+  {
+   "id": 19,
+   "column": 3,
+   "row": 2,
+   "key": "coral_foundations",
+   "kind": "coral",
+   "stratum": "foundations",
+   "authorable_in_chunk": true,
+   "chunk_symbol": "c",
+   "core": "TrenchTile.coral()",
+   "source": "assets/sprites/ledges/ledge_brittle_coral_foundations_64.png",
+   "attributes": {
+    "kind": "coral",
+    "authorable": true,
+    "chunk": "c"
+   }
+  },
+  {
+   "id": 20,
+   "column": 4,
+   "row": 2,
+   "key": "coral_vault",
+   "kind": "coral",
+   "stratum": "vault",
+   "authorable_in_chunk": true,
+   "chunk_symbol": "c",
+   "core": "TrenchTile.coral()",
+   "source": "assets/sprites/ledges/ledge_brittle_coral_vault_64.png",
+   "attributes": {
+    "kind": "coral",
+    "authorable": true,
+    "chunk": "c"
+   }
+  },
+  {
+   "id": 24,
+   "column": 0,
+   "row": 3,
+   "key": "vent_shallows",
+   "kind": "vent",
+   "stratum": "shallows",
+   "authorable_in_chunk": true,
+   "chunk_symbol": "v",
+   "core": "TrenchTile.vent()",
+   "source": "assets/sprites/ledges/ledge_thermal_vent_64.png",
+   "attributes": {
+    "kind": "vent",
+    "authorable": true,
+    "chunk": "v"
+   }
+  },
+  {
+   "id": 25,
+   "column": 1,
+   "row": 3,
+   "key": "vent_streets",
+   "kind": "vent",
+   "stratum": "streets",
+   "authorable_in_chunk": true,
+   "chunk_symbol": "v",
+   "core": "TrenchTile.vent()",
+   "source": "assets/sprites/ledges/ledge_thermal_vent_streets_64.png",
+   "attributes": {
+    "kind": "vent",
+    "authorable": true,
+    "chunk": "v"
+   }
+  },
+  {
+   "id": 26,
+   "column": 2,
+   "row": 3,
+   "key": "vent_tunnels",
+   "kind": "vent",
+   "stratum": "tunnels",
+   "authorable_in_chunk": true,
+   "chunk_symbol": "v",
+   "core": "TrenchTile.vent()",
+   "source": "assets/sprites/ledges/ledge_thermal_vent_tunnels_64.png",
+   "attributes": {
+    "kind": "vent",
+    "authorable": true,
+    "chunk": "v"
+   }
+  },
+  {
+   "id": 27,
+   "column": 3,
+   "row": 3,
+   "key": "vent_foundations",
+   "kind": "vent",
+   "stratum": "foundations",
+   "authorable_in_chunk": true,
+   "chunk_symbol": "v",
+   "core": "TrenchTile.vent()",
+   "source": "assets/sprites/ledges/ledge_thermal_vent_foundations_64.png",
+   "attributes": {
+    "kind": "vent",
+    "authorable": true,
+    "chunk": "v"
+   }
+  },
+  {
+   "id": 28,
+   "column": 4,
+   "row": 3,
+   "key": "vent_vault",
+   "kind": "vent",
+   "stratum": "vault",
+   "authorable_in_chunk": true,
+   "chunk_symbol": "v",
+   "core": "TrenchTile.vent()",
+   "source": "assets/sprites/ledges/ledge_thermal_vent_vault_64.png",
+   "attributes": {
+    "kind": "vent",
+    "authorable": true,
+    "chunk": "v"
+   }
+  },
+  {
+   "id": 32,
+   "column": 0,
+   "row": 4,
+   "key": "current_down_shallows",
+   "kind": "current_down",
+   "stratum": "shallows",
+   "authorable_in_chunk": true,
+   "chunk_symbol": ">",
+   "core": "TrenchTile.current(Direction.DOWN)",
+   "source": "scripts/art/ledge_kit.py base (Ocean Current silhouette, stratum ramp) + down arrow (script)",
+   "attributes": {
+    "kind": "current_down",
+    "authorable": true,
+    "chunk": ">"
+   }
+  },
+  {
+   "id": 33,
+   "column": 1,
+   "row": 4,
+   "key": "current_down_streets",
+   "kind": "current_down",
+   "stratum": "streets",
+   "authorable_in_chunk": true,
+   "chunk_symbol": ">",
+   "core": "TrenchTile.current(Direction.DOWN)",
+   "source": "scripts/art/ledge_kit.py base (Ocean Current silhouette, stratum ramp) + down arrow (script)",
+   "attributes": {
+    "kind": "current_down",
+    "authorable": true,
+    "chunk": ">"
+   }
+  },
+  {
+   "id": 34,
+   "column": 2,
+   "row": 4,
+   "key": "current_down_tunnels",
+   "kind": "current_down",
+   "stratum": "tunnels",
+   "authorable_in_chunk": true,
+   "chunk_symbol": ">",
+   "core": "TrenchTile.current(Direction.DOWN)",
+   "source": "scripts/art/ledge_kit.py base (Ocean Current silhouette, stratum ramp) + down arrow (script)",
+   "attributes": {
+    "kind": "current_down",
+    "authorable": true,
+    "chunk": ">"
+   }
+  },
+  {
+   "id": 35,
+   "column": 3,
+   "row": 4,
+   "key": "current_down_foundations",
+   "kind": "current_down",
+   "stratum": "foundations",
+   "authorable_in_chunk": true,
+   "chunk_symbol": ">",
+   "core": "TrenchTile.current(Direction.DOWN)",
+   "source": "scripts/art/ledge_kit.py base (Ocean Current silhouette, stratum ramp) + down arrow (script)",
+   "attributes": {
+    "kind": "current_down",
+    "authorable": true,
+    "chunk": ">"
+   }
+  },
+  {
+   "id": 36,
+   "column": 4,
+   "row": 4,
+   "key": "current_down_vault",
+   "kind": "current_down",
+   "stratum": "vault",
+   "authorable_in_chunk": true,
+   "chunk_symbol": ">",
+   "core": "TrenchTile.current(Direction.DOWN)",
+   "source": "scripts/art/ledge_kit.py base (Ocean Current silhouette, stratum ramp) + down arrow (script)",
+   "attributes": {
+    "kind": "current_down",
+    "authorable": true,
+    "chunk": ">"
+   }
+  },
+  {
+   "id": 40,
+   "column": 0,
+   "row": 5,
+   "key": "current_up_shallows",
+   "kind": "current_up",
+   "stratum": "shallows",
+   "authorable_in_chunk": true,
+   "chunk_symbol": "<",
+   "core": "TrenchTile.current(Direction.UP)",
+   "source": "scripts/art/ledge_kit.py base (Ocean Current silhouette, stratum ramp) + up arrow (script)",
+   "attributes": {
+    "kind": "current_up",
+    "authorable": true,
+    "chunk": "<"
+   }
+  },
+  {
+   "id": 41,
+   "column": 1,
+   "row": 5,
+   "key": "current_up_streets",
+   "kind": "current_up",
+   "stratum": "streets",
+   "authorable_in_chunk": true,
+   "chunk_symbol": "<",
+   "core": "TrenchTile.current(Direction.UP)",
+   "source": "scripts/art/ledge_kit.py base (Ocean Current silhouette, stratum ramp) + up arrow (script)",
+   "attributes": {
+    "kind": "current_up",
+    "authorable": true,
+    "chunk": "<"
+   }
+  },
+  {
+   "id": 42,
+   "column": 2,
+   "row": 5,
+   "key": "current_up_tunnels",
+   "kind": "current_up",
+   "stratum": "tunnels",
+   "authorable_in_chunk": true,
+   "chunk_symbol": "<",
+   "core": "TrenchTile.current(Direction.UP)",
+   "source": "scripts/art/ledge_kit.py base (Ocean Current silhouette, stratum ramp) + up arrow (script)",
+   "attributes": {
+    "kind": "current_up",
+    "authorable": true,
+    "chunk": "<"
+   }
+  },
+  {
+   "id": 43,
+   "column": 3,
+   "row": 5,
+   "key": "current_up_foundations",
+   "kind": "current_up",
+   "stratum": "foundations",
+   "authorable_in_chunk": true,
+   "chunk_symbol": "<",
+   "core": "TrenchTile.current(Direction.UP)",
+   "source": "scripts/art/ledge_kit.py base (Ocean Current silhouette, stratum ramp) + up arrow (script)",
+   "attributes": {
+    "kind": "current_up",
+    "authorable": true,
+    "chunk": "<"
+   }
+  },
+  {
+   "id": 44,
+   "column": 4,
+   "row": 5,
+   "key": "current_up_vault",
+   "kind": "current_up",
+   "stratum": "vault",
+   "authorable_in_chunk": true,
+   "chunk_symbol": "<",
+   "core": "TrenchTile.current(Direction.UP)",
+   "source": "scripts/art/ledge_kit.py base (Ocean Current silhouette, stratum ramp) + up arrow (script)",
+   "attributes": {
+    "kind": "current_up",
+    "authorable": true,
+    "chunk": "<"
+   }
+  },
+  {
+   "id": 48,
+   "column": 0,
+   "row": 6,
+   "key": "cable_snag",
+   "kind": "cable_snag",
+   "stratum": "shallows",
+   "authorable_in_chunk": false,
+   "chunk_symbol": "",
+   "core": "TrenchTile.cable_snag()",
+   "source": "assets/sprites/ledges/ledge_cable_snag_64.png",
+   "attributes": {
+    "kind": "cable_snag",
+    "authorable": false
+   }
+  },
+  {
+   "id": 49,
+   "column": 1,
+   "row": 6,
+   "key": "toxic_pocket",
+   "kind": "toxic_pocket",
+   "stratum": "shallows",
+   "authorable_in_chunk": false,
+   "chunk_symbol": "",
+   "core": "TrenchTile.toxic_pocket()",
+   "source": "assets/sprites/ledges/ledge_toxic_pocket_64.png",
+   "attributes": {
+    "kind": "toxic_pocket",
+    "authorable": false
+   }
+  },
+  {
+   "id": 50,
+   "column": 2,
+   "row": 6,
+   "key": "sealed_case",
+   "kind": "sealed_case",
+   "stratum": "shallows",
+   "authorable_in_chunk": false,
+   "chunk_symbol": "",
+   "core": "TrenchTile.sealed_case()",
+   "source": "assets/sprites/ledges/ledge_sealed_case_64.png",
+   "attributes": {
+    "kind": "sealed_case",
+    "authorable": false
+   }
+  },
+  {
+   "id": 51,
+   "column": 3,
+   "row": 6,
+   "key": "silt_cloud",
+   "kind": "silt_cloud",
+   "stratum": "shallows",
+   "authorable_in_chunk": false,
+   "chunk_symbol": "",
+   "core": "TrenchTile.silt_cloud(treasure)",
+   "source": "assets/sprites/ledges/ledge_silt_cloud_64.png",
+   "attributes": {
+    "kind": "silt_cloud",
+    "authorable": false
+   }
+  },
+  {
+   "id": 52,
+   "column": 4,
+   "row": 6,
+   "key": "lost_loot",
+   "kind": "lost_loot",
+   "stratum": "shallows",
+   "authorable_in_chunk": false,
+   "chunk_symbol": "",
+   "core": "TrenchTile.lost_loot(loot)",
+   "source": "assets/sprites/ledges/ledge_lost_loot_64.png",
+   "attributes": {
+    "kind": "lost_loot",
+    "authorable": false
+   }
+  },
+  {
+   "id": 53,
+   "column": 5,
+   "row": 6,
+   "key": "revealed_relic",
+   "kind": "revealed_relic",
+   "stratum": "shallows",
+   "authorable_in_chunk": false,
+   "chunk_symbol": "",
+   "core": "TrenchTile.mystery(...) with revealed = true",
+   "source": "assets/sprites/ledges/ledge_revealed_relic_64.png",
+   "attributes": {
+    "kind": "revealed_relic",
+    "authorable": false
+   }
+  },
+  {
+   "id": 54,
+   "column": 6,
+   "row": 6,
+   "key": "fork_marker",
+   "kind": "fork_marker",
+   "stratum": "shallows",
+   "authorable_in_chunk": false,
+   "chunk_symbol": "",
+   "core": "TrenchGraph.add_fork(left, right)",
+   "source": "assets/sprites/ledges/ledge_fork_64.png",
+   "attributes": {
+    "kind": "fork_marker",
+    "authorable": false
+   }
+  }
+ ]
+}

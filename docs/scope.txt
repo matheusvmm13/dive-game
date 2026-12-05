@@ -116,6 +116,11 @@ src/ui/screens/**
 docs/scope.txt
 project.godot
 tests/**
+# level-authoring side work (branch level-authoring, slices LA-nn, BUILD_NOTES ruling of 2026-12-04, not a milestone):
+# the Sprite Fusion tileset and the prototype chunk importer. The art script, the sprites folder, the proposal,
+# the registry and the tests are already listed above; these are the two extra paths.
+src/data/ChunkImport.gd
+scripts/import_chunk.gd
 # shared
 docs/evidence/**
 docs/demo/**
